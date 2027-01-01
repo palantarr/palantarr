@@ -39,7 +39,7 @@ a phone and a handheld signed in to it.
 1. Every file known by what it is: what's left of 183
 2. 261's switch-over, then 274's rest: the repositories public, and a first
    release built from them
-3. 284, 285
+3. 284, 285, 287, 288
 3. That release on a home cluster, a phone and a handheld signed in to it
 4. 260, then 273's (b) to (d)
 5. The remainders of 185, 189, 202, 203, 205, 206 and 276 to 280 by need,
@@ -10586,6 +10586,41 @@ its place; a behaviour fix starts as a failing test (principle 8).
        acted on it.
      - Left:
        - [ ] An import leaves a download's extras behind.
+
+287. **An app told to trust a server's certificate** (owner, 2027-01-01): a
+     server at home may be signed by an authority of its owner's own, which
+     Android's app doesn't take from the device, and a handheld may have no
+     way to be given.
+     - Builds on: `desktop/src/probe.rs`, `desktop/src/device.rs`,
+       `desktop/src/sign_in.rs`, `crates/server/src/pinned.rs`,
+       `crates/server/src/follow.rs`, `web/lib/setup-find.js`.
+     - In every app, one setting for each server, under Advanced where its
+       address is given, and off by default:
+       - trust its authority: shown by its name and SHA-256 and kept, for
+         the server, its login and its media address. What a public
+         authority signed is taken as before, so one address may show one
+         certificate at home and another away;
+       - check nothing at all.
+     - Both warn plainly when they're turned on, and the server is marked for
+       as long as the second is on, as with anything that takes security away.
+     - The window checks certificates apart from the app's own calls, in each
+       system's web view.
+     - A browser can't be told by a page: the guide says how its device is.
+
+288. **The least to set** (owner, 2027-01-01): the chart's values and the
+     Compose `.env` ask only for what palantarr can't know; the rest has a
+     default that's right for nearly everyone, and can be set over.
+     - Builds on: `deploy/helm/palantarr/values.yaml`,
+       `deploy/helm/palantarr/templates/media-route.yaml`, `.env.example`,
+       `.github/scripts/plugin-files.mjs`, `.github/scripts/check-chart-media.sh`.
+     - Large media: its name and port are enough. Its certificate's SHA-256
+       isn't asked for, nor kept up by hand as it's renewed, and behind
+       Traefik its route is on TLS without being told.
+     - `.env.example` is the few lines most people set; every other setting
+       is in the guide.
+     - The guides begin with the smallest file that works, for each way in.
+     - Proof: a check installs from those smallest files as the guides have
+       them.
 
 ## Other items
 
