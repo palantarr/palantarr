@@ -2,7 +2,7 @@
 // palantarr shows it, with films on their way.
 import { screen } from '@palantarr/e2e';
 
-import { closeReader } from '../android/steps.mjs';
+import { closeReader } from '../app/steps.mjs';
 import { shoot, shootTitle, shootView, TAKEN_AT } from '../scenario/pictures.mjs';
 import { fetchingAt } from './managers.mjs';
 import { askedFor, expect, test, titleOf } from './steps.mjs';

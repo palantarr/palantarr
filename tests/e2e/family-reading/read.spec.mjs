@@ -1,6 +1,6 @@
 // A book and a comic read some pages in on a phone, closed, and come back
 // to; and the admin's own place in the same ones.
-import { closeReader } from '../android/steps.mjs';
+import { closeReader } from '../app/steps.mjs';
 import { expect, firstWords, nowAt, open, place, read, rotate, test, turn, wordsShown } from './steps.mjs';
 import { BOOKS, COMICS } from './titles.mjs';
 

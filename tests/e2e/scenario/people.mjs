@@ -4,7 +4,7 @@
 import { test as base } from '@playwright/test';
 import { expect, openView, screen, signIn } from '@palantarr/e2e';
 
-import { openLibrary, openTitle } from '../android/steps.mjs';
+import { openLibrary, openTitle } from '../app/steps.mjs';
 import { answer, inUse as usedHere, labelled, pluginPanel, saveSettings } from './steps.mjs';
 
 export { answer, expect };

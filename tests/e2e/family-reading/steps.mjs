@@ -4,7 +4,7 @@
 import { devices } from '@playwright/test';
 import { screen, signIn } from '@palantarr/e2e';
 
-import { closeReader, openLibrary, openTitle } from '../android/steps.mjs';
+import { closeReader, openLibrary, openTitle } from '../app/steps.mjs';
 import { expectedIn } from '../scenario/expected.mjs';
 import { files, names } from '../scenario/files.mjs';
 import { answer, expect, runEveryJob, test as people } from '../scenario/people.mjs';

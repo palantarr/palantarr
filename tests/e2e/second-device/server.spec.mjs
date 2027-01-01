@@ -1,5 +1,5 @@
 // From nothing, as a person would: a new server, and games put in its library.
-import { openLibrary } from '../android/steps.mjs';
+import { openLibrary } from '../app/steps.mjs';
 import { fixture, zipped } from './games.mjs';
 import { LIBRARY, save } from './sides.mjs';
 import { expect, nowExpected, scan, test } from './steps.mjs';

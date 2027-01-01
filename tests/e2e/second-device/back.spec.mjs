@@ -1,6 +1,6 @@
 // The server in reach again: what each side did is on both, and a save
 // made on both is there twice until the person chooses.
-import { keepOffline, openLibrary, openTitle } from '../android/steps.mjs';
+import { keepOffline, openLibrary, openTitle } from '../app/steps.mjs';
 import { COPY, answer, expect, expected, keepTheCopy, nowExpected, settled, syncNow, test } from './steps.mjs';
 
 test.describe.configure({ mode: 'serial' });

@@ -1,7 +1,7 @@
 // The book server gone: the library says who didn't answer and lists the
 // rest, a comic asked for meanwhile comes all the same, and a book kept on
 // the device is read there.
-import { openLibrary } from '../android/steps.mjs';
+import { openLibrary } from '../app/steps.mjs';
 import { askedFor, expect, expected, library, nowComing, read, statusShown, test } from './steps.mjs';
 import { BOOKS, COMICS } from './titles.mjs';
 

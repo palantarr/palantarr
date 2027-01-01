@@ -6,7 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { test as base } from '@playwright/test';
 import { expect, openView, running, screen } from '@palantarr/e2e';
 
-import { openLibrary, openTitle } from '../android/steps.mjs';
+import { openLibrary, openTitle } from '../app/steps.mjs';
 import { answer, inUse, pluginPanel, runJob, saveSettings } from '../scenario/steps.mjs';
 import { SIDEBAR } from '../specs/shell.selectors.mjs';
 import { DEVICE, GAMES, LIBRARY, RESULTS, SAVES, SERVER, files, save, sha256 } from './sides.mjs';

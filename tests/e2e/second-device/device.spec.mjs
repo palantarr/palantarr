@@ -1,7 +1,7 @@
 // A second device, new, connected to the server: set up in its own page to
 // keep the games, and their saves, as ordinary files.
 
-import { keepOffline, openLibrary, openTitle } from '../android/steps.mjs';
+import { keepOffline, openLibrary, openTitle } from '../app/steps.mjs';
 import { GAMES, SAVES, files, folder } from './sides.mjs';
 import { expect, expected, goesBothWays, inUse, nowExpected, play, pluginPanel, saveInBrowser, saveSettings, settled, syncNow, test } from './steps.mjs';
 

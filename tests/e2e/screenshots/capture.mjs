@@ -8,7 +8,7 @@ import path from 'node:path';
 import { test } from '@playwright/test';
 import { expect, openView, screen } from '@palantarr/e2e';
 
-import { openLibrary } from '../android/steps.mjs';
+import { openLibrary } from '../app/steps.mjs';
 import { open, playsFrom } from '../demo/opening.mjs';
 import { HEADING, SIDEBAR } from '../specs/screens.selectors.mjs';
 import {

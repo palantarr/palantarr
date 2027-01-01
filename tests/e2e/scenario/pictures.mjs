@@ -4,7 +4,7 @@
 import { expect, openView, screen } from '@palantarr/e2e';
 
 import { TITLE_FILTER } from '../../../plugins/library/e2e/library.selectors.mjs';
-import { openLibrary, openTitle } from '../android/steps.mjs';
+import { openLibrary, openTitle } from '../app/steps.mjs';
 import { REGISTRY_SHOTS, settled, shoot as shootTo } from '../screenshots/shooting.mjs';
 import { INSPECTOR } from '../specs/shell.selectors.mjs';
 import { pluginPanel } from './steps.mjs';

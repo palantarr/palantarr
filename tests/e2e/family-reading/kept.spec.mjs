@@ -1,6 +1,6 @@
 // Their own device, keeping a copy of the server: it lists what they may
 // read, and keeps a comic and a book to read without it.
-import { IN_LIBRARY, keepOffline, openLibrary, openTitle, readyForOffline } from '../android/steps.mjs';
+import { IN_LIBRARY, keepOffline, openLibrary, openTitle, readyForOffline } from '../app/steps.mjs';
 import { expect, inTheirPlaces, test, typeOf } from './steps.mjs';
 import { BOOKS, COMICS, FOR_ADULTS } from './titles.mjs';
 

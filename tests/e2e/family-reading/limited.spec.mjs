@@ -1,6 +1,6 @@
 // What the admin's age limit hides from whoever isn't one, everywhere they
 // might come across it, on their phone.
-import { openLibrary, IN_LIBRARY } from '../android/steps.mjs';
+import { openLibrary, IN_LIBRARY } from '../app/steps.mjs';
 import { PALETTE, PALETTE_EMPTY, PALETTE_INPUT, SEARCH_BUTTON } from '../specs/shell.selectors.mjs';
 import { answer, expect, library, searchToAsk, test, told, typeOf } from './steps.mjs';
 import { BOOKS, COMICS, FOR_ADULTS } from './titles.mjs';

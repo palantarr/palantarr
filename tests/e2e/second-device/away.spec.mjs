@@ -1,5 +1,5 @@
 // The server out of the device's reach, and changes made on both sides.
-import { openLibrary } from '../android/steps.mjs';
+import { openLibrary } from '../app/steps.mjs';
 import { zipped } from './games.mjs';
 import { LIBRARY, save, files, SAVES } from './sides.mjs';
 import { COPY, answer, expect, expected, nowExpected, saveInBrowser, saveOnDevice, scan, test } from './steps.mjs';
