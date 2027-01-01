@@ -176,6 +176,13 @@ test("a group's tests go with it, palantarr's unpublished harness by git; the li
   lifted("radarr-integration", [], (at, has) => assert.ok(!has("tests"), "one plugin has no group's"));
 });
 
+test("what palantarr's harness reads of the repository it tests, a lifted group has", () => {
+  const harness = listed.filter((f) => /^tests\/stack\/src\/.*\.rs$/.test(f)).map(read).join("\n");
+  const wanted = [...harness.matchAll(/\brepo\(\)\s*\.join\("([^"]+)"\)/g)].map((m) => m[1]);
+  assert.ok(wanted.length);
+  for (const name of Object.keys(data.groups)) lifted(name, [], (_, has) => assert.deepEqual(wanted.filter((f) => !has(f)), [], name));
+});
+
 test("its part of the registry index names its own repository, with the icons and pictures it needs", () => {
   lifted("managers", ["--repository", "https://git.example/pal/managers"], (at, has) => {
     const index = at("registry/index.yaml");

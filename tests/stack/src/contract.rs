@@ -160,8 +160,9 @@ pub async fn settings_unsaid(m: &Manifest, open: &str, serve: impl FnOnce(Bound,
 
 /// What the dev stack sets of `m`'s that it wouldn't take.
 fn refused_of_the_dev_stack(m: &Manifest) -> Vec<String> {
-    let media: Value =
-        serde_json::from_str(&std::fs::read_to_string(repo().join("deploy/dev/media.json")).unwrap()).unwrap();
+    // palantarr's own, whichever repository's test this is.
+    let dev = concat!(env!("CARGO_MANIFEST_DIR"), "/../../deploy/dev/media.json");
+    let media: Value = serde_json::from_str(&std::fs::read_to_string(dev).unwrap()).unwrap();
     let given = media["settings"][&m.id].as_object().cloned().unwrap_or_default();
     let refused = given.iter().filter_map(|(id, value)| match m.settings.iter().find(|s| &s.id == id) {
         Some(s) => s.refusal(value),
