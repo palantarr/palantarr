@@ -1,0 +1,28 @@
+[package]
+name = "palantarr-store"
+description = "palantarr's persistence: SQLite through sqlx, migrations embedded"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+chrono.workspace = true
+fs4.workspace = true
+futures.workspace = true
+hex.workspace = true
+palantarr-sdk.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+sha2.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+palantarr-sdk = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

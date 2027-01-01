@@ -1,0 +1,24 @@
+{
+  "request": "GET /api/v1/health",
+  "status": 200,
+  "answer": [
+    {
+      "message": "No indexers available with RSS sync enabled, Lidarr will not grab new releases automatically",
+      "source": "IndexerRssCheck",
+      "type": "error",
+      "wikiUrl": "https://wiki.servarr.com/lidarr/system#no-indexers-available-with-rss-sync-enabled-lidarr-will-not-grab-new-releases-automatically"
+    },
+    {
+      "message": "No download client is available",
+      "source": "DownloadClientCheck",
+      "type": "warning",
+      "wikiUrl": "https://wiki.servarr.com/lidarr/system#no-download-client-is-available"
+    },
+    {
+      "message": "No indexers available with Automatic Search enabled, Lidarr will not provide any automatic search results",
+      "source": "IndexerSearchCheck",
+      "type": "warning",
+      "wikiUrl": "https://wiki.servarr.com/lidarr/system#no-indexers-available-with-automatic-search-enabled-lidarr-will-not-provide-any-automatic-search-results"
+    }
+  ]
+}

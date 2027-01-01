@@ -1,0 +1,9 @@
+# Values for deploy/helm/palantarr-plugin, installing the registry plugin:
+#
+#   helm install palantarr-plugin-registry deploy/helm/palantarr-plugin #     -f plugins/registry/values.yaml --set serverUrl=http://palantarr-server:8081
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-registry
+
+env: []
+  # - name: PALANTARR_REGISTRY_INDEXES
+  #   value: "[{\"url\":\"https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml\"}]"

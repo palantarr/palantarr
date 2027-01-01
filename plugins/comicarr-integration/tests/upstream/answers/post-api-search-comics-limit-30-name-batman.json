@@ -1,0 +1,7 @@
+{
+  "request": "POST /api/search/comics {\"limit\":30,\"name\":\"batman\"}",
+  "status": 400,
+  "answer": {
+    "detail": "Search returned no results"
+  }
+}

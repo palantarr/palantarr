@@ -1,0 +1,1281 @@
+{
+  "request": "GET /subtitles?moviehash=19b48b9a2f464caa",
+  "status": 200,
+  "answer": {
+    "data": [
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 154,
+          "feature_details": {
+            "episode_number": 1,
+            "feature_id": 57719,
+            "feature_type": "Episode",
+            "imdb_id": 1834084,
+            "movie_name": "Pioneer One - S01E01  Earthfall",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "Earthfall",
+            "tmdb_id": 773844,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 7877079,
+              "file_name": "Pioneer One - 01x02 - The Man From Mars.XviD-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 0.0,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "hr",
+          "legacy_subtitle_id": 5224613,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 15,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s4.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/hr/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s6.opensubtitles.com/features/9/1/7/57719.jpg",
+              "label": "All subtitles for Episode earthfall",
+              "url": "https://www.opensubtitles.com/hr/features/redirect/57719"
+            }
+          ],
+          "release": "Pioneer One - 01x02 - The Man From Mars.XviD-VODO",
+          "slug": "5224613-pioneer-one-01x02-the-man-from-mars-xvid-vodo",
+          "subtitle_id": "6922525",
+          "thanks": 0,
+          "upload_date": "2013-10-15T13:56:26Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/hr/subtitles/5224613-pioneer-one-01x02-the-man-from-mars-xvid-vodo",
+          "votes": 0
+        },
+        "id": "6922525",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 187,
+          "feature_details": {
+            "episode_number": 1,
+            "feature_id": 57719,
+            "feature_type": "Episode",
+            "imdb_id": 1834084,
+            "movie_name": "Pioneer One - S01E01  Earthfall",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "Earthfall",
+            "tmdb_id": 773844,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 7874608,
+              "file_name": "Pioneer.One.S01E02.720p.x264-VODO-spa"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 25.0,
+          "from_trusted": false,
+          "hd": true,
+          "hearing_impaired": false,
+          "language": "es",
+          "legacy_subtitle_id": 5195811,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 24,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s8.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/es/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s8.opensubtitles.com/features/9/1/7/57719.jpg",
+              "label": "All subtitles for Episode earthfall",
+              "url": "https://www.opensubtitles.com/es/features/redirect/57719"
+            }
+          ],
+          "release": "Pioneer.One.S01E02.720p.x264-VODO",
+          "slug": "5195811-pioneer-one-s01e02-720p-x264-vodo",
+          "subtitle_id": "6920027",
+          "thanks": 0,
+          "upload_date": "2013-09-27T11:43:20Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/es/subtitles/5195811-pioneer-one-s01e02-720p-x264-vodo",
+          "votes": 0
+        },
+        "id": "6920027",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 256,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1800050,
+              "file_name": "Pioneer.One.S01E02.XviD-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": true,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "fi",
+          "legacy_subtitle_id": 4213921,
+          "legacy_uploader_id": 701766,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 16,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s8.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/fi/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s6.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/fi/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer.One.S01E02.XviD-VODO",
+          "slug": "4213921-pioneer-one-s01e02-xvid-vodo",
+          "subtitle_id": "1712114",
+          "thanks": 0,
+          "upload_date": "2011-07-27T23:17:22Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/fi/subtitles/4213921-pioneer-one-s01e02-xvid-vodo",
+          "votes": 0
+        },
+        "id": "1712114",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 145,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1800035,
+              "file_name": "Pioneer.One.S01E02.720p.x264-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": true,
+          "hearing_impaired": false,
+          "language": "sr",
+          "legacy_subtitle_id": 4148432,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 15,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s7.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/sr/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s8.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/sr/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer.One.S01E02.720p.x264-VODO",
+          "slug": "4148432-pioneer-one-s01e02-720p-x264-vodo",
+          "subtitle_id": "1712093",
+          "thanks": 0,
+          "upload_date": "2011-03-27T18:07:01Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/sr/subtitles/4148432-pioneer-one-s01e02-720p-x264-vodo",
+          "votes": 0
+        },
+        "id": "1712093",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 202,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1800003,
+              "file_name": "Pioneer One - 01x02 - The Man From Mars.French.Addic7ed.com"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "fr",
+          "legacy_subtitle_id": 4148224,
+          "legacy_uploader_id": 1169781,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 76,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s7.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/fr/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s7.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/fr/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer One - 01x02 - The Man From Mars.French.Addic7ed.com",
+          "slug": "pioneer-one-01x02-the-man-from-mars-french-addic7ed-com",
+          "subtitle_id": "1712063",
+          "thanks": 0,
+          "upload_date": "2011-03-27T14:08:07Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/fr/subtitles/pioneer-one-01x02-the-man-from-mars-french-addic7ed-com",
+          "votes": 0
+        },
+        "id": "1712063",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 3193,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1799979,
+              "file_name": "Pioneer.One.S01E02.XviD-VODO.en"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "en",
+          "legacy_subtitle_id": 4148009,
+          "legacy_uploader_id": 1169781,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 1919,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s3.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/en/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s2.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/en/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer.One.S01E02.XviD-VODO",
+          "slug": "4148009-pioneer-one-s01e02-xvid-vodo",
+          "subtitle_id": "1712042",
+          "thanks": 2,
+          "upload_date": "2011-03-27T09:41:52Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/en/subtitles/4148009-pioneer-one-s01e02-xvid-vodo",
+          "votes": 0
+        },
+        "id": "1712042",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 210,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1799956,
+              "file_name": "Pioneer.One.S01E02.720p.x264-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": true,
+          "hearing_impaired": false,
+          "language": "es",
+          "legacy_subtitle_id": 4124024,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 21,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s8.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/es/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s7.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/es/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer.One.S01E02.720p.x264-VODO",
+          "slug": "4124024-pioneer-one-s01e02-720p-x264-vodo",
+          "subtitle_id": "1712013",
+          "thanks": 0,
+          "upload_date": "2011-03-06T05:39:14Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/es/subtitles/4124024-pioneer-one-s01e02-720p-x264-vodo",
+          "votes": 0
+        },
+        "id": "1712013",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 99,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1800104,
+              "file_name": "Pioneer One 01x02"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 24.0,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "cs",
+          "legacy_subtitle_id": 4271407,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 13,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s2.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/cs/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s9.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/cs/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer One 01x02",
+          "slug": "pioneer-one-01x02",
+          "subtitle_id": "1712162",
+          "thanks": 0,
+          "upload_date": "2011-03-01T05:32:26Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/cs/subtitles/pioneer-one-01x02",
+          "votes": 0
+        },
+        "id": "1712162",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 193,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1799923,
+              "file_name": "Pioneer.One.S01E02.Xvid-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "hu",
+          "legacy_subtitle_id": 4115374,
+          "legacy_uploader_id": 233883,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 11,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s4.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/hu/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s2.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/hu/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer.One.S01E02.XviD-VODO",
+          "slug": "4115374-pioneer-one-s01e02-xvid-vodo",
+          "subtitle_id": "1711982",
+          "thanks": 0,
+          "upload_date": "2011-02-26T23:09:50Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/hu/subtitles/4115374-pioneer-one-s01e02-xvid-vodo",
+          "votes": 0
+        },
+        "id": "1711982",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 316,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1799843,
+              "file_name": "Pioneer One - 01x02 - The Man From Mars.XviD-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "hr",
+          "legacy_subtitle_id": 4060557,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 10,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s3.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/hr/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s3.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/hr/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer One - 01x02 - The Man From Mars.XviD-VODO",
+          "slug": "pioneer-one-01x02-the-man-from-mars-xvid-vodo",
+          "subtitle_id": "1711905",
+          "thanks": 0,
+          "upload_date": "2011-01-20T23:34:57Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/hr/subtitles/pioneer-one-01x02-the-man-from-mars-xvid-vodo",
+          "votes": 0
+        },
+        "id": "1711905",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 299,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1799818,
+              "file_name": "Pioneer.One.S01E02.The.Man.From.Mars"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "es",
+          "legacy_subtitle_id": 4047296,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 40,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s6.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/es/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s9.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/es/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer.One.S01E02.The.Man.From.Mars",
+          "slug": "pioneer-one-s01e02-the-man-from-mars",
+          "subtitle_id": "1711880",
+          "thanks": 0,
+          "upload_date": "2011-01-11T18:47:55Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/es/subtitles/pioneer-one-s01e02-the-man-from-mars",
+          "votes": 0
+        },
+        "id": "1711880",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 183,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1800077,
+              "file_name": "Pioneer One - 1x02"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 24.0,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "el",
+          "legacy_subtitle_id": 4269959,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 12,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s7.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/el/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s7.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/el/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer One - 1x02",
+          "slug": "pioneer-one-1x02",
+          "subtitle_id": "1712136",
+          "thanks": 0,
+          "upload_date": "2011-01-09T20:05:08Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/el/subtitles/pioneer-one-1x02",
+          "votes": 0
+        },
+        "id": "1712136",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 204,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1799783,
+              "file_name": "Pioneer.One.S01E02.Xvid-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 0.0,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "pl",
+          "legacy_subtitle_id": 4036485,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 21,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s5.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/pl/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s4.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/pl/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer.One.S01E02.Xvid-VODO",
+          "slug": "4036485-pioneer-one-s01e02-xvid-vodo",
+          "subtitle_id": "1711842",
+          "thanks": 0,
+          "upload_date": "2011-01-04T23:45:25Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/pl/subtitles/4036485-pioneer-one-s01e02-xvid-vodo",
+          "votes": 0
+        },
+        "id": "1711842",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 416,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1799763,
+              "file_name": "Pioneer.One.S01E02.720p.x264-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 0.0,
+          "from_trusted": false,
+          "hd": true,
+          "hearing_impaired": false,
+          "language": "pt-BR",
+          "legacy_subtitle_id": 4035151,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 21,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s3.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/pt-BR/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s8.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/pt-BR/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer.One.S01E02.720p.x264-VODO",
+          "slug": "pioneer-one-s01e02-720p-x264-vodo",
+          "subtitle_id": "1711820",
+          "thanks": 2,
+          "upload_date": "2011-01-04T06:27:01Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/pt-BR/subtitles/pioneer-one-s01e02-720p-x264-vodo",
+          "votes": 0
+        },
+        "id": "1711820",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 401,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1799723,
+              "file_name": "Pioneer.One.S01E02.Xvid-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": true,
+          "hd": true,
+          "hearing_impaired": false,
+          "language": "pt-BR",
+          "legacy_subtitle_id": 4035000,
+          "legacy_uploader_id": 504116,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 16,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s1.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/pt-BR/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s7.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/pt-BR/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer.One.S01E02.Xvid-VODO/720p.x264-VODO",
+          "slug": "pioneer-one-s01e02-xvid-vodo-720p-x264-vodo",
+          "subtitle_id": "1711783",
+          "thanks": 0,
+          "upload_date": "2011-01-04T03:41:19Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/pt-BR/subtitles/pioneer-one-s01e02-xvid-vodo-720p-x264-vodo",
+          "votes": 0
+        },
+        "id": "1711783",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 207,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1799477,
+              "file_name": "Pioneer.One.S01E02.Xvid-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "pt-BR",
+          "legacy_subtitle_id": 4025864,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 16,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s4.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/pt-BR/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s1.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/pt-BR/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer.One.S01E02.Xvid-VODO",
+          "slug": "4025864-pioneer-one-s01e02-xvid-vodo",
+          "subtitle_id": "1711454",
+          "thanks": 0,
+          "upload_date": "2010-12-28T05:25:01Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/pt-BR/subtitles/4025864-pioneer-one-s01e02-xvid-vodo",
+          "votes": 0
+        },
+        "id": "1711454",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 349,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1799384,
+              "file_name": "Pioneer.One.S01E02.Xvid-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "tr",
+          "legacy_subtitle_id": 4024883,
+          "legacy_uploader_id": 1558503,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 12,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s2.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/tr/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s2.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/tr/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer.One.S01E02.Xvid-VODO",
+          "slug": "pioneer-one-s01e02-xvid-vodo",
+          "subtitle_id": "1711450",
+          "thanks": 0,
+          "upload_date": "2010-12-27T15:25:16Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/tr/subtitles/pioneer-one-s01e02-xvid-vodo",
+          "votes": 0
+        },
+        "id": "1711450",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 527,
+          "feature_details": {
+            "episode_number": 2,
+            "feature_id": 57718,
+            "feature_type": "Episode",
+            "imdb_id": 1835555,
+            "movie_name": "Pioneer One - S01E02  The Man From Mars",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "The Man From Mars",
+            "tmdb_id": 773843,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1799379,
+              "file_name": "Pioneer.One.s01e02.sub.720p.itasa"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 25.0,
+          "from_trusted": false,
+          "hd": true,
+          "hearing_impaired": false,
+          "language": "it",
+          "legacy_subtitle_id": 4024029,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 15,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s4.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/it/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s2.opensubtitles.com/features/8/1/7/57718.jpg",
+              "label": "All subtitles for Episode the man from mars",
+              "url": "https://www.opensubtitles.com/it/features/redirect/57718"
+            }
+          ],
+          "release": "Pioneer.One.s01e02.sub.720p.itasa",
+          "slug": "pioneer-one-s01e02-sub-720p-itasa",
+          "subtitle_id": "1711350",
+          "thanks": 0,
+          "upload_date": "2010-12-26T22:53:57Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/it/subtitles/pioneer-one-s01e02-sub-720p-itasa",
+          "votes": 0
+        },
+        "id": "1711350",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 631,
+          "feature_details": {
+            "feature_id": 530530,
+            "feature_type": "Movie",
+            "imdb_id": 434409,
+            "movie_name": "2005 - V for Vendetta",
+            "title": "V for Vendetta",
+            "tmdb_id": 752,
+            "year": 2005
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 3162076,
+              "file_name": "VForVendetta"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 25.0,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "sr",
+          "legacy_subtitle_id": 3988616,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 5,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s6.opensubtitles.com/features/0/3/5/530530.jpg",
+              "label": "All subtitles for v for vendetta",
+              "url": "https://www.opensubtitles.com/sr/movies/3988616-vforvendetta"
+            }
+          ],
+          "release": "VForVendetta",
+          "slug": "3988616-vforvendetta",
+          "subtitle_id": "3092437",
+          "thanks": 0,
+          "upload_date": "2010-12-02T00:37:47Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/sr/subtitles/3988616-vforvendetta",
+          "votes": 0
+        },
+        "id": "3092437",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 1309,
+          "feature_details": {
+            "episode_number": 1,
+            "feature_id": 57719,
+            "feature_type": "Episode",
+            "imdb_id": 1834084,
+            "movie_name": "Pioneer One - S01E01  Earthfall",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "Earthfall",
+            "tmdb_id": 773844,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1804090,
+              "file_name": "Pioneer.One.S01E01.XviD-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 24.0,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "ro",
+          "legacy_subtitle_id": 3717852,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 18,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s5.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/ro/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s4.opensubtitles.com/features/9/1/7/57719.jpg",
+              "label": "All subtitles for Episode earthfall",
+              "url": "https://www.opensubtitles.com/ro/features/redirect/57719"
+            }
+          ],
+          "release": "Pioneer.One.S01E01.XviD-VODO",
+          "slug": "3717852-pioneer-one-s01e01-xvid-vodo",
+          "subtitle_id": "1716435",
+          "thanks": 0,
+          "upload_date": "2010-08-01T20:22:22Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/ro/subtitles/3717852-pioneer-one-s01e01-xvid-vodo",
+          "votes": 0
+        },
+        "id": "1716435",
+        "type": "subtitle"
+      }
+    ],
+    "page": 1,
+    "per_page": 50,
+    "total_count": 20,
+    "total_pages": 1
+  }
+}

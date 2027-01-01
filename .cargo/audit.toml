@@ -1,0 +1,11 @@
+# cargo-audit. Kept in step with the `ignore` list in deny.toml.
+#
+# When an advisory lands on a crate palantarr uses, upgrade it. Add an entry
+# here (with the reason) only for a transitive dependency that has no fix.
+
+[advisories]
+ignore = [
+    # chrono is unmaintained (2026-09-14) with no safe upgrade; used directly
+    # and via sqlx 0.9 until we migrate date/time types to jiff.
+    "RUSTSEC-2026-0543",
+]

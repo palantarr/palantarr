@@ -1,0 +1,11 @@
+[
+  {"case":"a film's release name, the catalogue's one film of its title and year: settled","facts":{"key":"1","name":"Heat.1995.1080p.BluRay.x264-GRP.mkv"},"claim":{"media_type":"movie","title":"Heat","year":1995,"external_ids":{"tmdb":"949"},"min_confidence":60}},
+  {"case":"an episode's release name, the catalogue's one series of its title: settled","facts":{"key":"1","name":"Some.Show.S01E02.1080p.WEB-DL.mkv"},"claim":{"media_type":"series","title":"Some Show","year":2008,"external_ids":{"tvdb":"81189"},"parts":["s1e2"],"min_confidence":60}},
+  {"case":"a comic issue, asked of comics alone","facts":{"key":"1","name":"Saga 013 (2013) (Digital).cbz"},"claim":{"media_type":"comic","title":"Saga","year":2013,"parts":["13"],"min_confidence":60}},
+  {"case":"a game's ROM, asked of games alone","facts":{"key":"1","name":"Comet Courier (2019) (Homebrew).sfc"},"claim":{"media_type":"game","title":"Comet Courier","year":2019,"min_confidence":60}},
+  {"case":"a disc image, a game's or a film's: each doubted alike, the first asked named","facts":{"key":"1","name":"Harbor Lights (2003).iso"},"claim":{"media_type":"game","title":"Harbor Lights","year":2003}},
+  {"case":"a film's name and year alone: a person confirms it","facts":{"key":"1","name":"Arrival.2016.720p.hdtv.mkv"},"claim":{"media_type":"movie","title":"Arrival","year":2016,"min_confidence":50}},
+  {"case":"a film titled by its folder","facts":{"key":"1","name":"movie.mkv","path":"Nosferatu (1922)/disc1/movie.mkv"},"claim":{"media_type":"movie","title":"Nosferatu","year":1922}},
+  {"case":"an episode in its series' season folder: not a film","facts":{"key":"1","name":"Pioneer.One.S01E01.avi","path":"Pioneer One/Season 1/Pioneer.One.S01E01.avi"},"claim":{"media_type":"series","title":"Pioneer One","parts":["s1e1"]}},
+  {"case":"no extension, asked of every identifier: only a film's reading of its name, unsure","facts":{"key":"1","name":"README"},"claim":{"media_type":"movie","title":"README"}}
+]

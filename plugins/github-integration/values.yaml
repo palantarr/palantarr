@@ -1,0 +1,10 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-github-integration
+
+env: []
+  # - name: PALANTARR_GITHUB_INTEGRATION_PROJECTS
+  #   value: "[{\"cover\":\"metadata/boxart.png\",\"include\":\"GBA_*.gba, N64_Waternet.z64, NDS_*.nds, PSP_*.PBP\",\"media_type\":\"game\",\"repository\":\"joyrider3774/waternet_embedded\",\"title\":\"Waternet\"}]"
+  # - name: PALANTARR_GITHUB_INTEGRATION_TOKEN
+  #   valueFrom: { secretKeyRef: { name: github, key: token } }
+  # - name: PALANTARR_GITHUB_INTEGRATION_API_URL
+  #   value: https://api.github.com

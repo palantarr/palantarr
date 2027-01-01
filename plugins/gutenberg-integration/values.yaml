@@ -1,0 +1,8 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-gutenberg-integration
+
+env: []
+  # - name: PALANTARR_GUTENBERG_INTEGRATION_API_URL
+  #   value: https://www.gutenberg.org
+  # - name: PALANTARR_GUTENBERG_INTEGRATION_LANGUAGE
+  #   value: ""

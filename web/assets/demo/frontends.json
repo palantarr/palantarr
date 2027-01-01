@@ -1,0 +1,130 @@
+{
+  "frontends": [
+    {
+      "allow_search": false,
+      "description": "A page to search for media and request it, and to follow your requests.",
+      "enabled": true,
+      "hide_sidebar": true,
+      "large": false,
+      "name": "Requests",
+      "public": false,
+      "slug": "requests",
+      "source_plugin": "palantarr-requests",
+      "source_premade_id": "requests-portal",
+      "views": [
+        {
+          "plugin": "palantarr-requests",
+          "view": "request"
+        },
+        {
+          "plugin": "palantarr-requests",
+          "view": "mine"
+        }
+      ]
+    },
+    {
+      "allow_search": true,
+      "description": "Books and audiobooks and nothing else. A device that keeps a copy starts by keeping what its user asked for.",
+      "enabled": true,
+      "hide_sidebar": true,
+      "keep": {
+        "requested": true,
+        "tags": [],
+        "limit_bytes": 21474836480,
+        "unmetered_only": true,
+        "converted": false,
+        "leave_out": [
+          "copy"
+        ]
+      },
+      "large": false,
+      "media_types": [
+        "book",
+        "audiobook"
+      ],
+      "name": "Reading (demo)",
+      "public": false,
+      "slug": "reading-demo",
+      "source_plugin": "demo-books",
+      "source_premade_id": "reading-demo",
+      "views": [
+        {
+          "plugin": "library",
+          "view": "library"
+        }
+      ]
+    }
+  ],
+  "locks": [],
+  "premade": [
+    {
+      "allow_search": false,
+      "default_slug": "requests",
+      "description": "A page to search for media and request it, and to follow your requests.",
+      "hide_sidebar": true,
+      "id": "requests-portal",
+      "large": false,
+      "name": "Requests",
+      "plugin": "palantarr-requests",
+      "plugin_name": "Requests",
+      "views": [
+        {
+          "plugin": "palantarr-requests",
+          "view": "request"
+        },
+        {
+          "plugin": "palantarr-requests",
+          "view": "mine"
+        }
+      ]
+    },
+    {
+      "allow_search": true,
+      "default_slug": "tv",
+      "description": "The library and search in large type, for a screen across the room and a remote or a pad.",
+      "hide_sidebar": true,
+      "id": "tv",
+      "large": true,
+      "name": "TV",
+      "plugin": "library",
+      "plugin_name": "Library",
+      "views": [
+        {
+          "plugin": "library",
+          "view": "library"
+        }
+      ]
+    },
+    {
+      "allow_search": true,
+      "default_slug": "reading-demo",
+      "description": "Books and audiobooks and nothing else. A device that keeps a copy starts by keeping what its user asked for.",
+      "hide_sidebar": true,
+      "id": "reading-demo",
+      "keep": {
+        "requested": true,
+        "tags": [],
+        "limit_bytes": 21474836480,
+        "unmetered_only": true,
+        "converted": false,
+        "leave_out": [
+          "copy"
+        ]
+      },
+      "large": false,
+      "media_types": [
+        "book",
+        "audiobook"
+      ],
+      "name": "Reading (demo)",
+      "plugin": "demo-books",
+      "plugin_name": "Demo books",
+      "views": [
+        {
+          "plugin": "library",
+          "view": "library"
+        }
+      ]
+    }
+  ]
+}

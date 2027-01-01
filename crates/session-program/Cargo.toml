@@ -1,0 +1,25 @@
+[package]
+name = "palantarr-session-program"
+description = "For plugins whose sessions show a program they run: its wire, its stream, its process and the file it opens"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+# The ends of a session, for plugins' tests (testing::Program).
+testing = ["palantarr-sdk/testing"]
+
+[dependencies]
+getrandom.workspace = true
+palantarr-sdk = { workspace = true, features = ["plugin"] }
+serde_json.workspace = true
+tokio = { workspace = true, features = ["io-util", "process"] }
+tracing.workspace = true
+
+[dev-dependencies]
+palantarr-sdk = { workspace = true, features = ["testing"] }
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

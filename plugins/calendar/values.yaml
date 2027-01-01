@@ -1,0 +1,7 @@
+# Values for deploy/helm/palantarr-plugin, installing the calendar plugin:
+#
+#   helm install palantarr-plugin-calendar deploy/helm/palantarr-plugin #     -f plugins/calendar/values.yaml --set serverUrl=http://palantarr-server:8081
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-calendar
+
+env: []

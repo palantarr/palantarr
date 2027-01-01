@@ -1,0 +1,90 @@
+{
+  "request": "GET /search/person?api_key=recorded&language=en-US&query=vince%20gilligan",
+  "status": 200,
+  "answer": {
+    "page": 1,
+    "results": [
+      {
+        "adult": false,
+        "gender": 2,
+        "id": 66633,
+        "known_for": [
+          {
+            "adult": false,
+            "backdrop_path": "/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg",
+            "first_air_date": "2008-01-20",
+            "genre_ids": [
+              18,
+              80
+            ],
+            "id": 1396,
+            "media_type": "tv",
+            "name": "Breaking Bad",
+            "origin_country": [
+              "US"
+            ],
+            "original_language": "en",
+            "original_name": "Breaking Bad",
+            "overview": "Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family's financial future at any cost as he enters the dangerous world of drugs and crime.",
+            "popularity": 199.4451,
+            "poster_path": "/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
+            "softcore": false,
+            "vote_average": 8.961,
+            "vote_count": 19325
+          },
+          {
+            "adult": false,
+            "backdrop_path": "/xh0ZRdnL4pSqfW73HBf97xiNEFP.jpg",
+            "genre_ids": [
+              14,
+              28
+            ],
+            "id": 8960,
+            "media_type": "movie",
+            "original_language": "en",
+            "original_title": "Hancock",
+            "overview": "Hancock is a down-and-out superhero who's forced to employ a PR expert to help repair his image when the public grows weary of all the damage he's inflicted during his lifesaving heroics. The agent's idea of imprisoning the antihero to make the world miss him proves successful, but will Hancock stick to his new sense of purpose or slip back into old habits?",
+            "popularity": 8.4844,
+            "poster_path": "/7DyuV2G0hLEqHeueDfOqhZ2DVut.jpg",
+            "release_date": "2008-07-01",
+            "softcore": false,
+            "title": "Hancock",
+            "video": false,
+            "vote_average": 6.359,
+            "vote_count": 10725
+          },
+          {
+            "adult": false,
+            "backdrop_path": "/rfxryDIv8huejujg4JueDJx8zCz.jpg",
+            "first_air_date": "2015-02-08",
+            "genre_ids": [
+              80,
+              18
+            ],
+            "id": 60059,
+            "media_type": "tv",
+            "name": "Better Call Saul",
+            "origin_country": [
+              "US"
+            ],
+            "original_language": "en",
+            "original_name": "Better Call Saul",
+            "overview": "Six years before Saul Goodman meets Walter White. We meet him when the man who will become Saul Goodman is known as Jimmy McGill, a small-time lawyer searching for his destiny, and, more immediately, hustling to make ends meet. Working alongside, and, often, against Jimmy, is “fixer” Mike Ehrmantraut. The series tracks Jimmy’s transformation into Saul Goodman, the man who puts “criminal” in “criminal lawyer\".",
+            "popularity": 85.4162,
+            "poster_path": "/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg",
+            "softcore": false,
+            "vote_average": 8.716,
+            "vote_count": 7190
+          }
+        ],
+        "known_for_department": "Writing",
+        "name": "Vince Gilligan",
+        "original_name": "Vince Gilligan",
+        "popularity": 2.4206,
+        "profile_path": "/wJIxATESjzsjSgvRhVavOmdamXc.jpg"
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  }
+}

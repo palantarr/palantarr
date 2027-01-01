@@ -1,0 +1,10 @@
+{
+  "request": "GET /api/v3/tag",
+  "status": 200,
+  "answer": [
+    {
+      "id": 1,
+      "label": "classics"
+    }
+  ]
+}

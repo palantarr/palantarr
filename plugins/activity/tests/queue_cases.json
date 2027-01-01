@@ -1,0 +1,84 @@
+[
+  { "case": "one plugin lists it",
+    "answers": { "client": [{ "id": "c1", "title": "Orbit.Line.2031", "status": "downloading", "progress": 40, "removable": true }] },
+    "rows": [{ "plugin": "client", "id": "c1", "title": "Orbit.Line.2031", "progress": 40.0, "removable": true }] },
+  { "case": "a manager and the client it names",
+    "answers": {
+      "films": [{ "id": "f1", "title": "Orbit Line", "media_type": "film", "status": "downloading", "progress": 38, "client": "client", "client_id": "c1" }],
+      "client": [{ "id": "c1", "title": "Orbit.Line.2031", "status": "downloading", "progress": 40, "eta_secs": 90, "removable": true }] },
+    "rows": [{ "plugin": "client", "id": "c1", "title": "Orbit Line", "media_type": "film", "progress": 40.0, "eta_secs": 90, "removable": true, "listed_by": ["films"] }] },
+  { "case": "the client answers first",
+    "answers": {
+      "a-client": [{ "id": "c1", "title": "Orbit.Line.2031", "status": "downloading", "progress": 40, "removable": true }],
+      "films": [{ "id": "f1", "title": "Orbit Line", "media_type": "film", "status": "downloading", "client": "a-client", "client_id": "c1" }] },
+    "rows": [{ "plugin": "a-client", "id": "c1", "title": "Orbit Line", "media_type": "film", "listed_by": ["films"] }] },
+  { "case": "three: a manager, another tool and the client, by the id the download has everywhere",
+    "answers": {
+      "client": [{ "id": "c1", "title": "Orbit.Line.2031", "status": "downloading", "progress": 40, "removable": true, "external_ids": { "btih": "ab12" } }],
+      "films": [{ "id": "f1", "title": "Orbit Line", "media_type": "film", "status": "downloading", "client": "client", "client_id": "c1", "external_ids": { "btih": "ab12" } }],
+      "tool": [{ "id": "77", "title": "Orbit.Line.2031.x", "media_type": "film", "status": "downloading", "client": "My client", "external_ids": { "btih": "ab12" } }] },
+    "rows": [{ "plugin": "client", "id": "c1", "title": "Orbit Line", "progress": 40.0, "removable": true, "listed_by": ["films", "tool"] }] },
+  { "case": "three in a line: a manager names another tool, which names the client",
+    "answers": {
+      "client": [{ "id": "c1", "title": "Orbit.Line.2031", "status": "downloading", "progress": 40, "removable": true }],
+      "tool": [{ "id": "77", "title": "Orbit.Line.2031", "status": "downloading", "client": "client", "client_id": "c1" }],
+      "films": [{ "id": "f1", "title": "Orbit Line", "media_type": "film", "status": "downloading", "client": "tool", "client_id": "77" }] },
+    "rows": [{ "plugin": "client", "id": "c1", "title": "Orbit Line", "media_type": "film", "removable": true, "listed_by": ["films", "tool"] }] },
+  { "case": "two managers of a client that didn't answer",
+    "answers": {
+      "films": [{ "id": "f1", "title": "Orbit Line", "media_type": "film", "status": "downloading", "progress": 38, "client": "client", "client_id": "c1" }],
+      "tool": [{ "id": "77", "title": "Orbit.Line.2031", "status": "downloading", "progress": 38, "client": "client", "client_id": "c1" }] },
+    "rows": [{ "plugin": "films", "id": "f1", "title": "Orbit Line", "progress": 38.0, "listed_by": ["tool"] }] },
+  { "case": "one download of several titles",
+    "answers": {
+      "shows": [
+        { "id": "s1", "title": "Tide Tables", "media_type": "series", "status": "downloading", "client": "client", "client_id": "c1" },
+        { "id": "s2", "title": "Lantern Hours", "media_type": "series", "status": "downloading", "client": "client", "client_id": "c1" },
+        { "id": "s3", "title": "Tide Tables", "media_type": "series", "status": "downloading", "client": "client", "client_id": "c1" }],
+      "client": [{ "id": "c1", "title": "A.Pack", "status": "downloading", "removable": true }] },
+    "rows": [{ "plugin": "client", "id": "c1", "title": "Tide Tables, Lantern Hours", "listed_by": ["shows"] }] },
+  { "case": "two downloads of the same name in one client",
+    "answers": { "client": [
+      { "id": "c1", "title": "Orbit.Line.2031", "status": "downloading", "progress": 10, "removable": true },
+      { "id": "c2", "title": "Orbit.Line.2031", "status": "downloading", "progress": 20, "removable": true }] },
+    "rows": [{ "plugin": "client", "id": "c1", "title": "Orbit.Line.2031" }, { "plugin": "client", "id": "c2", "title": "Orbit.Line.2031" }] },
+  { "case": "the same name and the same id, in two clients",
+    "answers": {
+      "client": [{ "id": "1", "title": "Orbit.Line.2031", "status": "downloading", "removable": true }],
+      "other": [{ "id": "1", "title": "Orbit.Line.2031", "status": "downloading", "removable": true }] },
+    "rows": [{ "plugin": "client", "id": "1" }, { "plugin": "other", "id": "1" }] },
+  { "case": "a manager's and a client's of the same name, neither saying they're one",
+    "answers": {
+      "films": [{ "id": "f1", "title": "Orbit.Line.2031", "media_type": "film", "status": "downloading", "client": "client" }],
+      "client": [{ "id": "c1", "title": "Orbit.Line.2031", "status": "downloading", "removable": true }] },
+    "rows": [{ "plugin": "films", "id": "f1" }, { "plugin": "client", "id": "c1", "title": "Orbit.Line.2031" }] },
+  { "case": "one release in two clients is two downloads, and another tool's isn't told which",
+    "answers": {
+      "client": [{ "id": "ab12", "title": "A", "status": "downloading", "removable": true, "external_ids": { "btih": "ab12" } }],
+      "other": [{ "id": "ab12", "title": "B", "status": "downloading", "removable": true, "external_ids": { "btih": "ab12" } }],
+      "tool": [{ "id": "77", "title": "C", "status": "downloading", "external_ids": { "btih": "ab12" } }] },
+    "rows": [{ "plugin": "client", "title": "A" }, { "plugin": "other", "title": "B" }, { "plugin": "tool", "title": "C" }] },
+  { "case": "one release in two clients, the manager naming its own",
+    "answers": {
+      "client": [{ "id": "ab12", "title": "A", "status": "downloading", "removable": true, "external_ids": { "btih": "ab12" } }],
+      "other": [{ "id": "ab12", "title": "B", "status": "downloading", "removable": true, "external_ids": { "btih": "ab12" } }],
+      "films": [{ "id": "f1", "title": "C", "status": "downloading", "client": "other", "client_id": "ab12", "external_ids": { "btih": "ab12" } }] },
+    "rows": [{ "plugin": "client", "title": "A" }, { "plugin": "other", "title": "C", "listed_by": ["films"] }] },
+  { "case": "fetched by its client, and what its manager makes of it",
+    "answers": {
+      "films": [{ "id": "f1", "title": "Orbit Line", "status": "failed", "progress": 100, "error": "no video in it", "client": "client", "client_id": "c1" }],
+      "client": [{ "id": "c1", "title": "Orbit.Line.2031", "status": "completed", "progress": 100, "removable": true }] },
+    "rows": [{ "plugin": "client", "id": "c1", "title": "Orbit Line", "status": "failed", "error": "no video in it" }] },
+  { "case": "finished with something left out, whoever says so",
+    "answers": {
+      "films": [{ "id": "f1", "title": "Orbit Line", "status": "completed", "progress": 100, "note": "no captions", "client": "client", "client_id": "c1" }],
+      "client": [{ "id": "c1", "title": "Orbit.Line.2031", "status": "completed", "progress": 100, "removable": true },
+                 { "id": "c2", "title": "Tide.Tables", "status": "completed", "progress": 100, "note": "2 of 3 parts", "removable": true }] },
+    "rows": [{ "plugin": "client", "id": "c1", "title": "Orbit Line", "status": "completed", "note": "no captions" },
+             { "plugin": "client", "id": "c2", "note": "2 of 3 parts" }] },
+  { "case": "two that name each other are one, once",
+    "answers": {
+      "one": [{ "id": "a", "title": "A", "status": "queued", "client": "two", "client_id": "b" }],
+      "two": [{ "id": "b", "title": "B", "status": "queued", "client": "one", "client_id": "a" }] },
+    "rows": [{ "plugin": "one", "id": "a", "title": "B", "listed_by": ["two"] }] }
+]

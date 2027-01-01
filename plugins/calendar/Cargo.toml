@@ -1,0 +1,29 @@
+[package]
+name = "palantarr-plugin-calendar"
+description = "palantarr plugin: what's coming, from every plugin with dates"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+palantarr-sdk = { workspace = true, features = ["plugin"] }
+anyhow.workspace = true
+tokio.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+palantarr-sdk = { workspace = true, features = ["wasm"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+palantarr-sdk = { workspace = true, features = ["plugin", "testing"] }
+
+[lints]
+workspace = true

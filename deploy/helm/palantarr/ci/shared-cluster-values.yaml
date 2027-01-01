@@ -1,0 +1,56 @@
+# A cluster that brings its own: Traefik in kube-system with a forward-auth
+# Middleware in front of its apps, an OIDC provider behind that, a media
+# volume other apps use too (in their namespace, where palantarr is
+# installed beside them), images from a private registry, and Argo CD.
+# .github/scripts/check-chart-shared-cluster.sh renders it.
+
+image:
+  pullSecrets: [ghcr-pull]
+
+server:
+  admins: [admin@example.com]
+  pluginAllowedHosts: [.media.svc]
+  persistence:
+    annotations:
+      argocd.argoproj.io/sync-options: Prune=false,Delete=false
+    labels:
+      backup.example.com/enabled: "true"
+
+plugins:
+  run: [registry, palantarr-movies, palantarr-http-download]
+  env:
+    palantarr-movies:
+      PALANTARR_MOVIES_LIBRARY_ROOT: /data/media/movies
+      PALANTARR_MOVIES_DOWNLOADS_ROOT: /data/downloads/movies
+  media:
+    plugins: [palantarr-movies, palantarr-http-download]
+    existingClaim: media
+    mountPath: /data
+    # The other apps' user and group, so each reads what the other writes.
+    runAsUser: 1000
+    runAsGroup: 1000
+
+ingress:
+  enabled: true
+  className: traefik
+  controller: traefik
+  host: palantarr.example.com
+  annotations:
+    dashboard.example.com/enabled: "true"
+  publicRoutes:
+    enabled: true
+
+auth:
+  external:
+    traefikMiddlewares: [oauth2-proxy-dex-users@kubernetescrd]
+
+networkPolicy:
+  ingressNamespaceSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: kube-system
+  ingressPodSelector:
+    matchLabels:
+      app.kubernetes.io/name: traefik
+
+secretBootstrap:
+  enabled: true

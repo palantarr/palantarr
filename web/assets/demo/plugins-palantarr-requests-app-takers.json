@@ -1,0 +1,17 @@
+{
+  "demo-books": {
+    "media_types": [
+      "book"
+    ],
+    "name": "Demo books",
+    "parts": []
+  },
+  "demo-manga-comics": {
+    "media_types": [
+      "comic",
+      "manga"
+    ],
+    "name": "Demo manga & comics",
+    "parts": []
+  }
+}

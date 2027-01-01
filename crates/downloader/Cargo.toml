@@ -1,0 +1,26 @@
+[package]
+name = "palantarr-downloader"
+description = "Shared parts of palantarr's own downloaders: a job queue's capabilities and running, its jobs from a submission, its URL allowlist and its tally"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+palantarr-file-ops.workspace = true
+serde_json.workspace = true
+url.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+palantarr-sdk = { workspace = true, features = ["plugin"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+palantarr-sdk = { workspace = true, features = ["wasm"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+tokio.workspace = true
+
+[lints]
+workspace = true

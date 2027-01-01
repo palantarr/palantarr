@@ -1,0 +1,64 @@
+# On top of compose.yaml, compose.auth.yaml and scenario/watching.yaml, for
+# the scenario of someone keeping the managers they have (run.sh): Radarr,
+# Sonarr, a download client and an indexer's stand-in, run as the person
+# whose files these are. palantarr's own containers have none of the files.
+x-program: &program
+  networks: [plugins, home]
+
+x-person: &person
+  PUID: "65532"
+  PGID: "65532"
+  TZ: UTC
+
+services:
+  radarr:
+    <<: *program
+    image: ${E2E_RADARR:?run.sh sets it}
+    environment:
+      <<: *person
+      RADARR__AUTH__APIKEY: ${E2E_KEY:?run.sh sets it}
+      RADARR__AUTH__METHOD: External
+      # What it's asked, in its log.
+      RADARR__LOG__LEVEL: debug
+    volumes:
+      - radarr:/config
+      - { type: volume, source: media, target: /media, volume: { nocopy: true } }
+
+  sonarr:
+    <<: *program
+    image: ${E2E_SONARR:?run.sh sets it}
+    environment:
+      <<: *person
+      SONARR__AUTH__APIKEY: ${E2E_KEY}
+      SONARR__AUTH__METHOD: External
+      SONARR__LOG__LEVEL: debug
+    volumes:
+      - sonarr:/config
+      - { type: volume, source: media, target: /media, volume: { nocopy: true } }
+
+  qbittorrent:
+    <<: *program
+    image: ${E2E_QBITTORRENT:?run.sh sets it}
+    environment: { <<: *person, WEBUI_PORT: "8080" }
+    volumes:
+      - qbittorrent:/config
+      - { type: volume, source: media, target: /media, volume: { nocopy: true } }
+
+  indexer:
+    <<: *program
+    image: ${E2E_IMAGE:?scenario.sh sets it}
+    command: [node, /w/tests/e2e/own-managers/indexer.mjs]
+    init: true
+    volumes: [".:/w:ro", "source:/source:ro"]
+
+  browser:
+    environment: { E2E_KEY: "${E2E_KEY}" }
+    volumes:
+      - radarr:/programs/radarr
+      - sonarr:/programs/sonarr
+      - qbittorrent:/programs/qbittorrent
+
+volumes:
+  radarr:
+  sonarr:
+  qbittorrent:

@@ -1,0 +1,10 @@
+/* Palantarr Custom CSS base shell theme stylesheet.
+ *
+ * Overrides semantic design tokens defined by the shell without touching
+ * component internals. Dynamic admin and per-user overrides are loaded via
+ * the Custom CSS plugin API and applied safely through CSSStyleSheet /
+ * stylesheet links.
+ */
+:root {
+  --custom-css-active: 1;
+}

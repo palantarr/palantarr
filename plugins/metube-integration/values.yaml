@@ -1,0 +1,8 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-metube-integration
+
+env: []
+  # - name: PALANTARR_METUBE_INTEGRATION_URL
+  #   value: http://metube:8081
+  # - name: PALANTARR_METUBE_INTEGRATION_PUBLIC_URL
+  #   value: https://metube.example

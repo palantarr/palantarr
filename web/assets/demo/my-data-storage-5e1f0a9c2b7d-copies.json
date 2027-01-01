@@ -1,0 +1,19 @@
+{
+  "_anchor": "2026-12-29",
+  "data": {
+    "copies": [
+      {
+        "name": "my-data-20261228T190500Z-5e1f0a9c2b7d",
+        "made_at": "2026-12-28T19:05:00Z",
+        "form": "files",
+        "ours": true
+      },
+      {
+        "name": "my-data-20261227T213000Z-5e1f0a9c2b7d",
+        "made_at": "2026-12-27T21:30:00Z",
+        "form": "files",
+        "ours": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "request": "GET /subtitles?moviehash=74a5f93f6b1b4645",
+  "status": 200,
+  "answer": {
+    "data": [
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 338,
+          "feature_details": {
+            "feature_id": 518858,
+            "feature_type": "Movie",
+            "imdb_id": 32599,
+            "movie_name": "1940 - His Girl Friday",
+            "title": "His Girl Friday",
+            "tmdb_id": 3085,
+            "year": 1940
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 589001,
+              "file_name": "HisGirlFriday.SER"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 25.0,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "sr",
+          "legacy_subtitle_id": 3612320,
+          "legacy_uploader_id": 1011800,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 12,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s2.opensubtitles.com/features/8/5/8/518858.jpg",
+              "label": "All subtitles for his girl friday",
+              "url": "https://www.opensubtitles.com/sr/movies/hisgirlfriday-ser"
+            }
+          ],
+          "release": "HisGirlFriday.SER",
+          "slug": "hisgirlfriday-ser",
+          "subtitle_id": "532926",
+          "thanks": 0,
+          "upload_date": "2009-12-23T03:30:52Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/sr/subtitles/hisgirlfriday-ser",
+          "votes": 0
+        },
+        "id": "532926",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 2954,
+          "feature_details": {
+            "feature_id": 518858,
+            "feature_type": "Movie",
+            "imdb_id": 32599,
+            "movie_name": "1940 - His Girl Friday",
+            "title": "His Girl Friday",
+            "tmdb_id": 3085,
+            "year": 1940
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 588919,
+              "file_name": "His Girl Friday.(1940).Howard.Hawks.GR"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 25.0,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "el",
+          "legacy_subtitle_id": 3359428,
+          "legacy_uploader_id": 79198,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 96,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s8.opensubtitles.com/features/8/5/8/518858.jpg",
+              "label": "All subtitles for his girl friday",
+              "url": "https://www.opensubtitles.com/el/movies/his-girl-friday-1940-howard-hawks-gr"
+            }
+          ],
+          "release": "His Girl Friday.(1940).Howard.Hawks.GR",
+          "slug": "his-girl-friday-1940-howard-hawks-gr",
+          "subtitle_id": "532854",
+          "thanks": 7,
+          "upload_date": "2008-10-26T16:35:23Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/el/subtitles/his-girl-friday-1940-howard-hawks-gr",
+          "votes": 0
+        },
+        "id": "532854",
+        "type": "subtitle"
+      }
+    ],
+    "page": 1,
+    "per_page": 50,
+    "total_count": 2,
+    "total_pages": 1
+  }
+}

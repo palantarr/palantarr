@@ -1,0 +1,170 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "plugins/*", "desktop", "desktop/android", "tests/*"]
+# Playwright's browser tests, not a crate.
+exclude = ["tests/e2e"]
+# The desktop shell needs a webview toolkit; a plain `cargo build` covers the
+# services.
+default-members = ["crates/*", "plugins/*", "tests/integrations", "tests/managers", "tests/other-library", "tests/players", "tests/stack"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/palantarr/palantarr"
+
+# Code health (BACKLOG 163): single lints beyond clippy's default set, each
+# with its hits fixed. CI denies warnings.
+[workspace.lints.clippy]
+needless_pass_by_value = "warn"
+items_after_statements = "warn"
+redundant_clone = "warn"
+too_many_lines = "warn"
+unwrap_used = "warn"
+unused_result_ok = "warn"
+
+[workspace.dependencies]
+palantarr-api = { path = "crates/api", version = "0.1.0" }
+palantarr-arr-client = { path = "crates/arr-client", version = "0.1.0" }
+palantarr-emby-client = { path = "crates/emby-client", version = "0.1.0" }
+palantarr-comic-series = { path = "crates/comic-series", version = "0.1.0" }
+palantarr-corpus = { path = "crates/corpus", version = "0.1.0" }
+palantarr-sdk = { path = "crates/sdk", version = "0.1.0" }
+palantarr-demo-catalogue = { path = "crates/demo-catalogue", version = "0.1.0" }
+palantarr-device-login = { path = "crates/device-login", version = "0.1.0" }
+palantarr-doctor = { path = "crates/doctor", version = "0.1.0" }
+palantarr-file-ops = { path = "crates/file-ops", version = "0.1.0" }
+palantarr-manager = { path = "crates/manager", version = "0.1.0" }
+palantarr-downloader = { path = "crates/downloader", version = "0.1.0" }
+palantarr-catalogue = { path = "crates/catalogue", version = "0.1.0" }
+palantarr-identify-hints = { path = "crates/identify-hints", version = "0.1.0" }
+palantarr-media-server = { path = "crates/media-server", version = "0.1.0" }
+palantarr-conformance = { path = "crates/conformance", version = "0.1.0" }
+palantarr-ratings = { path = "crates/ratings", version = "0.1.0" }
+palantarr-store = { path = "crates/store", version = "0.1.0" }
+palantarr-probe = { path = "crates/probe", version = "0.1.0" }
+palantarr-titles = { path = "crates/titles", version = "0.1.0" }
+palantarr-session-program = { path = "crates/session-program", version = "0.1.0" }
+palantarr-xml = { path = "crates/xml", version = "0.1.0" }
+palantarr-zip-js = { path = "crates/zip-js", version = "0.1.0" }
+palantarr-server = { path = "crates/server", version = "0.1.0" }
+palantarr-stack-tests = { path = "tests/stack", version = "0.1.0" }
+palantarr-e2e-integration = { path = "tests/e2e-integration", version = "0.1.0" }
+palantarr-managers-tests = { path = "tests/managers", version = "0.1.0" }
+palantarr-plugin-palantarr-requests = { path = "plugins/palantarr-requests", version = "0.1.0" }
+palantarr-plugin-llm = { path = "plugins/llm", version = "0.1.0" }
+palantarr-plugin-palantarr-movies = { path = "plugins/palantarr-movies", version = "0.1.0" }
+palantarr-plugin-palantarr-games = { path = "plugins/palantarr-games", version = "0.1.0" }
+palantarr-plugin-palantarr-comics = { path = "plugins/palantarr-comics", version = "0.1.0" }
+palantarr-plugin-palantarr-quality = { path = "plugins/palantarr-quality", version = "0.1.0" }
+palantarr-plugin-palantarr-tv = { path = "plugins/palantarr-tv", version = "0.1.0" }
+palantarr-plugin-notifications = { path = "plugins/notifications", version = "0.1.0" }
+palantarr-plugin-palantarr-wanted = { path = "plugins/palantarr-wanted", version = "0.1.0" }
+palantarr-plugin-inbox = { path = "plugins/inbox", version = "0.1.0" }
+palantarr-plugin-library = { path = "plugins/library", version = "0.1.0" }
+palantarr-plugin-calendar = { path = "plugins/calendar", version = "0.1.0" }
+palantarr-plugin-search = { path = "plugins/search", version = "0.1.0" }
+palantarr-plugin-reports = { path = "plugins/reports", version = "0.1.0" }
+palantarr-plugin-registry = { path = "plugins/registry", version = "0.1.0" }
+palantarr-plugin-age-restriction = { path = "plugins/age-restriction", version = "0.1.0" }
+anyhow = "1"
+url = "2"
+# The CLI's arguments (MIT OR Apache-2.0).
+clap = { version = "4", features = ["derive", "env"] }
+async-trait = "0.1"
+axum = "0.8"
+chrono = { version = "0.4", features = ["serde"] }
+futures = "0.3"
+# Plugins' secrets, sealed at rest (RustCrypto, MIT or Apache-2.0).
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+# Random plugin keys and user grants (already in the tree through rustls).
+getrandom = "0.3"
+hex = "0.4"
+crc32fast = "1"
+# Inflating a zip's deflated entries (MIT OR Zlib OR Apache-2.0; already in the tree).
+miniz_oxide = { version = "0.9", features = ["block-boundary"] }
+# A program's archive, one member unpacked (MIT; only its deflate, through flate2).
+zip = { version = "9.0.5", default-features = false, features = ["deflate-flate2"] }
+# Thumbnails of art for titles not held, a followed server's copy (MIT OR
+# Apache-2.0): JPEG, PNG and WebP read, JPEG written; no other codecs, no rayon.
+hyper = "1"
+hyper-util = { version = "0.1", features = ["tokio"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+# A program's .tar.xz or .tar.gz, read as it streams (MIT OR Apache-2.0); its xz
+# through lzma-rust2 and gzip through flate2 (both already in the tree).
+tar = { version = "0.4", default-features = false }
+lzma-rust2 = { version = "0.26", default-features = false, features = ["std", "xz"] }
+flate2 = "1.1"
+fs4 = "1.1"
+# A 7z's header and small entries (Apache-2.0; pure Rust, its LZMA too). Without its
+# defaults: no encryption, bzip2, PPMd or compressing.
+sevenz-rust2 = { version = "0.27", default-features = false }
+# A RAR's compressed small entries (MIT; a clean-room decoder, no unsafe): RAR
+# 2.x to 5.
+compcol = { version = "0.8.2", default-features = false, features = ["rar2", "rar3", "rar5"] }
+# An audio file's tags and running time: ID3, Vorbis comments, APE (MIT OR Apache-2.0).
+lofty = "0.25"
+sha1 = "0.11"
+# Keyless cosign / Sigstore OCI signature verification (MIT OR Apache-2.0 / ISC).
+base64 = "0.22"
+ring = "0.17"
+x509-cert = { version = "0.2", features = ["pem"] }
+sigstore-verify = { version = "0.17", default-features = false, features = ["rustls", "aws-lc-rs", "tuf"] }
+# Custom formats' patterns, in the quality plugin (MIT OR Apache-2.0; already in the tree).
+regex = "1"
+# Whether two paths are one file, hardlinks too (Unlicense OR MIT; already in the tree).
+same-file = "1"
+# A key file's access list on Windows (MIT OR Apache-2.0; already in the tree).
+windows-sys = "0.61"
+reqwest = { version = "0.13", default-features = false, features = ["json", "query", "rustls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# What a body said that wasn't read, so a write says so.
+serde_ignored = "0.1"
+# XML a plugin reads, through palantarr-xml (MIT; already in the tree).
+quick-xml = "0.42"
+# The plugin registry's index (a maintained fork of serde_yaml).
+serde_norway = "0.9"
+# SQLite only (bundled), runtime-checked queries: no database at build time.
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite", "chrono", "macros", "migrate"] }
+thiserror = "2"
+unicode-normalization = "0.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
+# TaskTracker: the jobs a stopping server waits for.
+# The one axum's `ws` is built on.
+tokio-tungstenite = "0.29"
+tokio-util = { version = "0.7", features = ["rt"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.7", features = ["cors", "limit", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+# OpenTelemetry traces, metrics and logs over OTLP/HTTP (Apache-2.0 / MIT).
+opentelemetry = { version = "0.33", features = ["trace", "metrics", "logs"] }
+opentelemetry_sdk = { version = "0.33", default-features = false, features = ["trace", "metrics", "logs", "rt-tokio"] }
+opentelemetry-otlp = { version = "0.33", default-features = false, features = ["http-proto", "reqwest-blocking-client", "reqwest-rustls", "trace", "metrics", "logs"] }
+opentelemetry-http = "0.33"
+tracing-opentelemetry = "0.34"
+# Optional in-process WebAssembly plugin host (palantarr-server-wasm) and wasm plugin SDK target.
+http = "1"
+http-body-util = "0.1"
+sha2 = "0.10"
+wasmtime = { version = "51", default-features = false, features = ["async", "component-model", "cranelift", "parallel-compilation", "std"] }
+wasmtime-wasi = { version = "51", default-features = false, features = ["p2"] }
+wasmtime-wasi-http = { version = "51", default-features = false, features = ["p2", "default-send-request"] }
+wstd = { version = "0.6", default-features = false }
+
+# Debug builds keep line tables (a panic or backtrace still says file and
+# line) and drop the rest of the debug info, for dependencies entirely: full
+# debug info in every test binary of every plugin made each build tens of
+# gigabytes.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# Small binaries for small images.
+[profile.release]
+opt-level = "z"
+lto = "thin"
+strip = true

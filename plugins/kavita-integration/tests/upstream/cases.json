@@ -1,0 +1,84 @@
+[
+  {
+    "case": "a running Kavita reaches its check",
+    "call": "check.upstream",
+    "expect": { "ok": true }
+  },
+  {
+    "case": "a series is read when all its pages are",
+    "call": "progress",
+    "expect": {
+      "items": [
+        { "title": "Little Nemo in Slumberland", "media_type": "comic", "finished": true, "count": 1 },
+        { "title": "Norakuro", "media_type": "manga", "finished": false, "count": 0 }
+      ]
+    }
+  },
+  {
+    "case": "progress: the series asked for, each read alone",
+    "call": "progress",
+    "input": { "items": ["1", "999", "not/an/id"] },
+    "expect": { "items": [{ "title": "Little Nemo in Slumberland", "finished": true, "count": 1 }] }
+  },
+  {
+    "case": "progress: the series read, asked for alone",
+    "call": "progress",
+    "input": { "taken_up": true },
+    "expect": { "items": [{ "title": "Little Nemo in Slumberland", "finished": true }] }
+  },
+  {
+    "case": "the library: each series rated as its ComicInfo says",
+    "call": "library",
+    "input": {},
+    "expect": [
+      { "title": "Little Nemo in Slumberland", "media_type": "comic" },
+      { "title": "Norakuro", "media_type": "manga", "content_rating": { "label": "Teen", "min_age": 13 } }
+    ]
+  },
+  {
+    "case": "discover: recently added, by library",
+    "call": "discover",
+    "input": {},
+    "expect": { "lists": [{ "id": "recent", "items": [{ "in_library": true }, "..."] }] }
+  },
+  {
+    "case": "discover.personal: what's on deck",
+    "call": "discover.personal",
+    "input": {},
+    "expect": { "lists": [{ "id": "recommended" }] }
+  },
+  {
+    "case": "discover: manga only",
+    "call": "discover",
+    "input": { "media_type": "manga" },
+    "expect": { "lists": [{ "id": "recent", "items": [{ "title": "Norakuro", "media_type": "manga" }] }] }
+  },
+  {
+    "case": "a title that arrived rescans the library holding its folder",
+    "call": "media.available",
+    "input": {
+      "media_root": "/data",
+      "media_type": "comic",
+      "arrived": { "title": "Little Nemo in Slumberland", "dir": "comics/Little Nemo in Slumberland" }
+    },
+    "expect": ["Comics"]
+  },
+  {
+    "case": "without a media root, every library of its type is rescanned",
+    "call": "media.available",
+    "input": { "media_type": "manga", "arrived": { "title": "Norakuro", "dir": "manga/Norakuro" } },
+    "expect": ["Manga"]
+  },
+  {
+    "case": "a title in no library's folder rescans none",
+    "call": "media.available",
+    "input": { "media_root": "/elsewhere", "media_type": "comic", "arrived": { "title": "Krazy Kat", "dir": "Krazy Kat" } },
+    "expect": []
+  },
+  {
+    "case": "a title of a type it doesn't serve rescans none",
+    "call": "media.available",
+    "input": { "media_type": "music", "arrived": { "title": "Ragtime", "dir": "music/Ragtime" } },
+    "expect": []
+  }
+]

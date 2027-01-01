@@ -1,0 +1,46 @@
+[package]
+name = "palantarr-managers-live"
+description = "Opt-in live tests of the managers' group on open media, with real download clients, media servers and catalogues"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[features]
+# The tests that ask the real TMDB and IGDB, with keys from the environment:
+# the pinned run's, never the weekly drift run's.
+catalogue = []
+
+[dev-dependencies]
+palantarr-e2e-integration.workspace = true
+palantarr-file-ops.workspace = true
+palantarr-manager = { workspace = true, features = ["testing"] }
+palantarr-managers-tests.workspace = true
+palantarr-probe.workspace = true
+palantarr-titles.workspace = true
+palantarr-sdk = { workspace = true, features = ["plugin", "testing"] }
+palantarr-stack-tests.workspace = true
+palantarr-store.workspace = true
+async-trait.workspace = true
+hex.workspace = true
+reqwest.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+zip.workspace = true
+
+[[test]]
+name = "identify_films"
+required-features = ["catalogue"]
+
+[[test]]
+name = "identify_games"
+required-features = ["catalogue"]
+
+[[test]]
+name = "movies_library"
+required-features = ["catalogue"]
+
+[lints]
+workspace = true

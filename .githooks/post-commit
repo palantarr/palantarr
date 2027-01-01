@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# palantarr post-commit hook: after each commit to main, redeploys the local
+# stack (./palantarr.sh deploy) from that commit, in the background, so it
+# runs what's committed. Commits that land together deploy once, newest
+# first; with minikube stopped it does nothing. Its output goes to
+# $TMPDIR/palantarr-deploy.log.
+#
+#   git config palantarr.deployOnCommit false     turn it off
+#   git config palantarr.deployPath <dir>         a directory to put on PATH
+#                                                 for it (e.g. where helm is)
+
+# One build of each crate in target/, whatever was built since (detached).
+{
+nohup bash "$(git rev-parse --show-toplevel)/palantarr.sh" sweep >/dev/null 2>&1 </dev/null &
+
+[ "$(git config --bool palantarr.deployOnCommit)" = false ] && exit 0
+[ "$(git rev-parse --abbrev-ref HEAD)" = main ] || exit 0
+
+root="$(git rev-parse --show-toplevel)"
+sha="$(git rev-parse HEAD)"
+extra="$(git config palantarr.deployPath || true)"
+log="${TMPDIR:-/tmp}/palantarr-deploy.log"
+[ -n "$extra" ] && PATH="$extra:$PATH"
+export PATH
+
+# Detached: the commit doesn't wait for it. It runs the commit's own script,
+# from a copy: bash reads a script as it goes, so running the working tree's
+# would trip over any edit made to it while the deploy runs.
+script="$(mktemp)"
+git show "$sha:palantarr.sh" > "$script"
+PALANTARR_HOME="$root" nohup bash -c 'bash "$1" deploy "$2"; rm -f "$1"' _ "$script" "$sha" >>"$log" 2>&1 </dev/null &
+exit 0
+}

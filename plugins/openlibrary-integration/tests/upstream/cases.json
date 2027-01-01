@@ -1,0 +1,7 @@
+[
+  {
+    "case": "check.upstream: a cover's details, by its id",
+    "call": "check.upstream",
+    "expect": { "ok": true, "message": "Open Library answered (cover 15152634)" }
+  }
+]

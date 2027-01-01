@@ -1,0 +1,13 @@
+[
+  {"why": "an update, by its tag", "path": "in/Orbit Racer (Update).nsp", "games": [["Orbit Racer", "switch/Orbit Racer.nsp"]], "kind": "update", "to": [0], "whole": true},
+  {"why": "a later version of the same", "path": "Orbit Racer [v65536].nsp", "games": [["Orbit Racer", "switch/Orbit Racer.nsp"]], "kind": "update", "to": [0], "whole": true},
+  {"why": "the same version is another copy", "path": "Orbit Racer [v0].nsp", "games": [["Orbit Racer", "switch/Orbit Racer.nsp"]], "kind": null, "to": [], "whole": false},
+  {"why": "an update of a sequel, perhaps", "path": "Orbit Racer 2 (Update).nsp", "games": [["Orbit Racer", "switch/Orbit Racer.nsp"]], "kind": "update", "to": [0], "whole": false},
+  {"why": "of the sequel, where it's here", "path": "Orbit Racer 2 (Update).nsp", "games": [["Orbit Racer", "switch/Orbit Racer.nsp"], ["Orbit Racer 2", "switch/Orbit Racer 2.nsp"]], "kind": "update", "to": [1], "whole": true},
+  {"why": "an add-on has a name of its own", "path": "Orbit Racer - Neon Pack [DLC].nsp", "games": [["Orbit Racer", "switch/Orbit Racer.nsp"]], "kind": "dlc", "to": [0], "whole": false},
+  {"why": "in a folder of updates", "path": "updates/Orbit Racer.nsp", "games": [["Orbit Racer", "switch/Orbit Racer.nsp"]], "kind": "update", "to": [0], "whole": true},
+  {"why": "its region's, of two", "path": "Orbit Racer (Europe) (Update).nsp", "games": [["Orbit Racer (USA)", "switch/Orbit Racer (USA).nsp"], ["Orbit Racer (Europe)", "switch/Orbit Racer (Europe).nsp"]], "kind": "update", "to": [1], "whole": true},
+  {"why": "either region's, where it says none", "path": "Orbit Racer (Update).nsp", "games": [["Orbit Racer (USA)", "switch/Orbit Racer (USA).nsp"], ["Orbit Racer (Europe)", "switch/Orbit Racer (Europe).nsp"]], "kind": "update", "to": [0, 1], "whole": true},
+  {"why": "another game's", "path": "Moon Digger (Update).nsp", "games": [["Orbit Racer", "switch/Orbit Racer.nsp"]], "kind": null, "to": [], "whole": false},
+  {"why": "a game kept as its update alone takes no other", "path": "Orbit Racer (Update).nsp", "games": [["Orbit Racer", "switch/Orbit Racer (Update).nsp"]], "kind": null, "to": [], "whole": false}
+]

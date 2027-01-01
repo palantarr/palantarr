@@ -1,0 +1,140 @@
+{
+  "settings": {
+    "customFormats": [
+      { "name": "HDR", "terms": "/\\bHDR(10)?(\\+|plus)?\\b/, Dolby Vision" },
+      { "name": "x265", "terms": "codec:HEVC" },
+      { "name": "Good group", "terms": "group:FLUX, group:NTb" },
+      { "name": "Bad group", "terms": "group:BAD" },
+      { "name": "IMAX", "terms": "IMAX", "exclude": "IMAX Enhanced" },
+      { "name": "Remux 4K", "terms": "source:Remux, resolution:2160p", "matchAll": true },
+      { "name": "French audio", "terms": "language:French" }
+    ],
+    "profiles": [
+      { "id": "formats", "name": "Formats", "mediaTypes": "movie", "allowed": "WEB-DL 1080p, Bluray 1080p, WEB-DL 2160p, Bluray 2160p, Remux 2160p", "cutoff": "WEB-DL 1080p", "minSeeders": 1, "formatScores": "HDR=50, x265=20, good group=30, Bad group=-1000, IMAX=10, Remux 4K=100, French audio=5, Unknown=5", "minFormatScore": 0, "upgradeUntilFormatScore": 80 },
+      { "id": "strict", "name": "Strict", "requiredWords": "/\\b(x265|HEVC)\\b/, group:FLUX", "rejectWords": "/\\bHC\\b/, 3D" },
+      { "id": "french", "name": "French", "languages": "French, English" },
+      { "id": "delayed", "name": "Delayed", "delayMinutes": 60 },
+      { "id": "by-protocol", "name": "By protocol", "delayMinutes": 30, "usenetDelayMinutes": 0, "torrentDelayMinutes": 120, "preferredProtocol": "usenet" }
+    ]
+  },
+  "global": { "rejectWords": "Hardsub", "requiredWords": "source:WEB-DL, source:Bluray", "formatScores": "HDR=5, Unknown=9" },
+  "judged": [
+    { "case": "a 1080p web release under the HD profile", "media_type": "movie", "release": { "title": "The.Matrix.1999.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "quality": "WEB-DL 1080p" } },
+    { "case": "a scene WEB release is a WEB-DL", "media_type": "movie", "release": { "title": "Stabby.Chic.2026.1080p.WEB.H264-AMORT", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "quality": "WEB-DL 1080p" } },
+    { "case": "a full DVD9 is a DVD, not allowed in HD", "media_type": "movie", "release": { "title": "Top.Gun.1986.GERMAN.ML.COMPLETE.PAL.DVD9-iNRi", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "quality": "DVD", "reason": "not allowed" } },
+    { "case": "the quality a manager names it by reads the same", "media_type": "movie", "release": { "title": "BluRay-1080p", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "quality": "Bluray 1080p" } },
+    { "case": "4K isn't allowed by the HD profile", "media_type": "movie", "release": { "title": "Dune.2021.2160p.UHD.BluRay.REMUX.HDR.HEVC-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "quality": "Remux 2160p", "reason": "not allowed" } },
+    { "case": "4K under the UHD profile", "media_type": "movie", "profile": "uhd-2160p", "release": { "title": "Dune.2021.2160p.UHD.BluRay.REMUX.HDR.HEVC-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "quality": "Remux 2160p" } },
+    { "case": "a camera recording is refused by its word", "media_type": "movie", "release": { "title": "New.Film.2026.1080p.CAM.x264-BAD", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "rejected word" } },
+    { "case": "a torrent nobody seeds", "media_type": "series", "release": { "title": "Severance.S02E01.1080p.WEB-DL.HEVC-GRP", "protocol": "torrent", "magnet_url": "magnet:?xt=urn:btih:2", "seeders": 0 }, "expect": { "accepted": false, "reason": "seeders" } },
+    { "case": "a release with nothing to fetch", "media_type": "series", "release": { "title": "Severance.S02E01.1080p.WEB-DL.HEVC-GRP", "protocol": "nzb" }, "expect": { "accepted": false, "reason": "nothing to fetch" } },
+    { "case": "no better than what's on hand", "media_type": "movie", "have": "Bluray 1080p", "release": { "title": "The.Matrix.1999.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "not better" } },
+    { "case": "better than what's on hand", "media_type": "movie", "have": "HDTV 720p", "release": { "title": "The.Matrix.1999.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "quality": "WEB-DL 1080p" } },
+    { "case": "a PROPER of the quality on hand, by any group", "media_type": "series", "have": "WEB-DL 1080p", "have_release": "Show.S01E01.1080p.WEB-DL.x264-GRP", "release": { "title": "Show.S01E01.PROPER.1080p.WEB-DL.x264-OTHER", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "reason": "proper or repack" } },
+    { "case": "a REPACK of the quality on hand, by its group", "media_type": "series", "have": "WEB-DL 1080p", "have_release": "Show.S01E01.1080p.WEB-DL.x264-GRP", "release": { "title": "Show.S01E01.REPACK.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "reason": "proper or repack" } },
+    { "case": "a REPACK by another group than the one on hand", "media_type": "series", "have": "WEB-DL 1080p", "have_release": "Show.S01E01.1080p.WEB-DL.x264-GRP", "release": { "title": "Show.S01E01.REPACK.1080p.WEB-DL.x264-OTHER", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "not better" } },
+    { "case": "a PROPER when a PROPER is on hand", "media_type": "series", "have": "WEB-DL 1080p", "have_release": "Show.S01E01.PROPER.1080p.WEB-DL.x264-GRP", "release": { "title": "Show.S01E01.PROPER.1080p.WEB-DL.x264-OTHER", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "not better" } },
+    { "case": "a REPACK when a REPACK is on hand", "media_type": "series", "have": "WEB-DL 1080p", "have_release": "Show.S01E01.REPACK.1080p.WEB-DL.x264-GRP", "release": { "title": "Show.S01E01.REPACK.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "not better" } },
+    { "case": "a PROPER, the release on hand not known", "media_type": "series", "have": "WEB-DL 1080p", "release": { "title": "Show.S01E01.PROPER.1080p.WEB-DL.x264-OTHER", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "not better" } },
+    { "case": "a PROPER of a lower quality than on hand", "media_type": "series", "have": "WEB-DL 1080p", "have_release": "Show.S01E01.1080p.WEB-DL.x264-GRP", "release": { "title": "Show.S01E01.PROPER.720p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "not better" } },
+    {"case": "a file here already, better than the one on hand: nothing to fetch", "media_type": "series", "have": "WEB-DL 720p", "release": { "title": "Show.S01E01.1080p.WEB-DL.x264-GRP" }, "file_quality": "WEB-DL 1080p", "expect": { "accepted": true, "quality": "WEB-DL 1080p" } },
+    {"case": "a file of less than its name says", "media_type": "series", "have": "WEB-DL 720p", "release": { "title": "Show.S01E01.1080p.WEB-DL.x264-GRP" }, "file_quality": "WEB-DL 480p", "expect": { "accepted": false } },
+    {"case": "a file as good as the one on hand", "media_type": "series", "have": "WEB-DL 720p", "release": { "title": "Show.S01E01.1080p.WEB-DL.x264-GRP" }, "file_quality": "WEB-DL 720p", "expect": { "accepted": false, "reason": "not better" } },
+    {"case": "a file whose quality nothing says", "media_type": "series", "have": "WEB-DL 720p", "release": { "title": "Show.S01E01" }, "file_quality": "Unknown", "expect": { "accepted": false } },
+    { "case": "a game, whatever it calls its quality", "media_type": "game", "release": { "title": "Some.Game.v1.2-GROUP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "quality": "Unknown" } },
+    { "case": "a name without its quality, read by the height its indexer gives", "media_type": "movie", "release": { "title": "The Great Train Robbery (1903).webm", "protocol": "https", "download_url": "https://idx.example/1.webm", "video_height": 1080 }, "expect": { "accepted": true, "quality": "1080p" } },
+    { "case": "a name without its quality, too small by its height", "media_type": "movie", "release": { "title": "The Great Train Robbery (1903).mp4", "protocol": "https", "download_url": "https://idx.example/1.mp4", "video_height": 480 }, "expect": { "accepted": false, "quality": "480p", "reason": "not allowed" } },
+    { "case": "a widescreen crop is still its resolution", "media_type": "movie", "release": { "title": "Some Film (1960).mkv", "protocol": "https", "download_url": "https://idx.example/1.mkv", "video_height": 800 }, "expect": { "accepted": true, "quality": "1080p" } },
+    { "case": "a name with a resolution and no source is allowed by its resolution", "media_type": "movie", "release": { "title": "Some.Film.2020.1080p.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "quality": "1080p" } },
+    { "case": "the name wins over the height", "media_type": "movie", "release": { "title": "The.Matrix.1999.720p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb", "video_height": 1080 }, "expect": { "accepted": true, "quality": "WEB-DL 720p" } },
+    { "case": "a game's demo is refused", "media_type": "game", "release": { "title": "Some Game (USA) (Demo)", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "rejected word" } },
+    { "case": "a sample is refused even under any", "media_type": "book", "release": { "title": "Some.Book.SAMPLE-GROUP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "rejected word" } },
+    { "case": "a word inside another isn't it", "media_type": "game", "release": { "title": "Demolition Racer (USA)", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true } },
+    { "case": "a custom format matched by a pattern", "configured": true, "media_type": "movie", "release": { "title": "Film.2026.1080p.BluRay.HDR10.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "reason": "format HDR (+50)" } },
+    { "case": "a custom format matched by the codec the name says", "configured": true, "media_type": "movie", "release": { "title": "Film.2026.1080p.WEB-DL.H.265-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "reason": "format x265 (+20)" } },
+    { "case": "a custom format matched by the group", "configured": true, "media_type": "movie", "release": { "title": "Film.2026.1080p.WEB-DL.x264-FLUX", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "reason": "format Good group (+30)" } },
+    { "case": "a custom format's excluded term", "configured": true, "media_type": "movie", "release": { "title": "Film.2026.IMAX.Enhanced.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "not_reason": "format IMAX" } },
+    { "case": "a custom format needing all its terms, one missing", "configured": true, "media_type": "movie", "release": { "title": "Film.2026.2160p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "not_reason": "format Remux 4K" } },
+    { "case": "a custom format needing all its terms, all there", "configured": true, "media_type": "movie", "release": { "title": "Film.2026.2160p.BluRay.REMUX.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "reason": "format Remux 4K (+100)" } },
+    { "case": "below the minimum custom format score", "configured": true, "media_type": "movie", "release": { "title": "Film.2026.1080p.WEB-DL.x264-BAD", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "format score -1000, below the minimum 0" } },
+    { "case": "the same quality, its formats better, below upgrade-until", "configured": true, "media_type": "movie", "have": "WEB-DL 1080p", "have_release": "Film.2026.1080p.WEB-DL.x264-GRP", "release": { "title": "Film.2026.1080p.WEB-DL.HDR.HEVC-FLUX", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true } },
+    { "case": "the same quality, its formats no better", "configured": true, "media_type": "movie", "have": "WEB-DL 1080p", "have_release": "Film.2026.1080p.WEB-DL.x264-GRP", "release": { "title": "Film.2026.1080p.WEB-DL.x264-OTHER", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "not better" } },
+    { "case": "the same quality, upgrade-until already met", "configured": true, "media_type": "movie", "have": "WEB-DL 1080p", "have_release": "Film.2026.1080p.WEB-DL.HDR.HEVC-FLUX", "release": { "title": "Film.2026.IMAX.1080p.WEB-DL.HDR.HEVC-FLUX", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "not better" } },
+    { "case": "a release with none of the required terms", "configured": true, "media_type": "movie", "profile": "strict", "release": { "title": "Film.2026.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "none of the required" } },
+    { "case": "a required term matched by a pattern", "configured": true, "media_type": "movie", "profile": "strict", "release": { "title": "Film.2026.1080p.WEB-DL.x265-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true } },
+    { "case": "a required term matched by the group", "configured": true, "media_type": "movie", "profile": "strict", "release": { "title": "Film.2026.1080p.WEB-DL.x264-FLUX", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true } },
+    { "case": "a rejected pattern", "configured": true, "media_type": "movie", "profile": "strict", "release": { "title": "Film.2026.1080p.WEB-DL.HC.HEVC-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "rejected word /\\bHC\\b/" } },
+    { "case": "a custom format matched by the language", "configured": true, "media_type": "movie", "release": { "title": "Film.2026.FRENCH.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "reason": "format French audio (+5)" } },
+    { "case": "a wanted language", "configured": true, "media_type": "movie", "profile": "french", "release": { "title": "Film.2026.TRUEFRENCH.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true } },
+    { "case": "a language not wanted", "configured": true, "media_type": "movie", "profile": "french", "release": { "title": "Film.2026.GERMAN.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "German not wanted" } },
+    { "case": "a wanted language among others", "configured": true, "media_type": "movie", "profile": "french", "release": { "title": "Film.2026.1080p.BluRay.x264.ITA.ENG-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true } },
+    { "case": "several languages, unnamed", "configured": true, "media_type": "movie", "profile": "french", "release": { "title": "Film.2026.MULTi.1080p.BluRay.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true } },
+    { "case": "no language tagged", "configured": true, "media_type": "movie", "profile": "french", "release": { "title": "Film.2026.1080p.BluRay.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true } },
+    { "case": "a release newer than the delay is held", "configured": true, "media_type": "movie", "profile": "delayed", "now": "2026-12-05T12:00:00Z", "release": { "title": "Film.2026.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb", "publish_date": "2026-12-05T11:40:00Z" }, "expect": { "accepted": false, "reason": "held: published 20 minutes ago, delay 60 minutes" } },
+    { "case": "a release older than the delay", "configured": true, "media_type": "movie", "profile": "delayed", "now": "2026-12-05T12:00:00Z", "release": { "title": "Film.2026.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb", "publish_date": "2026-12-05T10:00:00+00:00" }, "expect": { "accepted": true } },
+    { "case": "a release of no known date isn't held", "configured": true, "media_type": "movie", "profile": "delayed", "now": "2026-12-05T12:00:00Z", "release": { "title": "Film.2026.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true } },
+    { "case": "a torrent newer than its protocol's delay is held", "configured": true, "media_type": "movie", "profile": "by-protocol", "now": "2026-12-05T12:00:00Z", "release": { "title": "Film.2026.1080p.WEB-DL.x264-GRP", "protocol": "torrent", "download_url": "https://idx.example/1.torrent", "publish_date": "2026-12-05T11:00:00Z" }, "expect": { "accepted": false, "reason": "held: published 60 minutes ago, torrent delay 120 minutes" } },
+    { "case": "a magnet is a torrent", "configured": true, "media_type": "movie", "profile": "by-protocol", "now": "2026-12-05T12:00:00Z", "release": { "title": "Film.2026.1080p.WEB-DL.x264-GRP", "protocol": "torrent", "magnet_url": "magnet:?xt=urn:btih:1", "publish_date": "2026-12-05T11:00:00Z" }, "expect": { "accepted": false, "reason": "torrent delay 120 minutes" } },
+    { "case": "a torrent older than its protocol's delay", "configured": true, "media_type": "movie", "profile": "by-protocol", "now": "2026-12-05T12:00:00Z", "release": { "title": "Film.2026.1080p.WEB-DL.x264-GRP", "protocol": "torrent", "download_url": "https://idx.example/1.torrent", "publish_date": "2026-12-05T09:00:00Z" }, "expect": { "accepted": true } },
+    { "case": "usenet's own delay of none", "configured": true, "media_type": "movie", "profile": "by-protocol", "now": "2026-12-05T12:00:00Z", "release": { "title": "Film.2026.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb", "publish_date": "2026-12-05T11:55:00Z" }, "expect": { "accepted": true, "reason": "preferred protocol usenet (+25)" } },
+    { "case": "another protocol takes the profile's delay", "configured": true, "media_type": "movie", "profile": "by-protocol", "now": "2026-12-05T12:00:00Z", "release": { "title": "Film.2026.1080p.WEB-DL.x264-GRP", "protocol": "https", "download_url": "https://idx.example/1.mkv", "publish_date": "2026-12-05T11:50:00Z" }, "expect": { "accepted": false, "reason": "held: published 10 minutes ago, delay 30 minutes" } },
+    { "case": "a global rejected word", "configured": true, "global": true, "media_type": "movie", "profile": "french", "release": { "title": "Film.2026.1080p.WEB-DL.Hardsub.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "rejected global word Hardsub" } },
+    { "case": "none of the global required terms", "configured": true, "global": true, "media_type": "movie", "profile": "french", "release": { "title": "Film.2026.1080p.HDTV.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "none of the global required terms (source:WEB-DL, source:Bluray)" } },
+    { "case": "a global required term, and none of the profile's", "configured": true, "global": true, "media_type": "movie", "profile": "strict", "release": { "title": "Film.2026.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "none of the required terms" } },
+    { "case": "the global required terms and the profile's", "configured": true, "global": true, "media_type": "movie", "profile": "strict", "release": { "title": "Film.2026.1080p.WEB-DL.x265-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true } },
+    { "case": "a global format score", "configured": true, "global": true, "media_type": "movie", "profile": "french", "release": { "title": "Film.2026.1080p.WEB-DL.HDR.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "reason": "format HDR (+5)" } },
+    { "case": "a profile's own score for a format wins over the global one", "configured": true, "global": true, "media_type": "movie", "release": { "title": "Film.2026.1080p.WEB-DL.HDR.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": true, "reason": "format HDR (+50)", "not_reason": "(+5)" } },
+    { "case": "the same quality, the release on hand not known", "configured": true, "media_type": "movie", "have": "WEB-DL 1080p", "release": { "title": "Film.2026.1080p.WEB-DL.HDR.HEVC-FLUX", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" }, "expect": { "accepted": false, "reason": "not better" } }
+  ],
+  "best": [
+    { "case": "a season pack beats an episode when several are wanted", "media_type": "series", "releases": [
+      { "release": { "title": "Andor.S01E01.1080p.WEB-DL.H264-GRP", "protocol": "nzb", "download_url": "https://idx.example/ep1.nzb" }, "parts": { "covered": 1, "wanted": 5 } },
+      { "release": { "title": "Andor.S01.Complete.1080p.WEB-DL.HEVC-GRP", "protocol": "nzb", "download_url": "https://idx.example/s01.nzb" }, "parts": { "covered": 5, "wanted": 5, "whole": true } }
+    ], "expect": "Andor.S01.Complete.1080p.WEB-DL.HEVC-GRP" },
+    { "case": "an episode beats a season pack when one is wanted", "media_type": "series", "releases": [
+      { "release": { "title": "Andor.S01.Complete.1080p.WEB-DL.H264-GRP", "protocol": "nzb", "download_url": "https://idx.example/s01.nzb" }, "parts": { "covered": 1, "wanted": 1, "whole": true } },
+      { "release": { "title": "Andor.S01E03.1080p.WEB-DL.H264-GRP", "protocol": "nzb", "download_url": "https://idx.example/ep3.nzb" }, "parts": { "covered": 1, "wanted": 1 } }
+    ], "expect": "Andor.S01E03.1080p.WEB-DL.H264-GRP" },
+    { "case": "a preferred edition wins at the same quality", "media_type": "movie", "profile": "uhd-2160p", "releases": [
+      { "release": { "title": "Dune.2021.2160p.BluRay.x265-GRP", "protocol": "nzb", "download_url": "https://idx.example/a.nzb" } },
+      { "release": { "title": "Dune.2021.IMAX.2160p.BluRay.x265-GRP", "protocol": "nzb", "download_url": "https://idx.example/b.nzb" } }
+    ], "expect": "Dune.2021.IMAX.2160p.BluRay.x265-GRP" },
+    { "case": "a higher quality wins", "media_type": "movie", "releases": [
+      { "release": { "title": "Arrival.2016.720p.HDTV.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/a.nzb" } },
+      { "release": { "title": "Arrival.2016.1080p.BluRay.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/b.nzb" } },
+      { "release": { "title": "Arrival.2016.1080p.WEB-DL.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/c.nzb" } }
+    ], "expect": "Arrival.2016.1080p.BluRay.x264-GRP" },
+    { "case": "a proper wins over the release it fixes", "media_type": "series", "releases": [
+      { "release": { "title": "Show.S01E01.1080p.WEB-DL.H264-GRP", "protocol": "nzb", "download_url": "https://idx.example/a.nzb" }, "parts": { "covered": 1, "wanted": 1 } },
+      { "release": { "title": "Show.S01E01.PROPER.1080p.WEB-DL.H264-GRP", "protocol": "nzb", "download_url": "https://idx.example/b.nzb" }, "parts": { "covered": 1, "wanted": 1 } }
+    ], "expect": "Show.S01E01.PROPER.1080p.WEB-DL.H264-GRP" },
+    { "case": "the first preferred region wins", "media_type": "game", "releases": [
+      { "release": { "title": "Some Game (Japan)", "protocol": "nzb", "download_url": "https://idx.example/j.nzb" } },
+      { "release": { "title": "Some Game (Europe)", "protocol": "nzb", "download_url": "https://idx.example/e.nzb" } },
+      { "release": { "title": "Some Game (USA)", "protocol": "nzb", "download_url": "https://idx.example/u.nzb" } }
+    ], "expect": "Some Game (USA)" },
+    { "case": "a preferred region beats none", "media_type": "game", "releases": [
+      { "release": { "title": "Some Game (Japan)", "protocol": "nzb", "download_url": "https://idx.example/j.nzb" } },
+      { "release": { "title": "Some Game (Europe)", "protocol": "nzb", "download_url": "https://idx.example/e.nzb" } }
+    ], "expect": "Some Game (Europe)" },
+    { "case": "a custom format outweighs a slightly better source", "configured": true, "media_type": "movie", "releases": [
+      { "release": { "title": "Film.2026.1080p.BluRay.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/a.nzb" } },
+      { "release": { "title": "Film.2026.1080p.WEB-DL.HDR.x264-GRP", "protocol": "nzb", "download_url": "https://idx.example/b.nzb" } }
+    ], "expect": "Film.2026.1080p.WEB-DL.HDR.x264-GRP" }
+,
+    { "case": "the preferred protocol wins over a well-seeded torrent", "configured": true, "media_type": "movie", "profile": "by-protocol", "releases": [
+      { "release": { "title": "Film.2026.1080p.WEB-DL.x264-TOR", "protocol": "torrent", "magnet_url": "magnet:?xt=urn:btih:1", "seeders": 100 } },
+      { "release": { "title": "Film.2026.1080p.WEB-DL.x264-NZB", "protocol": "nzb", "download_url": "https://idx.example/1.nzb" } }
+    ], "expect": "Film.2026.1080p.WEB-DL.x264-NZB" }
+  ],
+  "cutoff": [
+    { "case": "what's on hand meets the HD cutoff", "media_type": "movie", "have": "Bluray 1080p", "expect": true },
+    { "case": "what's on hand is below it", "media_type": "movie", "have": "HDTV 720p", "expect": false },
+    { "case": "a quality not known isn't known to be below it", "media_type": "movie", "expect": true },
+    { "case": "a quality a name doesn't say isn't known to be below it", "media_type": "series", "have": "Unknown", "expect": true },
+    { "case": "a quality not known, whatever the formats on hand", "configured": true, "media_type": "movie", "have_release": "Film.2026.x264-GRP", "expect": true },
+    { "case": "the quality meets the cutoff, the formats on hand fall short of upgrade-until", "configured": true, "media_type": "movie", "have": "WEB-DL 1080p", "have_release": "Film.2026.1080p.WEB-DL.x264-GRP", "expect": false },
+    { "case": "the quality and the formats on hand meet both", "configured": true, "media_type": "movie", "have": "WEB-DL 1080p", "have_release": "Film.2026.1080p.WEB-DL.HDR.HEVC-FLUX", "expect": true },
+    { "case": "the release on hand not known: by its quality", "configured": true, "media_type": "movie", "have": "WEB-DL 1080p", "expect": true }
+  ]
+}

@@ -1,0 +1,13 @@
+# Values for deploy/helm/palantarr-plugin, installing the requests plugin:
+#
+#   helm install palantarr-plugin-palantarr-requests deploy/helm/palantarr-plugin \
+#     -f plugins/palantarr-requests/values.yaml --set serverUrl=http://palantarr-server:8081
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-palantarr-requests
+
+env: []
+  # - name: PALANTARR_REQUESTS_AUTO_APPROVE
+  #   value: "false"
+
+# palantarr.sh's dev stack installs it with a release of its own:
+# devStack: released

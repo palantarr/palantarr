@@ -1,0 +1,32 @@
+[package]
+name = "palantarr-arr-client"
+description = "Shared parts of palantarr's *arr integration plugins: a client for either target, health checks, artwork, and the queue, history, removal and problem-report capabilities they answer alike"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+# Fake *arrs for plugins' tests (testing::answering).
+testing = ["palantarr-sdk/testing"]
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+palantarr-sdk = { workspace = true, features = ["plugin"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+palantarr-sdk = { workspace = true, features = ["wasm"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+axum.workspace = true
+palantarr-sdk = { workspace = true, features = ["testing"] }
+tokio.workspace = true
+
+[lints]
+workspace = true

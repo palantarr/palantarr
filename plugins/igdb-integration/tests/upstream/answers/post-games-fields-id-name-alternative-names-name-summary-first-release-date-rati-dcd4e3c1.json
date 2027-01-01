@@ -1,0 +1,238 @@
+{
+  "request": "POST /games fields id,name,alternative_names.name,summary,first_release_date,rating,url,cover.image_id,screenshots.image_id,platforms.name,genres.name,involved_companies.company.name,involved_companies.developer,involved_companies.publisher,collections.name,franchises.name; where first_release_date >= 1796256000 & first_release_date <= 1804032000; sort first_release_date asc; limit 3;",
+  "status": 200,
+  "answer": [
+    {
+      "cover": {
+        "id": 287820,
+        "image_id": "co6630"
+      },
+      "first_release_date": 1796256000,
+      "genres": [
+        {
+          "id": 15,
+          "name": "Strategy"
+        },
+        {
+          "id": 32,
+          "name": "Indie"
+        }
+      ],
+      "id": 238459,
+      "name": "Zombie Warz",
+      "platforms": [
+        {
+          "id": 6,
+          "name": "PC (Microsoft Windows)"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": 996618,
+          "image_id": "sclczu"
+        },
+        {
+          "id": 996603,
+          "image_id": "sclczf"
+        },
+        {
+          "id": 996588,
+          "image_id": "sclcz0"
+        },
+        {
+          "id": 996616,
+          "image_id": "sclczs"
+        },
+        {
+          "id": 996595,
+          "image_id": "sclcz7"
+        },
+        {
+          "id": 996611,
+          "image_id": "sclczn"
+        },
+        {
+          "id": 996607,
+          "image_id": "sclczj"
+        },
+        {
+          "id": 996613,
+          "image_id": "sclczp"
+        }
+      ],
+      "summary": "Zombie Warz is a strategy survivor RTS with rogue-lite gameplay elements. Play as the king of a kingdom under siege by zombies and survive to discover their origins.",
+      "url": "https://www.igdb.com/games/zombie-warz"
+    },
+    {
+      "alternative_names": [
+        {
+          "id": 225992,
+          "name": "VirusInfinite.exe"
+        }
+      ],
+      "cover": {
+        "id": 308022,
+        "image_id": "co6lo6"
+      },
+      "first_release_date": 1796256000,
+      "genres": [
+        {
+          "id": 9,
+          "name": "Puzzle"
+        },
+        {
+          "id": 15,
+          "name": "Strategy"
+        },
+        {
+          "id": 32,
+          "name": "Indie"
+        }
+      ],
+      "id": 252591,
+      "name": "Virus Infinite",
+      "platforms": [
+        {
+          "id": 6,
+          "name": "PC (Microsoft Windows)"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": 1067621,
+          "image_id": "scmvs5"
+        },
+        {
+          "id": 1067622,
+          "image_id": "scmvs6"
+        },
+        {
+          "id": 1067618,
+          "image_id": "scmvs2"
+        },
+        {
+          "id": 1067619,
+          "image_id": "scmvs3"
+        },
+        {
+          "id": 1067623,
+          "image_id": "scmvs7"
+        },
+        {
+          "id": 1067620,
+          "image_id": "scmvs4"
+        }
+      ],
+      "summary": "Dive into the pulsating universe of Virus Infinite. Harness your logic to outsmart vibrant viruses, using color-matching prowess and Power Pill strategy in this captivating sci-fi puzzle game.",
+      "url": "https://www.igdb.com/games/virus-infinite"
+    },
+    {
+      "alternative_names": [
+        {
+          "id": 185672,
+          "name": "血涌不息"
+        },
+        {
+          "id": 185673,
+          "name": "血湧不息"
+        },
+        {
+          "id": 204697,
+          "name": "Bloodrush.exe"
+        }
+      ],
+      "cover": {
+        "id": 315365,
+        "image_id": "co6rc5"
+      },
+      "first_release_date": 1796256000,
+      "genres": [
+        {
+          "id": 25,
+          "name": "Hack and slash/Beat 'em up"
+        },
+        {
+          "id": 32,
+          "name": "Indie"
+        }
+      ],
+      "id": 255389,
+      "involved_companies": [
+        {
+          "company": {
+            "id": 68785,
+            "name": "Vsoo Games"
+          },
+          "developer": false,
+          "id": 425617,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 62515,
+            "name": "Nuntius Games"
+          },
+          "developer": false,
+          "id": 425615,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 48372,
+            "name": "Lightmancer Studios"
+          },
+          "developer": true,
+          "id": 425616,
+          "publisher": false
+        }
+      ],
+      "name": "BloodRush: Undying Wish",
+      "platforms": [
+        {
+          "id": 169,
+          "name": "Xbox Series X|S"
+        },
+        {
+          "id": 48,
+          "name": "PlayStation 4"
+        },
+        {
+          "id": 3,
+          "name": "Linux"
+        },
+        {
+          "id": 6,
+          "name": "PC (Microsoft Windows)"
+        },
+        {
+          "id": 167,
+          "name": "PlayStation 5"
+        },
+        {
+          "id": 130,
+          "name": "Nintendo Switch"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": 1083059,
+          "image_id": "scn7oz"
+        },
+        {
+          "id": 1083061,
+          "image_id": "scn7p1"
+        },
+        {
+          "id": 1089366,
+          "image_id": "scnck6"
+        },
+        {
+          "id": 1089367,
+          "image_id": "scnck7"
+        }
+      ],
+      "summary": "BloodRush: Undying Wish is a top-down hack n' slash game with a dark fantasy aesthetic.\n\nIn this game, the player is encouraged to aggressively use their combat abilities to evade, control and destroy their opponents, moving around in a deadly dance of carnage.\n\nFocused on movement abilities, split-second decision-making, and stylish strings of attacks, the game is heavily inspired by titles such as Devil May Cry, Akane, Hyper Light Drifter, Hades, and Ultrakill.",
+      "url": "https://www.igdb.com/games/bloodrush-undying-wish"
+    }
+  ]
+}

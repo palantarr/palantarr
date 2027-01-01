@@ -1,0 +1,55 @@
+[
+  { "case": "a valid token reaches the server", "call": "check.upstream", "expect": { "ok": true } },
+  {
+    "case": "library: the films, each linked to the server's page for it, with the director, writer, cast (Plex lists three), studio and genre tags its listing gives",
+    "call": "library",
+    "input": { "media_type": "movie" },
+    "expect": [
+      {
+        "id": "6",
+        "media_type": "movie",
+        "title": "Battleship Potemkin",
+        "subtitle": "1925",
+        "available": true,
+        "external_ids": { "imdb": "tt0015648", "tmdb": "643", "tvdb": "3120" },
+        "fields": {
+          "runtime": 71, "studio": ["Mosfilm"], "genre": ["Drama", "War"], "director": ["Sergei Eisenstein"],
+          "author": ["Sergei Tretyakov", "Sergei Eisenstein"], "cast": ["Aleksandr Antonov", "Vladimir Barsky", "Grigori Aleksandrov"]
+        },
+        "image": "plugin-image:6/thumb",
+        "link": "https://plex.example/web/index.html#!/server/<hidden>/details?key=%2Flibrary%2Fmetadata%2F6"
+      },
+      { "id": "3", "title": "Big Buck Bunny", "subtitle": "2008", "content_rating": { "min_age": 0 } },
+      { "id": "16", "title": "The Cabinet of Dr. Caligari" },
+      { "id": "2", "title": "The Great Train Robbery" },
+      { "id": "1", "title": "A Trip to the Moon" }
+    ]
+  },
+  {
+    "case": "library: the series",
+    "call": "library",
+    "input": { "media_type": "series" },
+    "expect": [
+      {
+        "id": "8", "media_type": "series", "title": "Pioneer One", "subtitle": "2010",
+        "fields": { "studio": ["lastsat productions"], "cast": ["Alexandra Blatt", "Laura Graham", "James Rich"] }
+      }
+    ]
+  },
+  {
+    "case": "search: a title in the library",
+    "call": "search",
+    "input": { "q": "Potemkin" },
+    "expect": [{ "id": "6", "title": "Battleship Potemkin", "in_library": true }]
+  },
+  {
+    "case": "discover: recently added, to the limit",
+    "call": "discover",
+    "input": { "list": "recent", "limit": 3 },
+    "expect": {
+      "lists": [
+        { "id": "recent", "label": "Recently added", "items": [{ "id": "16" }, { "id": "6" }, { "id": "3" }] }
+      ]
+    }
+  }
+]

@@ -1,0 +1,16 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-palantarr-nfo
+
+env: []
+  # - name: PALANTARR_NFO_MEDIA_ROOT
+  #   value: /media/library
+  # - name: PALANTARR_NFO_OVERWRITE
+  #   value: "false"
+  # - name: PALANTARR_NFO_MAX_ARTWORK_BYTES
+  #   value: "10485760"
+
+# The shared media volume (docs/administering/storage.md), the same claim
+# as every plugin working on it:
+# mediaStorage:
+#   enabled: true
+#   existingClaim: palantarr-media

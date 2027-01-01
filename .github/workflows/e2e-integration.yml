@@ -1,0 +1,76 @@
+name: e2e-integration
+
+# Opt-in live Docker container integration tests against real upstream apps.
+# Never runs on normal PRs; triggered manually (the pinned images) or on a
+# weekly schedule (the images' tags as they are now, for drift).
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Optional test target (e.g. qbittorrent), or blank for all"
+        required: false
+        default: ""
+  schedule:
+    - cron: "0 4 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  # The managers' long runs from new seeds, on a disk that heeds case and on
+  # one that ignores it. A seed that fails is printed with its fewest steps.
+  long-runs:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PALANTARR_LONG_RUN_SECS: 600
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo test --locked -p palantarr-managers-tests --test long_run -- --nocapture
+      - if: ${{ !cancelled() }}
+        run: bash .github/scripts/other-case.sh cargo test --locked -p palantarr-managers-tests --test long_run -- --nocapture
+
+  live-containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      # The Compose stack's tests run main's images.
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Run live container E2E integration tests, on the pinned images
+        if: github.event_name != 'schedule'
+        # A test's name, checked: never cargo's arguments, with the secrets
+        # set (one could run a program of its own).
+        env:
+          TEST: ${{ inputs.test }}
+          PALANTARR_TAG: main
+          # The catalogue tests ask the real TMDB and IGDB: free keys.
+          PALANTARR_TMDB_INTEGRATION_API_TOKEN: ${{ secrets.TMDB_API_TOKEN }}
+          PALANTARR_IGDB_INTEGRATION_CLIENT_ID: ${{ secrets.IGDB_CLIENT_ID }}
+          PALANTARR_IGDB_INTEGRATION_CLIENT_SECRET: ${{ secrets.IGDB_CLIENT_SECRET }}
+        run: |
+          . .github/scripts/lib/step.sh
+          [[ "$TEST" =~ ^[a-z0-9_]*$ ]] || { echo "not a test's name: $TEST" >&2; exit 1; }
+          cargo test --locked --no-fail-fast $(live_tests) --features catalogue ${TEST:+--test "$TEST"} -- --nocapture --test-threads=1
+      # The drift run's images are unreviewed, so it has no secrets and runs
+      # no catalogue tests.
+      - name: Move to the tags' latest images, to see drift
+        if: github.event_name == 'schedule'
+        run: tools/pin-images.sh
+      - name: Run live container E2E integration tests, on the latest images
+        if: github.event_name == 'schedule'
+        run: |
+          . .github/scripts/lib/step.sh
+          cargo test --locked --no-fail-fast $(live_tests) -- --nocapture --test-threads=1

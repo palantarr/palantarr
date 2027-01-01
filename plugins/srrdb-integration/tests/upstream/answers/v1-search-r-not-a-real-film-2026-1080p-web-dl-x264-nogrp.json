@@ -1,0 +1,15 @@
+{
+  "request": "GET /v1/search/r:Not.A.Real.Film.2026.1080p.WEB-DL.x264-NOGRP",
+  "status": 200,
+  "set_cookie": [
+    "srrdb_session=<session>; expires=Fri, 04 Dec 2026 22:04:28 GMT; Max-Age=7200; path=/; HttpOnly; SameSite=Lax"
+  ],
+  "answer": {
+    "query": [
+      "Not.A.Real.Film.2026.1080p.WEB-DL.x264-NOGRP"
+    ],
+    "results": [],
+    "resultsCount": 0,
+    "warnings": []
+  }
+}

@@ -1,0 +1,15 @@
+# Values for deploy/helm/palantarr-plugin, installing the demo-books plugin:
+#
+#   helm install palantarr-plugin-demo-books deploy/helm/palantarr-plugin \
+#     -f plugins/demo-books/values.yaml --set serverUrl=http://palantarr-server:8081
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-demo-books
+
+env: []
+  # - name: PALANTARR_DEMO_BOOKS_WANTED_CAPTION
+  #   value: ""
+  # - name: PALANTARR_DEMO_BOOKS_CATALOGUE_KEY
+  #   valueFrom: { secretKeyRef: { name: demo-books, key: catalogue-key } }
+
+# palantarr.sh verify asserts the stack through it, released on its own:
+# devStack: demo

@@ -1,0 +1,48 @@
+[
+  {
+    "case": "each item's enclosure is a chapter, in feed order, with its length",
+    "feed": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n<channel>\n<title><![CDATA[The Lantern Keeper by A. N. Author]]></title>\n<link><![CDATA[https://librivox.example/the-lantern-keeper/]]></link>\n<itunes:type>serial</itunes:type>\n<item>\n<title><![CDATA[01 - Chapter One]]></title>\n<link><![CDATA[https://archive.example/download/lantern_keeper_librivox/lantern_01_author_64kb.mp3]]></link>\n<itunes:episode>1</itunes:episode>\n<enclosure url=\"https://archive.example/download/lantern_keeper_librivox/lantern_01_author_64kb.mp3\" length=\"10522301\" type=\"audio/mpeg\" />\n<itunes:duration>21:55</itunes:duration>\n</item>\n<item>\n<title><![CDATA[02 - Chapter Two]]></title>\n<enclosure url=\"https://archive.example/download/lantern_keeper_librivox/lantern_02_author_64kb.mp3\" length=\"9314782\" type=\"audio/mpeg\" />\n<itunes:duration>19:24</itunes:duration>\n</item>\n</channel>\n</rss>",
+    "expect": [
+      { "title": "01 - Chapter One", "url": "https://archive.example/download/lantern_keeper_librivox/lantern_01_author_64kb.mp3", "size": 10522301 },
+      { "title": "02 - Chapter Two", "url": "https://archive.example/download/lantern_keeper_librivox/lantern_02_author_64kb.mp3", "size": 9314782 }
+    ]
+  },
+  {
+    "case": "an item without an enclosure, or with one that isn't on the web, is no chapter",
+    "feed": "<rss version=\"2.0\"><channel><title>Short Stories, Vol. 3</title><item><title>Introduction</title><description>Read by the coordinator.</description></item><item><title>The Tide</title><enclosure url=\"ftp://archive.example/tide.mp3\" length=\"100\" type=\"audio/mpeg\"/></item><item><title>The Harbour</title><enclosure url=\" http://archive.example/download/stories3/harbour_64kb.mp3 \" length=\"2048000\" type=\"audio/mpeg\"/></item></channel></rss>",
+    "expect": [
+      { "title": "The Harbour", "url": "http://archive.example/download/stories3/harbour_64kb.mp3", "size": 2048000 }
+    ]
+  },
+  {
+    "case": "a chapter without a title is called Chapter; a length of nothing, 0 or not a number is no size",
+    "feed": "<rss version=\"2.0\"><channel><item><title>  </title><enclosure url=\"https://archive.example/a.mp3\" type=\"audio/mpeg\"/></item><item><enclosure url=\"https://archive.example/b.mp3\" length=\"0\"/></item><item><title>Part C</title><enclosure url=\"https://archive.example/c.mp3\" length=\"about 3MB\"/></item></channel></rss>",
+    "expect": [
+      { "title": "Chapter", "url": "https://archive.example/a.mp3", "size": null },
+      { "title": "Chapter", "url": "https://archive.example/b.mp3", "size": null },
+      { "title": "Part C", "url": "https://archive.example/c.mp3", "size": null }
+    ]
+  },
+  {
+    "case": "titles keep their letters and entities resolve",
+    "feed": "<rss version=\"2.0\"><channel><item><title>03 - Les Misérables &amp; Cie — Livre Ⅲ</title><enclosure url=\"https://archive.example/miserables_03.mp3\" length=\"512\"/></item></channel></rss>",
+    "expect": [
+      { "title": "03 - Les Misérables & Cie — Livre Ⅲ", "url": "https://archive.example/miserables_03.mp3", "size": 512 }
+    ]
+  },
+  {
+    "case": "a recording not yet catalogued has a channel with no items: no chapters",
+    "feed": "<rss version=\"2.0\"><channel><title>In progress</title></channel></rss>",
+    "expect": []
+  },
+  {
+    "case": "a feed cut off part-way is an error, not an empty book",
+    "feed": "<rss version=\"2.0\"><channel><item><title>01 - Chapter One</title><enclosure url=\"https://archive.example/01.mp3\" length=\"10\"/></item><item><title>02 - Chap",
+    "expect": "error"
+  },
+  {
+    "case": "an HTML page where the feed should be is an error",
+    "feed": "<!DOCTYPE html><html><head><title>Maintenance</title></head><body><p>Back soon.</p></body></html>",
+    "expect": "error"
+  }
+]

@@ -1,0 +1,10 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-prowlarr-integration
+
+env: []
+  # - name: PALANTARR_PROWLARR_INTEGRATION_URL
+  #   value: http://prowlarr:9696
+  # - name: PALANTARR_PROWLARR_INTEGRATION_API_KEY
+  #   valueFrom: { secretKeyRef: { name: prowlarr, key: api-key } }
+  # - name: PALANTARR_PROWLARR_INTEGRATION_PUBLIC_URL
+  #   value: https://prowlarr.example

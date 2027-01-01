@@ -1,0 +1,89 @@
+{
+  "request": "GET /Movies/Recommendations?fields=Overview%2CGenres%2CDateCreated%2CProductionYear%2CCommunityRating%2COfficialRating%2CStudios%2CRunTimeTicks%2CProviderIds&itemLimit=20&userId=recorded-user",
+  "status": 200,
+  "answer": [
+    {
+      "BaselineItemName": "The General",
+      "CategoryId": "96d6507d0dbb52a389569efa2e5ec383",
+      "Items": [
+        {
+          "BackdropImageTags": [
+            "09e8e2dd8962fd0f672f67c1523e7876"
+          ],
+          "ChannelId": null,
+          "CommunityRating": 7.6,
+          "Container": "mkv",
+          "CriticRating": 95,
+          "DateCreated": "2026-12-30T11:35:24.4050578Z",
+          "GenreItems": [
+            {
+              "Id": "8b9bd9a3eddad02f2b759b4938fdd0b8",
+              "Name": "Horror"
+            },
+            {
+              "Id": "0430d514c35e1f158fa93f1eeb8361ea",
+              "Name": "Science Fiction"
+            }
+          ],
+          "Genres": [
+            "Horror",
+            "Science Fiction"
+          ],
+          "Id": "b1eefaa05b41a9b583ea980d5a60b8d7",
+          "ImageBlurHashes": {
+            "Backdrop": {
+              "09e8e2dd8962fd0f672f67c1523e7876": "WTDStK?^nQ9FD*WC^8Wra1NFbaxaHs9FoIx]x[t5R5I:xZs:V@Rj"
+            },
+            "Logo": {
+              "dc6afc65c2429a53cd929066fcf8fe6f": "VGJxLjo12Ewx2Ea|wxa|sUsU,Y$5N]a|Jl|cWp,YWp,Y"
+            },
+            "Primary": {
+              "8594a20b786081f5a7c165ac77e99cf5": "dB97hVWB00ayayfQofWA4nof%MM{xuoffkWBRjRjWB%M"
+            },
+            "Thumb": {
+              "debc1938a8e238f6b4ca4357ba5038e3": "WB7nRR-;4nD%Rj9Fayj[ofWBRjof00IU?bxuof-;WBRjWBt7xuWB"
+            }
+          },
+          "ImageTags": {
+            "Logo": "dc6afc65c2429a53cd929066fcf8fe6f",
+            "Primary": "8594a20b786081f5a7c165ac77e99cf5",
+            "Thumb": "debc1938a8e238f6b4ca4357ba5038e3"
+          },
+          "IsFolder": false,
+          "LocationType": "FileSystem",
+          "MediaType": "Video",
+          "Name": "Night of the Living Dead",
+          "OfficialRating": "NR",
+          "OriginalLanguage": "en",
+          "Overview": "A ragtag group barricade themselves in an old Pennsylvania farmhouse to remain safe from a horde of flesh-eating ghouls ravaging the Northeast.",
+          "PremiereDate": "1968-10-04T00:00:00.0000000Z",
+          "ProductionYear": 1968,
+          "ProviderIds": {
+            "Imdb": "tt0063350",
+            "Tmdb": "10331",
+            "TmdbCollection": "261590"
+          },
+          "RunTimeTicks": 20000000,
+          "ServerId": "e913da5687b445d894b039991a61d436",
+          "Studios": [
+            {
+              "Id": "854f5bfc5578a2f3091e976c6db65695",
+              "Name": "Image Ten"
+            }
+          ],
+          "Type": "Movie",
+          "UserData": {
+            "IsFavorite": false,
+            "ItemId": "b1eefaa05b41a9b583ea980d5a60b8d7",
+            "Key": "b1eefaa0-5b41-a9b5-83ea-980d5a60b8d7",
+            "PlayCount": 0,
+            "PlaybackPositionTicks": 0,
+            "Played": false
+          },
+          "VideoType": "VideoFile"
+        }
+      ],
+      "RecommendationType": "SimilarToRecentlyPlayed"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {"case":"a film's file name, its type unknown: titled from its name, no catalogue id","facts":{"key":"1","name":"Heat.1995.1080p.BluRay.x264-GRP.mkv"},"claim":{"media_type":"movie","title":"Heat","year":1995,"min_confidence":50}},
+  {"case":"a title alone: a film, low confidence","facts":{"key":"1","name":"Heat.mkv"},"claim":{"media_type":"movie","title":"Heat","min_confidence":40}},
+  {"case":"grabbed as a film, with its catalogue id in the name","facts":{"key":"1","name":"Heat (1995) {tmdb-949}.mkv","media_type":"movie"},"claim":{"media_type":"movie","title":"Heat","year":1995,"external_ids":{"tmdb":"949"},"min_confidence":85}},
+  {"case":"an indexer's id, not in the name","facts":{"key":"1","name":"Heat.1995.2160p.WEB-DL","external_ids":{"imdb":"tt0113277"}},"claim":{"media_type":"movie","title":"Heat","year":1995,"external_ids":{"imdb":"tt0113277"},"min_confidence":75}},
+  {"case":"a film in the library takes its ids and its title","facts":{"key":"1","name":"arrival.2016.720p.hdtv.mkv","media_type":"movie"},"claim":{"media_type":"movie","title":"Arrival","year":2016,"external_ids":{"tmdb":"329865"},"min_confidence":80}},
+  {"case":"a remake's year keeps it apart from the library's original","facts":{"key":"1","name":"Arrival.1996.1080p.BluRay.mkv"},"claim":{"media_type":"movie","title":"Arrival","year":1996,"min_confidence":50}},
+  {"case":"an episode, its type unknown: not a film","facts":{"key":"1","name":"Some.Show.S01E02.1080p.WEB-DL.mkv"}},
+  {"case":"a season-less episode number may be a film's: still a film","facts":{"key":"1","name":"Star.Wars.Episode.1.The.Phantom.Menace.1999.1080p.BluRay.x264-GRP.mkv"},"claim":{"media_type":"movie","title":"Star Wars Episode 1 The Phantom Menace","year":1999,"min_confidence":50}},
+  {"case":"a season pack, its type unknown: not a film","facts":{"key":"1","name":"Some.Show.S02.1080p.WEB-DL-GRP"}},
+  {"case":"another media type's: not a film","facts":{"key":"1","name":"Heat.1995.1080p.mkv","media_type":"series"}},
+  {"case":"a name that says nothing: titled two folders up, past its disc's","facts":{"key":"1","name":"movie.mkv","path":"/media/library/movies/Nosferatu (1922)/disc1/movie.mkv"},"claim":{"media_type":"movie","title":"Nosferatu","year":1922,"min_confidence":40}},
+  {"case":"an obfuscated name: titled by its release's folder","facts":{"key":"1","name":"a3f9c1e07b2d4e6f8a9b.mkv","path":"/media/downloads/movies/Heat.1995.1080p.BluRay.x264-GRP/a3f9c1e07b2d4e6f8a9b.mkv"},"claim":{"media_type":"movie","title":"Heat","year":1995,"min_confidence":50}},
+  {"case":"a name without a year: its folder agrees, and gives the year and id","facts":{"key":"1","name":"Heat.mkv","path":"/media/library/movies/Heat (1995) {tmdb-949}/Heat.mkv"},"claim":{"media_type":"movie","title":"Heat","year":1995,"external_ids":{"tmdb":"949"},"min_confidence":85}},
+  {"case":"a name that says nothing, in the library's root: nothing names it","facts":{"key":"1","name":"movie.mkv","path":"/media/library/movies/movie.mkv"}},
+  {"case":"a name that says nothing, in a folder named as a library's: nothing names it","facts":{"key":"1","name":"movie.mkv","path":"/srv/Films/movie.mkv"}},
+  {"case":"an episode by its season's folder: not a film","facts":{"key":"1","name":"02.mkv","path":"/media/library/tv/Pioneer One/Season 1/02.mkv"}}
+]

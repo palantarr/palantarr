@@ -1,0 +1,28 @@
+{
+  "request": "GET /b/id/15152634.json",
+  "status": 200,
+  "answer": {
+    "archived": true,
+    "author": "<hidden>",
+    "category_id": 1,
+    "created": "2025-12-15T09:37:01.160955",
+    "deleted": false,
+    "failed": false,
+    "filename": "covers_0015/covers_0015_15.zip",
+    "filename_l": "l_covers_0015/l_covers_0015_15.zip",
+    "filename_m": "m_covers_0015/m_covers_0015_15.zip",
+    "filename_old": null,
+    "filename_s": "s_covers_0015/s_covers_0015_15.zip",
+    "height": 3863,
+    "id": 15152634,
+    "ip": "<hidden>",
+    "isbn": null,
+    "isbn13": null,
+    "last_modified": "2025-12-15T09:37:01.160955",
+    "olid": "OL7353617M",
+    "source": null,
+    "source_url": "https://archive.org/download/fantasticmrfoxpu00roal/page/cover",
+    "uploaded": true,
+    "width": 2522
+  }
+}

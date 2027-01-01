@@ -1,0 +1,22 @@
+# The settings that take any text because the plugin has no list of what they
+# may say: `plugin setting: why`, a list's field as `list.field`. Any other has
+# its options, or its plugin's "settings" check says what isn't known in it
+# (crates/conformance/src/settings.rs).
+custom-css adminCss: a style sheet
+dashboard title: the admin's own name
+demo-books wantedCaption: the admin's own words
+device-sync folders.layout: any field of a title's, which its media type declares; a file it can't name isn't placed, and says why
+device-sync folders.only: any field of a title's and its value
+device-sync shared.name: the admin's own name
+llm connections.model: the provider's own list
+llm connections.name: the admin's own name
+llm connections.tasks: a plugin names its task only when it asks (LlmRequest), so nothing says which are installed
+llm deviceModel: the browser library's list, which changes without the plugin
+llm groups: the server's own groups
+notifications channels.events: patterns of the kinds any plugin may emit
+notifications channels.name: the admin's own name
+notifications channels.target: the service's own address for it
+notifications instanceName: the admin's own name
+palantarr-opds mediaTypes: the plugins installed say which there are, and one may come later
+palantarr-opds title: the admin's own name
+registry indexes.url: an address or a file's path

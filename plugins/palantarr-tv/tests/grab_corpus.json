@@ -1,0 +1,167 @@
+[
+  {
+    "name": "same-series",
+    "wanted": { "title": "Andor", "year": 2022, "season": 1 },
+    "release": "Andor.S01E01.1080p.WEB-DL.H264-GRP",
+    "grabbed": true
+  },
+  {
+    "name": "another-season",
+    "wanted": { "title": "Andor", "year": 2022, "season": 2 },
+    "release": "Andor.S01E01.1080p.WEB-DL.H264-GRP",
+    "grabbed": false
+  },
+  {
+    "name": "spin-off-whose-title-contains-the-wanted-one",
+    "wanted": { "title": "Teen Titans", "year": 2003, "season": 1 },
+    "release": "Teen.Titans.Go.S01E01.1080p.WEB-DL.H264-GRP",
+    "grabbed": false
+  },
+  {
+    "name": "country-in-the-title",
+    "wanted": { "title": "The Office (US)", "year": 2005, "season": 1 },
+    "release": "The.Office.US.S01E01.1080p.WEB-DL.H264-GRP",
+    "grabbed": true
+  },
+  {
+    "name": "the-other-country's-series",
+    "wanted": { "title": "The Office (US)", "year": 2005, "season": 1 },
+    "release": "The.Office.S01E01.1080p.WEB-DL.H264-GRP",
+    "grabbed": false
+  },
+  {
+    "name": "year-in-the-title",
+    "wanted": { "title": "Ghosts (2021)", "year": 2021, "season": 1 },
+    "release": "Ghosts.2021.S01E01.1080p.WEB-DL.H264-GRP",
+    "grabbed": true
+  },
+  {
+    "name": "same-title-another-year",
+    "wanted": { "title": "Ghosts (2021)", "year": 2021, "season": 1 },
+    "release": "Ghosts.2019.S01E01.1080p.WEB-DL.H264-GRP",
+    "grabbed": false
+  },
+  {
+    "name": "accents-dropped-year-given",
+    "wanted": { "title": "Shōgun", "year": 2024, "season": 1 },
+    "release": "Shogun.2024.S01E01.1080p.WEB-DL.H264-GRP",
+    "grabbed": true
+  },
+  {
+    "name": "revival-matching-the-year",
+    "wanted": { "title": "Doctor Who", "year": 2005, "season": 1 },
+    "release": "Doctor.Who.2005.S01E01.1080p.WEB-DL.H264-GRP",
+    "grabbed": true
+  },
+  {
+    "name": "revival-for-the-original",
+    "wanted": { "title": "Doctor Who", "year": 1963, "season": 1 },
+    "release": "Doctor.Who.2005.S01E01.1080p.WEB-DL.H264-GRP",
+    "grabbed": false
+  },
+  {
+    "name": "remake-for-the-original",
+    "wanted": { "title": "Avatar: The Last Airbender", "year": 2005, "season": 1 },
+    "release": "Avatar.The.Last.Airbender.2024.S01E01.1080p.WEB-DL.H264-GRP",
+    "grabbed": false
+  },
+  {
+    "name": "a series that is a year",
+    "wanted": { "title": "1883", "year": 2021, "season": 1 },
+    "release": "1883.S01E01.REPACK.1080p.WEB.H264-CAKES",
+    "grabbed": true
+  },
+  {
+    "name": "a series named by a date's digits",
+    "wanted": { "title": "11.22.63", "year": 2016, "season": 1 },
+    "release": "11.22.63.S01E01.iNTERNAL.2160p.WEB.h265-NiXON",
+    "grabbed": true
+  },
+  {
+    "name": "a spin-off ending in the wanted title",
+    "wanted": { "title": "One Piece", "year": 2023, "season": 1 },
+    "release": "LEGO.One.Piece.S01E01.RERIP.POLISH.1080p.WEB.H264-FLAME",
+    "grabbed": false
+  },
+  {
+    "name": "seasons listed one by one",
+    "wanted": { "title": "Der Doktor und das liebe Vieh", "year": 1978, "season": 3 },
+    "release": "Der.Doktor.und.das.liebe.Vieh.S01.S02.S03.S04.GERMAN.DL.DVDRip.XviD-iNTERNAL",
+    "grabbed": true
+  },
+  {
+    "name": "an absolute number that is one of the season's episodes",
+    "wanted": { "title": "Hoshi no Kanata", "year": 2025, "season": 2, "absolute": { "13": 1, "14": 2 } },
+    "release": "[Kawaii-Subs] Hoshi no Kanata - 13 [1080p][A1B2C3D4].mkv",
+    "grabbed": true
+  },
+  {
+    "name": "an absolute number of another season",
+    "wanted": { "title": "Hoshi no Kanata", "year": 2025, "season": 2, "absolute": { "13": 1, "14": 2 } },
+    "release": "[Kawaii-Subs] Hoshi no Kanata - 12 [1080p][A1B2C3D4].mkv",
+    "grabbed": false
+  },
+  {
+    "name": "an absolute number of a series whose episodes aren't known",
+    "wanted": { "title": "Hoshi no Kanata", "year": 2025, "season": 1 },
+    "release": "[Kawaii-Subs] Hoshi no Kanata - 01 [1080p][A1B2C3D4].mkv",
+    "grabbed": false
+  },
+  {
+    "name": "a fansub's season and number",
+    "wanted": { "title": "Tetsu no Kioku", "year": 2024, "season": 2 },
+    "release": "[Moonrise] Tetsu no Kioku S2 - 04 (1080p) [9A8B7C6D].mkv",
+    "grabbed": true
+  },
+  {
+    "name": "named by another of its titles, which the catalogue gives",
+    "wanted": { "title": "Frieren: Beyond Journey's End", "year": 2023, "season": 1, "aliases": ["Sousou no Frieren", "葬送のフリーレン"] },
+    "release": "Sousou.no.Frieren.S01E05.1080p.WEB.H264-GRP",
+    "grabbed": true
+  },
+  {
+    "name": "named by another of its titles, which the catalogue doesn't give",
+    "wanted": { "title": "Frieren: Beyond Journey's End", "year": 2023, "season": 1 },
+    "release": "Sousou.no.Frieren.S01E05.1080p.WEB.H264-GRP",
+    "grabbed": false
+  },
+  {
+    "name": "a fansub's absolute number under another of its titles",
+    "wanted": { "title": "Frieren: Beyond Journey's End", "year": 2023, "season": 1, "aliases": ["Sousou no Frieren"], "absolute": { "5": 5 } },
+    "release": "[Kawaii-Subs] Sousou no Frieren - 05 (1080p) [A1B2C3D4].mkv",
+    "grabbed": true
+  },
+  {
+    "name": "a spin-off whose name holds another of its titles",
+    "wanted": { "title": "Attack on Titan", "year": 2013, "season": 1, "aliases": ["Shingeki no Kyojin"] },
+    "release": "Shingeki.no.Kyojin.Chimi.Kyara.Gekijou.S01E01.1080p.WEB.H264-GRP",
+    "grabbed": false
+  },
+  {
+    "name": "another of its titles with another year",
+    "wanted": { "title": "Frieren: Beyond Journey's End", "year": 2023, "season": 1, "aliases": ["Sousou no Frieren"] },
+    "release": "Sousou.no.Frieren.2019.S01E05.1080p.WEB.H264-GRP",
+    "grabbed": false
+  },
+  {
+    "name": "an indexer's id names the series its bare name leaves open",
+    "wanted": { "title": "The Office (US)", "year": 2005, "season": 1, "external_ids": { "tvdb": "73244" } },
+    "release": "The.Office.S01E01.720p.HDTV.x264-GRP",
+    "release_ids": { "tvdb": "73244" },
+    "grabbed": true
+  },
+  {
+    "name": "an indexer's id names the other country's series",
+    "wanted": { "title": "The Office", "year": 2001, "season": 1, "external_ids": { "tvdb": "78107" } },
+    "release": "The.Office.S01E01.720p.HDTV.x264-GRP",
+    "release_ids": { "tvdb": "73244" },
+    "grabbed": false
+  },
+  {
+    "name": "an indexer's id in a catalogue the series lacks is passed over",
+    "wanted": { "title": "Andor", "year": 2022, "season": 1, "external_ids": { "tvdb": "393189" } },
+    "release": "Andor.S01E01.1080p.WEB-DL.H264-GRP",
+    "release_ids": { "imdb": "tt9253284" },
+    "grabbed": true
+  }
+]

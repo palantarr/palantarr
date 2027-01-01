@@ -1,0 +1,33 @@
+# What workspace-build compiles from, its dependencies' stage included: the
+# manifests and the crates' sources, and nothing an edit to which shouldn't
+# recompile every binary. Replaces the root .dockerignore for this build.
+target
+.git
+.claude
+.env
+.sweeping
+.github
+.githooks
+assets
+deploy/*
+docs
+registry
+tools
+web
+desktop/gen
+*.md
+*.yaml
+*.sh
+.env.example
+LICENSE-*
+*/*/tests
+# A package of tests alone can't be read without them.
+!tests/integrations/tests
+!tests/players/tests
+!tests/*-live/tests
+*/*/Dockerfile
+plugins/*/values.yaml
+# What keeps the build's cache true to these.
+!deploy/docker
+deploy/docker/*
+!deploy/docker/sources.sh

@@ -1,0 +1,11 @@
+# Values for deploy/helm/palantarr-plugin, installing the age-restriction plugin:
+#
+#   helm install palantarr-plugin-age-restriction deploy/helm/palantarr-plugin \
+#     -f plugins/age-restriction/values.yaml --set serverUrl=http://palantarr-server:8081
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-age-restriction
+
+env: []
+
+# palantarr.sh's dev stack installs it with a release of its own:
+# devStack: released

@@ -1,0 +1,10 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-bazarr-integration
+
+env: []
+  # - name: PALANTARR_BAZARR_INTEGRATION_URL
+  #   value: http://bazarr:6767
+  # - name: PALANTARR_BAZARR_INTEGRATION_API_KEY
+  #   valueFrom: { secretKeyRef: { name: bazarr, key: api-key } }
+  # - name: PALANTARR_BAZARR_INTEGRATION_PUBLIC_URL
+  #   value: https://bazarr.example

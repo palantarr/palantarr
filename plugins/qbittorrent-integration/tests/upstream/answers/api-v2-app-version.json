@@ -1,0 +1,5 @@
+{
+  "request": "GET /api/v2/app/version",
+  "status": 200,
+  "answer": "v5.3.1"
+}

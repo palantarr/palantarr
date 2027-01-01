@@ -1,0 +1,12 @@
+# On top of compose.yaml, for the app's journeys (run.sh): a shelf with a
+# book, a recording and a film that have files, beside the demo plugins, whose titles have none.
+services:
+  shelf:
+    image: ${E2E_IMAGE:?run.sh sets it}
+    command: [node, /shelf.mjs]
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [plugins]
+    volumes: ["./tests/e2e/app/shelf.mjs:/shelf.mjs:ro", "./plugins/palantarr-player/tests/converted:/film:ro"]

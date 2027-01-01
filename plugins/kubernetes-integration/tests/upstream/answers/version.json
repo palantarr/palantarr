@@ -1,0 +1,19 @@
+{
+  "request": "GET /version",
+  "status": 200,
+  "answer": {
+    "buildDate": "2025-09-22T23:13:24Z",
+    "compiler": "gc",
+    "emulationMajor": "1",
+    "emulationMinor": "34",
+    "gitCommit": "24fc436e6ea59c56ebc37727baa4e6c9a201ee01",
+    "gitTreeState": "clean",
+    "gitVersion": "v1.34.1+k3s1",
+    "goVersion": "go1.24.6",
+    "major": "1",
+    "minCompatibilityMajor": "1",
+    "minCompatibilityMinor": "33",
+    "minor": "34",
+    "platform": "linux/amd64"
+  }
+}

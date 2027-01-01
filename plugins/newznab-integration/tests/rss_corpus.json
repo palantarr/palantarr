@@ -1,0 +1,133 @@
+[
+  {
+    "name": "newznab-usenet-movie",
+    "protocol": "nzb",
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:newznab=\"http://www.newznab.com/DTD/2010/feeds/attributes/\"><channel><item><title>Arrival.2016.1080p.BluRay.x264</title><guid>https://nzb.example/details/abc</guid><pubDate>Tue, 10 Nov 2026 15:30:00 +0000</pubDate><enclosure url=\"https://nzb.example/get/abc.nzb\" length=\"8589934592\" type=\"application/x-nzb\" /><newznab:attr name=\"category\" value=\"2000\" /><newznab:attr name=\"category\" value=\"2040\" /><newznab:attr name=\"imdb\" value=\"2543164\" /></item></channel></rss>",
+    "expected": [
+      {
+        "title": "Arrival.2016.1080p.BluRay.x264",
+        "protocol": "nzb",
+        "size_bytes": 8589934592,
+        "seeders": null,
+        "leechers": null,
+        "categories": [2000, 2040]
+      }
+    ]
+  },
+  {
+    "name": "torznab-torrent-cdata-and-peers",
+    "protocol": "torrent",
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:torznab=\"http://torznab.com/schemas/2015/feed\"><channel><item><title><![CDATA[Big Buck Bunny (2008) [1080p] & Extras]]></title><guid>urn:btih:123456</guid><enclosure url=\"https://tor.example/1.torrent\" length=\"734003200\" type=\"application/x-bittorrent\" /><torznab:attr name=\"seeders\" value=\"120\" /><torznab:attr name=\"peers\" value=\"145\" /><torznab:attr name=\"category\" value=\"2040\" /></item></channel></rss>",
+    "expected": [
+      {
+        "title": "Big Buck Bunny (2008) [1080p] & Extras",
+        "protocol": "torrent",
+        "size_bytes": 734003200,
+        "seeders": 120,
+        "leechers": 25,
+        "categories": [2040]
+      }
+    ]
+  },
+  {
+    "name": "torznab-private-tracker-minimum-ratio-and-seed-time",
+    "protocol": "torrent",
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:torznab=\"http://torznab.com/schemas/2015/feed\"><channel><item><title>Sintel.2010.1080p.BluRay.x264</title><guid>https://tracker.example/details/77</guid><enclosure url=\"https://tracker.example/dl/77.torrent\" length=\"1288490188\" type=\"application/x-bittorrent\" /><torznab:attr name=\"category\" value=\"2040\" /><torznab:attr name=\"seeders\" value=\"14\" /><torznab:attr name=\"peers\" value=\"15\" /><torznab:attr name=\"minimumratio\" value=\"1\" /><torznab:attr name=\"minimumseedtime\" value=\"259200\" /></item><item><title>Sintel.2010.720p.WEB.x264</title><guid>https://tracker.example/details/78</guid><enclosure url=\"https://tracker.example/dl/78.torrent\" length=\"734003200\" type=\"application/x-bittorrent\" /><torznab:attr name=\"category\" value=\"2040\" /><torznab:attr name=\"seeders\" value=\"3\" /><torznab:attr name=\"minimumratio\" value=\"0.8\" /><torznab:attr name=\"minimumseedtime\" value=\"0\" /></item></channel></rss>",
+    "expected": [
+      {
+        "title": "Sintel.2010.1080p.BluRay.x264",
+        "protocol": "torrent",
+        "size_bytes": 1288490188,
+        "seeders": 14,
+        "leechers": 1,
+        "categories": [2040],
+        "seed_goal": { "ratio": 1.0, "minutes": 4320 }
+      },
+      {
+        "title": "Sintel.2010.720p.WEB.x264",
+        "protocol": "torrent",
+        "size_bytes": 734003200,
+        "seeders": 3,
+        "leechers": null,
+        "categories": [2040],
+        "seed_goal": { "ratio": 0.8 }
+      }
+    ]
+  },
+  {
+    "name": "xml-entities-and-empty-attrs",
+    "protocol": "nzb",
+    "xml": "<?xml version=\"1.0\"?><rss><channel><item><title>Pride &amp; Prejudice &#x2014; EPUB</title><guid>book-1</guid><newznab:attr name=\"size\" value=\"1048576\" /><newznab:attr name=\"category\" value=\"7020\" /></item></channel></rss>",
+    "expected": [
+      {
+        "title": "Pride & Prejudice — EPUB",
+        "protocol": "nzb",
+        "size_bytes": 1048576,
+        "seeders": null,
+        "leechers": null,
+        "categories": [7020]
+      }
+    ]
+  },
+  {
+    "name": "newznab-api-error",
+    "protocol": "nzb",
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><error code=\"100\" description=\"Incorrect user credentials\" />",
+    "expect_error": true
+  },
+  {
+    "name": "empty-rss-channel",
+    "protocol": "nzb",
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>No hits</title></channel></rss>",
+    "expected": []
+  },
+  {
+    "name": "malformed-feed-cut-off-mid-item",
+    "protocol": "nzb",
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><item><title>Arrival.2016.1080p</title><enclosure url=\"https://nzb.example/get/abc.nzb\" length=\"85899",
+    "expect_error": true
+  },
+  {
+    "name": "malformed-html-error-page",
+    "protocol": "torrent",
+    "xml": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>502 Bad Gateway</title></head><body><item><title>x</title></item></body></html>",
+    "expect_error": true
+  },
+  {
+    "name": "torznab-every-attribute-read",
+    "protocol": "torrent",
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:torznab=\"http://torznab.com/schemas/2015/feed\"><channel><item><title>Dune.Part.Two.2024.2160p.WEB-DL</title><guid>https://tor.example/details/5</guid><enclosure url=\"https://tor.example/dl/5.torrent\" length=\"0\" type=\"application/x-bittorrent\" /><torznab:attr name=\"Size\" value=\"5368709120\" /><torznab:attr name=\"seeders\" value=\"n/a\" /><torznab:attr name=\"seeders\" value=\"40\" /><torznab:attr name=\"leechers\" value=\"2\" /><torznab:attr name=\"grabs\" value=\"310\" /><torznab:attr name=\"category\" value=\"2000\" /><torznab:attr name=\"category\" value=\"2000\" /><torznab:attr name=\"category\" value=\"0\" /><torznab:attr name=\"category\" value=\"2045\" /><torznab:attr name=\"magneturl\" value=\"magnet:?xt=urn:btih:dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c\" /><torznab:attr name=\"imdbid\" value=\"tt15239678\" /><torznab:attr name=\"tmdbid\" value=\" 693134 \" /><torznab:attr name=\"tvdbid\" value=\" \" /><torznab:attr name=\"minimumseedtime\" value=\"90\" /></item></channel></rss>",
+    "expected": [
+      {
+        "title": "Dune.Part.Two.2024.2160p.WEB-DL",
+        "protocol": "torrent",
+        "size_bytes": 5368709120,
+        "seeders": 40,
+        "leechers": 2,
+        "categories": [2000, 2045],
+        "grabs": 310,
+        "magnet_url": "magnet:?xt=urn:btih:dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c",
+        "external_ids": {"imdb": "tt15239678", "tmdb": "693134"},
+        "seed_goal": {"minutes": 2}
+      }
+    ]
+  },
+  {
+    "name": "newznab-unreadable-attributes-left-out",
+    "protocol": "nzb",
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:newznab=\"http://www.newznab.com/DTD/2010/feeds/attributes/\"><channel><item><title>Breaking.Bad.S01E01.720p.HDTV</title><guid>nzb-81189-1</guid><enclosure url=\"https://nzb.example/get/81189.nzb\" length=\"1000\" type=\"application/x-nzb\" /><newznab:attr name=\"size\" value=\"unknown\" /><newznab:attr name=\"imdb\" value=\"\" /><newznab:attr name=\"tvdb\" value=\"81189\" /><newznab:attr name=\"grabs\" value=\"many\" /><newznab:attr name=\"peers\" value=\"5\" /><newznab:attr name=\"category\" value=\"5040\" /></item></channel></rss>",
+    "expected": [
+      {
+        "title": "Breaking.Bad.S01E01.720p.HDTV",
+        "protocol": "nzb",
+        "size_bytes": 1000,
+        "seeders": null,
+        "leechers": null,
+        "categories": [5040],
+        "grabs": null,
+        "magnet_url": null,
+        "external_ids": {"tvdb": "81189"}
+      }
+    ]
+  }
+]

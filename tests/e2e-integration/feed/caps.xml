@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<caps>
+  <server title="Public Domain Films"/>
+  <limits max="100" default="100"/>
+  <searching>
+    <search available="yes" supportedParams="q"/>
+    <movie-search available="yes" supportedParams="q"/>
+  </searching>
+  <categories>
+    <category id="2000" name="Movies"/>
+  </categories>
+</caps>

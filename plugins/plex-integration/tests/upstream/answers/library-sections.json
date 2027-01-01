@@ -1,0 +1,65 @@
+{
+  "request": "GET /library/sections",
+  "status": 200,
+  "answer": {
+    "MediaContainer": {
+      "Directory": [
+        {
+          "Location": [
+            {
+              "id": 1,
+              "path": "<hidden>"
+            }
+          ],
+          "agent": "tv.plex.agents.movie",
+          "allowSync": true,
+          "content": true,
+          "contentChangedAt": 60,
+          "createdAt": 1795465501,
+          "directory": true,
+          "filters": true,
+          "hidden": 0,
+          "key": "1",
+          "language": "en-GB",
+          "metadataAgentProviderGroupId": 1,
+          "refreshing": false,
+          "scannedAt": 1796332970,
+          "scanner": "Plex Movie",
+          "title": "Films",
+          "type": "movie",
+          "updatedAt": 1795465501,
+          "uuid": "18eb71cc-b173-4194-906c-2b6098ffc66b"
+        },
+        {
+          "Location": [
+            {
+              "id": 2,
+              "path": "<hidden>"
+            }
+          ],
+          "agent": "tv.plex.agents.series",
+          "allowSync": true,
+          "content": true,
+          "contentChangedAt": 48,
+          "createdAt": 1795465513,
+          "directory": true,
+          "filters": true,
+          "hidden": 0,
+          "key": "2",
+          "language": "en-GB",
+          "metadataAgentProviderGroupId": 2,
+          "refreshing": false,
+          "scannedAt": 1796335070,
+          "scanner": "Plex TV Series",
+          "title": "TV Programmes",
+          "type": "show",
+          "updatedAt": 1795465513,
+          "uuid": "fcc9a2e6-8d08-4785-af5f-72201ebb51c4"
+        }
+      ],
+      "allowSync": false,
+      "size": 2,
+      "title1": "Plex Library"
+    }
+  }
+}

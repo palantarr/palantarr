@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>palantarr - one home for all your media</title>
+  <meta name="description" content="One home for all your media. Watch, read, listen and play, using the apps you already run or palantarr's own." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <!--
+    The landing page: what a static host (GitHub Pages) serves at `/`. No
+    backend, no API calls. The app is app.html; the web pod serves that at
+    `/` instead. On GitHub Pages, "Open the app" becomes the demo.
+  -->
+  <header class="hero">
+    <div class="hero-inner">
+      <img class="hero-logo" src="assets/logo.svg" alt="palantarr" height="150" />
+      <div class="wordmark"><span class="po">palan</span><span class="rest">tarr</span></div>
+      <p class="tagline">One home for all your media. Watch, read, listen and play, using the apps you already run or palantarr's own. Every part is a plugin you can swap.</p>
+      <p class="lede">
+        A small core handles users, permissions and connecting everything
+        together. The rest comes from plugins, including the library, calendar
+        and requests, so you add only what you need and can replace any of
+        them.
+      </p>
+      <div class="cta-row">
+        <a id="launch-btn" class="btn btn-primary" href="app.html">Open the app →</a>
+        <a class="btn" href="app.html?demo=1">Demo</a>
+        <a class="btn" href="get/">Get the app</a>
+        <a class="btn btn-ghost" href="https://github.com/palantarr/palantarr" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p id="launch-fineprint" class="fineprint">
+        The app needs a palantarr server: open it and enter your server's
+        address, or look around the demo first.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section class="features">
+      <div class="feature">
+        <h3>One calendar for everything</h3>
+        <p>Film releases, new episodes, book and comic publication dates:
+           every plugin's calendar, merged into one list.</p>
+      </div>
+      <div class="feature">
+        <h3>Plugins, not forks</h3>
+        <p>A plugin is a small HTTP service. Wrap an app you already run,
+           or write one that does the work itself.</p>
+      </div>
+      <div class="feature">
+        <h3>A core that knows nothing</h3>
+        <p>The core never names a media type. Movies, books and comics are
+           whatever the installed plugins say they are.</p>
+      </div>
+      <div class="feature">
+        <h3>Your login</h3>
+        <p>Signs in through your own OIDC provider (or a bundled Dex), via
+           oauth2-proxy. No passwords in palantarr.</p>
+      </div>
+      <div class="feature">
+        <h3>Runs where you do</h3>
+        <p>Helm charts for Kubernetes, Docker Compose, or the desktop app
+           pointed at your server.</p>
+      </div>
+      <div class="feature">
+        <h3>Open</h3>
+        <p>MIT or Apache-2.0. The source, the charts and every plugin are in the repository.</p>
+      </div>
+    </section>
+
+    <section class="uses">
+      <h2>What it's for</h2>
+      <figure class="use">
+        <img src="assets/docs/assets/screenshots/library.png" alt="The library: books, comics, films and games together" width="1920" height="1080" loading="lazy" />
+        <figcaption><h3>One library for everything</h3>
+          <p>Films, TV, books, audiobooks, comics and games: one library, one
+             search, opened where you are.</p></figcaption>
+      </figure>
+      <figure class="use">
+        <img src="assets/docs/assets/screenshots/requests.png" alt="Requests, and how far each is" width="1920" height="1080" loading="lazy" />
+        <figcaption><h3>Ask, and follow</h3>
+          <p>Someone asks, an admin approves, it's fetched and filed, and
+             they're told.</p></figcaption>
+      </figure>
+      <figure class="use">
+        <img class="use-phone" src="assets/docs/assets/screenshots/phone-library.png" alt="Books on a phone" width="1080" height="2400" loading="lazy" />
+        <figcaption><h3>Family reading</h3>
+          <p>Each person's own places and age limit. Books kept on an Android
+             phone are read offline.</p></figcaption>
+      </figure>
+      <figure class="use">
+        <img src="assets/docs/assets/screenshots/game.png" alt="A game running in the browser" width="1920" height="1080" loading="lazy" />
+        <figcaption><h3>Games on several devices</h3>
+          <p>Play in the browser, or in a program on another device. Saves go
+             both ways.</p></figcaption>
+      </figure>
+      <figure class="use">
+        <img src="assets/docs/assets/screenshots/plugins.png" alt="The Plugin store" width="1920" height="1080" loading="lazy" />
+        <figcaption><h3>Beside what you run</h3>
+          <p>Keep your managers and your media server. palantarr asks them, and
+             they go on doing the work.</p></figcaption>
+      </figure>
+      <p class="uses-note">
+        palantarr is experimental.
+        <a href="https://github.com/palantarr/palantarr/blob/main/docs/operating/use-cases.md" target="_blank" rel="noopener">What each does, what isn't there yet, and what checks it</a>.
+      </p>
+    </section>
+
+    <section id="download" class="download">
+      <h2>Run it</h2>
+      <p class="download-note">
+        <code>docker compose up</code> or Helm. No images are published yet:
+        build them from the repository first.
+        <a href="https://github.com/palantarr/palantarr/blob/main/docs/administering/docker.md#start-palantarr" target="_blank" rel="noopener">How</a>, and
+        the <a href="https://github.com/palantarr/palantarr/blob/main/docs/README.md" target="_blank" rel="noopener">documentation</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span class="foot-mid">palantarr · MIT or Apache-2.0</span>
+  </footer>
+
+  <script>
+    // GitHub Pages has no palantarr server, so "Open the app" would only reach
+    // the connect prompt: make it the demo there.
+    (function () {
+      if (window.location.hostname.indexOf('github.io') === -1) return;
+      document.body.classList.add('on-pages');
+      var launch = document.getElementById('launch-btn');
+      if (launch) { launch.textContent = 'Open the demo →'; launch.setAttribute('href', 'app.html?demo=1'); }
+      var fine = document.getElementById('launch-fineprint');
+      if (fine) fine.textContent = 'The demo runs on sample data, with no server. To use palantarr for real, run it and open the app on your server.';
+    })();
+  </script>
+</body>
+</html>

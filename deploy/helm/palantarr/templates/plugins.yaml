@@ -1,0 +1,26 @@
+{{- /* The plugins this release runs as pods of its own (see
+       palantarr.pluginPods): the others the server installs through the
+       store, and they're updated from Plugins. Each is the shared plugin
+       pod (_plugin-pod.tpl), reading its own token. */ -}}
+{{- $fullname := include "palantarr.fullname" . -}}
+{{- $mode := (.Values.global).pluginMode | default "distributed" -}}
+{{- range $id := splitList "," (include "palantarr.pluginPods" .) | compact }}
+---
+{{ include "palantarr.pluginPod" (include "palantarr.pluginPodArgs" (dict "root" $ "id" $id "installSource" "helm") | fromYaml) }}
+{{- end }}
+{{- if and .Values.server.kubernetesInstaller.enabled (eq $mode "distributed") }}
+---
+# The plugin pod the server's Kubernetes installer makes, and those of the
+# plugins given more (by_id), as JSON with placeholders it fills in
+# (__ID__, __NAME__, __IMAGE__, __VERSION__, __TOKEN__): its token in a
+# Secret of its own, which only it reads.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $fullname }}-plugin-pod
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+    app.kubernetes.io/component: server
+data:
+  pod.json: {{ include "palantarr.installerPods" . | quote }}
+{{- end }}

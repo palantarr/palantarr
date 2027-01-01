@@ -1,0 +1,33 @@
+# Values for deploy/helm/palantarr-plugin, installing the Readarr plugin:
+#
+#   helm install palantarr-plugin-readarr-integration deploy/helm/palantarr-plugin \
+#     -f plugins/readarr-integration/values.yaml --set serverUrl=http://palantarr-server:8081
+#
+# Its settings are set here (and then locked in the app) or by an admin in
+# palantarr's Settings. See plugins/readarr-integration/docs/README.md.
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-readarr-integration
+
+env: []
+  # - name: PALANTARR_READARR_INTEGRATION_URL
+  #   value: http://readarr:8787
+  # - name: PALANTARR_READARR_INTEGRATION_API_KEY
+  #   valueFrom: { secretKeyRef: { name: readarr, key: api-key } }
+  # - name: PALANTARR_READARR_INTEGRATION_PUBLIC_URL
+  #   value: https://readarr.example
+  # - name: PALANTARR_READARR_INTEGRATION_FLAVOUR
+  #   value: chaptarr
+  # - name: PALANTARR_READARR_INTEGRATION_MEDIA_TYPE
+  #   value: audiobook
+  # - name: PALANTARR_READARR_INTEGRATION_EBOOK_QUALITY_PROFILE
+  #   value: ""
+  # - name: PALANTARR_READARR_INTEGRATION_AUDIOBOOK_QUALITY_PROFILE
+  #   value: ""
+  # - name: PALANTARR_READARR_INTEGRATION_EBOOK_ROOT_FOLDER
+  #   value: ""
+  # - name: PALANTARR_READARR_INTEGRATION_AUDIOBOOK_ROOT_FOLDER
+  #   value: ""
+  # - name: PALANTARR_READARR_INTEGRATION_METADATA_PROFILE
+  #   value: ""
+  # - name: PALANTARR_READARR_INTEGRATION_CALENDAR_FROM_LIBRARY
+  #   value: "true"

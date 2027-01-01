@@ -1,0 +1,9 @@
+{
+  "name": "palantarr-e2e",
+  "private": true,
+  "type": "module",
+  "description": "palantarr in a real browser, against a deployed stack: run by ./palantarr.sh verify (and e2e)",
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

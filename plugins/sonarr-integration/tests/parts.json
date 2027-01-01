@@ -1,0 +1,71 @@
+[
+  {
+    "case": "each season holds its episodes, specials as season 0, counted as Sonarr counts them",
+    "series": {
+      "id": 12, "tvdbId": 81189, "title": "Breaking Bad",
+      "seasons": [
+        { "seasonNumber": 0, "monitored": false, "statistics": { "episodeFileCount": 1, "episodeCount": 1 } },
+        { "seasonNumber": 1, "monitored": true, "statistics": { "episodeFileCount": 2, "episodeCount": 3 } }
+      ]
+    },
+    "episodes": [
+      { "id": 301, "seriesId": 12, "seasonNumber": 0, "episodeNumber": 1, "title": "Good Cop Bad Cop", "airDate": "2009-02-17", "airDateUtc": "2009-02-18T03:00:00Z", "hasFile": true, "monitored": false, "episodeFileId": 60 },
+      { "id": 103, "seriesId": 12, "seasonNumber": 1, "episodeNumber": 3, "title": "...And the Bag's in the River", "airDate": "2008-02-10", "airDateUtc": "2008-02-11T03:00:00Z", "hasFile": false, "monitored": true, "episodeFileId": 0 },
+      { "id": 101, "seriesId": 12, "seasonNumber": 1, "episodeNumber": 1, "title": "Pilot", "airDate": "2008-01-20", "airDateUtc": "2008-01-21T03:00:00Z", "hasFile": true, "monitored": true, "episodeFileId": 40 },
+      { "id": 102, "seriesId": 12, "seasonNumber": 1, "episodeNumber": 2, "title": "Cat's in the Bag...", "airDate": "2008-01-27", "airDateUtc": "2008-01-28T03:00:00Z", "hasFile": true, "monitored": true, "episodeFileId": 41 }
+    ],
+    "expect": [
+      {
+        "id": "s0", "label": "Season 0 (1/1)", "kind": "season", "number": 0, "available": true,
+        "parts": [
+          { "id": "s0e1", "label": "E01 · Good Cop Bad Cop (unmonitored)", "kind": "episode", "number": 1, "available": true, "released": "2009-02-17" }
+        ]
+      },
+      {
+        "id": "s1", "label": "Season 1 (2/3)", "kind": "season", "number": 1, "available": false,
+        "parts": [
+          { "id": "s1e1", "label": "E01 · Pilot", "kind": "episode", "number": 1, "available": true, "released": "2008-01-20" },
+          { "id": "s1e2", "label": "E02 · Cat's in the Bag...", "kind": "episode", "number": 2, "available": true, "released": "2008-01-27" },
+          { "id": "s1e3", "label": "E03 · ...And the Bag's in the River", "kind": "episode", "number": 3, "available": false, "released": "2008-02-10" }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "an episode without a title or a local air date takes its number and its UTC air day",
+    "series": { "id": 12, "tvdbId": 81189, "title": "Breaking Bad", "seasons": [{ "seasonNumber": 2 }] },
+    "episodes": [
+      { "id": 201, "seasonNumber": 2, "episodeNumber": 13, "airDateUtc": "2009-05-31T02:00:00Z", "hasFile": false, "monitored": true },
+      { "id": 202, "seasonNumber": 2, "episodeNumber": 14, "hasFile": false, "monitored": true }
+    ],
+    "expect": [
+      {
+        "id": "s2", "label": "Season 2", "kind": "season", "number": 2, "available": false,
+        "parts": [
+          { "id": "s2e13", "label": "Episode 13", "kind": "episode", "number": 13, "available": false, "released": "2009-05-31" },
+          { "id": "s2e14", "label": "Episode 14", "kind": "episode", "number": 14, "available": false }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "an episode of a season the series doesn't list still has its season",
+    "series": { "id": 12, "tvdbId": 81189, "title": "Breaking Bad", "seasons": [] },
+    "episodes": [{ "id": 501, "seasonNumber": 5, "episodeNumber": 1, "title": "Live Free or Die", "hasFile": true, "monitored": true }],
+    "expect": [
+      {
+        "id": "s5", "label": "Season 5", "kind": "season", "number": 5, "available": false,
+        "parts": [{ "id": "s5e1", "label": "E01 · Live Free or Die", "kind": "episode", "number": 1, "available": true }]
+      }
+    ]
+  },
+  {
+    "case": "the library's series, without its episodes, lists its seasons alone",
+    "series": {
+      "id": 12, "tvdbId": 81189, "title": "Breaking Bad",
+      "seasons": [{ "seasonNumber": 1, "statistics": { "episodeFileCount": 7, "episodeCount": 7 } }]
+    },
+    "episodes": [],
+    "expect": [{ "id": "s1", "label": "Season 1 (7/7)", "kind": "season", "number": 1, "available": true }]
+  }
+]

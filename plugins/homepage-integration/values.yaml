@@ -1,0 +1,10 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-homepage-integration
+
+env: []
+  # - name: PALANTARR_HOMEPAGE_INTEGRATION_SERVICES_YAML
+  #   value: ""
+  # - name: PALANTARR_HOMEPAGE_INTEGRATION_SERVICES_URL
+  #   value: http://homepage-config-server/services.yaml
+  # - name: PALANTARR_HOMEPAGE_INTEGRATION_DEFAULT_GROUPS
+  #   value: "family,admins"

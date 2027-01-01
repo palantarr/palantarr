@@ -1,0 +1,167 @@
+{
+  "saved": [],
+  "templates": [
+    {
+      "name": "Library by media type",
+      "description": "How much of each kind of media the library holds",
+      "builtin": true,
+      "time_range": {
+        "kind": "next",
+        "days": 90
+      },
+      "series": [
+        {
+          "label": "Items",
+          "source": "library",
+          "metric": {
+            "kind": "count"
+          },
+          "group_by": "media_type"
+        }
+      ],
+      "render": "bar"
+    },
+    {
+      "name": "In the library or wanted",
+      "description": "What's on hand, and what's still wanted",
+      "builtin": true,
+      "time_range": {
+        "kind": "next",
+        "days": 90
+      },
+      "series": [
+        {
+          "label": "Items",
+          "source": "library",
+          "metric": {
+            "kind": "count"
+          },
+          "group_by": "available"
+        }
+      ],
+      "render": "donut"
+    },
+    {
+      "name": "Upcoming releases",
+      "description": "Next 30 days of calendar entries as a live list",
+      "builtin": true,
+      "time_range": {
+        "kind": "next",
+        "days": 30
+      },
+      "series": [
+        {
+          "label": "Upcoming",
+          "source": "calendar",
+          "metric": {
+            "kind": "rows"
+          },
+          "sort_by": "at",
+          "sort": "asc",
+          "limit": 15,
+          "columns": [
+            "title",
+            "media_type",
+            "label",
+            "at"
+          ]
+        }
+      ],
+      "render": "list"
+    },
+    {
+      "name": "Wanted items",
+      "description": "Titles tracked across plugins that are not yet in the library",
+      "builtin": true,
+      "time_range": {
+        "kind": "next",
+        "days": 90
+      },
+      "series": [
+        {
+          "label": "Wanted",
+          "source": "library",
+          "metric": {
+            "kind": "rows"
+          },
+          "filters": [
+            {
+              "field": "available",
+              "op": "eq",
+              "value": "no"
+            }
+          ],
+          "sort_by": "title",
+          "sort": "asc",
+          "limit": 25,
+          "columns": [
+            "title",
+            "media_type",
+            "plugin",
+            "year"
+          ]
+        }
+      ],
+      "render": "table"
+    },
+    {
+      "name": "Coming up by week",
+      "description": "Calendar entries per week, the next twelve weeks",
+      "builtin": true,
+      "time_range": {
+        "kind": "next",
+        "days": 84
+      },
+      "series": [
+        {
+          "label": "Entries",
+          "source": "calendar",
+          "metric": {
+            "kind": "count"
+          },
+          "group_by": "week"
+        }
+      ],
+      "render": "area"
+    },
+    {
+      "name": "Coming up by media type",
+      "description": "The next month's calendar entries, by kind of media",
+      "builtin": true,
+      "time_range": {
+        "kind": "next",
+        "days": 30
+      },
+      "series": [
+        {
+          "label": "Entries",
+          "source": "calendar",
+          "metric": {
+            "kind": "count"
+          },
+          "group_by": "media_type"
+        }
+      ],
+      "render": "column"
+    },
+    {
+      "name": "Library totals",
+      "description": "Headline count of everything in your library",
+      "builtin": true,
+      "time_range": {
+        "kind": "next",
+        "days": 90
+      },
+      "series": [
+        {
+          "label": "Total items",
+          "source": "library",
+          "metric": {
+            "kind": "count"
+          }
+        }
+      ],
+      "render": "stat"
+    }
+  ]
+}

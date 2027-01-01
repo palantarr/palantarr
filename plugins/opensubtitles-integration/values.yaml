@@ -1,0 +1,8 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-opensubtitles-integration
+
+env: []
+  # - name: PALANTARR_OPENSUBTITLES_INTEGRATION_API_KEY
+  #   valueFrom: { secretKeyRef: { name: opensubtitles, key: api-key } }
+  # - name: PALANTARR_OPENSUBTITLES_INTEGRATION_API_URL
+  #   value: https://api.opensubtitles.com/api/v1

@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", "LICENSE-*"]
+  pull_request:
+    paths-ignore: ["README.md", "LICENSE-*"]
+  # palantarr's main and last release, which change without this repository.
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  plugins:
+    uses: @WORKFLOWS@/.github/workflows/lifted.yml@@COMMIT@ # Cargo.toml's
+    secrets:
+      palantarr: ${{ secrets.PALANTARR_READ_TOKEN }}

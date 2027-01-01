@@ -1,0 +1,50 @@
+# On top of compose.yaml and compose.auth.yaml, for the scenarios where
+# someone watches (films-and-tv, own-managers): the media in a volume, no
+# port published, and beside the stack a media server, a source of
+# downloads, and the browser the specs run in, which has the media's files
+# and the source's to check.
+services:
+  auth-proxy:
+    ports: !reset []
+    networks: { ui: {}, login: {}, home: {} }
+
+  jellyfin:
+    image: ${E2E_JELLYFIN:?run.sh sets it}
+    networks: [plugins, home]
+    volumes:
+      # Here and in the browser, the empty volume isn't given this image's
+      # own /media, which is root's.
+      - { type: volume, source: media, target: /media, read_only: true, volume: { nocopy: true } }
+      - jellyfin:/config
+
+  # A plain web server, its folders listed. What it's asked for is in its log.
+  source:
+    image: ${E2E_NGINX:?run.sh sets it}
+    networks: [plugins]
+    volumes:
+      - ./tests/e2e/scenario/source.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./tests/e2e/${E2E_SCENARIO:?scenario.sh sets it}/rates.map:/etc/nginx/rates.map:ro
+      - source:/source
+
+  browser:
+    image: ${E2E_IMAGE:?scenario.sh sets it}
+    # The login's addresses are http://localhost:8080's, as on the machine a
+    # stack runs on: here, passed on to the stack.
+    command: [node, /w/tests/e2e/scenario/localhost.mjs]
+    init: true
+    ipc: host
+    networks: [home]
+    volumes:
+      - .:/w
+      - e2e-npm:/root/.npm
+      - { type: volume, source: media, target: /media, volume: { nocopy: true } }
+      - source:/source
+
+networks:
+  home: {}
+
+volumes:
+  media:
+  source:
+  jellyfin:
+  e2e-npm: { name: palantarr-e2e-npm, external: true }

@@ -1,0 +1,32 @@
+[package]
+name = "palantarr-plugin-youtube-integration"
+description = "palantarr plugin: YouTube channel subscriptions via official Atom RSS feeds"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+palantarr-xml.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+palantarr-sdk = { workspace = true, features = ["plugin"] }
+anyhow.workspace = true
+tokio.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+palantarr-sdk = { workspace = true, features = ["wasm"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+axum.workspace = true
+
+[lints]
+workspace = true

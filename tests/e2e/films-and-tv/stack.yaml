@@ -1,0 +1,10 @@
+# On top of compose.yaml, compose.media.yaml, compose.auth.yaml and
+# scenario/watching.yaml, for the films and TV scenario (run.sh): the
+# catalogue's stand-in.
+services:
+  catalogue:
+    image: ${E2E_IMAGE:?scenario.sh sets it}
+    command: [node, /w/tests/e2e/films-and-tv/catalogue.mjs]
+    init: true
+    networks: [plugins]
+    volumes: [".:/w:ro"]

@@ -1,0 +1,4598 @@
+[
+  {
+    "url": "http://127.0.0.1:38029",
+    "id": "calendar",
+    "name": "Calendar",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "requires": [
+      "devices"
+    ],
+    "media_types": [],
+    "views": [
+      {
+        "id": "calendar",
+        "label": "Calendar",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E",
+        "section": "main",
+        "order": -20,
+        "ui": {
+          "module": "calendar.js",
+          "element": "palantarr-calendar"
+        },
+        "needs": "browse",
+        "reads": [
+          "calendar"
+        ]
+      }
+    ],
+    "fills": [
+      {
+        "id": "week",
+        "slot": "home.widget",
+        "label": "Coming up",
+        "order": 0,
+        "content": {
+          "kind": "list"
+        },
+        "needs": "browse",
+        "size": {
+          "w": 6,
+          "h": 4,
+          "min_w": 3,
+          "min_h": 2
+        },
+        "parameters": [
+          {
+            "id": "range",
+            "label": "Window",
+            "kind": "select",
+            "options": [
+              {
+                "value": "",
+                "label": "Use Home time range (default: 7 days)"
+              },
+              {
+                "value": "7d",
+                "label": "This week (7 days)"
+              },
+              {
+                "value": "14d",
+                "label": "Next 2 weeks (14 days)"
+              },
+              {
+                "value": "30d",
+                "label": "Next month (30 days)"
+              },
+              {
+                "value": "90d",
+                "label": "Next 3 months (90 days)"
+              }
+            ],
+            "default": ""
+          },
+          {
+            "id": "media_type",
+            "label": "Media type filter",
+            "kind": "text",
+            "description": "Optional media type id (e.g. movie, series, book). Leave blank for all."
+          },
+          {
+            "id": "limit",
+            "label": "Max items",
+            "kind": "number",
+            "default": 12
+          }
+        ],
+        "uses_time_range": true
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Calendar",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "View upcoming releases and air dates as a month grid or list."
+      },
+      {
+        "id": "administering",
+        "label": "Calendar",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Merged release and air-date calendar, plus the week-ahead Home widget.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "uses": [
+      "views"
+    ],
+    "on_devices": "always",
+    "last_seen_secs": 2,
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://palantarr-plugin-demo-books.palantarr.svc:8080",
+    "id": "demo-books",
+    "name": "Demo books",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "media_types": [
+      {
+        "id": "book",
+        "name": "Books",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z'/%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/%3E%3C/svg%3E",
+        "fields": [
+          {
+            "id": "author",
+            "label": "Authors",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "year",
+            "label": "Year",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "genre",
+            "label": "Genres",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "collection",
+            "label": "Collections",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "rating",
+            "label": "Rating",
+            "kind": "rating",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "format",
+            "label": "Format",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "licence",
+            "label": "Licence",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "ebook",
+            "label": "Ebook"
+          },
+          {
+            "id": "audiobook",
+            "label": "Audiobook"
+          }
+        ],
+        "browse_by": "genre",
+        "tables": [
+          {
+            "file": "Books (reading log)",
+            "columns": [
+              {
+                "heading": "Title",
+                "from": {
+                  "kind": "title"
+                }
+              },
+              {
+                "heading": "Author",
+                "from": {
+                  "kind": "field",
+                  "field": "author"
+                }
+              },
+              {
+                "heading": "ISBN",
+                "from": {
+                  "kind": "id",
+                  "scheme": "isbn",
+                  "length": 10
+                }
+              },
+              {
+                "heading": "ISBN13",
+                "from": {
+                  "kind": "id",
+                  "scheme": "isbn",
+                  "length": 13
+                }
+              },
+              {
+                "heading": "Exclusive Shelf",
+                "from": {
+                  "kind": "state",
+                  "finished": "read",
+                  "started": "currently-reading"
+                }
+              },
+              {
+                "heading": "Date Read",
+                "from": {
+                  "kind": "finished_at",
+                  "slashes": true
+                }
+              },
+              {
+                "heading": "Read Count",
+                "from": {
+                  "kind": "state",
+                  "finished": "1",
+                  "started": "0"
+                }
+              },
+              {
+                "heading": "Bookshelves",
+                "from": {
+                  "kind": "tags"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "audiobook",
+        "name": "Audiobooks",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 18v-6a9 9 0 0 1 18 0v6'/%3E%3Cpath d='M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z'/%3E%3C/svg%3E",
+        "fields": [
+          {
+            "id": "author",
+            "label": "Authors",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "narrator",
+            "label": "Narrators",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "year",
+            "label": "Year",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "genre",
+            "label": "Genres",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "collection",
+            "label": "Collections",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "rating",
+            "label": "Rating",
+            "kind": "rating",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "format",
+            "label": "Format",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "licence",
+            "label": "Licence",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          }
+        ],
+        "browse_by": "genre",
+        "tables": [
+          {
+            "file": "Audiobooks (reading log)",
+            "columns": [
+              {
+                "heading": "Title",
+                "from": {
+                  "kind": "title"
+                }
+              },
+              {
+                "heading": "Author",
+                "from": {
+                  "kind": "field",
+                  "field": "author"
+                }
+              },
+              {
+                "heading": "ISBN",
+                "from": {
+                  "kind": "id",
+                  "scheme": "isbn",
+                  "length": 10
+                }
+              },
+              {
+                "heading": "ISBN13",
+                "from": {
+                  "kind": "id",
+                  "scheme": "isbn",
+                  "length": 13
+                }
+              },
+              {
+                "heading": "Exclusive Shelf",
+                "from": {
+                  "kind": "state",
+                  "finished": "read",
+                  "started": "currently-reading"
+                }
+              },
+              {
+                "heading": "Date Read",
+                "from": {
+                  "kind": "finished_at",
+                  "slashes": true
+                }
+              },
+              {
+                "heading": "Read Count",
+                "from": {
+                  "kind": "state",
+                  "finished": "1",
+                  "started": "0"
+                }
+              },
+              {
+                "heading": "Bookshelves",
+                "from": {
+                  "kind": "tags"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "views": [
+      {
+        "id": "shelf",
+        "label": "Book notes (demo)",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z'/%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/%3E%3C/svg%3E",
+        "section": "main",
+        "order": 50,
+        "ui": {
+          "module": "shelf.js",
+          "element": "palantarr-demo-shelf"
+        }
+      }
+    ],
+    "fills": [
+      {
+        "id": "wanted",
+        "slot": "home.widget",
+        "label": "Books wanted (demo)",
+        "order": 50,
+        "content": {
+          "kind": "stat"
+        },
+        "size": {
+          "w": 3,
+          "h": 2,
+          "min_w": 2,
+          "min_h": 2
+        }
+      },
+      {
+        "id": "same-author",
+        "slot": "item.panel",
+        "label": "By the same author (demo)",
+        "order": 50,
+        "content": {
+          "kind": "list"
+        }
+      }
+    ],
+    "settings": [
+      {
+        "id": "wantedCaption",
+        "label": "Wanted caption",
+        "kind": "text",
+        "required": false,
+        "description": "Shown under the Books wanted count"
+      },
+      {
+        "id": "catalogueKey",
+        "label": "Catalogue key",
+        "kind": "secret",
+        "required": false,
+        "description": "A made-up key: the Books wanted count says when one is set"
+      }
+    ],
+    "checks": [
+      {
+        "id": "catalogue",
+        "label": "Catalogue readable"
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Demo books",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "Explore sample books and the Book notes (demo) screen."
+      },
+      {
+        "id": "administering",
+        "label": "Demo books",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Sample books with calendar, library, search, requests and notes.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "datasets": [
+      {
+        "id": "books",
+        "label": "Demo books catalogue",
+        "description": "All sample books (owned and wanted) with author, format, rating and genres.",
+        "fields": [
+          {
+            "id": "title",
+            "label": "Title",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "author",
+            "label": "Authors",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "year",
+            "label": "Year",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "format",
+            "label": "Format",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "rating",
+            "label": "Rating",
+            "kind": "rating",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "owned",
+            "label": "Owned",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "genre",
+            "label": "Genres",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          }
+        ],
+        "needs": "browse"
+      }
+    ],
+    "reports": [
+      {
+        "id": "demo-books-by-format",
+        "name": "Books by format",
+        "description": "Breakdown of sample books by edition format.",
+        "spec": {
+          "render": "donut",
+          "series": [
+            {
+              "filters": [],
+              "group_by": "format",
+              "label": "Books",
+              "metric": {
+                "kind": "count"
+              },
+              "source": "dataset:demo-books:books"
+            }
+          ]
+        },
+        "needs": "browse"
+      },
+      {
+        "id": "demo-books-top-rated",
+        "name": "Top-rated books",
+        "description": "Sample books ordered from highest to lowest rating.",
+        "spec": {
+          "render": "list",
+          "series": [
+            {
+              "columns": [
+                "title",
+                "author",
+                "format",
+                "rating"
+              ],
+              "filters": [
+                {
+                  "field": "rating",
+                  "op": "gt",
+                  "value": "0"
+                }
+              ],
+              "label": "Top rated",
+              "metric": {
+                "kind": "rows"
+              },
+              "sort": "desc",
+              "sort_by": "rating",
+              "source": "dataset:demo-books:books"
+            }
+          ]
+        },
+        "needs": "browse"
+      },
+      {
+        "id": "demo-books-wanted",
+        "name": "Wanted books",
+        "description": "Books in the sample catalogue that are not yet in the library.",
+        "spec": {
+          "render": "table",
+          "series": [
+            {
+              "columns": [
+                "title",
+                "author",
+                "year",
+                "format"
+              ],
+              "filters": [
+                {
+                  "field": "owned",
+                  "op": "eq",
+                  "value": "false"
+                }
+              ],
+              "label": "Wanted",
+              "metric": {
+                "kind": "rows"
+              },
+              "sort": "asc",
+              "sort_by": "year",
+              "source": "dataset:demo-books:books"
+            }
+          ]
+        },
+        "needs": "browse"
+      },
+      {
+        "id": "demo-books-by-genre",
+        "name": "Books by genre",
+        "description": "Count of sample books per genre.",
+        "spec": {
+          "render": "bar",
+          "series": [
+            {
+              "filters": [],
+              "group_by": "genre",
+              "label": "Books",
+              "metric": {
+                "kind": "count"
+              },
+              "source": "dataset:demo-books:books"
+            }
+          ]
+        },
+        "needs": "browse"
+      }
+    ],
+    "offers": [
+      {
+        "capability": "calendar"
+      },
+      {
+        "capability": "library"
+      },
+      {
+        "capability": "search"
+      },
+      {
+        "capability": "request"
+      },
+      {
+        "capability": "lookup"
+      }
+    ],
+    "frontends": [
+      {
+        "id": "reading-demo",
+        "name": "Reading (demo)",
+        "description": "Books and audiobooks and nothing else. A device that keeps a copy starts by keeping what its user asked for.",
+        "default_slug": "reading-demo",
+        "views": [
+          {
+            "plugin": "library",
+            "view": "library"
+          }
+        ],
+        "allow_search": true,
+        "hide_sidebar": true,
+        "large": false,
+        "media_types": [
+          "book",
+          "audiobook"
+        ],
+        "keep": {
+          "requested": true,
+          "tags": [],
+          "limit_bytes": 21474836480,
+          "unmetered_only": true,
+          "converted": false,
+          "leave_out": [
+            "copy"
+          ]
+        }
+      }
+    ],
+    "prompts": [
+      {
+        "id": "novel-like",
+        "label": "A novel like … (demo)",
+        "prompt": "A novel like ",
+        "media_type": "book"
+      }
+    ],
+    "uses": [
+      "manager"
+    ],
+    "last_seen_secs": 4,
+    "install": {
+      "kind": "helm",
+      "name": "palantarr-plugin-demo-books",
+      "namespace": "palantarr"
+    },
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://palantarr-plugin-demo-films-music.palantarr.svc:8080",
+    "id": "demo-films-music",
+    "name": "Demo films & music",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "media_types": [
+      {
+        "id": "movie",
+        "name": "Movies",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='20' rx='2.2'/%3E%3Cpath d='M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5'/%3E%3C/svg%3E",
+        "fields": [
+          {
+            "id": "author",
+            "label": "Authors",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "director",
+            "label": "Directors",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "cast",
+            "label": "Cast",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "studio",
+            "label": "Studios",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "year",
+            "label": "Year",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "genre",
+            "label": "Genres",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "collection",
+            "label": "Collections",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "licence",
+            "label": "Licence",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          }
+        ],
+        "browse_by": "genre",
+        "tables": [
+          {
+            "file": "Movies (watch log)",
+            "rows": "finished",
+            "columns": [
+              {
+                "heading": "Title",
+                "from": {
+                  "kind": "title"
+                }
+              },
+              {
+                "heading": "Year",
+                "from": {
+                  "kind": "field",
+                  "field": "year"
+                }
+              },
+              {
+                "heading": "Directors",
+                "from": {
+                  "kind": "field",
+                  "field": "director"
+                }
+              },
+              {
+                "heading": "imdbID",
+                "from": {
+                  "kind": "id",
+                  "scheme": "imdb"
+                }
+              },
+              {
+                "heading": "tmdbID",
+                "from": {
+                  "kind": "id",
+                  "scheme": "tmdb"
+                }
+              },
+              {
+                "heading": "WatchedDate",
+                "from": {
+                  "kind": "finished_at"
+                }
+              },
+              {
+                "heading": "Tags",
+                "from": {
+                  "kind": "tags"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "music",
+        "name": "Music",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V5l12-2v13'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='18' cy='16' r='3'/%3E%3C/svg%3E",
+        "fields": [
+          {
+            "id": "artist",
+            "label": "Artists",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "author",
+            "label": "Authors",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "year",
+            "label": "Year",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "genre",
+            "label": "Genres",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "collection",
+            "label": "Collections",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "licence",
+            "label": "Licence",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          }
+        ],
+        "browse_by": "genre"
+      }
+    ],
+    "checks": [
+      {
+        "id": "catalogue",
+        "label": "Catalogue readable"
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Demo films & music",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "Sample public-domain silent films, an open film and an early recording."
+      },
+      {
+        "id": "administering",
+        "label": "Demo films & music",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Sample public-domain and open films and music from one plugin.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "offers": [
+      {
+        "capability": "calendar"
+      },
+      {
+        "capability": "library"
+      },
+      {
+        "capability": "search"
+      },
+      {
+        "capability": "request"
+      },
+      {
+        "capability": "lookup"
+      }
+    ],
+    "uses": [
+      "manager"
+    ],
+    "last_seen_secs": 11,
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://palantarr-plugin-demo-games.palantarr.svc:8080",
+    "id": "demo-games",
+    "name": "Demo games",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "media_types": [
+      {
+        "id": "game",
+        "name": "Games (demo)",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='6' width='20' height='12' rx='4'/%3E%3Cpath d='M6 12h4M8 10v4M15 11h.01M18 13h.01'/%3E%3C/svg%3E",
+        "fields": [
+          {
+            "id": "platform",
+            "label": "Platform",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "players",
+            "label": "Players",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "genre",
+            "label": "Genres",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "year",
+            "label": "Year",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "licence",
+            "label": "Licence",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          }
+        ],
+        "browse_by": "platform"
+      }
+    ],
+    "views": [
+      {
+        "id": "consoles",
+        "label": "Consoles (demo)",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='6' width='20' height='12' rx='4'/%3E%3Cpath d='M6 12h4M8 10v4M15 11h.01M18 13h.01'/%3E%3C/svg%3E",
+        "section": "main",
+        "order": 10,
+        "ui": {
+          "module": "demo-games.js",
+          "element": "palantarr-demo-games-consoles"
+        }
+      },
+      {
+        "id": "play-log",
+        "label": "Play log (demo)",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='6' width='20' height='12' rx='4'/%3E%3Cpath d='M6 12h4M8 10v4M15 11h.01M18 13h.01'/%3E%3C/svg%3E",
+        "section": "main",
+        "order": 20,
+        "ui": {
+          "module": "demo-games.js",
+          "element": "palantarr-demo-games-play-log"
+        }
+      }
+    ],
+    "fills": [
+      {
+        "id": "recently-played",
+        "slot": "home.widget",
+        "label": "Recently played (demo)",
+        "order": 45,
+        "content": {
+          "kind": "list"
+        }
+      }
+    ],
+    "checks": [
+      {
+        "id": "catalogue",
+        "label": "Catalogue readable"
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Demo games",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "Open-source and homebrew games metadata with sidebar groups"
+      },
+      {
+        "id": "administering",
+        "label": "Demo games",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Sample games metadata with sidebar groups and a play log.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "offers": [
+      {
+        "capability": "calendar"
+      },
+      {
+        "capability": "library"
+      },
+      {
+        "capability": "search"
+      },
+      {
+        "capability": "request"
+      },
+      {
+        "capability": "lookup"
+      }
+    ],
+    "sidebar_groups": [
+      {
+        "id": "arcade",
+        "label": "Arcade (demo)",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='6' width='20' height='12' rx='4'/%3E%3Cpath d='M6 12h4M8 10v4M15 11h.01M18 13h.01'/%3E%3C/svg%3E",
+        "section": "main",
+        "order": 60,
+        "collapsible": true,
+        "shareable": false,
+        "views": [
+          "consoles",
+          "play-log"
+        ]
+      }
+    ],
+    "uses": [
+      "manager"
+    ],
+    "user_collections": [
+      {
+        "collection": "play-log",
+        "label": "What you played"
+      }
+    ],
+    "last_seen_secs": 6,
+    "install": {
+      "kind": "helm",
+      "name": "palantarr-plugin-demo-games",
+      "namespace": "palantarr"
+    },
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://palantarr-plugin-demo-manga-comics.palantarr.svc:8080",
+    "id": "demo-manga-comics",
+    "name": "Demo manga & comics",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "media_types": [
+      {
+        "id": "comic",
+        "name": "Comics",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z'/%3E%3C/svg%3E",
+        "fields": [
+          {
+            "id": "author",
+            "label": "Authors",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "artist",
+            "label": "Artists",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "publisher",
+            "label": "Publishers",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "year",
+            "label": "Year",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "genre",
+            "label": "Genres",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "collection",
+            "label": "Collections",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "rating",
+            "label": "Rating",
+            "kind": "rating",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "format",
+            "label": "Format",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "licence",
+            "label": "Licence",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          }
+        ],
+        "browse_by": "publisher"
+      },
+      {
+        "id": "manga",
+        "name": "Manga",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z'/%3E%3Cpath d='M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z'/%3E%3C/svg%3E",
+        "fields": [
+          {
+            "id": "author",
+            "label": "Authors",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "artist",
+            "label": "Artists",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "year",
+            "label": "Year",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "genre",
+            "label": "Genres",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "collection",
+            "label": "Collections",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "rating",
+            "label": "Rating",
+            "kind": "rating",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "format",
+            "label": "Format",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "licence",
+            "label": "Licence",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "volumes",
+            "label": "Volumes",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          }
+        ],
+        "browse_by": "genre"
+      }
+    ],
+    "checks": [
+      {
+        "id": "catalogue",
+        "label": "Catalogue readable"
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Demo manga & comics",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "Sample public-domain and openly licensed comics and manga."
+      },
+      {
+        "id": "administering",
+        "label": "Demo manga & comics",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Sample comics and manga from a single multi-type plugin.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "datasets": [
+      {
+        "id": "works",
+        "label": "Demo comics & manga catalogue",
+        "description": "Sample comics and manga with authors, volumes, rating and ownership.",
+        "fields": [
+          {
+            "id": "title",
+            "label": "Title",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "media_type",
+            "label": "Media type",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "author",
+            "label": "Authors",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "year",
+            "label": "Year",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "format",
+            "label": "Format",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "volumes",
+            "label": "Volumes",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "rating",
+            "label": "Rating",
+            "kind": "rating",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "owned",
+            "label": "Owned",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "genre",
+            "label": "Genres",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          }
+        ],
+        "needs": "browse"
+      }
+    ],
+    "reports": [
+      {
+        "id": "demo-mc-catalogue",
+        "name": "Comics & manga catalogue",
+        "description": "All sample comics and manga sorted by rating.",
+        "spec": {
+          "render": "table",
+          "series": [
+            {
+              "columns": [
+                "title",
+                "media_type",
+                "author",
+                "volumes",
+                "rating"
+              ],
+              "filters": [],
+              "label": "Works",
+              "metric": {
+                "kind": "rows"
+              },
+              "sort": "desc",
+              "sort_by": "rating",
+              "source": "dataset:demo-manga-comics:works"
+            }
+          ]
+        },
+        "needs": "browse"
+      },
+      {
+        "id": "demo-mc-manga-volumes",
+        "name": "Manga volumes by title",
+        "description": "Total volumes per manga series.",
+        "spec": {
+          "render": "bar",
+          "series": [
+            {
+              "filters": [
+                {
+                  "field": "media_type",
+                  "op": "eq",
+                  "value": "manga"
+                }
+              ],
+              "group_by": "title",
+              "label": "Volumes",
+              "metric": {
+                "field": "volumes",
+                "kind": "sum"
+              },
+              "source": "dataset:demo-manga-comics:works"
+            }
+          ]
+        },
+        "needs": "browse"
+      },
+      {
+        "id": "demo-mc-wanted",
+        "name": "Wanted comics & manga",
+        "description": "Sample comics and manga not yet in the library.",
+        "spec": {
+          "render": "list",
+          "series": [
+            {
+              "columns": [
+                "title",
+                "media_type",
+                "author",
+                "year"
+              ],
+              "filters": [
+                {
+                  "field": "owned",
+                  "op": "eq",
+                  "value": "false"
+                }
+              ],
+              "label": "Wanted",
+              "metric": {
+                "kind": "rows"
+              },
+              "sort": "asc",
+              "sort_by": "year",
+              "source": "dataset:demo-manga-comics:works"
+            }
+          ]
+        },
+        "needs": "browse"
+      }
+    ],
+    "offers": [
+      {
+        "capability": "calendar"
+      },
+      {
+        "capability": "library"
+      },
+      {
+        "capability": "search"
+      },
+      {
+        "capability": "request"
+      },
+      {
+        "capability": "lookup"
+      }
+    ],
+    "uses": [
+      "manager"
+    ],
+    "last_seen_secs": 11,
+    "install": {
+      "kind": "helm",
+      "name": "palantarr-plugin-demo-manga-comics",
+      "namespace": "palantarr"
+    },
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://palantarr-plugin-demo-sessions.palantarr.svc:8080",
+    "id": "demo-sessions",
+    "name": "Demo sessions",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "requires": [
+      "session-viewers"
+    ],
+    "media_types": [
+      {
+        "id": "demo-screen",
+        "name": "Screens (demo)",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='13' rx='2'/%3E%3Cpath d='M8 21h8M12 17v4'/%3E%3C/svg%3E",
+        "fields": [
+          {
+            "id": "kind",
+            "label": "Kind",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          }
+        ],
+        "browse_by": "kind"
+      }
+    ],
+    "viewers": [
+      {
+        "id": "screen",
+        "label": "Demo session",
+        "verb": "launch",
+        "accepts": [
+          "application/x-demo-screen"
+        ],
+        "open": {
+          "kind": "session"
+        },
+        "input": "captured"
+      }
+    ],
+    "checks": [
+      {
+        "id": "catalogue",
+        "label": "Catalogue readable"
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Demo sessions",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "A test picture and a page of text, opened as sessions"
+      },
+      {
+        "id": "administering",
+        "label": "Demo sessions",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "A viewer that opens as a session, with nothing real behind it.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "offers": [
+      {
+        "capability": "library"
+      },
+      {
+        "capability": "search"
+      },
+      {
+        "capability": "lookup"
+      },
+      {
+        "capability": "assets"
+      }
+    ],
+    "needs": [
+      {
+        "capability": "assets",
+        "media_types": [
+          "demo-screen"
+        ]
+      }
+    ],
+    "uses": [
+      "manager"
+    ],
+    "last_seen_secs": 8,
+    "install": {
+      "kind": "helm",
+      "name": "palantarr-plugin-demo-sessions",
+      "namespace": "palantarr"
+    },
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://127.0.0.1:42577",
+    "id": "library",
+    "name": "Library",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "requires": [
+      "devices"
+    ],
+    "media_types": [],
+    "views": [
+      {
+        "id": "library",
+        "label": "Library",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h4v16H4zM10 4h4v16h-4z'/%3E%3Cpath d='m16 5 3.5-1 3 15.5-3.5 1z'/%3E%3C/svg%3E",
+        "section": "main",
+        "order": -30,
+        "ui": {
+          "module": "library.js",
+          "element": "palantarr-library"
+        },
+        "needs": "browse",
+        "by_media_type": true,
+        "reads": [
+          "library"
+        ]
+      }
+    ],
+    "fills": [
+      {
+        "id": "sizes",
+        "slot": "home.widget",
+        "label": "Library sizes",
+        "order": -10,
+        "content": {
+          "kind": "stats"
+        },
+        "needs": "browse",
+        "size": {
+          "w": 6,
+          "h": 2,
+          "min_w": 3,
+          "min_h": 2
+        },
+        "parameters": [
+          {
+            "id": "media_type",
+            "label": "Media type filter",
+            "kind": "text",
+            "description": "Optional media type id (e.g. movie, book). Leave blank for all."
+          }
+        ]
+      },
+      {
+        "id": "continue",
+        "slot": "home.widget",
+        "label": "Continue",
+        "order": -20,
+        "content": {
+          "kind": "component",
+          "ui": {
+            "module": "continue.js",
+            "element": "palantarr-library-continue"
+          }
+        },
+        "needs": "browse",
+        "size": {
+          "w": 12,
+          "h": 5,
+          "min_w": 4,
+          "min_h": 4
+        },
+        "parameters": [
+          {
+            "id": "media_type",
+            "label": "Media type filter",
+            "kind": "text",
+            "description": "Optional media type id (e.g. movie, book). Leave blank for all."
+          }
+        ]
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Library",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "Browse, filter, sort and group your media collections as covers, a list or a table."
+      },
+      {
+        "id": "administering",
+        "label": "Library",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Combined and per-type library views with filtering, sorting and grouping.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "frontends": [
+      {
+        "id": "tv",
+        "name": "TV",
+        "description": "The library and search in large type, for a screen across the room and a remote or a pad.",
+        "default_slug": "tv",
+        "views": [
+          {
+            "plugin": "library",
+            "view": "library"
+          }
+        ],
+        "allow_search": true,
+        "hide_sidebar": true,
+        "large": true
+      }
+    ],
+    "uses": [
+      "views"
+    ],
+    "on_devices": "always",
+    "last_seen_secs": 9,
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://palantarr-plugin-radarr-integration:8080",
+    "id": "radarr-integration",
+    "name": "Radarr",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "media_types": [
+      {
+        "id": "movie",
+        "name": "Movies",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='20' rx='2.2'/%3E%3Cpath d='M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5'/%3E%3C/svg%3E",
+        "fields": [
+          {
+            "id": "year",
+            "label": "Year",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "genre",
+            "label": "Genres",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "rating",
+            "label": "Rating",
+            "kind": "rating",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "runtime",
+            "label": "Runtime (min)",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "release_status",
+            "label": "Release status",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "studio",
+            "label": "Studios",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "collection",
+            "label": "Collections",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "certification",
+            "label": "Certification",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "variant",
+            "label": "Variant",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          }
+        ],
+        "browse_by": "genre",
+        "tables": [
+          {
+            "file": "Movies (watch log)",
+            "rows": "finished",
+            "columns": [
+              {
+                "heading": "Title",
+                "from": {
+                  "kind": "title"
+                }
+              },
+              {
+                "heading": "Year",
+                "from": {
+                  "kind": "field",
+                  "field": "year"
+                }
+              },
+              {
+                "heading": "Directors",
+                "from": {
+                  "kind": "field",
+                  "field": "director"
+                }
+              },
+              {
+                "heading": "imdbID",
+                "from": {
+                  "kind": "id",
+                  "scheme": "imdb"
+                }
+              },
+              {
+                "heading": "tmdbID",
+                "from": {
+                  "kind": "id",
+                  "scheme": "tmdb"
+                }
+              },
+              {
+                "heading": "WatchedDate",
+                "from": {
+                  "kind": "finished_at"
+                }
+              },
+              {
+                "heading": "Tags",
+                "from": {
+                  "kind": "tags"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "settings": [
+      {
+        "id": "url",
+        "label": "Radarr URL",
+        "kind": "url",
+        "required": true,
+        "description": "Radarr as the plugin reaches it, e.g. http://radarr:7878",
+        "example": "http://radarr:7878"
+      },
+      {
+        "id": "apiKey",
+        "label": "API key",
+        "kind": "secret",
+        "required": true,
+        "description": "Radarr: Settings, General, API Key"
+      },
+      {
+        "id": "publicUrl",
+        "label": "Public URL",
+        "kind": "url",
+        "required": false,
+        "description": "Radarr as a browser reaches it, for links",
+        "example": "https://radarr.example"
+      },
+      {
+        "id": "qualityProfile",
+        "label": "Quality profile",
+        "kind": "text",
+        "required": false,
+        "description": "For requested films, by name or id; Radarr's first if unset",
+        "example": "HD-1080p"
+      },
+      {
+        "id": "rootFolder",
+        "label": "Root folder",
+        "kind": "text",
+        "required": false,
+        "description": "Where requested films go, by path or id; Radarr's first if unset",
+        "example": "/movies"
+      },
+      {
+        "id": "variant",
+        "label": "Variant",
+        "kind": "text",
+        "required": false,
+        "description": "A tag this Radarr's films carry as a variant, e.g. 4k, so they merge with another Radarr's copy of the same film. A second Radarr is a second copy of the plugin, under its own PALANTARR_PLUGIN_ID"
+      }
+    ],
+    "checks": [
+      {
+        "id": "upstream",
+        "label": "Radarr reachable"
+      },
+      {
+        "id": "health",
+        "label": "Radarr system health"
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Radarr",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "Radarr adds your Radarr films to palantarr as Movies."
+      },
+      {
+        "id": "administering",
+        "label": "Radarr",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Movies in palantarr, from Radarr.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "datasets": [
+      {
+        "id": "movies",
+        "label": "Radarr movies",
+        "description": "All movies in Radarr with disk size, runtime, certification, rating and status.",
+        "fields": [
+          {
+            "id": "title",
+            "label": "Title",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "available",
+            "label": "On disk",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "size_bytes",
+            "label": "Size",
+            "kind": "bytes",
+            "filter": true,
+            "sort": true,
+            "group": false
+          },
+          {
+            "id": "year",
+            "label": "Year",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "genre",
+            "label": "Genres",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "rating",
+            "label": "Rating",
+            "kind": "rating",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "runtime",
+            "label": "Runtime (min)",
+            "kind": "number",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "release_status",
+            "label": "Release status",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "studio",
+            "label": "Studios",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "collection",
+            "label": "Collections",
+            "kind": "tags",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "certification",
+            "label": "Certification",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          }
+        ],
+        "needs": "browse"
+      }
+    ],
+    "reports": [
+      {
+        "id": "radarr-storage-by-year",
+        "name": "Movie storage by release year",
+        "description": "Total disk usage of Radarr movies grouped by year.",
+        "spec": {
+          "render": "bar",
+          "series": [
+            {
+              "filters": [
+                {
+                  "field": "available",
+                  "op": "eq",
+                  "value": "yes"
+                }
+              ],
+              "group_by": "year",
+              "label": "Size",
+              "metric": {
+                "field": "size_bytes",
+                "kind": "sum"
+              },
+              "source": "dataset:radarr-integration:movies"
+            }
+          ]
+        },
+        "needs": "browse"
+      },
+      {
+        "id": "radarr-by-certification",
+        "name": "Movies by certification",
+        "description": "Count of Radarr movies grouped by age rating / certification.",
+        "spec": {
+          "render": "bar",
+          "series": [
+            {
+              "filters": [],
+              "group_by": "certification",
+              "label": "Movies",
+              "metric": {
+                "kind": "count"
+              },
+              "source": "dataset:radarr-integration:movies"
+            }
+          ]
+        },
+        "needs": "browse"
+      }
+    ],
+    "artwork_roles": [
+      "cover",
+      "backdrop"
+    ],
+    "artwork_schemes": [
+      "tmdb",
+      "imdb"
+    ],
+    "offers": [
+      {
+        "capability": "calendar"
+      },
+      {
+        "capability": "library",
+        "everyones": true
+      },
+      {
+        "capability": "search"
+      },
+      {
+        "capability": "request"
+      },
+      {
+        "capability": "lookup"
+      },
+      {
+        "capability": "queue",
+        "media_types": [
+          "movie"
+        ]
+      },
+      {
+        "capability": "history",
+        "media_types": [
+          "movie"
+        ]
+      },
+      {
+        "capability": "media.remove",
+        "media_types": [
+          "movie"
+        ]
+      },
+      {
+        "capability": "problem.report",
+        "media_types": [
+          "movie"
+        ]
+      },
+      {
+        "capability": "artwork",
+        "priority": 10
+      },
+      {
+        "capability": "catalogue.export",
+        "media_types": [
+          "movie"
+        ]
+      }
+    ],
+    "uses": [
+      "manager"
+    ],
+    "upstream": "local",
+    "last_seen_secs": 12,
+    "install": {
+      "kind": "helm",
+      "name": "palantarr-plugin-radarr-integration",
+      "namespace": "palantarr"
+    },
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://127.0.0.1:38031",
+    "id": "registry",
+    "name": "Plugin store",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "media_types": [],
+    "views": [
+      {
+        "id": "store",
+        "label": "Plugins",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9 5 4h14l2 5'/%3E%3Cpath d='M3 9h18v11H3z'/%3E%3Cpath d='M9 13h6'/%3E%3C/svg%3E",
+        "section": "admin",
+        "order": 10,
+        "ui": {
+          "module": "store.js",
+          "element": "palantarr-store"
+        },
+        "needs": "manage_plugins",
+        "unlisted": true,
+        "plugins_page": true
+      }
+    ],
+    "fills": [
+      {
+        "id": "updates",
+        "slot": "plugins.badge",
+        "label": "Plugin updates",
+        "order": 0,
+        "content": {
+          "kind": "stat"
+        },
+        "needs": "manage_plugins"
+      }
+    ],
+    "settings": [
+      {
+        "id": "indexes",
+        "label": "Sources",
+        "kind": "list",
+        "required": false,
+        "default": [
+          {
+            "url": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml"
+          }
+        ],
+        "description": "Where the store's plugins come from; the first to list a plugin wins. Each is someone's code you may run: add only those you trust. From the environment, comma-separated index URLs.",
+        "fields": [
+          {
+            "id": "url",
+            "label": "Index",
+            "kind": "text",
+            "required": true,
+            "description": "A registry's index.yaml: a URL or a file:// path"
+          },
+          {
+            "id": "allowUnsigned",
+            "label": "Allow unsigned installs",
+            "kind": "bool",
+            "required": false,
+            "default": false,
+            "description": "Install its plugins without a verified signature (their screens run framed)"
+          }
+        ]
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Plugin store",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "Plugin store is the Plugins page in the sidebar's admin section."
+      },
+      {
+        "id": "administering",
+        "label": "Plugin store",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Browse, configure and manage installed and available plugins.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "datasets": [
+      {
+        "id": "plugins",
+        "label": "Installed plugins",
+        "description": "Installed plugins with kind, state and version.",
+        "fields": [
+          {
+            "id": "id",
+            "label": "ID",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "name",
+            "label": "Name",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "kind",
+            "label": "Kind",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "state",
+            "label": "State",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "version",
+            "label": "Version",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          }
+        ],
+        "needs": "manage_plugins"
+      }
+    ],
+    "reports": [
+      {
+        "id": "registry-installed",
+        "name": "Installed plugins",
+        "description": "Overview of installed plugins with live status.",
+        "spec": {
+          "render": "table",
+          "series": [
+            {
+              "columns": [
+                "name",
+                "kind",
+                "state",
+                "version"
+              ],
+              "filters": [],
+              "label": "Installed plugins",
+              "metric": {
+                "kind": "rows"
+              },
+              "sort": "asc",
+              "sort_by": "name",
+              "source": "dataset:registry:plugins"
+            }
+          ]
+        },
+        "needs": "manage_plugins"
+      },
+      {
+        "id": "registry-by-kind",
+        "name": "Plugins by kind",
+        "description": "Installed plugins grouped by kind (integration, native, demo).",
+        "spec": {
+          "render": "pie",
+          "series": [
+            {
+              "filters": [],
+              "group_by": "kind",
+              "label": "Plugins",
+              "metric": {
+                "kind": "count"
+              },
+              "source": "dataset:registry:plugins"
+            }
+          ]
+        },
+        "needs": "manage_plugins"
+      }
+    ],
+    "allowed_hosts": [
+      "raw.githubusercontent.com"
+    ],
+    "acts_with": [
+      "manage_plugins"
+    ],
+    "uses": [
+      "tools"
+    ],
+    "last_seen_secs": 2,
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://127.0.0.1:39375",
+    "id": "reports",
+    "name": "Reports",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "media_types": [],
+    "views": [
+      {
+        "id": "reports",
+        "label": "Reports",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V10M10 20V4M16 20v-7M22 20H2'/%3E%3C/svg%3E",
+        "section": "activity",
+        "order": 10,
+        "ui": {
+          "module": "reports.js",
+          "element": "palantarr-reports"
+        },
+        "needs": "browse",
+        "reads": [
+          "datasets"
+        ]
+      }
+    ],
+    "fills": [
+      {
+        "id": "report",
+        "slot": "home.widget",
+        "label": "Report",
+        "order": 20,
+        "content": {
+          "kind": "component",
+          "ui": {
+            "module": "report-widget.js",
+            "element": "palantarr-report-widget"
+          }
+        },
+        "needs": "browse",
+        "size": {
+          "w": 6,
+          "h": 4,
+          "min_w": 3,
+          "min_h": 3
+        },
+        "parameters": [
+          {
+            "id": "report",
+            "label": "Report",
+            "kind": "text",
+            "description": "Built-in, plugin, or saved report (or pin one from Reports).",
+            "options_from": "report-options",
+            "required": true
+          },
+          {
+            "id": "render",
+            "label": "Output view / chart",
+            "kind": "select",
+            "options": [
+              {
+                "value": "",
+                "label": "Default (from report)"
+              },
+              {
+                "value": "bar",
+                "label": "Bar chart"
+              },
+              {
+                "value": "column",
+                "label": "Column chart"
+              },
+              {
+                "value": "pie",
+                "label": "Pie chart"
+              },
+              {
+                "value": "donut",
+                "label": "Donut chart"
+              },
+              {
+                "value": "line",
+                "label": "Line chart"
+              },
+              {
+                "value": "area",
+                "label": "Area chart"
+              },
+              {
+                "value": "list",
+                "label": "List"
+              },
+              {
+                "value": "table",
+                "label": "Table"
+              },
+              {
+                "value": "stat",
+                "label": "Stat / KPI"
+              },
+              {
+                "value": "plaintext",
+                "label": "Plain text"
+              }
+            ],
+            "description": "Choose any chart, list, table, stat, or text view for this widget."
+          },
+          {
+            "id": "limit",
+            "label": "Max items",
+            "kind": "number",
+            "description": "Optional maximum rows or buckets shown in this widget."
+          }
+        ],
+        "uses_time_range": true
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Reports",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "Explore your library and calendar with charts, tables and CSV exports."
+      },
+      {
+        "id": "administering",
+        "label": "Reports",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Custom queries, charts and CSV exports over your library and calendar.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "needs": [
+      {
+        "capability": "llm",
+        "reason": "Drafts a report from a plain-English description",
+        "mode": "one"
+      }
+    ],
+    "acts_with": [
+      "manage_plugins"
+    ],
+    "uses": [
+      "views"
+    ],
+    "user_collections": [
+      {
+        "collection": "reports",
+        "label": "Reports you saved"
+      }
+    ],
+    "last_seen_secs": 22,
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://127.0.0.1:42587",
+    "id": "palantarr-requests",
+    "name": "Palantarr Requests",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "media_types": [],
+    "views": [
+      {
+        "id": "request",
+        "label": "Request media",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3Cpath d='M11 8v6M8 11h6'/%3E%3C/svg%3E",
+        "section": "main",
+        "order": 0,
+        "ui": {
+          "module": "request.js",
+          "element": "palantarr-request-search"
+        },
+        "needs": "request",
+        "unlisted": true
+      },
+      {
+        "id": "mine",
+        "label": "My requests",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l2.5-8h11L20 13v6H4z'/%3E%3Cpath d='M4 13h5l1 2h4l1-2h5'/%3E%3C/svg%3E",
+        "section": "main",
+        "order": 1,
+        "ui": {
+          "module": "requests.js",
+          "element": "palantarr-my-requests"
+        },
+        "needs": "request",
+        "unlisted": true
+      },
+      {
+        "id": "requests",
+        "label": "Requests",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l2.5-8h11L20 13v6H4z'/%3E%3Cpath d='M4 13h5l1 2h4l1-2h5'/%3E%3C/svg%3E",
+        "section": "main",
+        "order": 0,
+        "ui": {
+          "module": "requests.js",
+          "element": "palantarr-requests"
+        },
+        "needs": "request"
+      }
+    ],
+    "fills": [
+      {
+        "id": "open",
+        "slot": "home.widget",
+        "label": "Open requests",
+        "order": 0,
+        "content": {
+          "kind": "stat"
+        },
+        "needs": "request",
+        "size": {
+          "w": 3,
+          "h": 2,
+          "min_w": 2,
+          "min_h": 2
+        }
+      },
+      {
+        "id": "waiting",
+        "slot": "home.widget",
+        "label": "Waiting for approval",
+        "order": 1,
+        "content": {
+          "kind": "stat"
+        },
+        "needs": "approve_requests",
+        "size": {
+          "w": 3,
+          "h": 2,
+          "min_w": 2,
+          "min_h": 2
+        }
+      },
+      {
+        "id": "latest",
+        "slot": "home.widget",
+        "label": "Latest requests",
+        "order": 10,
+        "content": {
+          "kind": "list"
+        },
+        "needs": "request",
+        "size": {
+          "w": 6,
+          "h": 4,
+          "min_w": 3,
+          "min_h": 2
+        }
+      },
+      {
+        "id": "request",
+        "slot": "item.action",
+        "label": "Request",
+        "order": 0,
+        "content": {
+          "kind": "component",
+          "ui": {
+            "module": "requests.js",
+            "element": "palantarr-request-button"
+          }
+        },
+        "needs": "request",
+        "media_types": [
+          "*"
+        ]
+      },
+      {
+        "id": "request-row",
+        "slot": "item.row_action",
+        "label": "Request",
+        "order": 0,
+        "content": {
+          "kind": "component",
+          "ui": {
+            "module": "requests.js",
+            "element": "palantarr-request-row"
+          }
+        },
+        "needs": "request",
+        "media_types": [
+          "*"
+        ]
+      },
+      {
+        "id": "follow-tag",
+        "slot": "tag.action",
+        "label": "Follow",
+        "order": 0,
+        "content": {
+          "kind": "component",
+          "ui": {
+            "module": "requests.js",
+            "element": "palantarr-follow-tag"
+          }
+        },
+        "needs": "request"
+      }
+    ],
+    "settings": [
+      {
+        "id": "autoApprove",
+        "label": "Auto-approve everyone's requests",
+        "kind": "bool",
+        "required": false,
+        "default": false,
+        "description": "Off: a request waits for an approver, unless whoever asks may approve or a rule matches. On: every allowed request goes straight to its plugin."
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Requests",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "Request new titles and track their status.",
+        "needs": "request"
+      },
+      {
+        "id": "administering",
+        "label": "Requests",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "User media requests with optional admin approval.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "datasets": [
+      {
+        "id": "requests",
+        "label": "Media requests",
+        "description": "User media requests with status, plugin, media type and requester.",
+        "fields": [
+          {
+            "id": "title",
+            "label": "Title",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "media_type",
+            "label": "Media type",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "plugin",
+            "label": "Plugin",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "status",
+            "label": "Status",
+            "kind": "enum",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "owner",
+            "label": "Requester",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "decided_by",
+            "label": "Decided by",
+            "kind": "text",
+            "filter": true,
+            "sort": true,
+            "group": true
+          },
+          {
+            "id": "at",
+            "label": "Requested at",
+            "kind": "date",
+            "filter": true,
+            "sort": true,
+            "group": true
+          }
+        ],
+        "needs": "request"
+      }
+    ],
+    "reports": [
+      {
+        "id": "requests-by-status",
+        "name": "Requests by status",
+        "description": "Breakdown of media requests by approval and delivery status.",
+        "spec": {
+          "render": "donut",
+          "series": [
+            {
+              "filters": [],
+              "group_by": "status",
+              "label": "Requests",
+              "metric": {
+                "kind": "count"
+              },
+              "source": "dataset:requests:requests"
+            }
+          ]
+        },
+        "needs": "request"
+      },
+      {
+        "id": "requests-recent",
+        "name": "Recent requests",
+        "description": "Most recent media requests with status and requester.",
+        "spec": {
+          "render": "list",
+          "series": [
+            {
+              "columns": [
+                "title",
+                "media_type",
+                "status",
+                "owner"
+              ],
+              "filters": [],
+              "label": "Recent requests",
+              "limit": 15,
+              "metric": {
+                "kind": "rows"
+              },
+              "sort": "desc",
+              "sort_by": "at",
+              "source": "dataset:requests:requests"
+            }
+          ]
+        },
+        "needs": "request"
+      },
+      {
+        "id": "requests-by-type",
+        "name": "Requests by media type",
+        "description": "Count of media requests grouped by media type.",
+        "spec": {
+          "render": "bar",
+          "series": [
+            {
+              "filters": [],
+              "group_by": "media_type",
+              "label": "Requests",
+              "metric": {
+                "kind": "count"
+              },
+              "source": "dataset:requests:requests"
+            }
+          ]
+        },
+        "needs": "request"
+      }
+    ],
+    "offers": [
+      {
+        "capability": "calendar"
+      },
+      {
+        "capability": "discover"
+      },
+      {
+        "capability": "requested"
+      }
+    ],
+    "needs": [
+      {
+        "capability": "problem.report",
+        "reason": "Forward user problem reports to media plugins.",
+        "mode": "all"
+      },
+      {
+        "capability": "media.remove",
+        "reason": "Forward approved removal requests to media plugins.",
+        "mode": "one"
+      },
+      {
+        "capability": "request.status",
+        "reason": "Refresh where open requests stand, in the background.",
+        "mode": "one"
+      },
+      {
+        "capability": "request",
+        "reason": "Ask who takes requests for a media type, in the admin's order, and send a followed tag's new titles in its follower's name.",
+        "mode": "one"
+      },
+      {
+        "capability": "request.parts",
+        "reason": "Offer a title's parts to ask for by themselves, where its plugin takes them.",
+        "mode": "one"
+      },
+      {
+        "capability": "catalogue.tagged",
+        "reason": "Ask the catalogues for the titles of the tags users follow, in the background."
+      },
+      {
+        "capability": "artwork",
+        "reason": "Show the covers of what's asked for and followed, from the plugins that have them."
+      }
+    ],
+    "acts_with": [
+      "manage_users"
+    ],
+    "jobs": [
+      {
+        "id": "refresh",
+        "label": "Refresh open requests",
+        "description": "Poll media plugins for open request status updates and emit availability events.",
+        "interval_secs": 300
+      },
+      {
+        "id": "follows",
+        "label": "Check followed tags",
+        "description": "Ask the catalogues for the titles of the tags users follow, and notify, request or show each new one as its follow says.",
+        "interval_secs": 900
+      }
+    ],
+    "frontends": [
+      {
+        "id": "requests-portal",
+        "name": "Requests",
+        "description": "A page to search for media and request it, and to follow your requests.",
+        "default_slug": "requests",
+        "views": [
+          {
+            "plugin": "palantarr-requests",
+            "view": "request"
+          },
+          {
+            "plugin": "palantarr-requests",
+            "view": "mine"
+          }
+        ],
+        "allow_search": false,
+        "hide_sidebar": true,
+        "large": false
+      }
+    ],
+    "uses": [
+      "requests"
+    ],
+    "user_collections": [
+      {
+        "collection": "follows",
+        "label": "Titles you follow"
+      },
+      {
+        "collection": "tag-follows",
+        "label": "Tags you follow"
+      },
+      {
+        "collection": "tag-checks",
+        "label": "When the tags you follow were looked at"
+      }
+    ],
+    "user_data": true,
+    "names_users": [
+      {
+        "collection": "requests",
+        "label": "What you asked for"
+      },
+      {
+        "collection": "problems",
+        "label": "Problems you reported"
+      },
+      {
+        "collection": "removals",
+        "label": "What you asked to have removed"
+      }
+    ],
+    "last_seen_secs": 3,
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://127.0.0.1:43819",
+    "id": "search",
+    "name": "Search",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "requires": [
+      "devices"
+    ],
+    "media_types": [],
+    "views": [
+      {
+        "id": "search",
+        "label": "Search",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E",
+        "section": "main",
+        "order": -10,
+        "ui": {
+          "module": "search.js",
+          "element": "palantarr-search"
+        },
+        "needs": "browse",
+        "unlisted": true,
+        "search_results": true,
+        "reads": [
+          "search"
+        ]
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Search",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "Find titles and jump to pages with quick search and full results."
+      },
+      {
+        "id": "administering",
+        "label": "Search",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Search across every search-capable plugin.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "uses": [
+      "views"
+    ],
+    "on_devices": "always",
+    "last_seen_secs": 29,
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://127.0.0.1:39411",
+    "id": "inbox",
+    "name": "Inbox",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "media_types": [],
+    "views": [
+      {
+        "id": "inbox",
+        "label": "Inbox",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5h14l2 8v6H3v-6z'/%3E%3Cpath d='M3 13h5l1.5 3h5l1.5-3h5'/%3E%3C/svg%3E",
+        "section": "admin",
+        "order": 20,
+        "ui": {
+          "module": "inbox.js",
+          "element": "palantarr-inbox"
+        },
+        "needs": "manage_plugins"
+      }
+    ],
+    "settings": [
+      {
+        "id": "folder",
+        "label": "Inbox folder",
+        "kind": "directory",
+        "required": false,
+        "default": "/media/inbox",
+        "description": "Where files of no known type are put, on the shared media volume, to be identified and imported."
+      },
+      {
+        "id": "importSettled",
+        "label": "Import what's settled",
+        "kind": "bool",
+        "required": false,
+        "default": false,
+        "description": "Import a file without asking when its best candidate is sure and no other type's comes close."
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Inbox",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "The Inbox identifies files of no known type and imports them where they belong once you say what they are."
+      },
+      {
+        "id": "administering",
+        "label": "Inbox",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Blind identification and manual import of an unsorted folder.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "offers": [
+      {
+        "capability": "download.review"
+      }
+    ],
+    "needs": [
+      {
+        "capability": "identify",
+        "reason": "What the files in the inbox are, asked of the identifiers that read their kind"
+      },
+      {
+        "capability": "file.tags",
+        "reason": "What kind of file each one is, where its name or folder doesn't say",
+        "mode": "one"
+      },
+      {
+        "capability": "download.import",
+        "reason": "Hand a file to the manager of its type, to file in its library",
+        "mode": "one"
+      },
+      {
+        "capability": "catalogue.search",
+        "reason": "Search a catalogue for what a file is, when none of its candidates is"
+      },
+      {
+        "capability": "llm",
+        "reason": "Choose among a file's candidates when several types' don't settle it (its name and candidates are sent)",
+        "mode": "one"
+      }
+    ],
+    "jobs": [
+      {
+        "id": "scan",
+        "label": "Scan the inbox",
+        "description": "Identify the files new to the inbox folder, and import those that settle themselves if set to.",
+        "interval_secs": 900
+      }
+    ],
+    "uses": [
+      "tools"
+    ],
+    "store_indexes": [
+      {
+        "collection": "files",
+        "fields": [
+          "state",
+          "name"
+        ]
+      }
+    ],
+    "media_volume": true,
+    "last_seen_secs": 17,
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://127.0.0.1:40312",
+    "id": "palantarr-reader",
+    "name": "Reader",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "requires": [
+      "devices"
+    ],
+    "media_types": [],
+    "viewers": [
+      {
+        "id": "comic",
+        "label": "Palantarr Reader (Comic)",
+        "verb": "read",
+        "accepts": [
+          "application/vnd.comicbook+zip",
+          "application/vnd.comicbook-rar"
+        ],
+        "open": {
+          "kind": "component",
+          "module": "reader.js",
+          "element": "palantarr-reader"
+        }
+      },
+      {
+        "id": "epub",
+        "label": "Palantarr Reader (EPUB)",
+        "verb": "read",
+        "accepts": [
+          "application/epub+zip"
+        ],
+        "open": {
+          "kind": "component",
+          "module": "reader.js",
+          "element": "palantarr-reader"
+        }
+      },
+      {
+        "id": "pdf",
+        "label": "Palantarr Reader (PDF)",
+        "verb": "read",
+        "accepts": [
+          "application/pdf"
+        ],
+        "open": {
+          "kind": "component",
+          "module": "reader.js",
+          "element": "palantarr-reader"
+        }
+      },
+      {
+        "id": "images",
+        "label": "Palantarr Reader (Images)",
+        "verb": "read",
+        "accepts": [
+          "image/*"
+        ],
+        "open": {
+          "kind": "component",
+          "module": "reader.js",
+          "element": "palantarr-reader"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Reader",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "Range-based CBZ comic reader, EPUB chapter reader, PDF viewer, and image gallery."
+      },
+      {
+        "id": "administering",
+        "label": "Reader",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Native browser reader plugin for CBZ, CBR, EPUB, PDF, and image sets.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "frontends": [
+      {
+        "id": "reading",
+        "name": "Reading",
+        "description": "Books and audiobooks and nothing else, for someone who only reads and listens. A device that keeps a copy starts by keeping what they asked for.",
+        "default_slug": "reading",
+        "views": [
+          {
+            "plugin": "library",
+            "view": "library"
+          }
+        ],
+        "allow_search": true,
+        "hide_sidebar": true,
+        "large": false,
+        "media_types": [
+          "book",
+          "audiobook"
+        ],
+        "keep": {
+          "requested": true,
+          "tags": [],
+          "limit_bytes": 21474836480,
+          "unmetered_only": true,
+          "converted": false,
+          "leave_out": [
+            "copy"
+          ]
+        }
+      }
+    ],
+    "on_devices": "always",
+    "last_seen_secs": 7,
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://127.0.0.1:40413",
+    "id": "palantarr-player",
+    "name": "Player",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "requires": [
+      "devices"
+    ],
+    "media_types": [],
+    "viewers": [
+      {
+        "id": "video",
+        "label": "Palantarr Player (Video)",
+        "verb": "play",
+        "accepts": [
+          "video/*"
+        ],
+        "open": {
+          "kind": "component",
+          "module": "player.js",
+          "element": "palantarr-player"
+        }
+      },
+      {
+        "id": "audio",
+        "label": "Palantarr Player (Audio)",
+        "verb": "play",
+        "accepts": [
+          "audio/*"
+        ],
+        "open": {
+          "kind": "component",
+          "module": "player.js",
+          "element": "palantarr-player"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Player",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "Direct-play video and audio viewer with SRT subtitles and progress sync."
+      },
+      {
+        "id": "administering",
+        "label": "Player",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Native direct-play video and audio viewer plugin.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "on_devices": "always",
+    "last_seen_secs": 5,
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://127.0.0.1:40514",
+    "id": "emulatorjs-integration",
+    "name": "EmulatorJS",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "requires": [
+      "devices",
+      "file-sets",
+      "user-collections"
+    ],
+    "media_types": [],
+    "viewers": [
+      {
+        "id": "play",
+        "label": "EmulatorJS",
+        "verb": "launch",
+        "accepts": [
+          "platform:gb",
+          "platform:gbc",
+          "application/x-gameboy-rom",
+          "application/x-gameboy-color-rom",
+          "platform:gba",
+          "application/x-gba-rom",
+          "platform:nes",
+          "platform:fds",
+          "application/x-nes-rom",
+          "platform:snes",
+          "application/x-snes-rom",
+          "platform:n64",
+          "platform:nds",
+          "platform:virtualboy",
+          "platform:mastersystem",
+          "platform:gamegear",
+          "platform:sg1000",
+          "application/x-sms-rom",
+          "application/x-gamegear-rom",
+          "platform:megadrive",
+          "platform:segacd",
+          "platform:sega32x",
+          "platform:sega",
+          "platform:saturn",
+          "platform:ps1",
+          "platform:pcengine",
+          "platform:pcenginecd",
+          "platform:supergrafx",
+          "platform:pcfx",
+          "platform:ngp",
+          "platform:ngpc",
+          "platform:wonderswan",
+          "platform:wonderswancolor",
+          "platform:lynx",
+          "platform:atari2600",
+          "platform:atari5200",
+          "platform:atari7800",
+          "platform:jaguar",
+          "platform:colecovision",
+          "platform:3do",
+          "platform:arcade",
+          "platform:neogeo",
+          "platform:mame2003",
+          "platform:amiga",
+          "platform:c64",
+          "platform:c128",
+          "platform:pet",
+          "platform:plus4",
+          "platform:vic20"
+        ],
+        "open": {
+          "kind": "component",
+          "module": "emulator.js",
+          "element": "palantarr-emulator"
+        },
+        "input": "captured",
+        "check": "firmware",
+        "fits": {
+          "application/x-gameboy-color-rom": {
+            "is": "well"
+          },
+          "application/x-gameboy-rom": {
+            "is": "well"
+          },
+          "application/x-gamegear-rom": {
+            "is": "well"
+          },
+          "application/x-gba-rom": {
+            "is": "well"
+          },
+          "application/x-nes-rom": {
+            "is": "well"
+          },
+          "application/x-sms-rom": {
+            "is": "well"
+          },
+          "application/x-snes-rom": {
+            "is": "well"
+          },
+          "platform:3do": {
+            "is": "untried"
+          },
+          "platform:amiga": {
+            "is": "untried",
+            "why": "only small test programs have been"
+          },
+          "platform:arcade": {
+            "is": "untried"
+          },
+          "platform:atari2600": {
+            "is": "partly",
+            "why": "the largest cartridges don't start"
+          },
+          "platform:atari5200": {
+            "is": "partly",
+            "why": "the largest cartridges don't start"
+          },
+          "platform:atari7800": {
+            "is": "partly",
+            "why": "some games stay dark"
+          },
+          "platform:c128": {
+            "is": "untried",
+            "why": "only small test programs have been"
+          },
+          "platform:c64": {
+            "is": "untried",
+            "why": "only small test programs have been"
+          },
+          "platform:colecovision": {
+            "is": "untried"
+          },
+          "platform:fds": {
+            "is": "untried"
+          },
+          "platform:gamegear": {
+            "is": "well"
+          },
+          "platform:gb": {
+            "is": "well"
+          },
+          "platform:gba": {
+            "is": "well"
+          },
+          "platform:gbc": {
+            "is": "well"
+          },
+          "platform:jaguar": {
+            "is": "untried",
+            "why": "only small test programs have been"
+          },
+          "platform:lynx": {
+            "is": "well"
+          },
+          "platform:mame2003": {
+            "is": "untried"
+          },
+          "platform:mastersystem": {
+            "is": "well"
+          },
+          "platform:megadrive": {
+            "is": "well"
+          },
+          "platform:n64": {
+            "is": "partly",
+            "why": "some games don't start, or have a broken picture"
+          },
+          "platform:nds": {
+            "is": "partly",
+            "why": "some games stay white"
+          },
+          "platform:neogeo": {
+            "is": "untried"
+          },
+          "platform:nes": {
+            "is": "well"
+          },
+          "platform:ngp": {
+            "is": "well"
+          },
+          "platform:ngpc": {
+            "is": "untried"
+          },
+          "platform:pcengine": {
+            "is": "partly",
+            "why": "some games stay dark"
+          },
+          "platform:pcenginecd": {
+            "is": "untried"
+          },
+          "platform:pcfx": {
+            "is": "untried"
+          },
+          "platform:pet": {
+            "is": "untried",
+            "why": "only small test programs have been"
+          },
+          "platform:plus4": {
+            "is": "untried",
+            "why": "only small test programs have been"
+          },
+          "platform:ps1": {
+            "is": "well"
+          },
+          "platform:saturn": {
+            "is": "untried"
+          },
+          "platform:sega": {
+            "is": "untried"
+          },
+          "platform:sega32x": {
+            "is": "untried"
+          },
+          "platform:segacd": {
+            "is": "untried"
+          },
+          "platform:sg1000": {
+            "is": "untried"
+          },
+          "platform:snes": {
+            "is": "well"
+          },
+          "platform:supergrafx": {
+            "is": "untried"
+          },
+          "platform:vic20": {
+            "is": "untried",
+            "why": "only small test programs have been"
+          },
+          "platform:virtualboy": {
+            "is": "well"
+          },
+          "platform:wonderswan": {
+            "is": "well"
+          },
+          "platform:wonderswancolor": {
+            "is": "well"
+          }
+        }
+      },
+      {
+        "id": "play-threads",
+        "label": "EmulatorJS, for PSP and DOS",
+        "verb": "launch",
+        "accepts": [
+          "platform:psp",
+          "platform:dos"
+        ],
+        "open": {
+          "kind": "component",
+          "module": "emulator.js",
+          "element": "palantarr-emulator"
+        },
+        "input": "captured",
+        "check": "firmware",
+        "threads": true,
+        "fits": {
+          "platform:dos": {
+            "is": "partly",
+            "why": "the programs tried stopped as they started"
+          },
+          "platform:psp": {
+            "is": "well"
+          }
+        }
+      }
+    ],
+    "settings": [
+      {
+        "id": "saves_folder",
+        "label": "Saves folder",
+        "kind": "directory",
+        "required": false,
+        "description": "Where in-game saves are also kept as files, for other programs, both ways. An existing folder, by its whole path. It's for one user: the first to open a game once it's set. Empty: no files.",
+        "example": "/home/me/Saves"
+      },
+      {
+        "id": "saves_name",
+        "label": "Save's file name",
+        "kind": "text",
+        "required": false,
+        "default": "{file}.srm",
+        "description": "What a game's save is called: {file} (its ROM's name, without the extension), {folder} (the library's folder its ROM is in), {title}, {id}, and / between folders: {folder}/{file}.srm."
+      },
+      {
+        "id": "system_folder",
+        "label": "System folder",
+        "kind": "directory",
+        "required": false,
+        "description": "Where you keep your consoles' own firmware, by its whole path. ColecoVision, 3DO, Mega CD and PC-FX games need it, and discs for the PC Engine and NES. It's only read.",
+        "example": "/home/me/System"
+      }
+    ],
+    "checks": [
+      {
+        "id": "firmware",
+        "label": "Console firmware"
+      },
+      {
+        "id": "settings",
+        "label": "Settings known"
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "EmulatorJS",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "Launch retro game ROMs in the browser with per-user saves."
+      },
+      {
+        "id": "administering",
+        "label": "EmulatorJS",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Framed in-browser retro emulator powered by self-hosted EmulatorJS.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "jobs": [
+      {
+        "id": "saves",
+        "label": "Save files",
+        "description": "Bring in-game saves in step with their files in the Saves folder.",
+        "interval_secs": 20
+      }
+    ],
+    "file_sets": [
+      {
+        "name": "cores",
+        "purpose": "Plays the games: each system has an emulator core of its own",
+        "files": [
+          {
+            "path": "cores/a5200-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/a5200-legacy-wasm.data",
+            "sha256": "f1813f8e316c59cd62ff93512389abb5a3471843557880fd3b2abd5f10d993b7",
+            "size": 880582
+          },
+          {
+            "path": "cores/a5200-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/a5200-wasm.data",
+            "sha256": "c82476478d6b70b9da80cccc27ca06a5fd85acf7cdd5643f230cc4d6777990ef",
+            "size": 881560
+          },
+          {
+            "path": "cores/beetle_vb-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/beetle_vb-legacy-wasm.data",
+            "sha256": "0a48fe957c002e01f7c5801765af36e5dd82410900727db5ac51459631aa888d",
+            "size": 857641
+          },
+          {
+            "path": "cores/beetle_vb-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/beetle_vb-wasm.data",
+            "sha256": "3db727a78b6a6551a4024c273069eb39c8e8f33aa78ef16a073ed7460f6ce692",
+            "size": 858313
+          },
+          {
+            "path": "cores/desmume-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/desmume-legacy-wasm.data",
+            "sha256": "2af5d9642356b9ff8460a04ae5ab013afe34825abaded974a9b613dab73c1d4b",
+            "size": 1171393
+          },
+          {
+            "path": "cores/desmume-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/desmume-wasm.data",
+            "sha256": "a9fddaa4bd742e558dfe5095fa4eaf074493b591a7bc18c5f7c65d64b9fa7572",
+            "size": 1172604
+          },
+          {
+            "path": "cores/desmume2015-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/desmume2015-legacy-wasm.data",
+            "sha256": "ba82a44d33c8916f001f023de42ff1f6d5324a62cd767919f40843d1d007bb58",
+            "size": 1042695
+          },
+          {
+            "path": "cores/desmume2015-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/desmume2015-wasm.data",
+            "sha256": "6f45da7f37007c0a69b7d91490b43e8294d4d642d1cc4ac999b341416f1ce13f",
+            "size": 1043573
+          },
+          {
+            "path": "cores/dosbox_pure-thread-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/dosbox_pure-thread-legacy-wasm.data",
+            "sha256": "08091b90db3d99cbcc571512b909906033d2957c290cd1865ba957dadc994f21",
+            "size": 1792195
+          },
+          {
+            "path": "cores/dosbox_pure-thread-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/dosbox_pure-thread-wasm.data",
+            "sha256": "d96b657d3f2be94fec41531575e2afafd1f3cceed046b73ca34d69564aa4cc11",
+            "size": 1793257
+          },
+          {
+            "path": "cores/fbalpha2012_cps1-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/fbalpha2012_cps1-legacy-wasm.data",
+            "sha256": "151e8b2681b3afe4eb9fe3a9a7d07d05edd3daa4a33270e2110ede7db63c3c99",
+            "size": 1029996
+          },
+          {
+            "path": "cores/fbalpha2012_cps1-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/fbalpha2012_cps1-wasm.data",
+            "sha256": "15b47667eb3c3746649c79e997b9f8c463f83bed9f61f51322cbe4db3d6e078e",
+            "size": 1031240
+          },
+          {
+            "path": "cores/fbalpha2012_cps2-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/fbalpha2012_cps2-legacy-wasm.data",
+            "sha256": "f8961589991031517e49363ae5f1655963c4ec4e2e3074f861d36380c041f9ad",
+            "size": 992568
+          },
+          {
+            "path": "cores/fbalpha2012_cps2-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/fbalpha2012_cps2-wasm.data",
+            "sha256": "432c2dd513603b04ccbf4e81f282f012763d2435311805443e2bd0cc9021d8d1",
+            "size": 992866
+          },
+          {
+            "path": "cores/fbneo-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/fbneo-legacy-wasm.data",
+            "sha256": "9dbb6242c028f4179549f324688b654353881beb552292f939bc6171a0828b5f",
+            "size": 8272960
+          },
+          {
+            "path": "cores/fbneo-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/fbneo-wasm.data",
+            "sha256": "315a25e0bcd61d58ee0d9e8b1dbf3740b9e0ca4b7d0726f848ce1068de73437c",
+            "size": 8273551
+          },
+          {
+            "path": "cores/fceumm-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/fceumm-legacy-wasm.data",
+            "sha256": "f1054b094e7149fd6278485bc1b2e51ff75c5259048ddb1134171e53d651f239",
+            "size": 1053006
+          },
+          {
+            "path": "cores/fceumm-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/fceumm-wasm.data",
+            "sha256": "8c449fd5c36646fb0769423ed6ffa9efbdfc21fbfdc9bac7952b559d34d5b493",
+            "size": 1054015
+          },
+          {
+            "path": "cores/gambatte-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/gambatte-legacy-wasm.data",
+            "sha256": "940a7381d51223c0be0c0f98d1a988d42cc98d03c27b392cbd29cb9f357b5f62",
+            "size": 967022
+          },
+          {
+            "path": "cores/gambatte-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/gambatte-wasm.data",
+            "sha256": "ad67c7bf57f8f8b62606048e6ea498afac5b5abc76ad8de5f9dfc2a6719374bb",
+            "size": 967156
+          },
+          {
+            "path": "cores/gearcoleco-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/gearcoleco-legacy-wasm.data",
+            "sha256": "64de8d0c89b3e56d52c9419d5eae7f7f93d04a4dac36eedf543e4180ec9d2ca0",
+            "size": 891769
+          },
+          {
+            "path": "cores/gearcoleco-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/gearcoleco-wasm.data",
+            "sha256": "164e213e4d5f2c14a0f2b55da973ed5a54ef7601cb352e64c9a73ace1a7ba606",
+            "size": 891907
+          },
+          {
+            "path": "cores/genesis_plus_gx-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/genesis_plus_gx-legacy-wasm.data",
+            "sha256": "2a1edeb68d7ec882149ed3cd5d3aa95a6ac231ebabaf82cdb56175a8b62967cc",
+            "size": 1204803
+          },
+          {
+            "path": "cores/genesis_plus_gx-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/genesis_plus_gx-wasm.data",
+            "sha256": "190297a6f86757405090f1a2266f67dfe1a570a528c583434ed3641a5664f768",
+            "size": 1203661
+          },
+          {
+            "path": "cores/handy-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/handy-legacy-wasm.data",
+            "sha256": "6fadae42b263deca542d5de8ff6b663ebfbf03d2b013b89e980b9273b873bd84",
+            "size": 862944
+          },
+          {
+            "path": "cores/handy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/handy-wasm.data",
+            "sha256": "ab49f61338fcc3b79a945b02005815066c4d9aadb8de6ab59c408dc158aaeeff",
+            "size": 862304
+          },
+          {
+            "path": "cores/mame2003-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mame2003-legacy-wasm.data",
+            "sha256": "626e29f411f2a922110b311a4587f51c05424183424d5df9fddb6ef82a6faf2f",
+            "size": 5030690
+          },
+          {
+            "path": "cores/mame2003-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mame2003-wasm.data",
+            "sha256": "064d33170bcad1e2f53145dc5ddb10257ec26adf8b4cfed92ce9e99bf017e861",
+            "size": 5031434
+          },
+          {
+            "path": "cores/mame2003_plus-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mame2003_plus-legacy-wasm.data",
+            "sha256": "a01286082b7b2b83cc10e702afaf730f5effedb49e583a6ca73f59bc28b0c12a",
+            "size": 5388568
+          },
+          {
+            "path": "cores/mame2003_plus-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mame2003_plus-wasm.data",
+            "sha256": "cb6d9c80a88b65d1579d16d02128a678f8d1cd3f51de1479e647cea27b13247b",
+            "size": 5391355
+          },
+          {
+            "path": "cores/mednafen_ngp-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mednafen_ngp-legacy-wasm.data",
+            "sha256": "694089f04886d400b3672077ec9f32f408df26a8b204af6b4f3723197ea749c8",
+            "size": 872066
+          },
+          {
+            "path": "cores/mednafen_ngp-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mednafen_ngp-wasm.data",
+            "sha256": "cdfe377bd380e418507dccda50d8664eecb06ebe1d2e5fbf5f397be859d1c83d",
+            "size": 871904
+          },
+          {
+            "path": "cores/mednafen_pce-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mednafen_pce-legacy-wasm.data",
+            "sha256": "c3d6e52680175b5528964b2c506a462bfd330d856661f28c5a54f7114b9b9a4c",
+            "size": 995095
+          },
+          {
+            "path": "cores/mednafen_pce-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mednafen_pce-wasm.data",
+            "sha256": "29cebda0c7a93bbcb5e67e97fe28a1886bd030715d5a25224e7d9175d1d985c3",
+            "size": 994844
+          },
+          {
+            "path": "cores/mednafen_pcfx-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mednafen_pcfx-legacy-wasm.data",
+            "sha256": "77c01ee45a7c694f8397009636182b2a8b7557b0353c2ea7bade64ab4088ba3a",
+            "size": 951926
+          },
+          {
+            "path": "cores/mednafen_pcfx-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mednafen_pcfx-wasm.data",
+            "sha256": "7a49a92992d463afc1f414dc5f3eff99613ae9340fbf137a10b6df0ac890f29e",
+            "size": 953008
+          },
+          {
+            "path": "cores/mednafen_psx_hw-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mednafen_psx_hw-legacy-wasm.data",
+            "sha256": "6309e0ce0a6055fa3a0997c22c33fb0d55f775d05f6a2fa669b7ebaeb236a453",
+            "size": 1205923
+          },
+          {
+            "path": "cores/mednafen_psx_hw-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mednafen_psx_hw-wasm.data",
+            "sha256": "29d771779b83b4bfb2be1cf5743b26e7b2897c7fcfb87422cefe2f3a47a63e36",
+            "size": 1205465
+          },
+          {
+            "path": "cores/mednafen_wswan-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mednafen_wswan-legacy-wasm.data",
+            "sha256": "5f75fd9d9b93a5e807ef086843c603371eb1a17fed73ff7398e16c5f5ba72605",
+            "size": 879089
+          },
+          {
+            "path": "cores/mednafen_wswan-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mednafen_wswan-wasm.data",
+            "sha256": "234397276e4a8ff01485e0135ea8e89e78e60fc156120e41bd0a4dd3b4c71626",
+            "size": 879301
+          },
+          {
+            "path": "cores/melonds-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/melonds-legacy-wasm.data",
+            "sha256": "9707c56d903daa699dbc725b065e63bc09834a94b143ee0f3b3c1520c6e3b54f",
+            "size": 1193773
+          },
+          {
+            "path": "cores/melonds-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/melonds-wasm.data",
+            "sha256": "f3ad9e42bb3ccd5c9bece23445b56e2d10d2cae8cc33a2c0591529d0a83cdfeb",
+            "size": 1194723
+          },
+          {
+            "path": "cores/mgba-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mgba-legacy-wasm.data",
+            "sha256": "e300d2f368c82bf61d77c972c36e367cf16408ec3d50beede080337519a3d696",
+            "size": 1054993
+          },
+          {
+            "path": "cores/mgba-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mgba-wasm.data",
+            "sha256": "01fcaf6d4296ef1db6676e0c69400c4474e24572d0b2b99cc097e4ae885e02d7",
+            "size": 1055616
+          },
+          {
+            "path": "cores/mupen64plus_next-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mupen64plus_next-legacy-wasm.data",
+            "sha256": "425072f4bf94eec02633cbe9b84f47d6803dc0ec1b3c3b8de3ebbd2eb5617c3f",
+            "size": 1451870
+          },
+          {
+            "path": "cores/mupen64plus_next-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/mupen64plus_next-wasm.data",
+            "sha256": "2da1cbce9fda395e3ae83ca5787353baa159142d45ef3ea90f108b92524f76cc",
+            "size": 1451795
+          },
+          {
+            "path": "cores/nestopia-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/nestopia-legacy-wasm.data",
+            "sha256": "d3b1e6d3f0abd55a174d666303e51e06a208c257207ebeb734982a32595e1ac7",
+            "size": 1218931
+          },
+          {
+            "path": "cores/nestopia-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/nestopia-wasm.data",
+            "sha256": "051de1b67a5b582b8a1bac6b99471d4f9f883ce3b3603d00330c1a066e546375",
+            "size": 1219547
+          },
+          {
+            "path": "cores/opera-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/opera-legacy-wasm.data",
+            "sha256": "41d3a7336cd304693c86974b50df5f7a90d9557077b01e0a1e928b3a38fe4f86",
+            "size": 853889
+          },
+          {
+            "path": "cores/opera-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/opera-wasm.data",
+            "sha256": "3e737f4f739814c12c017a5f26cb1e43bdfe3ac6f2d3bf6e8972633df49e33d4",
+            "size": 854147
+          },
+          {
+            "path": "cores/parallel_n64-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/parallel_n64-legacy-wasm.data",
+            "sha256": "de0db87bb2d99c8aa6c9d70e9a101025cecf8dcd83d1c5a7ade25ac919b20485",
+            "size": 1027660
+          },
+          {
+            "path": "cores/parallel_n64-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/parallel_n64-wasm.data",
+            "sha256": "873755608d41a604f3eee11b631f1cbe7e4d8c4d10c92859c27941299c8ef6a6",
+            "size": 1028134
+          },
+          {
+            "path": "cores/pcsx_rearmed-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/pcsx_rearmed-legacy-wasm.data",
+            "sha256": "88faee73d06c597a68a8b78e5621d97feefca134c64b623e65f0a900037456da",
+            "size": 1038636
+          },
+          {
+            "path": "cores/pcsx_rearmed-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/pcsx_rearmed-wasm.data",
+            "sha256": "fe5515f6c29f093f0e8c01824b213804f1f76eb9cb4c97c72fe2cc17606bfbc2",
+            "size": 1039627
+          },
+          {
+            "path": "cores/picodrive-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/picodrive-legacy-wasm.data",
+            "sha256": "cc42b0c95e9edfd0e5c689211e8e85e45f4525be2d814af8ca9331ef90e0620b",
+            "size": 1035609
+          },
+          {
+            "path": "cores/picodrive-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/picodrive-wasm.data",
+            "sha256": "bb5d50b8b88111b583977d2f7a16d01a822b3deda9205048d99ecaad2c56d861",
+            "size": 1034483
+          },
+          {
+            "path": "cores/ppsspp-assets.zip",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/ppsspp-assets.zip",
+            "sha256": "046f52792a06e3b6d07c8ff3961f11271102080760be4b2c38b1a3260054bad4",
+            "size": 10873836
+          },
+          {
+            "path": "cores/ppsspp-thread-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/ppsspp-thread-wasm.data",
+            "sha256": "cb46c33a3a8444b707f7a03fe00414d916ab55a41e85fbf0c59611aa643252da",
+            "size": 4581537
+          },
+          {
+            "path": "cores/prosystem-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/prosystem-legacy-wasm.data",
+            "sha256": "18cb399796b85461bd357bd17b08171b3728758eed170a9992dfc79ee071864e",
+            "size": 852780
+          },
+          {
+            "path": "cores/prosystem-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/prosystem-wasm.data",
+            "sha256": "d3483e1c155c8d26e6b7b299c8ecc58c5abcfa0c5af5f03b75a55d219e71c3c8",
+            "size": 852864
+          },
+          {
+            "path": "cores/puae-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/puae-legacy-wasm.data",
+            "sha256": "8d49f7b0bdb83992904a5f9a0d4b0c12e6e6b9b2e9bb619095b5ca6e6547279b",
+            "size": 4138844
+          },
+          {
+            "path": "cores/puae-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/puae-wasm.data",
+            "sha256": "8b58d776244c650c872dcaaf8693a2d75fd92a5219c7250cf5be5f517b11f1b5",
+            "size": 4140232
+          },
+          {
+            "path": "cores/reports/a5200.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/a5200.json",
+            "sha256": "956ea9075dd5c54c9bb1d0d819df0a7b867df05d7727a808e66fb5411374aab1",
+            "size": 119
+          },
+          {
+            "path": "cores/reports/beetle_vb.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/beetle_vb.json",
+            "sha256": "7e7255fc5e211029d533ccec19458fd8a123a7a87319a2ae4d5c554622e50515",
+            "size": 123
+          },
+          {
+            "path": "cores/reports/desmume.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/desmume.json",
+            "sha256": "d658e595994c6bf66acf3955d31eefe41e1418d58569c702fac80535262f02c2",
+            "size": 167
+          },
+          {
+            "path": "cores/reports/desmume2015.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/desmume2015.json",
+            "sha256": "5c4b73d00e8b0962fedf29c5cfa85420e51de42ebd01e0b75d31774a98dfafaa",
+            "size": 171
+          },
+          {
+            "path": "cores/reports/dosbox_pure.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/dosbox_pure.json",
+            "sha256": "2ed89393fc41fcb9c551bc2dacefcd8b4b041778c7aef23636275693e7ea6b51",
+            "size": 193
+          },
+          {
+            "path": "cores/reports/fbalpha2012_cps1.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/fbalpha2012_cps1.json",
+            "sha256": "8b7ed7aef4912969ac80ae73962c8a7fd3503c4bfcce33117087a6ebabf25162",
+            "size": 130
+          },
+          {
+            "path": "cores/reports/fbalpha2012_cps2.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/fbalpha2012_cps2.json",
+            "sha256": "46aef58004a9a34bc05440d4833f79dddc5c1a63db38dc3beed41209318a1d48",
+            "size": 130
+          },
+          {
+            "path": "cores/reports/fbneo.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/fbneo.json",
+            "sha256": "d2c5e07c2afc2b53937f14b721d7d025ad599d111e9627fc77e9b3fd17450e70",
+            "size": 119
+          },
+          {
+            "path": "cores/reports/fceumm.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/fceumm.json",
+            "sha256": "13dbbfba0ea1bea087c97c38f47dd49c3fb8f16c3f5ed5678dd75d352b737132",
+            "size": 120
+          },
+          {
+            "path": "cores/reports/gambatte.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/gambatte.json",
+            "sha256": "a240a47bd6b2a38a6c46ee63c80bdcd24befbd50474453df4898d49282bd5f57",
+            "size": 122
+          },
+          {
+            "path": "cores/reports/gearcoleco.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/gearcoleco.json",
+            "sha256": "6046e0af623369cac4924f521ff74c91c2644fedf4a677f48c9074ea7028e046",
+            "size": 124
+          },
+          {
+            "path": "cores/reports/genesis_plus_gx.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/genesis_plus_gx.json",
+            "sha256": "5936a8ce8d7f010d5bfdd8c3bba2b2414f103b3a703121e56f2724b24dbe7ff3",
+            "size": 129
+          },
+          {
+            "path": "cores/reports/handy.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/handy.json",
+            "sha256": "995faa51abe88c8d68c1cbf044f2af63f7a0aca315c7c546d65cb63c57c8e60a",
+            "size": 119
+          },
+          {
+            "path": "cores/reports/mame2003.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/mame2003.json",
+            "sha256": "abaf28221e2e30c664b536c7ece73e1a93cc3736978f33215ef09efd14ecdf6d",
+            "size": 263
+          },
+          {
+            "path": "cores/reports/mame2003_plus.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/mame2003_plus.json",
+            "sha256": "bda548626942b8878beb6de3487043eea80e633bd53dd69e7bae7457373a48a1",
+            "size": 127
+          },
+          {
+            "path": "cores/reports/mednafen_ngp.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/mednafen_ngp.json",
+            "sha256": "c47ef44f074a6b67f9f328e8c39bb846fce0ceb0ead1053f59c44360fd722162",
+            "size": 126
+          },
+          {
+            "path": "cores/reports/mednafen_pce.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/mednafen_pce.json",
+            "sha256": "3c82092f1433cc2cf0d9265e137f44c5a80f5a7dfbfcb712ef659797299a67ca",
+            "size": 223
+          },
+          {
+            "path": "cores/reports/mednafen_pcfx.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/mednafen_pcfx.json",
+            "sha256": "43404cd63ee017b7a459b1b495af156a6688db74d2285709652c4c8cbdc326d0",
+            "size": 127
+          },
+          {
+            "path": "cores/reports/mednafen_psx_hw.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/mednafen_psx_hw.json",
+            "sha256": "43c384629791f6cbc9c7179fc4ba7fc8de1f944c2d466846a38fbe94aa5d53f5",
+            "size": 152
+          },
+          {
+            "path": "cores/reports/mednafen_wswan.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/mednafen_wswan.json",
+            "sha256": "47abb197c89d5af5a1cbbf998e902db3f71f065303f7a2af29f78a9af4695b45",
+            "size": 128
+          },
+          {
+            "path": "cores/reports/melonds.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/melonds.json",
+            "sha256": "568f4ca9e4fb6ca8220d48047ae5ee3a7a1452c820b6718ef8b3888efed05a6a",
+            "size": 167
+          },
+          {
+            "path": "cores/reports/mgba.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/mgba.json",
+            "sha256": "08219f6c855a9d996f04ed21169bb0c5ac64d469a8a536468b9876205b5c268d",
+            "size": 118
+          },
+          {
+            "path": "cores/reports/mupen64plus_next.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/mupen64plus_next.json",
+            "sha256": "270105553cec57fd1058c50e0541b8b89dbd30b2323fd70682036f6919b805cc",
+            "size": 153
+          },
+          {
+            "path": "cores/reports/nestopia.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/nestopia.json",
+            "sha256": "b85bf8f126f0f0a08ee4fac3e0d358c32da5a5db918b4bee4bd610dd445dc5ef",
+            "size": 122
+          },
+          {
+            "path": "cores/reports/opera.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/opera.json",
+            "sha256": "0245b492b516ef4b1c0490e3f05dbeb1d74074ea767cd54fc34747e31b2a0203",
+            "size": 119
+          },
+          {
+            "path": "cores/reports/parallel_n64.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/parallel_n64.json",
+            "sha256": "fc72e6320ba1225b041dfedf3e62406c0dc954696cc91a13b7d71303de349f24",
+            "size": 126
+          },
+          {
+            "path": "cores/reports/pcsx_rearmed.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/pcsx_rearmed.json",
+            "sha256": "93b99266955ab16e9aa0faa0d6338f4a29b50c197764dd48be945573a5b449c1",
+            "size": 149
+          },
+          {
+            "path": "cores/reports/picodrive.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/picodrive.json",
+            "sha256": "2b09f29e095a003c15abf8e5bdfb0eaca96d6c6121183b3bd92ed85e860918d3",
+            "size": 123
+          },
+          {
+            "path": "cores/reports/ppsspp.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/ppsspp.json",
+            "sha256": "4816d70f1ba5f7081da671ca185d0e048035362df3329b532c7892d4bad343bb",
+            "size": 167
+          },
+          {
+            "path": "cores/reports/prosystem.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/prosystem.json",
+            "sha256": "e76f6a0fa395b175f6ddde0b574a3cb358dca0c359c6fd37e68b85a549ba21ee",
+            "size": 123
+          },
+          {
+            "path": "cores/reports/puae.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/puae.json",
+            "sha256": "a49ac77870e383d85894aaf791aa21bd104488a40e726c0b7aba8113a55094c8",
+            "size": 141
+          },
+          {
+            "path": "cores/reports/smsplus.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/smsplus.json",
+            "sha256": "1a3fc4e4ead90eb7f394b2498e63833ee5c35b7c8fa8e45445057b8bd9b81590",
+            "size": 121
+          },
+          {
+            "path": "cores/reports/snes9x.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/snes9x.json",
+            "sha256": "dc7ac963eb7935a7ac78956235ac0b8912ec785c57026336825aa2ed8031b3ad",
+            "size": 120
+          },
+          {
+            "path": "cores/reports/stella2014.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/stella2014.json",
+            "sha256": "c9920b95db48f678294daa72a289c19846e74ba69ca6d6094a76fb9f560fb39a",
+            "size": 124
+          },
+          {
+            "path": "cores/reports/vice_x128.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/vice_x128.json",
+            "sha256": "bf4d43822a61a423e00e0d2bffd063ca139a77e78b66507aeb90343fcc221af3",
+            "size": 146
+          },
+          {
+            "path": "cores/reports/vice_x64sc.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/vice_x64sc.json",
+            "sha256": "5c50bc4ff5546a2c6fc4bb7949efd200ea0ac6b4723713e742fb659228e9a3aa",
+            "size": 147
+          },
+          {
+            "path": "cores/reports/vice_xpet.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/vice_xpet.json",
+            "sha256": "9bf5ec80ab1f58dc7cdccd73f0141385b030f262ce20aaae4403369dd7061301",
+            "size": 123
+          },
+          {
+            "path": "cores/reports/vice_xplus4.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/vice_xplus4.json",
+            "sha256": "838318e4ee8d1ad2cfdd9fdf00350f57ea3eed1ca3d84491535f67074774e5d6",
+            "size": 125
+          },
+          {
+            "path": "cores/reports/vice_xvic.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/vice_xvic.json",
+            "sha256": "9c3439164e63320da512deded61cdbfa37ce018eedb3995e9eb0af616a0198fe",
+            "size": 123
+          },
+          {
+            "path": "cores/reports/virtualjaguar.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/virtualjaguar.json",
+            "sha256": "b0480bce0c86509a2a90b25808369e5637db1d6003fdf83c0e3330df21db1110",
+            "size": 127
+          },
+          {
+            "path": "cores/reports/yabause.json",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/yabause.json",
+            "sha256": "8d32a3a96f0bcb1c6a1e82cfb48fabf11e3d817f9c4a6628a800fe1b0e31844e",
+            "size": 121
+          },
+          {
+            "path": "cores/smsplus-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/smsplus-legacy-wasm.data",
+            "sha256": "9fcc16b3e4ad662c395542bc96a0142cded1d17cbd8e43f0d5b3205cf4f7d340",
+            "size": 855316
+          },
+          {
+            "path": "cores/smsplus-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/smsplus-wasm.data",
+            "sha256": "0f197c5e0000f17b2d072122a72b3f8fc1693514c4014fcd9694eec78584aa08",
+            "size": 855876
+          },
+          {
+            "path": "cores/snes9x-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/snes9x-legacy-wasm.data",
+            "sha256": "7d427a575cefad98ff400493fa1d7e892da63fe7bab68979babd9cea0bfaaf3b",
+            "size": 1092437
+          },
+          {
+            "path": "cores/snes9x-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/snes9x-wasm.data",
+            "sha256": "eaa0bcfce67673809886e50387a80a616b719502175db64c090d04c9d75958ee",
+            "size": 1093765
+          },
+          {
+            "path": "cores/stella2014-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/stella2014-legacy-wasm.data",
+            "sha256": "6dc81bb0c3c5833af69aa750491a6ecd547ec9b91c21bd55ed9a77d5b0a8dd08",
+            "size": 1051741
+          },
+          {
+            "path": "cores/stella2014-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/stella2014-wasm.data",
+            "sha256": "6c96c6b1746f3f05ca599066abe131a36c77ca61fc20a9e2a7560540457c487d",
+            "size": 1051659
+          },
+          {
+            "path": "cores/vice_x128-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/vice_x128-legacy-wasm.data",
+            "sha256": "71383f4b81943b936c2c0b4258af231f6adcbf3139c2d0a17b8f20a239712c86",
+            "size": 1596799
+          },
+          {
+            "path": "cores/vice_x128-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/vice_x128-wasm.data",
+            "sha256": "dbac85e530b006c2d17e200c445de582c7ea272bacf333e4b4f8c1e391ed8506",
+            "size": 1595414
+          },
+          {
+            "path": "cores/vice_x64sc-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/vice_x64sc-legacy-wasm.data",
+            "sha256": "8a22bc81c0dd7104cd23ceec5117a9f47ca9503e280e4fbc9d0346f51b75253e",
+            "size": 1523390
+          },
+          {
+            "path": "cores/vice_x64sc-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/vice_x64sc-wasm.data",
+            "sha256": "77f58884c81b58721cbc4754ffc5574838219258e9390630c352a494a3f335ab",
+            "size": 1523457
+          },
+          {
+            "path": "cores/vice_xpet-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/vice_xpet-legacy-wasm.data",
+            "sha256": "98ac6fbb90824a77ae6480a431c465d41e8cecce39394e036648d57e86297361",
+            "size": 1368450
+          },
+          {
+            "path": "cores/vice_xpet-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/vice_xpet-wasm.data",
+            "sha256": "eef0d83f7c1af43d51c3384a07db4196ea7c2bbe1292e9e52fade3d3107513c5",
+            "size": 1368677
+          },
+          {
+            "path": "cores/vice_xplus4-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/vice_xplus4-legacy-wasm.data",
+            "sha256": "568e282a78c363f459f59c32b2745e2c26b245a6e55771edba5028a66a8b4063",
+            "size": 1413262
+          },
+          {
+            "path": "cores/vice_xplus4-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/vice_xplus4-wasm.data",
+            "sha256": "f96b6660211a403b687e5f905394fda655c60250db7619a335ef2ccc160bfb30",
+            "size": 1413246
+          },
+          {
+            "path": "cores/vice_xvic-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/vice_xvic-legacy-wasm.data",
+            "sha256": "42067705c2fd9c3861247f0d251a1481a85b5c00fb7ba93798ed0fe65b9fdd70",
+            "size": 1396460
+          },
+          {
+            "path": "cores/vice_xvic-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/vice_xvic-wasm.data",
+            "sha256": "4c7de6f858e100e9aea93085d5aef01bdfe87399c21c0fde4e1b6c7f1da56316",
+            "size": 1396793
+          },
+          {
+            "path": "cores/virtualjaguar-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/virtualjaguar-legacy-wasm.data",
+            "sha256": "7bc810ba5a62377ccd59c859aa7904961e3d15480e06b9737fbd32d00bb8a887",
+            "size": 943525
+          },
+          {
+            "path": "cores/virtualjaguar-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/virtualjaguar-wasm.data",
+            "sha256": "584bcd9d0e051ec3cfe690d32e516cf677a9ff7e207118f4a8cc147a6e123de9",
+            "size": 942590
+          },
+          {
+            "path": "cores/yabause-legacy-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/yabause-legacy-wasm.data",
+            "sha256": "2ff77ea6321dfa5aa0e1960bc67cda7ac75a53d154c33beea8a0bae5c2e3c4b8",
+            "size": 990428
+          },
+          {
+            "path": "cores/yabause-wasm.data",
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/yabause-wasm.data",
+            "sha256": "ab253ac263bd98e3124e2ca45ff581e97673426ed06ecec0025333060cd8127c",
+            "size": 991166
+          }
+        ]
+      }
+    ],
+    "user_collections": [
+      {
+        "collection": "sram",
+        "label": "Saves"
+      },
+      {
+        "collection": "saves",
+        "label": "Save states",
+        "files": true
+      },
+      {
+        "collection": "settings",
+        "label": "The emulator's settings"
+      }
+    ],
+    "user_data": true,
+    "names_users": [
+      {
+        "collection": "state",
+        "not_theirs": "whose the Saves folder on that machine was, to keep it from others"
+      }
+    ],
+    "on_devices": "always",
+    "last_seen_secs": 14,
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  },
+  {
+    "url": "http://palantarr-plugin-vlc-integration.palantarr.svc:8080",
+    "id": "vlc-integration",
+    "name": "VLC integration",
+    "version": "0.1.0",
+    "api_version": "v1",
+    "requires": [
+      "session-viewers"
+    ],
+    "media_types": [],
+    "viewers": [
+      {
+        "id": "disc",
+        "label": "Disc player",
+        "verb": "play",
+        "accepts": [
+          "application/x-video-disc"
+        ],
+        "open": {
+          "kind": "session"
+        },
+        "input": "captured",
+        "check": "player"
+      }
+    ],
+    "settings": [
+      {
+        "id": "mediaRoot",
+        "label": "Media folder",
+        "kind": "directory",
+        "required": false,
+        "default": "/media/library",
+        "description": "The folder the libraries are in. Discs are only read."
+      },
+      {
+        "id": "maxSessions",
+        "label": "Discs at once",
+        "kind": "number",
+        "required": false,
+        "default": 2,
+        "description": "How many discs play at once (1 to 16): each takes about 350 MB and most of a processor."
+      }
+    ],
+    "checks": [
+      {
+        "id": "player",
+        "label": "Player"
+      },
+      {
+        "id": "storage",
+        "label": "Media folder readable"
+      }
+    ],
+    "docs": [
+      {
+        "id": "operating",
+        "label": "Playing discs",
+        "path": "operating.md",
+        "section": "operating",
+        "blurb": "A Blu-ray or DVD in your library, with its menus"
+      },
+      {
+        "id": "administering",
+        "label": "VLC integration",
+        "path": "README.md",
+        "section": "administering",
+        "blurb": "Plays decrypted discs, menus and all, in a confined player.",
+        "needs": "manage_plugins"
+      }
+    ],
+    "artwork_roles": [
+      "cover"
+    ],
+    "artwork_from_files": true,
+    "offers": [
+      {
+        "capability": "artwork"
+      }
+    ],
+    "needs": [
+      {
+        "capability": "lookup",
+        "reason": "Find the file of the title you open, or that a cover is wanted for",
+        "required": true,
+        "mode": "one"
+      },
+      {
+        "capability": "assets",
+        "reason": "Read a disc's image through the server, where its library isn't mounted here"
+      }
+    ],
+    "uses": [
+      "views"
+    ],
+    "media_volume": true,
+    "last_seen_secs": 9,
+    "install": {
+      "kind": "helm",
+      "name": "palantarr-plugin-vlc-integration",
+      "namespace": "palantarr"
+    },
+    "trust": {
+      "signed": true,
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+      "ui_mode": "default",
+      "effective_in_app": true,
+      "trusted_signer": true
+    }
+  }
+]

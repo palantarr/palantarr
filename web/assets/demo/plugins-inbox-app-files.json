@@ -1,0 +1,151 @@
+{
+  "files": [
+    {
+      "id": "5c1f0e9a2b7d4e31",
+      "path": "/media/inbox/Harbour.Lights.2026.mkv",
+      "name": "Harbour.Lights.2026.mkv",
+      "size_bytes": 4294967296,
+      "candidates": [
+        {
+          "plugin": "palantarr-movies",
+          "media_type": "movie",
+          "title": "Harbour Lights",
+          "year": 2026,
+          "confidence": 55,
+          "evidence": [
+            {
+              "signal": "name",
+              "detail": "a title",
+              "agrees": true
+            },
+            {
+              "signal": "name",
+              "detail": "a year",
+              "agrees": true
+            }
+          ]
+        }
+      ],
+      "asks": "not sure: movie Harbour Lights (2026) at 55",
+      "state": "waiting",
+      "at": "2026-12-05T09:12:00Z"
+    },
+    {
+      "id": "7b2e4c90d1a3f6e5",
+      "path": "/media/inbox/IMG_0423.mp4",
+      "name": "IMG_0423.mp4",
+      "size_bytes": 104857600,
+      "candidates": [],
+      "asks": "nothing here recognises it",
+      "state": "waiting",
+      "at": "2026-12-05T09:12:00Z"
+    },
+    {
+      "id": "e04b7a19c6d25f83",
+      "path": "/media/inbox/Paper Kites/Paper Kites 013.cbz",
+      "name": "Paper Kites/Paper Kites 013.cbz",
+      "size_bytes": 52428800,
+      "candidates": [
+        {
+          "plugin": "palantarr-comics",
+          "media_type": "comic",
+          "title": "Paper Kites",
+          "parts": [
+            "13"
+          ],
+          "confidence": 65,
+          "evidence": [
+            {
+              "signal": "name",
+              "detail": "a title",
+              "agrees": true
+            },
+            {
+              "signal": "path",
+              "detail": "Paper Kites agrees, 1 up",
+              "agrees": true
+            }
+          ]
+        },
+        {
+          "plugin": "palantarr-movies",
+          "media_type": "movie",
+          "title": "Paper Kites",
+          "confidence": 55,
+          "evidence": [
+            {
+              "signal": "name",
+              "detail": "a title",
+              "agrees": true
+            }
+          ]
+        }
+      ],
+      "asks": "it reads as comic Paper Kites or movie Paper Kites",
+      "state": "waiting",
+      "at": "2026-12-05T09:12:00Z"
+    },
+    {
+      "id": "a83d61c04f2e9b70",
+      "path": "/media/inbox/Tin.Rockets.S01E01.mkv",
+      "name": "Tin.Rockets.S01E01.mkv",
+      "size_bytes": 367001600,
+      "candidates": [
+        {
+          "plugin": "palantarr-tv",
+          "media_type": "series",
+          "title": "Tin Rockets",
+          "year": 2005,
+          "external_ids": {
+            "tvdb": "900001"
+          },
+          "parts": [
+            "s1e1"
+          ],
+          "confidence": 70,
+          "evidence": [
+            {
+              "signal": "name",
+              "detail": "a title",
+              "agrees": true
+            },
+            {
+              "signal": "name",
+              "detail": "a season and episode",
+              "agrees": true
+            },
+            {
+              "signal": "catalogue",
+              "detail": "it has one Tin Rockets (2005)",
+              "agrees": true
+            }
+          ]
+        },
+        {
+          "plugin": "palantarr-tv",
+          "media_type": "series",
+          "title": "Tin Rockets",
+          "year": 2001,
+          "parts": [
+            "s1e1"
+          ],
+          "confidence": 40,
+          "evidence": [
+            {
+              "signal": "name",
+              "detail": "a title",
+              "agrees": true
+            },
+            {
+              "signal": "name",
+              "detail": "a season and episode",
+              "agrees": true
+            }
+          ]
+        }
+      ],
+      "state": "waiting",
+      "at": "2026-12-05T09:12:00Z"
+    }
+  ]
+}

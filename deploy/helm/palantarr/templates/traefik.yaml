@@ -1,0 +1,47 @@
+{{- if and .Values.ingress.enabled (eq (include "palantarr.ingressController" .) "traefik") }}
+{{- $fullname := include "palantarr.fullname" . -}}
+# Behind Traefik, the login is two Middlewares the Ingresses chain (see
+# ingress.yaml): the first clears the user headers a browser could send
+# (and with TLS, tells browsers to keep to it: HSTS, sent over https only),
+# the second asks oauth2-proxy. Traefik copies only the headers the answer
+# carries, so without the first, one the answer lacks would pass through.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ $fullname }}-strip-user
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+spec:
+  headers:
+    customRequestHeaders:
+      # An empty value removes the header.
+      X-Auth-Request-Email: ""
+      X-Auth-Request-Preferred-Username: ""
+      X-Auth-Request-Picture: ""
+      X-Auth-Request-User: ""
+      X-Auth-Request-Groups: ""
+      X-Auth-Request-Access-Token: ""
+    {{- if .Values.ingress.tls }}
+    stsSeconds: 31536000
+    {{- end }}
+{{- if .Values.auth.enabled }}
+---
+# oauth2-proxy's root (its static upstream): signed in, a 2xx with the
+# user's headers, copied onto the request; otherwise a redirect to sign in,
+# which Traefik hands to the browser. (nginx asks /oauth2/auth and redirects
+# itself; Traefik can't, so it asks the root.)
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ $fullname }}-login
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+spec:
+  forwardAuth:
+    address: "http://{{ $fullname }}-oauth2-proxy.{{ .Release.Namespace }}.svc.cluster.local:4180/"
+    authResponseHeaders:
+      - X-Auth-Request-Email
+      - X-Auth-Request-Preferred-Username
+      - X-Auth-Request-Picture
+{{- end }}
+{{- end }}

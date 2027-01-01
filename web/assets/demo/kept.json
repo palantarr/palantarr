@@ -1,0 +1,5 @@
+{
+  "keeping": false, "items": [], "total_bytes": 0, "openers_bytes": 0, "permissions": [],
+  "rules": { "requested": false, "tags": [], "limit_bytes": 21474836480, "unmetered_only": false, "converted": false, "leave_out": ["copy"] },
+  "metered": null, "passed_over": [], "did": []
+}

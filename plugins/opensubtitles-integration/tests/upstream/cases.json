@@ -1,0 +1,72 @@
+[
+  {
+    "case": "identify.hints: films known by their hash, with their IMDb and TMDB ids",
+    "call": "identify.hints",
+    "input": {
+      "items": [
+        { "key": "cc", "name": "Sita_Sings_the_Blues_720p.mp4", "hashes": { "size-ends-64k": "35e4f2e965203594" } },
+        { "key": "pd", "name": "his_girl_friday.mpeg", "hashes": { "size-ends-64k": "74A5F93F6B1B4645" } }
+      ]
+    },
+    "expect": {
+      "items": [
+        {
+          "key": "cc",
+          "external_ids": { "imdb": "tt1172203", "tmdb": "20529" },
+          "detail": "hash matches Sita Sings the Blues (2008)"
+        },
+        {
+          "key": "pd",
+          "external_ids": { "imdb": "tt0032599", "tmdb": "3085" },
+          "detail": "hash matches His Girl Friday (1940)"
+        }
+      ]
+    }
+  },
+  {
+    "case": "identify.hints: an episode is hinted as its series, the episode said",
+    "call": "identify.hints",
+    "input": {
+      "items": [
+        { "key": "episode", "name": "Pioneer.One.S01E01.REFIX.Xvid-VODO.avi", "hashes": { "size-ends-64k": "dfe18cdff35671eb" } }
+      ]
+    },
+    "expect": {
+      "items": [
+        {
+          "key": "episode",
+          "external_ids": { "imdb": "tt1748166", "tmdb": "33050" },
+          "detail": "hash matches Pioneer One S01E01 Earthfall (2010)"
+        }
+      ]
+    }
+  },
+  {
+    "case": "identify.hints: subtitles disagreeing on a hash, the feature most of them name",
+    "call": "identify.hints",
+    "input": {
+      "items": [{ "key": "pack", "name": "02.mkv", "hashes": { "size-ends-64k": "19b48b9a2f464caa" } }]
+    },
+    "expect": {
+      "items": [
+        {
+          "key": "pack",
+          "external_ids": { "imdb": "tt1748166", "tmdb": "33050" },
+          "detail": "hash matches Pioneer One S01E02 The Man From Mars (2010), 16 of 20 subtitles"
+        }
+      ]
+    }
+  },
+  {
+    "case": "identify.hints: an item without a hash asks nothing; a hash nothing matches, nothing",
+    "call": "identify.hints",
+    "input": {
+      "items": [
+        { "key": "named", "name": "The Great Train Robbery (1903).mp4" },
+        { "key": "malformed", "name": "a.mkv", "hashes": { "size-ends-64k": "not-a-hash" } },
+        { "key": "unmatched", "name": "his_girl_friday_512kb.mp4", "hashes": { "size-ends-64k": "3909aa618bec29fc" } }
+      ]
+    },
+    "expect": { "items": [] }
+  }
+]

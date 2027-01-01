@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>palantarr</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="vendor/gridstack/gridstack.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="linear.css" />
+  <!-- Runtime environment (window.__PALANTARR_ENV__): this static default is
+       replaced by the web pod's dynamic /env.js (version, default server).
+       A classic script, so it runs before app.js's module. -->
+  <script src="env.js"></script>
+  <script src="starting.js"></script>
+  <script src="vendor/gridstack/gridstack-all.js"></script>
+</head>
+<body>
+  <!-- Hash-routed single page: no build step, no framework. The same files
+       whether the web pod, a static host (GitHub Pages) or the desktop app
+       serves them. -->
+  <!-- On a phone the sidebar is a drawer: this opens it. -->
+  <button id="nav-toggle" class="nav-toggle icon-btn" type="button" aria-label="Navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <div id="nav-backdrop" class="nav-backdrop"></div>
+  <aside id="sidebar" class="sidebar" data-region="sidebar">
+    <div class="brand">
+      <span id="brand-logo-host" class="brand-logo-host" data-logo-anim="hover"><img id="brand-logo" class="brand-logo" src="assets/logo.svg" alt="palantarr" height="26" /></span>
+      <div class="brand-text">
+        <span id="brand-name" class="brand-name">palantarr</span>
+      </div>
+      <button id="menu-btn" class="icon-btn" title="Menu" aria-label="Menu">☰</button>
+    </div>
+    <button id="search-btn" class="search-btn" type="button">
+      <span class="nav-icon" data-icon="search"></span><span class="search-label">Search…</span><kbd id="search-kbd">Ctrl K</kbd>
+    </button>
+    <nav id="nav">
+      <a href="#home" data-route="home"><span class="nav-icon" data-icon="home"></span><span>Home</span></a>
+      <!-- Plugins' views, by section: filled in by app.js from /contributions. -->
+      <div id="nav-views"></div>
+      <div id="nav-activity-views"></div>
+      <div class="nav-sep"></div>
+      <a id="nav-plugins" href="#plugins" data-route="plugins"><span class="nav-icon" data-icon="plugins"></span><span>Plugins</span><span class="nav-right"><span class="nav-badge" id="nav-plugins-updates" hidden></span><span class="nav-count" id="nav-plugins-count"></span></span></a>
+      <a href="#users" data-route="users" hidden><span class="nav-icon" data-icon="users"></span><span>Users</span></a>
+      <div id="nav-admin-views"></div>
+    </nav>
+    <div class="sidebar-foot">
+      <button id="docs-btn" class="foot-item" type="button" title="Documentation" aria-label="Documentation">
+        <span class="foot-icon" data-icon="docs"></span><span>Documentation</span>
+      </button>
+      <button id="settings-btn" class="foot-item" type="button" title="Settings" aria-label="Settings">
+        <span class="foot-icon" data-icon="settings"></span><span>Settings</span>
+      </button>
+      <a href="#doctor" id="doctor-indicator" class="doctor-indicator foot-item" title="System health">
+        <span class="foot-icon"><span id="doctor-dot" class="doctor-dot unknown"></span></span><span id="doctor-label">Checking…</span>
+      </a>
+      <a id="get-app" class="foot-item" title="Get the app" aria-label="Get the app" hidden>
+        <span class="foot-icon" data-icon="app"></span><span>Get the app</span>
+      </a>
+      <div id="user-menu" class="user-menu" hidden></div>
+      <div class="foot-status">
+        <span id="mode-badge" class="mode-badge" title="Where data is coming from"></span>
+        <span id="version-stamp" class="version-stamp"></span>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main" class="content" data-region="main">
+    <div id="starting" class="loading">Loading…</div>
+  </main>
+
+  <!-- The inspector: details of whatever row is selected. -->
+  <aside id="inspector" class="inspector" aria-label="Details">
+    <div class="inspector-head">
+      <span id="inspector-title"></span>
+      <button id="inspector-close" class="icon-btn" title="Close (Esc)" aria-label="Close">✕</button>
+    </div>
+    <div id="inspector-body" class="inspector-body"></div>
+  </aside>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

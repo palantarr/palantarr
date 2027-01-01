@@ -1,0 +1,804 @@
+{
+  "request": "GET /advancedsearch.php?fl%5B%5D=creator&fl%5B%5D=description&fl%5B%5D=downloads&fl%5B%5D=identifier&fl%5B%5D=licenseurl&fl%5B%5D=mediatype&fl%5B%5D=possible-copyright-status&fl%5B%5D=rights&fl%5B%5D=subject&fl%5B%5D=title&fl%5B%5D=year&output=json&q=title%3A%28Pride%20and%20Prejudice%29%20AND%20mediatype%3Atexts&rows=50",
+  "status": 200,
+  "answer": {
+    "response": {
+      "docs": [
+        {
+          "creator": "<hidden>",
+          "description": [
+            "viii, 104 pages ; 18 cm",
+            "A guide to reading \"Pride and Prejudice\" with a critical and appreciative mind. Includes background on the author's life and times, sample tests, term paper suggestions, and a reading list",
+            "Includes bibliographical references (pages 94-97)"
+          ],
+          "downloads": 269,
+          "identifier": "janeaustenspride0000good",
+          "mediatype": "texts",
+          "subject": [
+            "Austen, Jane, 1775-1817. Pride and prejudice",
+            "Pride and prejudice (Austen, Jane)",
+            "Romance fiction, English -- Examinations -- Study guides",
+            "English literature -- History and criticism",
+            "Romance fiction, English -- Examinations"
+          ],
+          "title": "Jane Austen's Pride and prejudice",
+          "year": 1984
+        },
+        {
+          "creator": "<hidden>",
+          "downloads": 658,
+          "identifier": "isbn_9781594745027",
+          "mediatype": "texts",
+          "subject": [
+            "Bennet, Elizabeth (Fictitious character)",
+            "Zombies"
+          ],
+          "title": "Pride and prejudice and zombies : dreadfully ever after",
+          "year": 2011
+        },
+        {
+          "description": [
+            "xviii, 172 p. : 23 cm",
+            "Includes bibliographical references (p. [163]-167) and index",
+            "From Virginia Woolf, A room of one's own (1929) -- From W. Somerset Maugham, 'Pride and prejudice' (1948) -- From V. S. Pritchett, George Meredith and English comedy (1970) -- From David Lodge, Small world (1984) -- From Martin Amis, 'Miss Jane's prime' (1990) -- Modern criticism -- From D. W. Harding, 'Regulated hatred: an aspect of the work of Jane Austen' -- (1940) -- From David Daiches, 'Jane Austen, Karl Marx, and the aristocratic dance' -- (1947-48) -- From Marvin Mudrick, 'Irony as discrimination: Pride and prejudice' (1952) -- From Dorothy Van Ghent, 'On Pride and prejudice' (1953) -- From Mark Schorer, 'Pride unprejudiced' (1956) -- From Howard S. Babb, 'Pride and prejudice: vitality and a dramatic mode' -- (1962) -- From Alistair M. Duckworth, 'Pride and prejudice: the reconstitution of society' (1971) -- From Nina Auerbach, 'Pride and prejudice' (1978) -- From Judith Lowder Newton, 'Pride and prejudice' (1981) -- From Mary Poovey, 'Ideological contradictions and the consolation of form' -- (1984) -- From Claudia L. Johnson, 'Pride and prejudice and the pursuit of happiness' -- (1988) -- From Alison G. Sulloway, 'Voices and silences: the province of the drawing room and the war of debates' (1989) -- From Robert M. Polhemus, 'The fortunate fall: Jane Austen's Pride and prejudice' (1990) -- From Allan Bloom, 'Austen, Pride and prejudice' (1993) -- From Susan Fraiman, 'The humiliation of Elizabeth Bennet' (1993) -- From Douglas Murray, 'Gazing and avoiding the gaze' (1996) -- From John Wiltshire, 'Pride and prejudice, love and recognition' (2001) -- From Steven Scott, 'Making room in the middle: Mary in Pride and prejudice' (2002) -- The novel in performance -- Introduction -- From Sue Birtwistle and Susie Conklin, 'A Conversation with Colin Firth' -- (1995) -- From Cheryl Nixon, 'Balancing the courtship hero: masculine emotional display in film adaptations of Austen's novels' (1998) -- From Lisa Hopkins, 'Mr. Darcy's body: privileging the female gaze' (1998)",
+            "From Samuel Johnson, The rambler (1750) -- From Samuel Richardson, Sir Charles Grandison (1753-54) -- From Jean-Jacques Rousseau, Émile (1762) -- From Joseph Highmore, Essays, moral, religious, and miscellaneous (1766) -- From James Fordyce, Sermons to young women (1766) -- From John Gregory, a father's legacy to his daughters (1774) -- From Adam Smith, the wealth of nations (1776) -- From Fanny Burney, Cecilia; or, Memoirs of an heiress (1782) -- From Mary Wollstonecraft, Thoughts on the education of daughters (1787) -- From Edmund Burke, Reflections on the Revolution in France (1790) -- From Edmund Burke, An appeal from the new to the old Whigs (1791) -- From Mary Wollstonecraft, A vindication of the rights of woman (1792) -- From William Godwin, Things as they are; or, The adventures of caleb -- Williams (1794) -- From Jane Austen, Jane Austen's letters (1796) -- From Amelia Opie, Temper, or Domestic scenes (1812) -- From Jane Austen, Jane Austen's letters (1813-16) -- Biographical directory -- Interpretations -- Critical history -- Early critical reception -- From British critic (1813) -- From critical review (1813) -- From Annabella Milbanke, Letter to Lady Milbanke (1813) -- From Jane Davy, Letter to Sarah Ponsonby (1813) -- From Henry Crabb Robinson, Diary entries (1819) -- Novelists on Pride and prejudice -- From Mary Russel Mitford, Letter to Sir William Elford (1814) -- From Mary Russell Mitford, Letter to Sir William Elford (1815) -- From Walter Scott, The journal of Walter Scott (1826) -- From Harriet Martineau, Society in America (1837) -- From Charlotte Brontë, Letter to George Henry Lewes (1848) -- From George Henry Lewes, 'A Word about Tom Jones' (1860) -- From Margaret Oliphant, 'Miss Austen and Miss Mitford' (1870) -- From Mark Twain, Letter to Rev. J. H. Twichell (1898) -- From William Dean Howells, Heroines of fiction (1901) -- From G. K. Chesterton, The Victorian age in literature (1913)"
+          ],
+          "downloads": 233,
+          "identifier": "janeaustenspride0000unse_r0o3",
+          "mediatype": "texts",
+          "subject": "Austen, Jane, 1775-1817. Pride and prejudice -- Sources",
+          "title": "Jane Austen's Pride and prejudice : a sourcebook",
+          "year": 2005
+        },
+        {
+          "creator": "<hidden>",
+          "downloads": 180,
+          "identifier": "isbn_9781974030361",
+          "mediatype": "texts",
+          "title": "By Reason, by Reflection, by Everything: A Pride and Prejudice Variation",
+          "year": 2017
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "201 pages ; 21 cm",
+            "Includes bibliographical references (pages 198-200)"
+          ],
+          "downloads": 57,
+          "identifier": "lettersfrompembe0000dawk",
+          "mediatype": "texts",
+          "subject": [
+            "Bennet, Elizabeth (Fictitious character) -- Fiction",
+            "Darcy, Fitzwilliam (Fictitious character) -- Fiction",
+            "Bennet, Elizabeth (Fictitious character)",
+            "Darcy, Fitzwilliam (Fictitious character)"
+          ],
+          "title": "Letters from Pemberley : the first year : a continuation of Jane Austen's Pride and prejudice",
+          "year": 2003
+        },
+        {
+          "description": "Marriage in Pride and Prejudice is not only a love story ending rather it is a social system that is shaped by class and money. It is also shaped by gender expectations and moral values. In the world created by Jane Austen, marriage decides a woman's future and controls the social position and economic security of women. Marriage is connected with inheritance laws and property issues. This article uses modern critics to explain this idea. It argues that Austen shows many models of marriage. Some marriages are based on money. Some marriages are based on convenience. Others are based on respect and understanding. Through these examples ,Austen criticizes the society of early nineteenth-century England and shows how women depend on marriage for survival and protection. Charlotte Lucas marries for stability. Elizabeth Bennet refuses marriage without respect. These different choices show social pressure and it shows moral growth. Companionate marriage slowly appears in the novel. It emphasizes equality and mutual respect between partners. In this way the novel changes the traditional marriage plot. It is not only a romantic ending. It became a subtle social criticism. Marriage functions as a mirror of society's values and inequalities.",
+          "downloads": 127,
+          "identifier": "2-ijllc-mar-20263-marriage",
+          "mediatype": "texts",
+          "subject": [
+            "marriage",
+            "social position",
+            "economic security",
+            "respect and understanding",
+            "survival and protection",
+            "social pressure"
+          ],
+          "title": "Marriage and Social Structure in Pride and Prejudice: A Critical Synthesis"
+        },
+        {
+          "description": "1 online resource (128 pages)",
+          "downloads": 76,
+          "identifier": "isbn_9781447948865",
+          "mediatype": "texts",
+          "subject": [
+            "Austen, Jane, 1775-1817. Pride and prejudice",
+            "Pride and prejudice (Austen, Jane)",
+            "Literary companions, book reviews & guides"
+          ],
+          "title": "Pride and prejudice, Jane Austen",
+          "year": 2013
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Book digitized by Google from the library of Harvard University and uploaded to the Internet Archive by user tpb.",
+          "downloads": 2149,
+          "identifier": "prideandprejudi06austgoog",
+          "mediatype": "texts",
+          "possible-copyright-status": "NOT_IN_COPYRIGHT",
+          "subject": [
+            "Social classes",
+            "Young women",
+            "Courtship",
+            "Sisters"
+          ],
+          "title": "Pride and prejudice",
+          "year": 1892
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Book from Project Gutenberg: Pride and Prejudice, a play founded on Jane Austen's novel",
+          "downloads": 802,
+          "identifier": "prideandprejudic37431gut",
+          "mediatype": "texts",
+          "possible-copyright-status": "NOT_IN_COPYRIGHT",
+          "rights": "Public domain in the USA.",
+          "subject": [
+            "PR",
+            "Bennet, Elizabeth (Fictitious character) -- Drama",
+            "Social classes -- Drama",
+            "Domestic drama",
+            "Sisters -- Drama",
+            "Young women -- Drama",
+            "Courtship -- Drama",
+            "England -- Drama",
+            "Fairy tales -- United States"
+          ],
+          "title": "Pride and Prejudice, a play founded on Jane Austen's novel"
+        },
+        {
+          "description": "اللغة الانكليزية",
+          "downloads": 213,
+          "identifier": "prideandprejudicent_201911",
+          "mediatype": "texts",
+          "subject": "اللغة الانكليزية",
+          "title": "Pride And Prejudice NT"
+        },
+        {
+          "creator": "<hidden>",
+          "description": "345 p., [8] c. di tav. ; 16 cm",
+          "downloads": 5220,
+          "identifier": "prideprejudice0000unse_r8e0",
+          "mediatype": "texts",
+          "title": "Pride and prejudice",
+          "year": 1900
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "240 pages : 23 cm",
+            "\"\"Think only of the past as its remembrance gives you pleasure,\" Elizabeth Bennet tells Fitzwilliam Darcy in one of countless exhilarating scenes in Pride and Prejudice by Jane Austen. The remembrance of Austen's brilliant work has given its readers pleasure for 200 years and is certain to do so for centuries to come. The book is incomparable for its wit, humor, and insights into how we think and act--and how our \"first impressions\" (the book's initial title) can often be remarkably off-base. All of these facets are explored and commemorated in Celebrating Pride and Prejudice, written by preeminent Austen scholar Susannah Fullerton. Fullerton delves into what makes Pride and Prejudice such a groundbreaking masterpiece, including the story behind its creation (the first version may have been an epistolary novel written when Austen was only twenty), its reception upon publication, and its tremendous legacy, from the many films and miniseries inspired by the book (such as the 1995 BBC miniseries starring Colin Firth) to the even more numerous \"sequels,\" adaptations, mash-ups (zombies and vampires and the like), and pieces of merchandise, many of them very bizarre. Interspersed throughout are fascinating stories about Austen's brief engagement (perhaps to the man who inspired the ridiculous Mr. Collins), the \"Darcin\" pheromone, the ways in which Pride and Prejudice served as bibliotherapy in the World War I trenches, why it caused one famous author to be tempted into thievery, and much more. Celebrating Pride and Prejudice is a wonderful celebration of a book that has had an immeasurable influence on literature and on anyone who has had the good fortune to discover it\"--",
+            "\"As Pride and Prejudice turns 200, discover all the details of its creation, groungbreaking style, and tremendous, important legacy in this loving commemoration of Jane Austen's brilliant work\"--",
+            "\"First published in the United Kingdom in 2012 by Frances Lincoln Limited under the title Happily ever after: a celebration Jane Austen's Pride and Prejudice\"--T.p. verso",
+            "Includes bibliographical references (p. 226-231) and index"
+          ],
+          "downloads": 163,
+          "identifier": "celebratingpride0000full",
+          "mediatype": "texts",
+          "subject": [
+            "Austen, Jane, 1775-1817. Pride and prejudice",
+            "Austen, Jane, 1775-1817 -- Appreciation",
+            "Austen, Jane, 1775-1817 -- Influence",
+            "FICTION / Classics",
+            "FICTION / Literary"
+          ],
+          "title": "Celebrating Pride and Prejudice : 200 years of Jane Austen's masterpiece",
+          "year": 2013
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "532 pages (large print)",
+            "Concerned mainly with the conflict between the prejudice of a young lady and the misinterpreted pride of a young aristocrat hero",
+            "\"Charnwood classic series.\"",
+            "First Charnwood large print ed. published: 1984"
+          ],
+          "downloads": 71,
+          "identifier": "prideprejudice0000aust_j1p4",
+          "mediatype": "texts",
+          "subject": "Large type books",
+          "title": "Pride and prejudice",
+          "year": 1995
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "435, [1] pages : 22 cm",
+            "\"A history of the gradual union of two people, one held back by unconquerable pride and the other blinded by prejudice.\" H.R. Keller's Reader's digest of books"
+          ],
+          "downloads": 119,
+          "identifier": "prideprejudice0000unse_m5h8",
+          "mediatype": "texts",
+          "subject": [
+            "Sisters -- Fiction",
+            "Sisters",
+            "Great Britain -- Fiction",
+            "Great Britain"
+          ],
+          "title": "Pride and prejudice",
+          "year": 1946
+        },
+        {
+          "creator": "<hidden>",
+          "description": "pages cm",
+          "downloads": 87,
+          "identifier": "prideprejudiceas0000coxm",
+          "mediatype": "texts",
+          "subject": [
+            "Austen, Jane, 1775-1817. Pride and prejudice",
+            "Pride and prejudice (Austen, Jane)"
+          ],
+          "title": "Pride and prejudice : AS/A-level student text guide",
+          "year": 2009
+        },
+        {
+          "creator": "<hidden>",
+          "description": "136 pages ; 21 cm",
+          "downloads": 70,
+          "identifier": "prideprejudiceja0000gray_w1n4",
+          "mediatype": "texts",
+          "subject": [
+            "Austen, Jane, 1775-1817. Pride and prejudice",
+            "Pride and prejudice (Austen, Jane)"
+          ],
+          "title": "Pride and prejudice, Jane Austen : note",
+          "year": 2001
+        },
+        {
+          "description": [
+            "xi, 238 pages ; 24 cm",
+            "\"Prepared under contract number 21-36-73-51 from the Employment and Training Administration, U.S. Department of Labor.\""
+          ],
+          "downloads": 37,
+          "identifier": "prideagainstprej0000unse",
+          "mediatype": "texts",
+          "subject": [
+            "Minorities -- Employment -- New York (State) -- New York",
+            "African Americans -- Employment -- New York (State) -- New York",
+            "Puerto Ricans -- Employment -- New York (State) -- New York",
+            "Minorities -- New York (State) -- New York -- Interviews",
+            "African Americans -- New York (State) -- New York -- Interviews",
+            "Puerto Ricans -- New York (State) -- New York -- Interviews",
+            "African Americans",
+            "African Americans -- Employment",
+            "Minorities",
+            "Minorities -- Employment",
+            "Puerto Ricans",
+            "Puerto Ricans -- Employment",
+            "New York (State) -- New York"
+          ],
+          "title": "Pride against prejudice : work in the lives of older Blacks and young Puerto Ricans : [oral histories",
+          "year": 1980
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "253 sider",
+            "Engelsk herregårdsroman fra Hertfordshire omkring år 1800 om trængsler og glæder i en familie med fem giftefærdige døtre"
+          ],
+          "downloads": 83,
+          "identifier": "prideprejudiceno0000aust_q9o8",
+          "mediatype": "texts",
+          "subject": [
+            "familien",
+            "kærlighed",
+            "England",
+            "1800-1899"
+          ],
+          "title": "Pride and prejudice : a novel",
+          "year": 2013
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "xvii, 267 pages ; 24 cm",
+            "Includes bibliographical references (pages 255-259) and index",
+            "Dramatic personae -- New faces and fears -- Rising criticism -- Delaying recovery -- The first Roosevelt depression, 1934 -- The Supreme Court rules -- An air of unreality -- Fueling a boom -- Tkhe secong Roosevelt depression, 1937 -- The second Roosevelt depression, 1938 -- The third Roosevelt depression, 1939"
+          ],
+          "downloads": 129,
+          "identifier": "prideprejudicepo0000best",
+          "mediatype": "texts",
+          "subject": [
+            "Roosevelt, Franklin D. (Franklin Delano), 1882-1945",
+            "Roosevelt, Franklin D. 1882-1945",
+            "Roosevelt, Franklin D",
+            "New Deal, 1933-1939",
+            "Economic policy",
+            "New Deal",
+            "Wirtschaftspolitik",
+            "United States -- Economic policy -- 1933-1945",
+            "United States -- History -- 1933-1945",
+            "United States",
+            "Economic conditions History, 1933-1945"
+          ],
+          "title": "Pride, prejudice, and politics : Roosevelt versus recovery, 1933-1938",
+          "year": 1991
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "Abridged ed",
+            "Human foibles and early nineteenth-century manners are satirized in this romantic tale of English country family life as Elizabeth Bennet and her four sisters are encouraged to marry well in order to keep the Bennet estate in their family"
+          ],
+          "downloads": 242,
+          "identifier": "prideprejudicepu00jane",
+          "mediatype": "texts",
+          "subject": [
+            "Social classes",
+            "Young women",
+            "Courtship",
+            "Sisters",
+            "English fiction"
+          ],
+          "title": "Pride and prejudice",
+          "year": 1995
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "Elizabeth Bennet, the second eldest of five daughters whom Mrs. Bennet is anxious to dispose of in marriage, is the most intelligent and delightful of all Jane Austen's heroines. Her vitality, vivacity and wit, her hasty dismissal of superior Mr. Darcy-- the most disagreeable man in the world'--how he improves his manners and she changes her mind, are the central ingredients of \"Pride and Prejudice. It is Jane Austen's best-loved novel and through the depth and sparkle of its comedy we are encouraged to consider what balance of energy and order, playfulness and regulation constitutes real strength of character",
+            "Young Adult",
+            "Accelerated Reader AR"
+          ],
+          "downloads": 304,
+          "identifier": "prideprejudicesc00jane",
+          "mediatype": "texts",
+          "subject": [
+            "Young women",
+            "Courtship",
+            "Sisters",
+            "Family life",
+            "Domestic fiction",
+            "Social classes",
+            "Darcy, Fitzwillaim (Fictitious character)",
+            "Bennet, Elizabeth (Fictitious character)"
+          ],
+          "title": "Pride and prejudice",
+          "year": 2000
+        },
+        {
+          "creator": "<hidden>",
+          "description": "viii, 386 p. ; 8º",
+          "downloads": 7574,
+          "identifier": "prideprejudice0000jane_l6i1",
+          "mediatype": "texts",
+          "title": "Pride and Prejudice",
+          "year": 1949
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Using the National Longitudinal Survey of Freshmen dataset, this study examined how students' within- and between-group racial contacts mediated the change of in-group and out-group racial perceptions across White, Black, Latino, and Asian students. This study was grounded in intergroup contact theory and employed multi-trait multi-method structural equation modeling (MTMM SEM). Important findings include: 1) students' in-group pride and out-group prejudice decreased during college; 2) Latinos had the most interracial contacts, making Latinos' perceptions of others and others' perceptions of Latinos the least resistant to change; 3) White students had the least interracial contacts, making White students' perceptions of racial minorities and racial minorities' perceptions of Whites the most resistant to change; 4) interracial contact mediated the change of racial perceptions asymmetrically between the two groups involved, depending on group social and academic status; and 5) Black students experienced the change of racial perceptions via racial contacts in significantly different ways than the other three groups. Implications emphasize facilitating and examining interracial contacts not only between White and minority students, but across all four racial groups. Suggestions are also provided for future longitudinal studies to adapt the MTMM SEM design to examine race relations across racial groups. Appended to the presentation is: Model Fitting Results.",
+          "downloads": 152,
+          "identifier": "ERIC_ED556734",
+          "mediatype": "texts",
+          "subject": [
+            "ERIC Archive",
+            "College Freshmen",
+            "Student Attitudes",
+            "Racial Attitudes",
+            "Racial Bias",
+            "Cohort Analysis",
+            "Longitudinal Studies",
+            "National Surveys",
+            "Student Surveys",
+            "Racial Relations",
+            "Interpersonal Relationship",
+            "Racial Identification",
+            "Racial Differences",
+            "African American Students",
+            "Hispanic American Students",
+            "White Students",
+            "Asian American Students",
+            "Attitude Change",
+            "Resistance to Change",
+            "Mixed Methods Research",
+            "Structural Equation Models",
+            "Zhou, Ji"
+          ],
+          "title": "ERIC ED556734: Pride and Prejudice: Racial Contacts Mediating the Change of In-Group and Out-Group Racial Perceptions",
+          "year": 2012
+        },
+        {
+          "creator": "<hidden>",
+          "downloads": 5,
+          "identifier": "bwb_Y0-AAP-447",
+          "mediatype": "texts",
+          "title": "Pride and Prejudice ; Sense and Sensibility",
+          "year": 1950
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "xiii, 163 p. ; 25 cm",
+            "Includes bibliographical references and index"
+          ],
+          "downloads": 139,
+          "identifier": "understandingpri0000teac",
+          "mediatype": "texts",
+          "subject": [
+            "Austen, Jane, 1775-1817. Pride and prejudice",
+            "Literature and society -- England -- History -- 19th century"
+          ],
+          "title": "Understanding Pride and prejudice : a student casebook to issues, sources, and historical documents",
+          "year": 1997
+        },
+        {
+          "creator": "<hidden>",
+          "description": "353 p.; 21cm",
+          "downloads": 49,
+          "identifier": "aomanyupianjian0000aust",
+          "mediatype": "texts",
+          "subject": "Zhang pian xiao shuo -- Ying guo -- Jindai",
+          "title": "Ao man yu pian jian = Pride and prejudice",
+          "year": 2008
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "volumes ; 30 x 21 cm",
+            "Paperback"
+          ],
+          "downloads": 68,
+          "identifier": "gcseenglishliter0000pars",
+          "mediatype": "texts",
+          "title": "GCSE English literature - Pride and prejudice - Text guide",
+          "year": 2010
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Includes bibliographical references and index",
+          "downloads": 137,
+          "identifier": "austensprideprej00kali",
+          "mediatype": "texts",
+          "subject": [
+            "Austen, Jane (1775-1817)",
+            "Austen, Jane, 1775-1817"
+          ],
+          "title": "Austen's Pride and prejudice",
+          "year": 2000
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "6, 232 pages ; 24 cm",
+            "Abridged and edited text of Jane Austen's Pride and prejudice, together with Chinese translation of the same"
+          ],
+          "downloads": 93,
+          "identifier": "aomanyupianjianp0000aust",
+          "mediatype": "texts",
+          "subject": [
+            "Young women -- England -- Fiction",
+            "Courtship -- England -- Fiction",
+            "Upper class -- England -- Fiction",
+            "Marriage -- England -- Fiction",
+            "Courtship",
+            "Manners and customs",
+            "Marriage",
+            "Upper class",
+            "Young women",
+            "England -- Social life and customs -- History -- 19th century -- Fiction",
+            "England"
+          ],
+          "title": "Ao man yu pian jian = Pride and prejudice",
+          "year": 2013
+        },
+        {
+          "creator": "<hidden>",
+          "downloads": 5,
+          "identifier": "bwb_S0-EDW-518",
+          "mediatype": "texts",
+          "title": "Pride and Prejudice",
+          "year": 1955
+        },
+        {
+          "creator": "<hidden>",
+          "downloads": 9,
+          "identifier": "bwb_S0-EGO-239",
+          "mediatype": "texts",
+          "title": "pride and prejudice and sense and sensibility",
+          "year": 1950
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "222 pages ; 20 cm",
+            "A continuation of Jane Austen's \"Pride and Prejudice\", told in a series of diary entries written by Georgiana Darcy, Mr. Darcy's younger sister"
+          ],
+          "downloads": 150,
+          "identifier": "georgianadarcysd0000elli",
+          "mediatype": "texts",
+          "subject": [
+            "Young women -- Fiction",
+            "Young women",
+            "England -- Fiction",
+            "England"
+          ],
+          "title": "Georgiana Darcy's diary : Jane Austen's Pride and Prejudice continued",
+          "year": 2012
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "174 pages ; 21 cm",
+            "Presents summaries for dozens of great romance novels, from classics like Pride and Prejudice to contemporary favorites",
+            "Includes index"
+          ],
+          "downloads": 1413,
+          "identifier": "100bestromanceno0000lawl",
+          "mediatype": "texts",
+          "subject": [
+            "Romance fiction -- History and criticism",
+            "Romance fiction -- Bibliography",
+            "Best books",
+            "Books and reading -- United States",
+            "Romance-language fiction",
+            "Romance fiction",
+            "Books and reading",
+            "United States"
+          ],
+          "title": "The 100 best romance novels : from Pride and prejudice to Twilight, books to fall in love -- and lust - with",
+          "year": 2013
+        },
+        {
+          "creator": "<hidden>",
+          "downloads": 13,
+          "identifier": "bwb_T5-CUR-039",
+          "mediatype": "texts",
+          "title": "Pride And Prejudice",
+          "year": 1968
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Bibliography: p. 71-72",
+          "downloads": 190,
+          "identifier": "prideprejudiceno00fitz",
+          "mediatype": "texts",
+          "possible-copyright-status": "lendinglibrary_oop",
+          "subject": "Austen, Jane, 1775-1817",
+          "title": "Pride and prejudice : notes",
+          "year": 1966
+        },
+        {
+          "creator": "<hidden>",
+          "downloads": 204,
+          "identifier": "prideprejudiceja00nath",
+          "mediatype": "texts",
+          "subject": [
+            "Austen, Jane, 1775-1817",
+            "Women journalists",
+            "Actors"
+          ],
+          "title": "Pride, prejudice, and Jasmin Field",
+          "year": 2001
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "Jane Austen, Pride and Prejudic e : A Novel (1st edition) (London: Printed [by George Sidney] for T[homas] Egerton, Military Library, Whitehall, 1813; OCLC 38659585 ). Volume I of III. This copy was digitized by the Digital Library of India from the Uttarpara Jaykrishna Public Library, Hooghly (now Chinsurah), West Bengal, India.",
+            "3 v. ([4], 307, [1]; [4], 239, [1]; [4], 323, [1] p.) ; 19 cm",
+            "Jane Austen is the author of Sense and sensibility",
+            "Vol. 2-3 have printer's statement: Strand [London] : G. Sidney",
+            "Gift; Mr. & Mrs. Alfred C. & Madeleine Berol",
+            "Gift of Alene Bricken, April 4, 2001"
+          ],
+          "downloads": 5152,
+          "identifier": "JaneAusten-PrideandPrejudice-1sted-1813-vol1",
+          "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+          "mediatype": "texts",
+          "subject": [
+            "Novels",
+            "Young women -- England -- Fiction",
+            "Courtship -- England -- Fiction",
+            "Courtship",
+            "Manners and customs",
+            "Young women",
+            "England -- Social life and customs -- 19th century -- Fiction",
+            "England"
+          ],
+          "title": "Pride and prejudice : a novel : in three volumes",
+          "year": 1813
+        },
+        {
+          "creator": "<hidden>",
+          "description": "School Histories of the Freedom Struggle in India and Pakistan. Though India and Pakistan have a common past, the story of the freedom struggle is recounted in their school textbooks in vastly differing ways. In Prejudice and Pride, Krishna Kumar explains how the history texts of both countries selectively narrate their histories for various ideological and cultural reasons. To show how widely the two perceptions vary, the author compares the textbooks currently used in Indian and Pakistani schools.",
+          "downloads": 818,
+          "identifier": "krishna-kumar-prejudice-and-pride",
+          "mediatype": "texts",
+          "subject": [
+            "Education",
+            "History"
+          ],
+          "title": "Prejudice And Pride: School Histories of the Freedom Struggle in India"
+        },
+        {
+          "creator": "<hidden>",
+          "downloads": 35,
+          "identifier": "isbn_9781450559584",
+          "mediatype": "texts",
+          "title": "Deception: A Tale of Pride and Prejudice",
+          "year": 2010
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "304 pages ; 20 cm",
+            "Jane Austen's Mrs. Bennet, mother of five difficult teenage daughters is silent no more. Those who grew up enjoying Jane Austen's Pride and Prejudice will delight in Mrs. Benner's Sentiments. Tired of having her ungrateful girls roll their eyes at her and watching her husband retreat to his man cave, Mrs. Bennet finally tells her side of the story"
+          ],
+          "downloads": 54,
+          "identifier": "mrsbennetssentim0000sale",
+          "mediatype": "texts",
+          "subject": [
+            "Bennet, Elizabeth (Fictitious character) -- Fiction",
+            "Austen, Jane, 1775-1817 -- Influence -- Fiction",
+            "Austen, Jane, 1775-1817",
+            "Bennet, Elizabeth (Fictitious character)",
+            "Mothers and daughters -- Fiction",
+            "Families -- Fiction",
+            "Conduct of life -- Fiction",
+            "Conduct of life",
+            "Families",
+            "Influence (Literary, artistic, etc.)",
+            "Mothers and daughters"
+          ],
+          "title": "Mrs. Bennet's sentiments : pride and prejudice and perseverance",
+          "year": 2010
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "xiii, 416 pages, 4 unnumbered leaves of plates : 20 cm",
+            "In early nineteenth-century England, a spirited young woman copes with the suit of a snobbish gentleman as well as the romantic entanglements of her four sisters",
+            "\"The text based on collation of the early editions by R.W. Chapman, with notes indexes and illustrations from contemporary sources.\""
+          ],
+          "downloads": 181,
+          "identifier": "novelsofjaneaust0002aust_3ed",
+          "mediatype": "texts",
+          "subject": [
+            "Young women -- England -- Fiction",
+            "Courtship -- England -- Fiction",
+            "England -- Social life and customs -- 19th century -- Fiction"
+          ],
+          "title": "Pride and prejudice",
+          "year": 1988
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "iii, 193 pages ; 20 cm",
+            "Sequel to: Letters from Pemberley",
+            "Includes bibliographical references (page 191)"
+          ],
+          "downloads": 59,
+          "identifier": "morelettersfromp0000dawk_c1b1",
+          "mediatype": "texts",
+          "subject": [
+            "Bennet, Elizabeth (Fictitious character) -- Fiction",
+            "Bennet, Elizabeth (Fictitious character)",
+            "Manners and customs",
+            "England -- Social life and customs -- 19th century -- Fiction",
+            "England"
+          ],
+          "title": "More letters from Pemberley, 1814-1819 : a further continuation of Jane Austen's Pride and prejudice",
+          "year": 2003
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "562 pages ; 25 cm",
+            "In a remote Hertfordshire village, far off the good coach roads of George III's England, a country squire of no great means must marry off his five vivacious daughters. At the heart of this all-consuming enterprise are his headstrong second daughter Elizabeth Bennet and her aristocratic suitor Fitzwilliam Darcy -- two lovers whose pride must be humbled and prejudice dissolved before the novel can come to its splendid conclusion"
+          ],
+          "downloads": 52,
+          "identifier": "prideprejudice0000aust_h3t6",
+          "mediatype": "texts",
+          "subject": [
+            "Large type books",
+            "Social classes -- Fiction",
+            "Young women -- Fiction",
+            "Courtship -- Fiction",
+            "Sisters -- Fiction",
+            "Livres en gros caractères",
+            "Classes sociales -- Romans, nouvelles, etc",
+            "Jeunes femmes -- Romans, nouvelles, etc",
+            "Amours -- Romans, nouvelles, etc",
+            "Sœurs -- Romans, nouvelles, etc",
+            "large print books",
+            "Courtship",
+            "Sisters",
+            "Social classes",
+            "Young women",
+            "England -- Fiction",
+            "Angleterre -- Romans, nouvelles, etc",
+            "England"
+          ],
+          "title": "Pride and prejudice",
+          "year": 1980
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "vi, 397 pages ; 19 cm",
+            "\"First published in 1813.\""
+          ],
+          "downloads": 75,
+          "identifier": "prideprejudice0000unse_q9b4",
+          "mediatype": "texts",
+          "title": "Pride and prejudice",
+          "year": 1952
+        },
+        {
+          "creator": "<hidden>",
+          "description": "298, [1] s. ; 21 cm",
+          "downloads": 60,
+          "identifier": "prideprejudice0000unse_t5o0",
+          "mediatype": "texts",
+          "title": "Pride and prejudice",
+          "year": 1963
+        },
+        {
+          "creator": "<hidden>",
+          "downloads": 12,
+          "identifier": "prideprejudicew20000jane",
+          "mediatype": "texts",
+          "title": "Pride and Prejudice (W209)",
+          "year": 1962
+        },
+        {
+          "creator": "<hidden>",
+          "description": "24 + 351 sider",
+          "downloads": 371,
+          "identifier": "prideprejudicewo00jane",
+          "mediatype": "texts",
+          "title": "Pride and prejudice",
+          "year": 1984
+        },
+        {
+          "creator": "<hidden>",
+          "description": "411 pages : 23 cm",
+          "downloads": 61,
+          "identifier": "prideprejudice0000unse_b1a0",
+          "mediatype": "texts",
+          "title": "Pride and prejudice",
+          "year": 1968
+        },
+        {
+          "creator": "<hidden>",
+          "description": [
+            "xxi, (one) leaf, 392 pages, (6) leaves of plates : 21cm",
+            "After 1903, this series was published by Blackie",
+            "Uniform series design: Design A: (c.1899): pale grey endpapers. Ultramarine cloth boards. Design mainly in white (in mirror image on front and back covers): diagonal arabesques (stylised feathers) dividing the covers into two outlined panels, each containing three (except for the upper front cover - two) \"peacock's crest\" motifs with green reniform centres; white dots in the corners; title only on upper front cover in gilt serifed italic capitals. On spine, within a white frame, nine feather ribs branching from centre base, the three middle ones bearing the \"peacock's crest\" motif; in each corner, one further such motif with a white dot. Unsigned (LO/C32)",
+            "From the collection of David Rodger",
+            "Condition reviewed 2000"
+          ],
+          "downloads": 747,
+          "identifier": "prideprejudice0000unse_d2r0",
+          "mediatype": "texts",
+          "subject": "\"Peacock motif\"",
+          "title": "Pride and prejudice",
+          "year": 1898
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Bibliography: p. 120",
+          "downloads": 252,
+          "identifier": "twentiethcentury00rubi",
+          "mediatype": "texts",
+          "subject": [
+            "Austen, Jane, 1775-1817",
+            "Love stories, English"
+          ],
+          "title": "Twentieth century interpretations of Pride and prejudice;",
+          "year": 1969
+        }
+      ],
+      "numFound": 711,
+      "start": 0
+    },
+    "responseHeader": {
+      "QTime": 182,
+      "params": {
+        "fields": "identifier,title,creator,subject,description,mediatype,year,downloads,licenseurl,rights,possible-copyright-status",
+        "qin": "title:(Pride and Prejudice) AND mediatype:texts",
+        "query": "title:(Pride and Prejudice) AND mediatype:texts",
+        "rows": 50,
+        "start": 0,
+        "wt": "json"
+      },
+      "status": 0
+    }
+  }
+}

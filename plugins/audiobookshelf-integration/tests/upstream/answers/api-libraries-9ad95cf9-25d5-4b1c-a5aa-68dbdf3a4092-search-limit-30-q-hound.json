@@ -1,0 +1,184 @@
+{
+  "request": "GET /api/libraries/9ad95cf9-25d5-4b1c-a5aa-68dbdf3a4092/search?limit=30&q=hound",
+  "status": 200,
+  "answer": {
+    "authors": [],
+    "book": [
+      {
+        "libraryItem": {
+          "addedAt": 1798640231336,
+          "birthtimeMs": 1798640230861,
+          "ctimeMs": 1798640230885,
+          "folderId": "2d12cebc-0d60-48d4-b94b-0762c81b50ba",
+          "id": "4189e25b-d373-4f95-9f44-3497120ba39d",
+          "ino": "1990809",
+          "isFile": false,
+          "isInvalid": false,
+          "isMissing": false,
+          "lastScan": 1798640231335,
+          "libraryFiles": [
+            {
+              "addedAt": 1798640231146,
+              "fileType": "audio",
+              "ino": "1990810",
+              "isSupplementary": null,
+              "metadata": {
+                "birthtimeMs": 1798640230885,
+                "ctimeMs": 1798640230893,
+                "ext": ".mp3",
+                "filename": "The Hound of the Baskervilles.mp3",
+                "mtimeMs": 1798640230893,
+                "path": "/audiobooks/Arthur Conan Doyle/The Hound of the Baskervilles/The Hound of the Baskervilles.mp3",
+                "relPath": "The Hound of the Baskervilles.mp3",
+                "size": 8569
+              },
+              "updatedAt": 1798640231146
+            }
+          ],
+          "libraryId": "9ad95cf9-25d5-4b1c-a5aa-68dbdf3a4092",
+          "media": {
+            "audioFiles": [
+              {
+                "addedAt": 1798640231335,
+                "bitRate": 32000,
+                "channelLayout": "mono",
+                "channels": 1,
+                "chapters": [],
+                "codec": "mp3",
+                "discNumFromFilename": null,
+                "discNumFromMeta": null,
+                "duration": 2,
+                "embeddedCoverArt": null,
+                "error": null,
+                "exclude": false,
+                "format": "MP2/3 (MPEG audio layer 2/3)",
+                "index": 1,
+                "ino": "1990810",
+                "language": null,
+                "manuallyVerified": false,
+                "metaTags": {
+                  "tagArtist": "Arthur Conan Doyle",
+                  "tagDate": "1902",
+                  "tagEncoder": "Lavf62.12.103",
+                  "tagTitle": "The Hound of the Baskervilles"
+                },
+                "metadata": {
+                  "birthtimeMs": 1798640230885,
+                  "ctimeMs": 1798640230893,
+                  "ext": ".mp3",
+                  "filename": "The Hound of the Baskervilles.mp3",
+                  "mtimeMs": 1798640230893,
+                  "path": "/audiobooks/Arthur Conan Doyle/The Hound of the Baskervilles/The Hound of the Baskervilles.mp3",
+                  "relPath": "The Hound of the Baskervilles.mp3",
+                  "size": 8569
+                },
+                "mimeType": "audio/mpeg",
+                "timeBase": "1/14112000",
+                "trackNumFromFilename": null,
+                "trackNumFromMeta": null,
+                "updatedAt": 1798640231335
+              }
+            ],
+            "chapters": [],
+            "coverPath": null,
+            "duration": 2,
+            "ebookFile": null,
+            "id": "f31b5847-fd68-4439-9eaf-9d4742d4aef0",
+            "libraryItemId": "4189e25b-d373-4f95-9f44-3497120ba39d",
+            "metadata": {
+              "abridged": false,
+              "asin": null,
+              "authorName": "Arthur Conan Doyle",
+              "authorNameLF": "Doyle, Arthur Conan",
+              "authors": [
+                {
+                  "id": "062d3cbf-140b-4b74-81f6-815166c5390e",
+                  "name": "Arthur Conan Doyle"
+                }
+              ],
+              "description": null,
+              "descriptionPlain": null,
+              "explicit": false,
+              "genres": [],
+              "isbn": null,
+              "language": null,
+              "narratorName": "",
+              "narrators": [],
+              "publishedDate": null,
+              "publishedYear": "1902",
+              "publisher": null,
+              "series": [],
+              "seriesName": "",
+              "subtitle": null,
+              "title": "The Hound of the Baskervilles",
+              "titleIgnorePrefix": "Hound of the Baskervilles, The"
+            },
+            "numAudioFiles": 1,
+            "numChapters": 0,
+            "numTracks": 1,
+            "size": 8569,
+            "tags": [],
+            "tracks": [
+              {
+                "addedAt": 1798640231335,
+                "bitRate": 32000,
+                "channelLayout": "mono",
+                "channels": 1,
+                "chapters": [],
+                "codec": "mp3",
+                "contentUrl": "/api/items/4189e25b-d373-4f95-9f44-3497120ba39d/file/1990810",
+                "discNumFromFilename": null,
+                "discNumFromMeta": null,
+                "duration": 2,
+                "embeddedCoverArt": null,
+                "error": null,
+                "exclude": false,
+                "format": "MP2/3 (MPEG audio layer 2/3)",
+                "index": 1,
+                "ino": "1990810",
+                "language": null,
+                "manuallyVerified": false,
+                "metaTags": {
+                  "tagArtist": "Arthur Conan Doyle",
+                  "tagDate": "1902",
+                  "tagEncoder": "Lavf62.12.103",
+                  "tagTitle": "The Hound of the Baskervilles"
+                },
+                "metadata": {
+                  "birthtimeMs": 1798640230885,
+                  "ctimeMs": 1798640230893,
+                  "ext": ".mp3",
+                  "filename": "The Hound of the Baskervilles.mp3",
+                  "mtimeMs": 1798640230893,
+                  "path": "/audiobooks/Arthur Conan Doyle/The Hound of the Baskervilles/The Hound of the Baskervilles.mp3",
+                  "relPath": "The Hound of the Baskervilles.mp3",
+                  "size": 8569
+                },
+                "mimeType": "audio/mpeg",
+                "startOffset": 0,
+                "timeBase": "1/14112000",
+                "title": "The Hound of the Baskervilles.mp3",
+                "trackNumFromFilename": null,
+                "trackNumFromMeta": null,
+                "updatedAt": 1798640231335
+              }
+            ]
+          },
+          "mediaType": "book",
+          "mtimeMs": 1798640230885,
+          "numFiles": 1,
+          "oldLibraryItemId": null,
+          "path": "/audiobooks/Arthur Conan Doyle/The Hound of the Baskervilles",
+          "relPath": "Arthur Conan Doyle/The Hound of the Baskervilles",
+          "scanVersion": "2.38.0",
+          "size": 8569,
+          "updatedAt": 1798640231336
+        }
+      }
+    ],
+    "genres": [],
+    "narrators": [],
+    "series": [],
+    "tags": []
+  }
+}

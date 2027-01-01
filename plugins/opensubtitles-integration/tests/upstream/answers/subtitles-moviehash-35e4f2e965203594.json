@@ -1,0 +1,489 @@
+{
+  "request": "GET /subtitles?moviehash=35e4f2e965203594",
+  "status": 200,
+  "answer": {
+    "data": [
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 369,
+          "feature_details": {
+            "feature_id": 551538,
+            "feature_type": "Movie",
+            "imdb_id": 1172203,
+            "movie_name": "2008 - Sita Sings the Blues",
+            "title": "Sita Sings the Blues",
+            "tmdb_id": 20529,
+            "year": 2008
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 4372003,
+              "file_name": "Sita Sings the Blues"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "sr",
+          "legacy_subtitle_id": 6280271,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 13,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s1.opensubtitles.com/features/8/3/5/551538.jpg",
+              "label": "All subtitles for sita sings the blues",
+              "url": "https://www.opensubtitles.com/sr/movies/6280271-sita-sings-the-blues"
+            }
+          ],
+          "release": "Sita Sings the Blues",
+          "slug": "6280271-sita-sings-the-blues",
+          "subtitle_id": "4283118",
+          "thanks": 1,
+          "upload_date": "2015-08-23T02:14:51Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/sr/subtitles/6280271-sita-sings-the-blues",
+          "votes": 0
+        },
+        "id": "4283118",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 439,
+          "feature_details": {
+            "feature_id": 551538,
+            "feature_type": "Movie",
+            "imdb_id": 1172203,
+            "movie_name": "2008 - Sita Sings the Blues",
+            "title": "Sita Sings the Blues",
+            "tmdb_id": 20529,
+            "year": 2008
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 4371973,
+              "file_name": "Sita.Sings.The.Blues.2008"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 0.0,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "tr",
+          "legacy_subtitle_id": 5711649,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 28,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s4.opensubtitles.com/features/8/3/5/551538.jpg",
+              "label": "All subtitles for sita sings the blues",
+              "url": "https://www.opensubtitles.com/tr/movies/5711649-sita-sings-the-blues-2008"
+            }
+          ],
+          "release": "Sita.Sings.The.Blues.2008",
+          "slug": "5711649-sita-sings-the-blues-2008",
+          "subtitle_id": "4283096",
+          "thanks": 0,
+          "upload_date": "2014-06-04T16:17:09Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/tr/subtitles/5711649-sita-sings-the-blues-2008",
+          "votes": 0
+        },
+        "id": "4283096",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 361,
+          "feature_details": {
+            "feature_id": 551538,
+            "feature_type": "Movie",
+            "imdb_id": 1172203,
+            "movie_name": "2008 - Sita Sings the Blues",
+            "title": "Sita Sings the Blues",
+            "tmdb_id": 20529,
+            "year": 2008
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 4371789,
+              "file_name": "Sita_Spanish"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 0.0,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "es",
+          "legacy_subtitle_id": 4236293,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 111,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s8.opensubtitles.com/features/8/3/5/551538.jpg",
+              "label": "All subtitles for sita sings the blues",
+              "url": "https://www.opensubtitles.com/es/movies/sita_spanish"
+            }
+          ],
+          "release": "Sita_Spanish",
+          "slug": "sita_spanish",
+          "subtitle_id": "4282944",
+          "thanks": 2,
+          "upload_date": "2011-09-11T03:34:34Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/es/subtitles/sita_spanish",
+          "votes": 0
+        },
+        "id": "4282944",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 759,
+          "feature_details": {
+            "feature_id": 551538,
+            "feature_type": "Movie",
+            "imdb_id": 1172203,
+            "movie_name": "2008 - Sita Sings the Blues",
+            "title": "Sita Sings the Blues",
+            "tmdb_id": 20529,
+            "year": 2008
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 4371720,
+              "file_name": "Sita sings the Blues"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "pt-BR",
+          "legacy_subtitle_id": 4207874,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 37,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s5.opensubtitles.com/features/8/3/5/551538.jpg",
+              "label": "All subtitles for sita sings the blues",
+              "url": "https://www.opensubtitles.com/pt-BR/movies/4282877"
+            }
+          ],
+          "release": "Sita sings the Blues",
+          "slug": "4282877",
+          "subtitle_id": "4282877",
+          "thanks": 2,
+          "upload_date": "2011-07-16T02:44:30Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/pt-BR/subtitles/4282877",
+          "votes": 0
+        },
+        "id": "4282877",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 2467,
+          "feature_details": {
+            "feature_id": 551538,
+            "feature_type": "Movie",
+            "imdb_id": 1172203,
+            "movie_name": "2008 - Sita Sings the Blues",
+            "title": "Sita Sings the Blues",
+            "tmdb_id": 20529,
+            "year": 2008
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 4371668,
+              "file_name": "Sita_Sings_the_Blues_720p"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": true,
+          "hearing_impaired": false,
+          "language": "en",
+          "legacy_subtitle_id": 3999324,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 537,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s7.opensubtitles.com/features/8/3/5/551538.jpg",
+              "label": "All subtitles for sita sings the blues",
+              "url": "https://www.opensubtitles.com/en/movies/sita-sings-the-blues-720p"
+            }
+          ],
+          "release": "Sita Sings The Blues 720p",
+          "slug": "sita-sings-the-blues-720p",
+          "subtitle_id": "4282828",
+          "thanks": 4,
+          "upload_date": "2010-12-08T23:10:26Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/en/subtitles/sita-sings-the-blues-720p",
+          "votes": 0
+        },
+        "id": "4282828",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 662,
+          "feature_details": {
+            "feature_id": 551538,
+            "feature_type": "Movie",
+            "imdb_id": 1172203,
+            "movie_name": "2008 - Sita Sings the Blues",
+            "title": "Sita Sings the Blues",
+            "tmdb_id": 20529,
+            "year": 2008
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 4371450,
+              "file_name": "Sita_Sings_the_Blues_Greek"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "el",
+          "legacy_subtitle_id": 3701458,
+          "legacy_uploader_id": 1089427,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 28,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s2.opensubtitles.com/features/8/3/5/551538.jpg",
+              "label": "All subtitles for sita sings the blues",
+              "url": "https://www.opensubtitles.com/el/movies/sita_sings_the_blues_greek"
+            }
+          ],
+          "release": "Sita_Sings_the_Blues_Greek",
+          "slug": "sita_sings_the_blues_greek",
+          "subtitle_id": "4282638",
+          "thanks": 1,
+          "upload_date": "2010-07-13T15:00:24Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/el/subtitles/sita_sings_the_blues_greek",
+          "votes": 0
+        },
+        "id": "4282638",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 191,
+          "feature_details": {
+            "feature_id": 551538,
+            "feature_type": "Movie",
+            "imdb_id": 1172203,
+            "movie_name": "2008 - Sita Sings the Blues",
+            "title": "Sita Sings the Blues",
+            "tmdb_id": 20529,
+            "year": 2008
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 4371416,
+              "file_name": "Sita_Sings_the_Blues_Italian"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "it",
+          "legacy_subtitle_id": 3701457,
+          "legacy_uploader_id": 1089427,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 51,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s3.opensubtitles.com/features/8/3/5/551538.jpg",
+              "label": "All subtitles for sita sings the blues",
+              "url": "https://www.opensubtitles.com/it/movies/sita_sings_the_blues_italian"
+            }
+          ],
+          "release": "Sita_Sings_the_Blues_Italian",
+          "slug": "sita_sings_the_blues_italian",
+          "subtitle_id": "4282609",
+          "thanks": 1,
+          "upload_date": "2010-07-13T14:59:06Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/it/subtitles/sita_sings_the_blues_italian",
+          "votes": 0
+        },
+        "id": "4282609",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 801,
+          "feature_details": {
+            "feature_id": 551538,
+            "feature_type": "Movie",
+            "imdb_id": 1172203,
+            "movie_name": "2008 - Sita Sings the Blues",
+            "title": "Sita Sings the Blues",
+            "tmdb_id": 20529,
+            "year": 2008
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 4371234,
+              "file_name": "Sita_Sings_the_Blues_Portuguese"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "pt-PT",
+          "legacy_subtitle_id": 3701243,
+          "legacy_uploader_id": 1089427,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 46,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s9.opensubtitles.com/features/8/3/5/551538.jpg",
+              "label": "All subtitles for sita sings the blues",
+              "url": "https://www.opensubtitles.com/pt-PT/movies/sita_sings_the_blues_portuguese"
+            }
+          ],
+          "release": "Sita_Sings_the_Blues_Portuguese",
+          "slug": "sita_sings_the_blues_portuguese",
+          "subtitle_id": "4282446",
+          "thanks": 1,
+          "upload_date": "2010-07-13T01:17:33Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/pt-PT/subtitles/sita_sings_the_blues_portuguese",
+          "votes": 0
+        },
+        "id": "4282446",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 1938,
+          "feature_details": {
+            "feature_id": 551538,
+            "feature_type": "Movie",
+            "imdb_id": 1172203,
+            "movie_name": "2008 - Sita Sings the Blues",
+            "title": "Sita Sings the Blues",
+            "tmdb_id": 20529,
+            "year": 2008
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 4371143,
+              "file_name": "Sita sings the blues - 1080p"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": true,
+          "hearing_impaired": false,
+          "language": "en",
+          "legacy_subtitle_id": 3656559,
+          "legacy_uploader_id": 495818,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 142,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s1.opensubtitles.com/features/8/3/5/551538.jpg",
+              "label": "All subtitles for sita sings the blues",
+              "url": "https://www.opensubtitles.com/en/movies/3656559-sita-sings-the-blues"
+            }
+          ],
+          "release": "Sita sings the blues",
+          "slug": "3656559-sita-sings-the-blues",
+          "subtitle_id": "4282362",
+          "thanks": 2,
+          "upload_date": "2010-03-22T17:35:48Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/en/subtitles/3656559-sita-sings-the-blues",
+          "votes": 0
+        },
+        "id": "4282362",
+        "type": "subtitle"
+      }
+    ],
+    "page": 1,
+    "per_page": 50,
+    "total_count": 9,
+    "total_pages": 1
+  }
+}

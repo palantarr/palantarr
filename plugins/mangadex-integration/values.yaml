@@ -1,0 +1,14 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-mangadex-integration
+
+env: []
+  # - name: PALANTARR_MANGADEX_INTEGRATION_API_URL
+  #   value: https://api.mangadex.org
+  # - name: PALANTARR_MANGADEX_INTEGRATION_COVERS_URL
+  #   value: https://uploads.mangadex.org
+  # - name: PALANTARR_MANGADEX_INTEGRATION_USER_AGENT
+  #   value: palantarr-mangadex-integration/0.1
+  # - name: PALANTARR_MANGADEX_INTEGRATION_CONTENT_RATINGS
+  #   value: "safe,suggestive"
+  # - name: PALANTARR_MANGADEX_INTEGRATION_CACHE_TTL_HOURS
+  #   value: "24"

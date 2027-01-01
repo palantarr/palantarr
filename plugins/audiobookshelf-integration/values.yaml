@@ -1,0 +1,12 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-audiobookshelf-integration
+
+env: []
+  # - name: PALANTARR_AUDIOBOOKSHELF_INTEGRATION_URL
+  #   value: http://audiobookshelf:80
+  # - name: PALANTARR_AUDIOBOOKSHELF_INTEGRATION_TOKEN
+  #   valueFrom: { secretKeyRef: { name: audiobookshelf, key: token } }
+  # - name: PALANTARR_AUDIOBOOKSHELF_INTEGRATION_PUBLIC_URL
+  #   value: https://abs.example
+  # - name: PALANTARR_AUDIOBOOKSHELF_INTEGRATION_MEDIA_ROOT
+  #   value: /audiobooks

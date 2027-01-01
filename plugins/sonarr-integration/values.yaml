@@ -1,0 +1,25 @@
+# Values for deploy/helm/palantarr-plugin, installing the Sonarr plugin:
+#
+#   helm install palantarr-plugin-sonarr-integration deploy/helm/palantarr-plugin \
+#     -f plugins/sonarr-integration/values.yaml --set serverUrl=http://palantarr-server:8081
+#
+# Its settings are set here (and then locked in the app) or by an admin in
+# palantarr's Settings. See plugins/sonarr-integration/docs/README.md.
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-sonarr-integration
+
+env: []
+  # - name: PALANTARR_SONARR_INTEGRATION_URL
+  #   value: http://sonarr:8989
+  # - name: PALANTARR_SONARR_INTEGRATION_API_KEY
+  #   valueFrom: { secretKeyRef: { name: sonarr, key: api-key } }
+  # - name: PALANTARR_SONARR_INTEGRATION_PUBLIC_URL
+  #   value: https://sonarr.example
+  # - name: PALANTARR_SONARR_INTEGRATION_QUALITY_PROFILE
+  #   value: HD-1080p
+  # - name: PALANTARR_SONARR_INTEGRATION_ROOT_FOLDER
+  #   value: /tv
+  # - name: PALANTARR_SONARR_INTEGRATION_LANGUAGE_PROFILE
+  #   value: ""
+  # - name: PALANTARR_SONARR_INTEGRATION_VARIANT
+  #   value: ""

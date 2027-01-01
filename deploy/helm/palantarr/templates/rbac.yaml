@@ -1,0 +1,178 @@
+{{- if and .Values.server.kubernetesInstaller.enabled (ne ((.Values.global).pluginMode | default "distributed") "in-process") }}
+{{- $name := printf "%s-server" (include "palantarr.fullname" .) -}}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+    app.kubernetes.io/component: server
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ $name }}-plugin-installer
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+    app.kubernetes.io/component: server
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["services"]
+    verbs: ["get", "list", "create", "update", "patch", "delete"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["networkpolicies"]
+    verbs: ["get", "list", "create", "update", "patch", "delete"]
+  # Each plugin's own token, beside its pod.
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["create", "update", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ $name }}-plugin-installer
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+    app.kubernetes.io/component: server
+subjects:
+  - kind: ServiceAccount
+    name: {{ $name }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ $name }}-plugin-installer
+{{- end }}
+{{- if and .Values.server.kubernetesInstaller.enabled (ne ((.Values.global).pluginMode | default "distributed") "in-process") }}
+{{- $name := printf "%s-server" (include "palantarr.fullname" .) }}
+{{- $policy := printf "%s-%s-plugin-installer" .Release.Namespace $name }}
+{{- /* What it makes, as the chart has it: a plugin's own pods are those its
+       Deployment selects, the plugin's id in place of __ID__ (CEL's
+       variables.id); its NetworkPolicy is the chart's, and only that. Its pod
+       is the plain one, or with what the chart gives that plugin. */}}
+{{- $pods := include "palantarr.installerPods" . | fromJson }}
+{{- $heldTo := dict "" (include "palantarr.podHeldTo" $pods.any | fromJson) }}
+{{- range $id, $objects := $pods.by_id }}
+{{- $_ := set $heldTo $id (include "palantarr.podHeldTo" $objects | fromJson) }}
+{{- end }}
+{{- $selector := dict }}
+{{- $netpol := "" }}
+{{- range $pods.any }}
+{{- if eq .kind "Deployment" }}{{ $selector = .spec.selector.matchLabels }}{{ end }}
+{{- if eq .kind "NetworkPolicy" }}{{ $netpol = include "palantarr.celLiteral" .spec | replace "\"__ID__\"" "variables.id" }}{{ end }}
+{{- end }}
+{{- $idKey := "" }}
+{{- range $k, $v := $selector }}{{ if eq $v "__ID__" }}{{ $idKey = $k }}{{ end }}{{ end }}
+{{- $registries := list }}
+{{- range .Values.server.kubernetesInstaller.trustedRegistries | default (list .Values.image.registry) | compact }}
+{{- $registries = append $registries (printf "%s/" (trimSuffix "/" .)) }}
+{{- end }}
+{{- if not $registries }}
+{{- fail "server.kubernetesInstaller.trustedRegistries (or image.registry) names the registries its plugin images come from" }}
+{{- end }}
+---
+# The Role alone would let the server run anything in the namespace: this
+# keeps what it creates, changes or deletes to plugin pods it manages, with
+# no API token, host access or escalation, from a trusted registry by
+# digest, reached only as the chart's own plugin pods are, with no folder,
+# memory or group but those the chart gives that plugin.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: {{ $policy }}
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+    app.kubernetes.io/component: server
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE", "DELETE"]
+        resources: ["deployments"]
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE", "DELETE"]
+        resources: ["services"]
+      - apiGroups: ["networking.k8s.io"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE", "DELETE"]
+        resources: ["networkpolicies"]
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE", "DELETE"]
+        resources: ["secrets"]
+  matchConditions:
+    - name: the-plugin-installer
+      expression: request.userInfo.username == "system:serviceaccount:{{ .Release.Namespace }}:{{ $name }}"
+  variables:
+    - name: pod
+      expression: "request.resource.resource == 'deployments' && object != null ? object.spec.template.spec : null"
+    - name: id
+      expression: "object == null ? '' : object.metadata.?labels[?{{ $idKey | squote }}].orValue('')"
+    - name: selector
+      expression: {{ toJson $selector | replace "\"__ID__\"" "variables.id" | quote }}
+    # The pods the chart gives: '' is any plugin's.
+    - name: plugins
+      expression: {{ include "palantarr.celLiteral" $heldTo | trim | quote }}
+    # Those this one may be: the plain pod, or its own, by its id and its
+    # Deployment's name alike.
+    - name: given
+      expression: "[variables.plugins['']] + (object != null && variables.id != '' && variables.id in variables.plugins && object.metadata.?name.orValue('') == 'palantarr-plugin-' + variables.id ? [variables.plugins[variables.id]] : [])"
+    # The pod's volumes, then those of each it may be, as what can be
+    # compared: no field but these, its claim, and its folder's or memory's
+    # size in bytes (a fraction's, 1.5Gi, is no integer to CEL).
+    - name: volumes
+      expression: "([variables.pod == null ? dyn([]) : dyn(variables.pod.?volumes.orValue([]))] + variables.given.map(g, g.volumes)).map(all, all.map(v, [dyn(v.name), dyn(v.all(k, k in ['name', 'emptyDir', 'persistentVolumeClaim'])), dyn(v.?persistentVolumeClaim.orValue({})), dyn(v.?emptyDir.?medium.orValue('')), dyn(v.?emptyDir.?sizeLimit.hasValue() ? quantity(string(v.emptyDir.sizeLimit)).asApproximateFloat() : -1.0)]))"
+  validations:
+    - expression: "[object, oldObject].filter(o, o != null).all(o, o.metadata.?labels[?'palantarr.dev/managed-by'] == optional.of('kubernetes-installer'))"
+      message: the installer only touches what it manages
+    - expression: "variables.pod == null || (variables.pod.?automountServiceAccountToken == optional.of(false) && variables.pod.?serviceAccountName.orValue('default') == 'default')"
+      message: a plugin pod runs without a service-account token
+    - expression: "variables.pod == null || (!variables.pod.?hostNetwork.orValue(false) && !variables.pod.?hostPID.orValue(false) && !variables.pod.?hostIPC.orValue(false) && !has(variables.pod.initContainers))"
+      message: a plugin pod has no host access or init containers
+    - expression: "variables.pod == null || [0, 1].exists(i, i < variables.given.size() && variables.volumes[0] == variables.volumes[i + 1] && variables.pod.containers.all(c, dyn(c.?volumeMounts.orValue([])) == variables.given[i].mounts && !has(c.volumeDevices)))"
+      message: a plugin pod has only the folders and shared memory the chart gives that plugin
+    - expression: "variables.pod == null || (variables.pod.containers.size() == 1 && variables.given.exists(g, variables.pod.containers.all(c, g.resources.?limits.orValue({}).all(k, k in c.?resources.?limits.orValue({})) && c.?resources.orValue({}).all(s, s in ['limits', 'requests'] && c.resources[s].all(k, k in g.resources[?s].orValue({}) && quantity(string(c.resources[s][k])).compareTo(quantity(string(g.resources[s][k]))) <= 0)))))"
+      message: a plugin pod is one container, with no more memory or processor than the chart gives that plugin
+    - expression: "variables.pod == null || variables.given.exists(g, dyn(variables.pod.?securityContext.orValue({})) == g.securityContext && variables.pod.?runtimeClassName.orValue('') == g.runtimeClassName)"
+      message: a plugin pod runs as the user and groups, and by the runtime, the chart gives that plugin
+    - expression: "variables.pod == null || variables.pod.containers.all(c, !c.?securityContext.?privileged.orValue(false) && c.?securityContext.?allowPrivilegeEscalation == optional.of(false) && c.?securityContext.?capabilities.?add.orValue([]).size() == 0 && c.?ports.orValue([]).all(p, p.?hostPort.orValue(0) == 0))"
+      message: a plugin container is unprivileged, adds no capability and takes no host port
+    - expression: "variables.pod == null || (variables.pod.?securityContext.?runAsNonRoot == optional.of(true) && variables.pod.?securityContext.?runAsUser.orValue(1) != 0 && variables.pod.?securityContext.?seccompProfile.?type.orValue('') in ['RuntimeDefault', 'Localhost'] && variables.pod.containers.all(c, c.?securityContext.?runAsNonRoot.orValue(true) && c.?securityContext.?runAsUser.orValue(1) != 0 && c.?securityContext.?seccompProfile.?type.orValue('RuntimeDefault') != 'Unconfined'))"
+      message: a plugin pod runs as non-root, under seccomp
+    - expression: "variables.pod == null || variables.pod.containers.all(c, c.?envFrom.orValue([]).all(f, !has(f.secretRef)) && c.?env.orValue([]).all(e, e.?valueFrom.?secretKeyRef.hasValue() ? (e.valueFrom.secretKeyRef.name == object.metadata.name && e.valueFrom.secretKeyRef.key == 'plugin-token') : true))"
+      message: a plugin pod reads no Secret but its own token, beside it
+    - expression: {{ printf "variables.pod == null || variables.pod.containers.all(c, c.image.matches('^[^@]+@sha256:[0-9a-f]{64}$') && %s.exists(r, c.image.startsWith(r)))" (toJson $registries) | quote }}
+      message: {{ printf "a plugin pod runs an image by digest, from %s" (join ", " $registries) | quote }}
+    - expression: "!(request.resource.resource in ['deployments', 'services']) || object == null || (variables.id != '' && (request.resource.resource == 'deployments' ? has(object.spec.selector.matchLabels) && dyn(object.spec.selector.matchLabels) == variables.selector && !has(object.spec.selector.matchExpressions) : has(object.spec.selector) && dyn(object.spec.selector) == variables.selector))"
+      message: a plugin's Deployment and Service select its own pods
+    - expression: "request.resource.resource != 'services' || object == null || (object.spec.?type.orValue('ClusterIP') == 'ClusterIP' && object.spec.?externalIPs.orValue([]).size() == 0)"
+      message: a plugin service stays inside the cluster, on no external IP
+    {{- if $netpol }}
+    - expression: {{ printf "request.resource.resource != 'networkpolicies' || object == null || dyn(object.spec) == %s" $netpol | quote }}
+      message: a plugin's NetworkPolicy is the chart's, over its own pods
+    {{- else }}
+    - expression: "request.resource.resource != 'networkpolicies' || object == null"
+      message: the chart's plugin pods have no NetworkPolicy (networkPolicy.enabled)
+    {{- end }}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: {{ $policy }}
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+    app.kubernetes.io/component: server
+spec:
+  policyName: {{ $policy }}
+  validationActions: ["Deny"]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: {{ .Release.Namespace }}
+{{- end }}

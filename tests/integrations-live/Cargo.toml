@@ -1,0 +1,19 @@
+[package]
+name = "palantarr-integrations-live"
+description = "Opt-in live tests of the integrations' group, against each upstream in Docker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dev-dependencies]
+palantarr-e2e-integration.workspace = true
+palantarr-sdk = { workspace = true, features = ["testing"] }
+axum.workspace = true
+reqwest.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

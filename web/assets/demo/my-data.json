@@ -1,0 +1,21 @@
+{
+  "settings": 4,
+  "places": 6,
+  "tags": 3,
+  "documents": 9,
+  "files": 2,
+  "bytes": 1468006,
+  "left_out": [
+    { "plugin": "demo-games", "what": "address in reminders", "why": "a secret: enter it again where you go" }
+  ],
+  "parts": [
+    { "id": "@settings", "label": "Settings", "things": 4 },
+    { "id": "@places", "label": "Places you got to", "things": 6 },
+    { "id": "@tags", "label": "Tags", "things": 3 },
+    { "id": "demo-books/notes", "label": "Notes", "plugin": "Demo: books", "things": 5 },
+    { "id": "demo-games/saves", "label": "Saved games", "plugin": "Demo: games", "things": 4 }
+  ],
+  "unasked": [],
+  "waiting": [],
+  "may_bring": true
+}

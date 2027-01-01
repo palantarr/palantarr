@@ -1,0 +1,5 @@
+{
+  "request": "POST /collections fields id,name; where name ~ \"Mario\"; limit 50;",
+  "status": 200,
+  "answer": []
+}

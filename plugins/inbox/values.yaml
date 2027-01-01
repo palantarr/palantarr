@@ -1,0 +1,14 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-inbox
+
+env: []
+  # - name: PALANTARR_INBOX_FOLDER
+  #   value: /media/inbox
+  # - name: PALANTARR_INBOX_IMPORT_SETTLED
+  #   value: "false"
+
+# The shared media volume (docs/administering/storage.md), the same claim
+# as every plugin working on it:
+# mediaStorage:
+#   enabled: true
+#   existingClaim: palantarr-media

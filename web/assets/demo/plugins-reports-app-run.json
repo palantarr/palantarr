@@ -1,0 +1,611 @@
+{
+  "_ignore": [
+    "spec.name",
+    "spec.description",
+    "spec.builtin"
+  ],
+  "calls": [
+    {
+      "body": {
+        "spec": {
+          "name": "Library by media type",
+          "description": "How much of each kind of media the library holds",
+          "builtin": true,
+          "time_range": {
+            "kind": "next",
+            "days": 90
+          },
+          "series": [
+            {
+              "label": "Items",
+              "source": "library",
+              "metric": {
+                "kind": "count"
+              },
+              "group_by": "media_type"
+            }
+          ],
+          "render": "bar"
+        }
+      },
+      "answer": {
+        "result": {
+          "name": "Library by media type",
+          "render": "bar",
+          "series": [
+            {
+              "label": "Items",
+              "points": [
+                {
+                  "label": "movie",
+                  "value": 8
+                },
+                {
+                  "label": "book",
+                  "value": 6
+                },
+                {
+                  "label": "game",
+                  "value": 6
+                },
+                {
+                  "label": "audiobook",
+                  "value": 3
+                },
+                {
+                  "label": "comic",
+                  "value": 3
+                },
+                {
+                  "label": "demo-screen",
+                  "value": 2
+                },
+                {
+                  "label": "manga",
+                  "value": 2
+                },
+                {
+                  "label": "music",
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        "failures": []
+      }
+    },
+    {
+      "body": {
+        "spec": {
+          "name": "In the library or wanted",
+          "description": "What's on hand, and what's still wanted",
+          "builtin": true,
+          "time_range": {
+            "kind": "next",
+            "days": 90
+          },
+          "series": [
+            {
+              "label": "Items",
+              "source": "library",
+              "metric": {
+                "kind": "count"
+              },
+              "group_by": "available"
+            }
+          ],
+          "render": "donut"
+        }
+      },
+      "answer": {
+        "result": {
+          "name": "In the library or wanted",
+          "render": "donut",
+          "series": [
+            {
+              "label": "Items",
+              "points": [
+                {
+                  "label": "yes",
+                  "value": 30
+                },
+                {
+                  "label": "no",
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        "failures": []
+      }
+    },
+    {
+      "body": {
+        "spec": {
+          "name": "Upcoming releases",
+          "description": "Next 30 days of calendar entries as a live list",
+          "builtin": true,
+          "time_range": {
+            "kind": "next",
+            "days": 30
+          },
+          "series": [
+            {
+              "label": "Upcoming",
+              "source": "calendar",
+              "metric": {
+                "kind": "rows"
+              },
+              "sort_by": "at",
+              "sort": "asc",
+              "limit": 15,
+              "columns": [
+                "title",
+                "media_type",
+                "label",
+                "at"
+              ]
+            }
+          ],
+          "render": "list"
+        }
+      },
+      "answer": {
+        "result": {
+          "name": "Upcoming releases",
+          "render": "list",
+          "series": [
+            {
+              "label": "Upcoming",
+              "points": [
+                {
+                  "label": "Harbour Lights",
+                  "value": 1
+                },
+                {
+                  "label": "Super Tilt Bro.",
+                  "value": 1
+                },
+                {
+                  "label": "Pepper&Carrot",
+                  "value": 1
+                },
+                {
+                  "label": "Hokusai Manga",
+                  "value": 1
+                },
+                {
+                  "label": "Alice's Adventures in Wonderland",
+                  "value": 1
+                },
+                {
+                  "label": "0 A.D.",
+                  "value": 1
+                },
+                {
+                  "label": "The Quiet Engine",
+                  "value": 1
+                },
+                {
+                  "label": "Krazy Kat",
+                  "value": 1
+                },
+                {
+                  "label": "Give My Regards to Black Jack",
+                  "value": 1
+                },
+                {
+                  "label": "Tobu Tobu Girl",
+                  "value": 1
+                },
+                {
+                  "label": "Northern Glass",
+                  "value": 1
+                },
+                {
+                  "label": "Persuasion",
+                  "value": 1
+                },
+                {
+                  "label": "Little Nemo in Slumberland",
+                  "value": 1
+                },
+                {
+                  "label": "Seven Winters",
+                  "value": 1
+                }
+              ]
+            }
+          ],
+          "columns": [
+            "title",
+            "media_type",
+            "label",
+            "at"
+          ],
+          "rows": [
+            {
+              "at": "2026-11-24",
+              "available": "no",
+              "label": "Digital release",
+              "media_type": "movie",
+              "plugin": "radarr-integration",
+              "subtitle": "2026 · demo",
+              "title": "Harbour Lights"
+            },
+            {
+              "at": "2026-11-26",
+              "available": "yes",
+              "label": "Arcade night (demo)",
+              "link": "https://github.com/sgadrat/super-tilt-bro",
+              "media_type": "game",
+              "plugin": "demo-games",
+              "subtitle": "NES · Homebrew showcase (demo)",
+              "title": "Super Tilt Bro."
+            },
+            {
+              "at": "2026-11-26",
+              "available": "no",
+              "label": "Webcomic release (demo)",
+              "link": "https://www.peppercarrot.com/",
+              "media_type": "comic",
+              "plugin": "demo-manga-comics",
+              "subtitle": "Episode 39 · David Revoy",
+              "title": "Pepper&Carrot"
+            },
+            {
+              "at": "2026-11-28",
+              "available": "no",
+              "label": "Archive edition (demo)",
+              "link": "https://www.si.edu/spotlight/hokusai-manga",
+              "media_type": "manga",
+              "plugin": "demo-manga-comics",
+              "subtitle": "Vol. 10 restoration · Katsushika Hokusai",
+              "title": "Hokusai Manga"
+            },
+            {
+              "at": "2026-11-29",
+              "available": "no",
+              "label": "Illustrated edition (demo)",
+              "link": "https://www.gutenberg.org/ebooks/11",
+              "media_type": "book",
+              "plugin": "demo-books",
+              "subtitle": "Lewis Carroll · Demo edition",
+              "title": "Alice's Adventures in Wonderland"
+            },
+            {
+              "at": "2026-11-30",
+              "available": "no",
+              "label": "Community event (demo)",
+              "link": "https://play0ad.com/",
+              "media_type": "game",
+              "plugin": "demo-games",
+              "subtitle": "PC · Open-source release spotlight (demo)",
+              "title": "0 A.D."
+            },
+            {
+              "at": "2026-12-02",
+              "available": "no",
+              "label": "In cinemas",
+              "media_type": "movie",
+              "plugin": "radarr-integration",
+              "subtitle": "2026 · demo",
+              "title": "The Quiet Engine"
+            },
+            {
+              "at": "2026-12-03",
+              "available": "no",
+              "label": "Restored edition (demo)",
+              "link": "https://commons.wikimedia.org/wiki/Category:Krazy_Kat",
+              "media_type": "comic",
+              "plugin": "demo-manga-comics",
+              "subtitle": "Sunday strips · George Herriman",
+              "title": "Krazy Kat"
+            },
+            {
+              "at": "2026-12-06",
+              "available": "no",
+              "label": "Open edition (demo)",
+              "link": "https://densho810.com/free/",
+              "media_type": "manga",
+              "plugin": "demo-manga-comics",
+              "subtitle": "Vol. 13 · Shuho Sato",
+              "title": "Give My Regards to Black Jack"
+            },
+            {
+              "at": "2026-12-08",
+              "available": "yes",
+              "label": "Arcade night (demo)",
+              "link": "https://github.com/SimonLarsen/tobutobugirl",
+              "media_type": "game",
+              "plugin": "demo-games",
+              "subtitle": "Game Boy · Speedrun challenge (demo)",
+              "title": "Tobu Tobu Girl"
+            },
+            {
+              "at": "2026-12-08",
+              "available": "yes",
+              "label": "Physical release",
+              "media_type": "movie",
+              "plugin": "radarr-integration",
+              "subtitle": "2026 · demo",
+              "title": "Northern Glass"
+            },
+            {
+              "at": "2026-12-10",
+              "available": "no",
+              "label": "Annotated edition (demo)",
+              "link": "https://www.gutenberg.org/ebooks/105",
+              "media_type": "book",
+              "plugin": "demo-books",
+              "subtitle": "Jane Austen · Demo edition",
+              "title": "Persuasion"
+            },
+            {
+              "at": "2026-12-17",
+              "available": "no",
+              "label": "Anniversary edition (demo)",
+              "link": "https://comicbookplus.com/?cid=1051",
+              "media_type": "comic",
+              "plugin": "demo-manga-comics",
+              "subtitle": "Anniversary collection · Winsor McCay",
+              "title": "Little Nemo in Slumberland"
+            },
+            {
+              "at": "2026-12-18",
+              "available": "no",
+              "label": "In cinemas",
+              "media_type": "movie",
+              "plugin": "radarr-integration",
+              "subtitle": "2026 · demo",
+              "title": "Seven Winters"
+            }
+          ]
+        },
+        "failures": []
+      }
+    },
+    {
+      "body": {
+        "spec": {
+          "name": "Wanted items",
+          "description": "Titles tracked across plugins that are not yet in the library",
+          "builtin": true,
+          "time_range": {
+            "kind": "next",
+            "days": 90
+          },
+          "series": [
+            {
+              "label": "Wanted",
+              "source": "library",
+              "metric": {
+                "kind": "rows"
+              },
+              "filters": [
+                {
+                  "field": "available",
+                  "op": "eq",
+                  "value": "no"
+                }
+              ],
+              "sort_by": "title",
+              "sort": "asc",
+              "limit": 25,
+              "columns": [
+                "title",
+                "media_type",
+                "plugin",
+                "year"
+              ]
+            }
+          ],
+          "render": "table"
+        }
+      },
+      "answer": {
+        "result": {
+          "name": "Wanted items",
+          "render": "table",
+          "series": [
+            {
+              "label": "Wanted",
+              "points": [
+                {
+                  "label": "Harbour Lights",
+                  "value": 2026
+                }
+              ]
+            }
+          ],
+          "columns": [
+            "title",
+            "media_type",
+            "plugin",
+            "year"
+          ],
+          "rows": [
+            {
+              "available": "no",
+              "certification": "12A",
+              "genre": [
+                "Romance",
+                "Drama"
+              ],
+              "media_type": "movie",
+              "plugin": "radarr-integration",
+              "release_status": "released",
+              "runtime": 122,
+              "studio": [
+                "Lowland Pictures"
+              ],
+              "subtitle": "2026 · demo",
+              "title": "Harbour Lights",
+              "year": 2026
+            }
+          ]
+        },
+        "failures": []
+      }
+    },
+    {
+      "body": {
+        "spec": {
+          "name": "Coming up by week",
+          "description": "Calendar entries per week, the next twelve weeks",
+          "builtin": true,
+          "time_range": {
+            "kind": "next",
+            "days": 84
+          },
+          "series": [
+            {
+              "label": "Entries",
+              "source": "calendar",
+              "metric": {
+                "kind": "count"
+              },
+              "group_by": "week"
+            }
+          ],
+          "render": "area"
+        }
+      },
+      "answer": {
+        "result": {
+          "name": "Coming up by week",
+          "render": "area",
+          "series": [
+            {
+              "label": "Entries",
+              "points": [
+                {
+                  "label": "2026-11-23",
+                  "value": 5
+                },
+                {
+                  "label": "2026-11-30",
+                  "value": 4
+                },
+                {
+                  "label": "2026-12-07",
+                  "value": 3
+                },
+                {
+                  "label": "2026-12-14",
+                  "value": 2
+                },
+                {
+                  "label": "2027-01-11",
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        "failures": []
+      }
+    },
+    {
+      "body": {
+        "spec": {
+          "name": "Coming up by media type",
+          "description": "The next month's calendar entries, by kind of media",
+          "builtin": true,
+          "time_range": {
+            "kind": "next",
+            "days": 30
+          },
+          "series": [
+            {
+              "label": "Entries",
+              "source": "calendar",
+              "metric": {
+                "kind": "count"
+              },
+              "group_by": "media_type"
+            }
+          ],
+          "render": "column"
+        }
+      },
+      "answer": {
+        "result": {
+          "name": "Coming up by media type",
+          "render": "column",
+          "series": [
+            {
+              "label": "Entries",
+              "points": [
+                {
+                  "label": "movie",
+                  "value": 4
+                },
+                {
+                  "label": "comic",
+                  "value": 3
+                },
+                {
+                  "label": "game",
+                  "value": 3
+                },
+                {
+                  "label": "book",
+                  "value": 2
+                },
+                {
+                  "label": "manga",
+                  "value": 2
+                }
+              ]
+            }
+          ]
+        },
+        "failures": []
+      }
+    },
+    {
+      "body": {
+        "spec": {
+          "name": "Library totals",
+          "description": "Headline count of everything in your library",
+          "builtin": true,
+          "time_range": {
+            "kind": "next",
+            "days": 90
+          },
+          "series": [
+            {
+              "label": "Total items",
+              "source": "library",
+              "metric": {
+                "kind": "count"
+              }
+            }
+          ],
+          "render": "stat"
+        }
+      },
+      "answer": {
+        "result": {
+          "name": "Library totals",
+          "render": "stat",
+          "series": [
+            {
+              "label": "Total items",
+              "points": [
+                {
+                  "label": "",
+                  "value": 31
+                }
+              ]
+            }
+          ]
+        },
+        "failures": []
+      }
+    }
+  ]
+}

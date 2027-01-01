@@ -1,0 +1,33 @@
+[package]
+name = "palantarr-plugin-palantarr-nfo"
+description = "palantarr plugin: canonical .nfo metadata and artwork sidecar writer on shared media storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+palantarr-file-ops.workspace = true
+palantarr-xml.workspace = true
+serde_json.workspace = true
+palantarr-titles.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+palantarr-sdk = { workspace = true, features = ["plugin"] }
+anyhow.workspace = true
+tokio.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+palantarr-sdk = { workspace = true, features = ["wasm"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+palantarr-sdk = { workspace = true, features = ["testing"] }
+axum.workspace = true
+
+[lints]
+workspace = true

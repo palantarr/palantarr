@@ -1,0 +1,17 @@
+[
+  { "name": "snes/Chrono Trigger (USA).sfc", "kind": null },
+  { "name": "psx/Castlevania - Symphony of the Night (USA) (Track 1).bin", "kind": null },
+  { "name": "switch/Mario Kart 8 Deluxe (World) (Update) (v2.0.0).nsp", "kind": "update" },
+  { "name": "switch/Splatoon 3 [UPD][v1.1.0].nsp", "kind": "update" },
+  { "name": "switch/Mario Kart 8 Deluxe (World) (DLC) (Booster Course Pass).nsp", "kind": "dlc" },
+  { "name": "pc/Stardew Valley [Add-On].zip", "kind": "dlc" },
+  { "name": "snes/Chrono Trigger (USA) [T-En].ips", "kind": "patch" },
+  { "name": "gba/Pokemon - Emerald Version (USA, Europe) (Patch).bps", "kind": "patch" },
+  { "name": "nes/Metroid (USA).ups", "kind": "patch" },
+  { "name": "n64/The Legend of Zelda - Ocarina of Time (USA).xdelta", "kind": "patch" },
+  { "name": "psx/Final Fantasy VII (USA) (Manual).pdf", "kind": "manual" },
+  { "name": "snes/Super Metroid (Japan, USA).pdf", "kind": "manual" },
+  { "name": "pc/Updated Edition Remastered (2021).zip", "kind": null },
+  { "name": "pc/DLC Quest (2011).zip", "kind": null },
+  { "name": "gb/Patchwork Heroes (Europe).gb", "kind": null }
+]

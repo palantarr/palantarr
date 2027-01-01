@@ -1,0 +1,131 @@
+{
+  "request": "GET /search/company?api_key=recorded&language=en-US&query=A24",
+  "status": 200,
+  "answer": {
+    "page": 1,
+    "results": [
+      {
+        "id": 293354,
+        "logo_path": "/u7nsZM0vmBMDpzIy27164AwMjXV.png",
+        "name": "A24",
+        "origin_country": "GB"
+      },
+      {
+        "id": 41077,
+        "logo_path": "/1ZXsGaFPgrgS6ZZGS37AqD5uU12.png",
+        "name": "A24",
+        "origin_country": "US"
+      },
+      {
+        "id": 172175,
+        "logo_path": null,
+        "name": "A 24 Studios",
+        "origin_country": "IN"
+      },
+      {
+        "id": 279130,
+        "logo_path": "/oOBhvJqob3BmmBmWK56ZxIoHbVH.png",
+        "name": "A25",
+        "origin_country": ""
+      },
+      {
+        "id": 136736,
+        "logo_path": null,
+        "name": "A2A",
+        "origin_country": ""
+      },
+      {
+        "id": 282956,
+        "logo_path": null,
+        "name": "A26",
+        "origin_country": ""
+      },
+      {
+        "id": 311723,
+        "logo_path": null,
+        "name": "A25",
+        "origin_country": ""
+      },
+      {
+        "id": 126216,
+        "logo_path": null,
+        "name": "A2O",
+        "origin_country": ""
+      },
+      {
+        "id": 19518,
+        "logo_path": "/1dmD88GE8Y5YRtVdhy9yI3pxovK.png",
+        "name": "N24",
+        "origin_country": "DE"
+      },
+      {
+        "id": 69434,
+        "logo_path": null,
+        "name": "B24",
+        "origin_country": "GB"
+      },
+      {
+        "id": 275163,
+        "logo_path": null,
+        "name": "К24",
+        "origin_country": "RU"
+      },
+      {
+        "id": 126506,
+        "logo_path": null,
+        "name": "A23 Medya",
+        "origin_country": ""
+      },
+      {
+        "id": 300701,
+        "logo_path": "/26u3qo0D8FNBTKy07TrwqMeSAZF.png",
+        "name": "AL24 News",
+        "origin_country": "DZ"
+      },
+      {
+        "id": 238944,
+        "logo_path": null,
+        "name": "A2Z FILMS",
+        "origin_country": ""
+      },
+      {
+        "id": 225843,
+        "logo_path": null,
+        "name": "A2X Productions",
+        "origin_country": ""
+      },
+      {
+        "id": 244477,
+        "logo_path": null,
+        "name": "A2C Entertainment",
+        "origin_country": ""
+      },
+      {
+        "id": 113408,
+        "logo_path": null,
+        "name": "A2B Media",
+        "origin_country": ""
+      },
+      {
+        "id": 183806,
+        "logo_path": null,
+        "name": "A2L Productions",
+        "origin_country": ""
+      },
+      {
+        "id": 310224,
+        "logo_path": null,
+        "name": "A2V Networks",
+        "origin_country": "IN"
+      },
+      {
+        "id": 311565,
+        "logo_path": null,
+        "name": "A2V Media",
+        "origin_country": ""
+      }
+    ],
+    "total_pages": 2,
+    "total_results": 39
+  }
+}

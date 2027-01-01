@@ -1,0 +1,20 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-palantarr-http-download
+
+env: []
+  # - name: PALANTARR_HTTP_DOWNLOAD_DOWNLOAD_DIR
+  #   value: /media/downloads
+  # - name: PALANTARR_HTTP_DOWNLOAD_MAX_CONCURRENT
+  #   value: "3"
+  # - name: PALANTARR_HTTP_DOWNLOAD_MAX_BYTES
+  #   value: "0"
+  # - name: PALANTARR_HTTP_DOWNLOAD_ALLOWED_HOSTS
+  #   value: "files.example,books.example"
+  # - name: PALANTARR_HTTP_DOWNLOAD_USER_AGENT
+  #   value: palantarr-http-download/0.1
+
+# The shared media volume (docs/administering/storage.md), the same claim
+# as every plugin working on it:
+# mediaStorage:
+#   enabled: true
+#   existingClaim: palantarr-media

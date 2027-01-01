@@ -1,0 +1,4 @@
+{
+  "palantarr": { "schema": 1, "owner": "admin@example.com" },
+  "settings": { "start_page": "calendar" }
+}

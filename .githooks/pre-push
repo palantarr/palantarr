@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+# palantarr pre-push hook.
+#
+# Fast static-analysis checks before code leaves the machine - faster failure
+# than waiting for CI to flag the same issues. Mirrors CI's static-analysis
+# gate, trimmed to what's worth blocking a push on.
+#
+# Tools run:
+#   fmt.sh (cargo fmt, checked)
+#   cargo clippy --all-targets -- -D warnings      (the services; see Cargo.toml)
+#   node --check web/**/*.js                       (the app, if node is installed)
+#   cargo machete                                  (Cargo.toml unused-deps)
+#   cargo audit                                    (RustSec advisory DB)
+#
+# Deliberately NOT run here:
+#   cargo deny check    - slower; covered by CI
+#   cargo test          - too slow for every push; CI's job
+#
+# One-time setup on a fresh clone:
+#   git config core.hooksPath .githooks
+#   cargo install cargo-audit cargo-machete cargo-deny
+#
+# They run on the commit being pushed, exported to target/pre-push (its build
+# kept there), not on the checkout, which may hold edits nobody is pushing.
+#
+# CI runs an equivalent gate regardless of whether this hook ran - the hook
+# is a fast-failure convenience, not a security boundary.
+
+{
+set -eo pipefail
+
+bash .github/scripts/check-lf.sh
+
+# What's pushed, as git gives it: a line per ref, "<ref> <sha> <remote ref>
+# <remote sha>", a sha of zeros where there's none (a branch deleted, or new).
+sha="" base=""
+while read -r _ to _ from; do
+    [[ "$to" =~ ^0+$ ]] || { sha="$to"; base="$from"; }
+done
+[ -n "$sha" ] || exit 0
+[[ "$base" =~ ^0+$ ]] && base="$sha~1"
+
+# Only run for pushes that include Rust or Cargo-config changes. Doc-only /
+# frontend-only / workflow-only pushes skip the heavy stuff.
+RUST_CHANGED=true
+if changed="$(git diff --name-only "$base" "$sha" 2>/dev/null)" && ! grep -qE '\.(rs|toml|js)$' <<<"$changed"; then
+    RUST_CHANGED=false
+fi
+
+if [ "$RUST_CHANGED" = false ]; then
+    echo "[pre-push] no Rust/TOML changes detected - skipping checks"
+    exit 0
+fi
+
+fmt="$PWD/.github/scripts/fmt.sh"
+at="$(git rev-parse --show-toplevel)/target/pre-push"
+echo "[pre-push] checking ${sha:0:7}, from the commit"
+rm -rf "${at:?}/src"
+mkdir -p "$at/src"
+git -c core.autocrlf=false -c core.eol=lf archive "$sha" | tar -xm -C "$at/src"
+# Git's own variables name this repository, whatever folder a tool runs in.
+unset "${!GIT_@}"
+export CARGO_TARGET_DIR="$at/build"
+cd "$at/src"
+
+run_if_available() {
+    local tool="$1"
+    shift
+    if command -v "$tool" >/dev/null 2>&1; then
+        echo "[pre-push] $tool $*"
+        if ! "$tool" "$@"; then
+            echo
+            echo "[pre-push] $tool failed. Fix the issues above and re-commit."
+            return 1
+        fi
+    else
+        echo "[pre-push] $tool not installed - skipping (install: cargo install ${tool})"
+    fi
+}
+
+# rustfmt + clippy ship with rustup so they're always present in a working
+# toolchain. No `command -v` guard.
+echo "[pre-push] fmt.sh"
+if ! bash "$fmt"; then
+    echo
+    echo "[pre-push] fmt check failed. Run \`cargo fmt --all\` and re-commit."
+    exit 1
+fi
+
+echo "[pre-push] cargo clippy --all-targets -- -D warnings"
+if ! cargo clippy --all-targets -- -D warnings; then
+    echo
+    echo "[pre-push] clippy found lints. Fix them or add a targeted #[allow]."
+    exit 1
+fi
+
+# Optional tools - install via `cargo install <name>`. Each guards itself so a
+# half-installed dev env still pushes.
+if command -v node >/dev/null 2>&1; then
+    echo "[pre-push] node --check web/*.js web/lib/*.js"
+    for f in web/*.js web/lib/*.js; do node --check "$f" || exit 1; done
+fi
+
+run_if_available cargo-machete || exit 1
+run_if_available cargo-audit audit || exit 1
+
+echo "[pre-push] ok"
+exit
+}

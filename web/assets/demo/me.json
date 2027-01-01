@@ -1,0 +1,14 @@
+{
+  "id": "default",
+  "name": "default",
+  "signed_in": false,
+  "group": "admin",
+  "permissions": [
+    "browse",
+    "request",
+    "own_settings",
+    "approve_requests",
+    "manage_plugins",
+    "manage_users"
+  ]
+}

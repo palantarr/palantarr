@@ -1,0 +1,182 @@
+{
+  "request": "GET /apis/networking.k8s.io/v1/ingresses",
+  "status": 200,
+  "answer": {
+    "apiVersion": "networking.k8s.io/v1",
+    "items": [
+      {
+        "metadata": {
+          "annotations": {
+            "gethomepage.dev/description": "The manuals",
+            "gethomepage.dev/enabled": "true",
+            "gethomepage.dev/name": "Docs"
+          },
+          "creationTimestamp": "2026-12-03T12:17:45Z",
+          "generation": 1,
+          "managedFields": "<hidden>",
+          "name": "docs",
+          "namespace": "media",
+          "resourceVersion": "286",
+          "uid": "1f871199-0a04-44fc-874c-96e81b1ca857"
+        },
+        "spec": {
+          "rules": [
+            {
+              "host": "docs.example",
+              "http": {
+                "paths": [
+                  {
+                    "backend": {
+                      "service": {
+                        "name": "web",
+                        "port": {
+                          "number": 80
+                        }
+                      }
+                    },
+                    "path": "/",
+                    "pathType": "Prefix"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "loadBalancer": {}
+        }
+      },
+      {
+        "metadata": {
+          "annotations": {
+            "palantarr.io/dashboard-enable": "false",
+            "palantarr.io/dashboard-name": "Off"
+          },
+          "creationTimestamp": "2026-12-03T12:17:45Z",
+          "generation": 1,
+          "managedFields": "<hidden>",
+          "name": "off",
+          "namespace": "media",
+          "resourceVersion": "287",
+          "uid": "ac915e53-cc35-4dca-914b-ef187c556c35"
+        },
+        "spec": {
+          "rules": [
+            {
+              "host": "off.example",
+              "http": {
+                "paths": [
+                  {
+                    "backend": {
+                      "service": {
+                        "name": "web",
+                        "port": {
+                          "number": 80
+                        }
+                      }
+                    },
+                    "path": "/",
+                    "pathType": "Prefix"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "loadBalancer": {}
+        }
+      },
+      {
+        "metadata": {
+          "creationTimestamp": "2026-12-03T12:17:45Z",
+          "generation": 1,
+          "managedFields": "<hidden>",
+          "name": "plain",
+          "namespace": "media",
+          "resourceVersion": "290",
+          "uid": "9f74e964-8aea-4470-89c1-916d8fd90175"
+        },
+        "spec": {
+          "rules": [
+            {
+              "host": "plain.example",
+              "http": {
+                "paths": [
+                  {
+                    "backend": {
+                      "service": {
+                        "name": "web",
+                        "port": {
+                          "number": 80
+                        }
+                      }
+                    },
+                    "path": "/",
+                    "pathType": "Prefix"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "loadBalancer": {}
+        }
+      },
+      {
+        "metadata": {
+          "annotations": {
+            "palantarr.io/dashboard-group": "Media",
+            "palantarr.io/dashboard-name": "Web",
+            "palantarr.io/dashboard-order": "1"
+          },
+          "creationTimestamp": "2026-12-03T12:17:45Z",
+          "generation": 1,
+          "managedFields": "<hidden>",
+          "name": "web",
+          "namespace": "media",
+          "resourceVersion": "284",
+          "uid": "14167974-778b-497b-b86a-3678af6f4259"
+        },
+        "spec": {
+          "rules": [
+            {
+              "host": "web.example",
+              "http": {
+                "paths": [
+                  {
+                    "backend": {
+                      "service": {
+                        "name": "web",
+                        "port": {
+                          "number": 80
+                        }
+                      }
+                    },
+                    "path": "/",
+                    "pathType": "Prefix"
+                  }
+                ]
+              }
+            }
+          ],
+          "tls": [
+            {
+              "hosts": [
+                "web.example"
+              ]
+            }
+          ]
+        },
+        "status": {
+          "loadBalancer": {}
+        }
+      }
+    ],
+    "kind": "IngressList",
+    "metadata": {
+      "resourceVersion": "410"
+    }
+  }
+}

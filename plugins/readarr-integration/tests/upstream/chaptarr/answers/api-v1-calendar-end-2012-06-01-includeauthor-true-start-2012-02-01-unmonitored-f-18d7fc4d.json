@@ -1,0 +1,5 @@
+{
+  "request": "GET /api/v1/calendar?end=2012-06-01&includeAuthor=true&start=2012-02-01&unmonitored=false",
+  "status": 200,
+  "answer": []
+}

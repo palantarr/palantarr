@@ -1,0 +1,216 @@
+{
+  "works": [
+    {
+      "id": "c1",
+      "media_type": "comic",
+      "title": "Pepper&Carrot",
+      "creator": "David Revoy",
+      "publisher": "David Revoy",
+      "year": 2014,
+      "genres": ["Fantasy", "Comedy"],
+      "rating": 9.0,
+      "format": "Webcomic",
+      "volumes": 0,
+      "owned": true,
+      "added": "2026-11-12T18:00:00Z",
+      "license": "CC BY 4.0",
+      "link": "https://www.peppercarrot.com/",
+      "overview": "Open-source webcomic about a young witch named Pepper and her cat Carrot in the world of Hereva. Licensed CC BY 4.0 by David Revoy.",
+      "cover": {
+        "source": "https://upload.wikimedia.org/wikipedia/commons/2/29/2016-02-24_vertical-cover_remake_by-David-Revoy.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:2016-02-24_vertical-cover_remake_by-David-Revoy.jpg",
+        "licence": "CC BY 4.0",
+        "credit": "David Revoy, www.peppercarrot.com (2016)"
+      }
+    },
+    {
+      "id": "c2",
+      "media_type": "comic",
+      "title": "Little Nemo in Slumberland",
+      "creator": "Winsor McCay",
+      "publisher": "New York Herald",
+      "year": 1905,
+      "genres": ["Fantasy", "Surreal"],
+      "rating": 8.8,
+      "format": "Collected edition",
+      "volumes": 0,
+      "owned": true,
+      "added": "2026-11-05T18:00:00Z",
+      "license": "Public Domain",
+      "link": "https://comicbookplus.com/?cid=1051",
+      "overview": "Pioneering Sunday newspaper comic strip following young Nemo's surreal dreams in Slumberland. Public domain.",
+      "cover": {
+        "source": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Little_Nemo_in_Slumberland_%281905-10-22%29.jpeg",
+        "page": "https://commons.wikimedia.org/wiki/File:Little_Nemo_in_Slumberland_(1905-10-22).jpeg",
+        "licence": "Public domain in the US",
+        "credit": "The strip of 22 October 1905, by Winsor McCay"
+      }
+    },
+    {
+      "id": "c3",
+      "media_type": "comic",
+      "title": "Krazy Kat",
+      "creator": "George Herriman",
+      "publisher": "New York Evening Journal",
+      "year": 1913,
+      "genres": ["Comedy", "Classic"],
+      "rating": 0.0,
+      "format": "Collected edition",
+      "volumes": 0,
+      "owned": false,
+      "license": "Public Domain",
+      "link": "https://commons.wikimedia.org/wiki/Category:Krazy_Kat",
+      "overview": "Surreal newspaper strip set in Coconino County featuring Krazy, Ignatz Mouse, and Offissa Pupp. Early strips in the public domain."
+    },
+    {
+      "id": "c4",
+      "media_type": "comic",
+      "title": "The Yellow Kid",
+      "creator": "Richard F. Outcault",
+      "publisher": "New York World",
+      "year": 1895,
+      "genres": ["Satire", "Classic"],
+      "rating": 8.1,
+      "format": "Collected edition",
+      "volumes": 0,
+      "owned": false,
+      "license": "Public Domain",
+      "link": "https://commons.wikimedia.org/wiki/Category:The_Yellow_Kid",
+      "overview": "Landmark 1890s colour comic strip from Hogan's Alley that helped popularise modern speech-balloon comics. Public domain."
+    },
+    {
+      "id": "c5",
+      "media_type": "comic",
+      "title": "Frankenstein #12",
+      "creator": "Dick Briefer",
+      "publisher": "Prize Comics",
+      "year": 1948,
+      "genres": ["Horror", "Humour"],
+      "rating": 0.0,
+      "format": "Comic book",
+      "volumes": 0,
+      "owned": true,
+      "added": "2026-10-29T18:00:00Z",
+      "license": "Public Domain (US, copyright not renewed)",
+      "link": "https://en.wikipedia.org/wiki/Frankenstein_(Prize_Comics)",
+      "overview": "Dick Briefer's Frankenstein monster in the humorous run of Prize's Frankenstein comic (March–April 1948). Public domain in the US: its copyright was not renewed.",
+      "based_on": ["Mary Shelley"],
+      "collection": ["Frankenstein"],
+      "cover": {
+        "source": "https://upload.wikimedia.org/wikipedia/commons/1/15/Frankenstein-Prize-12.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Frankenstein-Prize-12.jpg",
+        "licence": "Public domain in the US",
+        "credit": "Cover by Dick Briefer (Prize Comics, 1948)"
+      }
+    },
+    {
+      "id": "m1",
+      "media_type": "manga",
+      "title": "Hokusai Manga",
+      "creator": "Katsushika Hokusai",
+      "year": 1814,
+      "genres": ["Historical", "Art"],
+      "rating": 9.1,
+      "format": "Sketchbook",
+      "volumes": 15,
+      "owned": true,
+      "added": "2026-10-22T18:00:00Z",
+      "license": "Public Domain (CC0)",
+      "link": "https://www.si.edu/spotlight/hokusai-manga",
+      "overview": "Fifteen volumes of woodblock-printed sketches of everyday Edo life, folklore, and nature by Katsushika Hokusai. Public domain (CC0 scans via Smithsonian Libraries).",
+      "cover": {
+        "source": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Abe_Seimei_and_Ashiya_Doman_Hokusaimanga.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Abe_Seimei_and_Ashiya_Doman_Hokusaimanga.jpg",
+        "licence": "Public domain",
+        "credit": "A page of volume 11 by Katsushika Hokusai, scanned by the National Diet Library"
+      }
+    },
+    {
+      "id": "m2",
+      "media_type": "manga",
+      "title": "Give My Regards to Black Jack",
+      "creator": "Shuho Sato",
+      "year": 2002,
+      "genres": ["Drama", "Medical"],
+      "rating": 8.6,
+      "format": "Tankōbon",
+      "volumes": 13,
+      "owned": true,
+      "added": "2026-10-15T18:00:00Z",
+      "license": "Free secondary-use license (Shuho Sato, 2012)",
+      "link": "https://densho810.com/free/",
+      "overview": "Medical drama following intern Eijiro Saito at a university hospital. Original 13-volume series released for free secondary use by Shuho Sato (2012); credit: \"Give My Regards to Black Jack\" SHUHO SATO."
+    },
+    {
+      "id": "m3",
+      "media_type": "manga",
+      "title": "Tagosaku and Mokube's Sightseeing in Tokyo",
+      "creator": "Rakuten Kitazawa",
+      "year": 1902,
+      "genres": ["Comedy", "Classic"],
+      "rating": 7.9,
+      "format": "Collected edition",
+      "volumes": 1,
+      "owned": false,
+      "license": "Public Domain",
+      "link": "https://en.wikipedia.org/wiki/Rakuten_Kitazawa",
+      "overview": "Early Meiji-era serialised comic strip following two rural travellers visiting Tokyo, widely regarded as a foundational work of modern manga. Public domain."
+    }
+  ],
+  "events": [
+    {
+      "offset_days": 2,
+      "media_type": "comic",
+      "title": "Pepper&Carrot",
+      "subtitle": "Episode 39 · David Revoy",
+      "label": "Webcomic release (demo)",
+      "available": false,
+      "link": "https://www.peppercarrot.com/"
+    },
+    {
+      "offset_days": 4,
+      "media_type": "manga",
+      "title": "Hokusai Manga",
+      "subtitle": "Vol. 10 restoration · Katsushika Hokusai",
+      "label": "Archive edition (demo)",
+      "available": false,
+      "link": "https://www.si.edu/spotlight/hokusai-manga"
+    },
+    {
+      "offset_days": 9,
+      "media_type": "comic",
+      "title": "Krazy Kat",
+      "subtitle": "Sunday strips · George Herriman",
+      "label": "Restored edition (demo)",
+      "available": false,
+      "link": "https://commons.wikimedia.org/wiki/Category:Krazy_Kat"
+    },
+    {
+      "offset_days": 12,
+      "media_type": "manga",
+      "title": "Give My Regards to Black Jack",
+      "subtitle": "Vol. 13 · Shuho Sato",
+      "label": "Open edition (demo)",
+      "available": false,
+      "link": "https://densho810.com/free/"
+    },
+    {
+      "offset_days": 23,
+      "media_type": "comic",
+      "title": "Little Nemo in Slumberland",
+      "subtitle": "Anniversary collection · Winsor McCay",
+      "label": "Anniversary edition (demo)",
+      "available": false,
+      "link": "https://comicbookplus.com/?cid=1051"
+    },
+    {
+      "offset_days": 45,
+      "media_type": "manga",
+      "title": "Tagosaku and Mokube's Sightseeing in Tokyo",
+      "subtitle": "Rakuten Kitazawa",
+      "label": "Archive edition (demo)",
+      "available": false,
+      "link": "https://en.wikipedia.org/wiki/Rakuten_Kitazawa"
+    }
+  ]
+}

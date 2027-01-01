@@ -1,0 +1,10 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-librivox-integration
+
+env: []
+  # - name: PALANTARR_LIBRIVOX_INTEGRATION_URL
+  #   value: https://librivox.org
+  # - name: PALANTARR_LIBRIVOX_INTEGRATION_LANGUAGE
+  #   value: English
+  # - name: PALANTARR_LIBRIVOX_INTEGRATION_USER_AGENT
+  #   value: palantarr-librivox-integration/0.1

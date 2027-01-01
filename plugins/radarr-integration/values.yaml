@@ -1,0 +1,23 @@
+# Values for deploy/helm/palantarr-plugin, installing the Radarr plugin:
+#
+#   helm install palantarr-plugin-radarr-integration deploy/helm/palantarr-plugin \
+#     -f plugins/radarr-integration/values.yaml --set serverUrl=http://palantarr-server:8081
+#
+# Its settings are set here (and then locked in the app) or by an admin in
+# palantarr's Settings. See plugins/radarr-integration/docs/README.md.
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-radarr-integration
+
+env: []
+  # - name: PALANTARR_RADARR_INTEGRATION_URL
+  #   value: http://radarr:7878
+  # - name: PALANTARR_RADARR_INTEGRATION_API_KEY
+  #   valueFrom: { secretKeyRef: { name: radarr, key: api-key } }
+  # - name: PALANTARR_RADARR_INTEGRATION_PUBLIC_URL
+  #   value: https://radarr.example
+  # - name: PALANTARR_RADARR_INTEGRATION_QUALITY_PROFILE
+  #   value: HD-1080p
+  # - name: PALANTARR_RADARR_INTEGRATION_ROOT_FOLDER
+  #   value: /movies
+  # - name: PALANTARR_RADARR_INTEGRATION_VARIANT
+  #   value: ""

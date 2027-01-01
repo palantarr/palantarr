@@ -1,0 +1,274 @@
+{
+  "about": "The merged library, a page at a time (GET /api/v1/library/page). Each case: a library (items as plugins answer them, tagged with the plugin; the media types' fields; where the user got to, as plugins say it), a query string, and the page expected: its rows as [group, plugin, id], its total, and any facets named. The server (crates/server/src/library_page.rs) and the demo (web/lib/library-page.js) are both held to these.",
+  "library": {
+    "fields": [
+      { "id": "genre", "label": "Genres", "kind": "tags" },
+      { "id": "year", "label": "Year", "kind": "number" },
+      { "id": "shelf", "label": "Shelf", "kind": "enum" },
+      { "id": "code", "label": "Code", "kind": "text" },
+      { "id": "note", "label": "Note", "kind": "text", "filter": false },
+      { "id": "author", "label": "Author", "kind": "text" }
+    ],
+    "items": [
+      { "plugin": "b", "id": "cinder", "media_type": "book", "title": "Cinder", "available": true, "added_at": "2026-12-03T09:00:00Z",
+        "fields": { "genre": ["Fantasy", "Nordic"], "year": 2019, "shelf": "A", "code": "0x10" } },
+      { "plugin": "b", "id": "anchor", "media_type": "book", "title": "anchor", "available": true,
+        "fields": { "genre": ["Fantasy"], "year": 2024, "shelf": "A", "code": "9" } },
+      { "plugin": "b", "id": "borrowed", "media_type": "book", "title": "Borrowed", "available": false,
+        "overview": "Kept past its return, and the fines with it.",
+        "fields": { "year": 2026, "shelf": "B" } },
+      { "plugin": "b", "id": "eclair", "media_type": "book", "title": "Éclair", "available": true,
+        "files": [ { "name": "one", "release": { "name": "r", "imported_at": "2026-12-01T09:00:00+00:00" } },
+                   { "name": "two", "release": { "name": "r", "imported_at": "2026-12-04T01:00:00+02:00" } }, { "name": "three" } ],
+        "fields": { "genre": ["Cookery"], "shelf": "B", "note": "x" } },
+      { "plugin": "b", "id": "zebra", "media_type": "book", "title": "Zebra", "available": false, "external_ids": { "Ref": " z1 " },
+        "fields": { "genre": ["nature"], "year": 1999, "shelf": "Attic", "note": "signed copy", "author": "Hollis Venn" } },
+      { "plugin": "m", "id": "driftmoor", "media_type": "movie", "title": "Driftmoor", "available": true,
+        "subtitle": "Mara Quillon", "fields": { "year": 2023, "director": "Ilsa Marrow" } },
+      { "plugin": "a", "id": "driftmoor-book", "media_type": "book", "title": "Driftmoor", "available": true,
+        "fields": { "year": 1971 },
+        "sources": [ { "plugin": "a", "item_id": "driftmoor-book" }, { "plugin": "c", "item_id": "41" } ],
+        "aliases": [ { "title": "Das Wüstenmoor", "lang": "de" } ] }
+    ],
+    "places": [
+      { "plugin": "b", "item_id": "cinder", "media_type": "book", "title": "", "position": 0.4, "last_at": "2026-12-05T09:00:00Z" },
+      { "plugin": "d", "item_id": "cinder", "media_type": "book", "title": "", "finished": true, "last_at": "2026-12-09T09:00:00Z" },
+      { "plugin": "b", "item_id": "anchor", "media_type": "book", "title": "", "position": 0, "last_at": "2026-12-06T09:00:00Z" },
+      { "plugin": "b", "item_id": "borrowed", "media_type": "book", "title": "", "count": 1 },
+      { "plugin": "b", "item_id": "eclair", "media_type": "book", "title": "", "count": 0 },
+      { "plugin": "c", "item_id": "41", "media_type": "book", "title": "", "position": 0.9, "last_at": "2026-12-07T09:00:00Z" },
+      { "plugin": "a", "item_id": "driftmoor-book", "media_type": "book", "title": "", "finished": true, "last_at": "2026-12-02T09:00:00Z" },
+      { "plugin": "d", "item_id": "9", "media_type": "book", "title": "", "finished": true, "external_ids": { "ref": "z1" } },
+      { "plugin": "m", "item_id": "driftmoor", "media_type": "movie", "title": "", "finished": true, "last_at": "2026-12-08T09:00:00Z" }
+    ]
+  },
+  "cases": [
+    {
+      "name": "titles sort by code point ignoring case, so an accented title sorts after z",
+      "query": {},
+      "rows": [[null, "b", "anchor"], [null, "b", "borrowed"], [null, "b", "cinder"], [null, "a", "driftmoor-book"], [null, "m", "driftmoor"], [null, "b", "zebra"], [null, "b", "eclair"]],
+      "total": 7
+    },
+    {
+      "name": "a page is cut by limit and offset",
+      "query": { "limit": "2", "offset": "1" },
+      "rows": [[null, "b", "borrowed"], [null, "b", "cinder"]],
+      "total": 7
+    },
+    {
+      "name": "the same title from two plugins: by plugin, then id",
+      "query": { "q": "driftmoor" },
+      "rows": [[null, "a", "driftmoor-book"], [null, "m", "driftmoor"]],
+      "total": 2
+    },
+    {
+      "name": "the search text is trimmed and matches subtitles and aliases",
+      "query": { "q": "  wüsten " },
+      "rows": [[null, "a", "driftmoor-book"]],
+      "total": 1
+    },
+    {
+      "name": "a subtitle matches too",
+      "query": { "q": "quillon" },
+      "rows": [[null, "m", "driftmoor"]],
+      "total": 1
+    },
+    {
+      "name": "a declared text field matches, as an author would",
+      "query": { "q": "VENN" },
+      "rows": [[null, "b", "zebra"]],
+      "total": 1
+    },
+    {
+      "name": "a text field not offered as a filter matches too",
+      "query": { "q": "signed" },
+      "rows": [[null, "b", "zebra"]],
+      "total": 1
+    },
+    {
+      "name": "any of a tags field's values matches",
+      "query": { "q": "cookery" },
+      "rows": [[null, "b", "eclair"]],
+      "total": 1
+    },
+    {
+      "name": "the overview matches",
+      "query": { "q": "fines" },
+      "rows": [[null, "b", "borrowed"]],
+      "total": 1
+    },
+    {
+      "name": "a number field isn't searched",
+      "query": { "q": "1999" },
+      "total": 0
+    },
+    {
+      "name": "an enum field isn't searched: its values are a small set, not text",
+      "query": { "q": "attic" },
+      "total": 0
+    },
+    {
+      "name": "a value no media type declares isn't searched",
+      "query": { "q": "marrow" },
+      "total": 0
+    },
+    {
+      "name": "a limit of 0 is 1, and a negative offset is none",
+      "query": { "limit": "0", "offset": "-3" },
+      "rows": [[null, "b", "anchor"]],
+      "total": 7
+    },
+    {
+      "name": "numbers sort as numbers; descending reverses the order, missing values included",
+      "query": { "sort": "year", "dir": "desc", "media_types": "book" },
+      "rows": [[null, "b", "eclair"], [null, "b", "borrowed"], [null, "b", "anchor"], [null, "b", "cinder"], [null, "b", "zebra"], [null, "a", "driftmoor-book"]],
+      "total": 6
+    },
+    {
+      "name": "hexadecimal isn't a number, so it comes after them, as text",
+      "query": { "sort": "code", "media_types": "book" },
+      "rows": [[null, "b", "anchor"], [null, "b", "cinder"], [null, "b", "borrowed"], [null, "a", "driftmoor-book"], [null, "b", "zebra"], [null, "b", "eclair"]],
+      "total": 6
+    },
+    {
+      "name": "a filter's value is trimmed and matched ignoring case, against any tag",
+      "query": { "filter.genre": " fantasy " },
+      "rows": [[null, "b", "anchor"], [null, "b", "cinder"]],
+      "total": 2
+    },
+    {
+      "name": "a plugin filter finds items it contributed to, and counts them",
+      "query": { "plugins": "c" },
+      "rows": [[null, "a", "driftmoor-book"]],
+      "total": 1,
+      "facets": { "media_types": { "book": 1 } }
+    },
+    {
+      "name": "plugin counts include every contributing plugin",
+      "query": { "media_types": "book" },
+      "total": 6,
+      "facets": { "plugins": { "a": 1, "b": 5, "c": 1 }, "media_types": { "book": 6, "movie": 1 } }
+    },
+    {
+      "name": "wanted only",
+      "query": { "have": "no" },
+      "rows": [[null, "b", "borrowed"], [null, "b", "zebra"]],
+      "total": 2
+    },
+    {
+      "name": "grouped by tags: an item in each of its groups, no value last, ignoring the sort's direction",
+      "query": { "group": "genre", "media_types": "book", "dir": "desc" },
+      "rows": [
+        ["Cookery", "b", "eclair"],
+        ["Fantasy", "b", "cinder"], ["Fantasy", "b", "anchor"],
+        ["nature", "b", "zebra"],
+        ["Nordic", "b", "cinder"],
+        ["", "a", "driftmoor-book"], ["", "b", "borrowed"]
+      ],
+      "total": 7
+    },
+    {
+      "name": "field facets: each filter's values over the other filters; one value or not filterable isn't offered",
+      "query": { "media_types": "book", "filter.shelf": "a" },
+      "rows": [[null, "b", "anchor"], [null, "b", "cinder"]],
+      "total": 2,
+      "facets": {
+        "fields": {
+          "genre": { "Fantasy": 2, "Nordic": 1 },
+          "shelf": { "A": 2, "Attic": 1, "B": 2 },
+          "code": { "0x10": 1, "9": 1 }
+        }
+      }
+    },
+    {
+      "name": "a term is a declared field's id and a value: of a tags field, any of its values, whole, ignoring case",
+      "query": { "q": "GENRE:fantasy" },
+      "rows": [[null, "b", "anchor"], [null, "b", "cinder"]],
+      "total": 2
+    },
+    {
+      "name": "terms are all asked, the same field's too",
+      "query": { "q": "genre:fantasy genre:nordic" },
+      "rows": [[null, "b", "cinder"]],
+      "total": 1
+    },
+    {
+      "name": "a quoted value has spaces; a text field's value is whole",
+      "query": { "q": "author:\"hollis venn\"" },
+      "rows": [[null, "b", "zebra"]],
+      "total": 1
+    },
+    {
+      "name": "a value is whole: part of one isn't it",
+      "query": { "q": "shelf:a" },
+      "rows": [[null, "b", "anchor"], [null, "b", "cinder"]],
+      "total": 2
+    },
+    {
+      "name": "plain words beside terms search as ever",
+      "query": { "q": "genre:fantasy CIN" },
+      "rows": [[null, "b", "cinder"]],
+      "total": 1
+    },
+    {
+      "name": "a prefix no media type declares, or not a filter, is a plain word",
+      "query": { "q": "director:\"ilsa marrow\"" },
+      "total": 0
+    },
+    {
+      "name": "a field not offered as a filter isn't a term",
+      "query": { "q": "note:x" },
+      "total": 0
+    },
+    {
+      "name": "a term and a filter on one field are both asked; its facet counts over neither",
+      "query": { "q": "genre:fantasy", "filter.genre": "nordic", "media_types": "book" },
+      "rows": [[null, "b", "cinder"]],
+      "total": 1,
+      "facets": { "fields": { "genre": { "Cookery": 1, "Fantasy": 2, "Nordic": 1, "nature": 1 } } }
+    },
+    {
+      "name": "a key is that one item: of its type, the same title from another plugin not",
+      "query": { "key": "a:book:driftmoor-book" },
+      "rows": [[null, "a", "driftmoor-book"]],
+      "total": 1,
+      "facets": { "media_types": { "book": 1 }, "plugins": { "a": 1, "c": 1 } }
+    },
+    {
+      "name": "a key without an id, or of another type, is no item's",
+      "query": { "key": "m:book:driftmoor" },
+      "total": 0
+    },
+    {
+      "name": "in progress: past its start or taken up, by its latest place in any copy, the latest first; undated last",
+      "query": { "shelf": "in_progress" },
+      "rows": [[null, "a", "driftmoor-book"], [null, "b", "cinder"], [null, "b", "borrowed"]],
+      "total": 3
+    },
+    {
+      "name": "finished: an external id shared is that item, another plugin's own id is not",
+      "query": { "shelf": "finished" },
+      "rows": [[null, "m", "driftmoor"], [null, "b", "zebra"]],
+      "total": 2
+    },
+    {
+      "name": "added: by its own word, else its newest file; neither, it isn't on it",
+      "query": { "shelf": "added" },
+      "rows": [[null, "b", "eclair"], [null, "b", "cinder"]],
+      "total": 2
+    },
+    {
+      "name": "a shelf is filtered, sorted and cut as any page, and its facets are its own",
+      "query": { "shelf": "in_progress", "sort": "title", "media_types": "book", "limit": "1", "offset": "1" },
+      "rows": [[null, "b", "cinder"]],
+      "total": 3,
+      "facets": { "media_types": { "book": 3 } }
+    },
+    {
+      "name": "a shelf grouped keeps its order within each group",
+      "query": { "shelf": "in_progress", "group": "available" },
+      "rows": [["no", "b", "borrowed"], ["yes", "a", "driftmoor-book"], ["yes", "b", "cinder"]],
+      "total": 3
+    }
+  ]
+}

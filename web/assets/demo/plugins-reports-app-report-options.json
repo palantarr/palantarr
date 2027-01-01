@@ -1,0 +1,37 @@
+[
+  {
+    "value": "Library by media type",
+    "label": "Library by media type",
+    "group": "Built-in templates"
+  },
+  {
+    "value": "In the library or wanted",
+    "label": "In the library or wanted",
+    "group": "Built-in templates"
+  },
+  {
+    "value": "Upcoming releases",
+    "label": "Upcoming releases",
+    "group": "Built-in templates"
+  },
+  {
+    "value": "Wanted items",
+    "label": "Wanted items",
+    "group": "Built-in templates"
+  },
+  {
+    "value": "Coming up by week",
+    "label": "Coming up by week",
+    "group": "Built-in templates"
+  },
+  {
+    "value": "Coming up by media type",
+    "label": "Coming up by media type",
+    "group": "Built-in templates"
+  },
+  {
+    "value": "Library totals",
+    "label": "Library totals",
+    "group": "Built-in templates"
+  }
+]

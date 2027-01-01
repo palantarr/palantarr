@@ -1,0 +1,144 @@
+[
+  {
+    "name": "same-film-same-year",
+    "wanted": { "title": "Dune", "year": 2021 },
+    "release": "Dune.2021.1080p.BluRay.x264-GRP",
+    "grabbed": true
+  },
+  {
+    "name": "sequel-sharing-the-title's-first-word",
+    "wanted": { "title": "Dune", "year": 2021 },
+    "release": "Dune.Part.Two.2024.1080p.BluRay.x264-GRP",
+    "grabbed": false
+  },
+  {
+    "name": "same-title-another-year",
+    "wanted": { "title": "Dune", "year": 1984 },
+    "release": "Dune.2021.1080p.BluRay.x264-GRP",
+    "grabbed": false
+  },
+  {
+    "name": "plural-sequel",
+    "wanted": { "title": "Alien", "year": 1979 },
+    "release": "Aliens.1986.1080p.BluRay.x264-GRP",
+    "grabbed": false
+  },
+  {
+    "name": "spin-off-with-a-subtitle",
+    "wanted": { "title": "Alien", "year": 1979 },
+    "release": "Alien.Romulus.2024.1080p.BluRay.x264-GRP",
+    "grabbed": false
+  },
+  {
+    "name": "remake-same-title",
+    "wanted": { "title": "The Thing", "year": 1982 },
+    "release": "The.Thing.2011.1080p.BluRay.x264-GRP",
+    "grabbed": false
+  },
+  {
+    "name": "punctuation-dropped-in-the-release",
+    "wanted": { "title": "Mission: Impossible - Dead Reckoning Part One", "year": 2023 },
+    "release": "Mission.Impossible.Dead.Reckoning.Part.One.2023.1080p.BluRay.x264-GRP",
+    "grabbed": true
+  },
+  {
+    "name": "ampersand-spelled-out",
+    "wanted": { "title": "Fast & Furious", "year": 2009 },
+    "release": "Fast.and.Furious.2009.1080p.BluRay.x264-GRP",
+    "grabbed": true
+  },
+  {
+    "name": "accents-dropped-in-the-release",
+    "wanted": { "title": "Amélie", "year": 2001 },
+    "release": "Amelie.2001.1080p.BluRay.x264-GRP",
+    "grabbed": true
+  },
+  {
+    "name": "number-in-the-title-before-the-year",
+    "wanted": { "title": "Blade Runner 2049", "year": 2017 },
+    "release": "Blade.Runner.2049.2017.1080p.BluRay.x264-GRP",
+    "grabbed": true
+  },
+  {
+    "name": "title-that-is-a-year",
+    "wanted": { "title": "1917", "year": 2019 },
+    "release": "1917.2019.1080p.BluRay.x264-GRP",
+    "grabbed": true
+  },
+  {
+    "name": "edition-after-the-year",
+    "wanted": { "title": "Kingdom of Heaven", "year": 2005 },
+    "release": "Kingdom.of.Heaven.2005.Directors.Cut.1080p.BluRay.x264-GRP",
+    "grabbed": true
+  },
+  {
+    "name": "a title that is its own year",
+    "wanted": { "title": "1984", "year": 1984 },
+    "release": "1984.1984.DV.HDR.2160p.UHD.BluRay.H265-WOU",
+    "grabbed": true
+  },
+  {
+    "name": "the sequel with a year in its title",
+    "wanted": { "title": "Blade Runner", "year": 1982 },
+    "release": "Blade.Runner.2049.2017.1080p.BluRay.x264-SPARKS",
+    "grabbed": false
+  },
+  {
+    "name": "a title a year before its own",
+    "wanted": { "title": "Coney Island", "year": 1917 },
+    "release": "Coney.Island.1917.1080p.BluRay.x264-GHOULS",
+    "grabbed": true
+  },
+  {
+    "name": "a year-titled film isn't another film of that year",
+    "wanted": { "title": "1917", "year": 2019 },
+    "release": "Coney.Island.1917.1080p.BluRay.x264-GHOULS",
+    "grabbed": false
+  },
+  {
+    "name": "a title opening on a year, remastered",
+    "wanted": { "title": "2001: A Space Odyssey", "year": 1968 },
+    "release": "2001.A.Space.Odyssey.1968.REMASTERED.1080p.BluRay.X264-AMIABLE",
+    "grabbed": true
+  },
+  {
+    "name": "a language before the year",
+    "wanted": { "title": "BuyBust", "year": 2018 },
+    "release": "BuyBust.GERMAN.2018.DL.PAL.DVDR-Goodboy",
+    "grabbed": true
+  },
+  {
+    "name": "an edition before the year",
+    "wanted": { "title": "28 Days Later", "year": 2002 },
+    "release": "28.Days.Later.UNCUT.2002.German.AC3D.DL.1080p.BluRay.x264-XMF",
+    "grabbed": true
+  },
+  {
+    "name": "an indexer's id names another film than its name",
+    "wanted": { "title": "Speed", "year": 1994, "external_ids": { "imdb": "tt0111257" } },
+    "release": "Speed.1994.1080p.BluRay.x264-AMIABLE",
+    "release_ids": { "imdb": "tt0120179" },
+    "grabbed": false
+  },
+  {
+    "name": "an indexer's id names the film under another of its titles",
+    "wanted": { "title": "Léon", "year": 1994, "external_ids": { "imdb": "tt0110413" } },
+    "release": "The.Professional.1994.1080p.BluRay.x264-SiNNERS",
+    "release_ids": { "imdb": "tt0110413" },
+    "grabbed": true
+  },
+  {
+    "name": "an indexer's id names the film its name reads as another",
+    "wanted": { "title": "Dune", "year": 2021, "external_ids": { "tmdb": "438631" } },
+    "release": "Dune.Part.One.2021.2160p.UHD.BluRay.x265-GRP",
+    "release_ids": { "tmdb": "438631" },
+    "grabbed": true
+  },
+  {
+    "name": "an indexer's id in a catalogue the film lacks is passed over",
+    "wanted": { "title": "Dune", "year": 2021, "external_ids": { "imdb": "tt1160419" } },
+    "release": "Dune.1984.1080p.BluRay.x264-GRP",
+    "release_ids": { "tmdb": "841" },
+    "grabbed": false
+  }
+]

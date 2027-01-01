@@ -1,0 +1,14 @@
+{
+  "request": "GET /api/Metadata/age-ratings?libraryIds=1%2C2",
+  "status": 200,
+  "answer": [
+    {
+      "title": "Unknown",
+      "value": 0
+    },
+    {
+      "title": "Teen",
+      "value": 8
+    }
+  ]
+}

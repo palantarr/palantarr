@@ -1,0 +1,221 @@
+{
+  "request": "POST /games fields id,name,alternative_names.name,summary,first_release_date,rating,url,cover.image_id,screenshots.image_id,platforms.name,genres.name,involved_companies.company.name,involved_companies.developer,involved_companies.publisher,collections.name,franchises.name; where genres = (8) & first_release_date >= 1780272000; sort first_release_date desc; limit 3;",
+  "status": 200,
+  "answer": [
+    {
+      "collections": [
+        {
+          "id": 16240,
+          "name": "It Takes Two"
+        }
+      ],
+      "cover": {
+        "id": 649730,
+        "image_id": "codxc2"
+      },
+      "first_release_date": 1861833600,
+      "genres": [
+        {
+          "id": 8,
+          "name": "Platform"
+        },
+        {
+          "id": 9,
+          "name": "Puzzle"
+        },
+        {
+          "id": 31,
+          "name": "Adventure"
+        }
+      ],
+      "id": 434478,
+      "involved_companies": [
+        {
+          "company": {
+            "id": 1,
+            "name": "Electronic Arts"
+          },
+          "developer": false,
+          "id": 434792,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 12901,
+            "name": "Hazelight Studios"
+          },
+          "developer": true,
+          "id": 434791,
+          "publisher": false
+        }
+      ],
+      "name": "It Takes Another Two",
+      "platforms": [
+        {
+          "id": 169,
+          "name": "Xbox Series X|S"
+        },
+        {
+          "id": 508,
+          "name": "Nintendo Switch 2"
+        },
+        {
+          "id": 6,
+          "name": "PC (Microsoft Windows)"
+        },
+        {
+          "id": 167,
+          "name": "PlayStation 5"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": 2017316,
+          "image_id": "sc178kk"
+        },
+        {
+          "id": 2017315,
+          "image_id": "sc178kj"
+        },
+        {
+          "id": 2017317,
+          "image_id": "sc178kl"
+        },
+        {
+          "id": 2017319,
+          "image_id": "sc178kn"
+        },
+        {
+          "id": 2017318,
+          "image_id": "sc178km"
+        }
+      ],
+      "summary": "The adventure continues with It Takes Another Two! This time, Cody and his daughter Rose embark on a heartfelt journey through the thrilling world beyond their doorstep where unexpected challenges await around every corner.",
+      "url": "https://www.igdb.com/games/it-takes-another-two"
+    },
+    {
+      "cover": {
+        "id": 591433,
+        "image_id": "cococp"
+      },
+      "first_release_date": 1861833600,
+      "genres": [
+        {
+          "id": 8,
+          "name": "Platform"
+        },
+        {
+          "id": 9,
+          "name": "Puzzle"
+        },
+        {
+          "id": 31,
+          "name": "Adventure"
+        },
+        {
+          "id": 32,
+          "name": "Indie"
+        }
+      ],
+      "id": 413264,
+      "name": "2 Étoiles sont nées",
+      "platforms": [
+        {
+          "id": 6,
+          "name": "PC (Microsoft Windows)"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": 1897572,
+          "image_id": "sc14o6c"
+        }
+      ],
+      "summary": "2 Étoiles sont nées is a 3D cooperative adventure game in which two children explore worlds shaped by emotions while searching for their missing parents. Each world introduces its own rules, puzzles and environmental constraints, requiring the characters to cooperate and understand how that emotion affects the world.\n\nPlayers can reverse gravity through the Inverted State, allowing them to walk on ceilings while transforming environmental elements, hazards, accessible paths, gameplay rules and music. The game can be played in local cooperative multiplayer or solo with an AI-controlled companion.",
+      "url": "https://www.igdb.com/games/2-etoiles-sont-nees"
+    },
+    {
+      "cover": {
+        "id": 513796,
+        "image_id": "cob0g4"
+      },
+      "first_release_date": 1861833600,
+      "franchises": [
+        {
+          "id": 279,
+          "name": "Tomb Raider"
+        }
+      ],
+      "genres": [
+        {
+          "id": 8,
+          "name": "Platform"
+        },
+        {
+          "id": 9,
+          "name": "Puzzle"
+        },
+        {
+          "id": 31,
+          "name": "Adventure"
+        }
+      ],
+      "id": 381234,
+      "involved_companies": [
+        {
+          "company": {
+            "id": 31045,
+            "name": "Amazon Games"
+          },
+          "developer": false,
+          "id": 362147,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 552,
+            "name": "Crystal Dynamics"
+          },
+          "developer": true,
+          "id": 362148,
+          "publisher": false
+        }
+      ],
+      "name": "Tomb Raider: Catalyst",
+      "platforms": [
+        {
+          "id": 169,
+          "name": "Xbox Series X|S"
+        },
+        {
+          "id": 6,
+          "name": "PC (Microsoft Windows)"
+        },
+        {
+          "id": 167,
+          "name": "PlayStation 5"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": 1718053,
+          "image_id": "sc10tnp"
+        },
+        {
+          "id": 1718054,
+          "image_id": "sc10tnq"
+        },
+        {
+          "id": 1718055,
+          "image_id": "sc10tnr"
+        },
+        {
+          "id": 1718056,
+          "image_id": "sc10tns"
+        }
+      ],
+      "summary": "Set in the wake of a mythical cataclysm that has unleashed ancient secrets and awakened mysterious guardian forces, Tomb Raider: Catalyst follows Lara Croft on a new adventure across Northern India.",
+      "url": "https://www.igdb.com/games/tomb-raider-catalyst"
+    }
+  ]
+}

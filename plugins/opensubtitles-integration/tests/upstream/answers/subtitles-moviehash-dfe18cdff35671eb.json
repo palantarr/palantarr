@@ -1,0 +1,588 @@
+{
+  "request": "GET /subtitles?moviehash=dfe18cdff35671eb",
+  "status": 200,
+  "answer": {
+    "data": [
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 43,
+          "feature_details": {
+            "episode_number": 1,
+            "feature_id": 57719,
+            "feature_type": "Episode",
+            "imdb_id": 1834084,
+            "movie_name": "Pioneer One - S01E01  Earthfall",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "Earthfall",
+            "tmdb_id": 773844,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1805197,
+              "file_name": "Pioneer.One.S01E01.REFIX.Xvid-VODO-hun"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 0.0,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "hu",
+          "legacy_subtitle_id": 6167222,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 18,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s5.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/hu/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s8.opensubtitles.com/features/9/1/7/57719.jpg",
+              "label": "All subtitles for Episode earthfall",
+              "url": "https://www.opensubtitles.com/hu/features/redirect/57719"
+            }
+          ],
+          "release": "Pioneer.One.S01E01.REFIX.Xvid-VODO",
+          "slug": "6167222-pioneer-one-s01e01-refix-xvid-vodo",
+          "subtitle_id": "1717552",
+          "thanks": 0,
+          "upload_date": "2015-05-09T21:17:31Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/hu/subtitles/6167222-pioneer-one-s01e01-refix-xvid-vodo",
+          "votes": 0
+        },
+        "id": "1717552",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 95,
+          "feature_details": {
+            "episode_number": 1,
+            "feature_id": 57719,
+            "feature_type": "Episode",
+            "imdb_id": 1834084,
+            "movie_name": "Pioneer One - S01E01  Earthfall",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "Earthfall",
+            "tmdb_id": 773844,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1804659,
+              "file_name": "Pioneer.One.S01E01.REFIX-VODO.Russian"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "ru",
+          "legacy_subtitle_id": 4149329,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 6,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s7.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/ru/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s2.opensubtitles.com/features/9/1/7/57719.jpg",
+              "label": "All subtitles for Episode earthfall",
+              "url": "https://www.opensubtitles.com/ru/features/redirect/57719"
+            }
+          ],
+          "release": "Pioneer.One.S01E01.REFIX.Xvid-VODO",
+          "slug": "4149329-pioneer-one-s01e01-refix-xvid-vodo",
+          "subtitle_id": "1717016",
+          "thanks": 0,
+          "upload_date": "2011-03-28T08:59:26Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/ru/subtitles/4149329-pioneer-one-s01e01-refix-xvid-vodo",
+          "votes": 0
+        },
+        "id": "1717016",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 153,
+          "feature_details": {
+            "episode_number": 1,
+            "feature_id": 57719,
+            "feature_type": "Episode",
+            "imdb_id": 1834084,
+            "movie_name": "Pioneer One - S01E01  Earthfall",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "Earthfall",
+            "tmdb_id": 773844,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1804638,
+              "file_name": "Pioneer.One.S01E01.REFIX-VODO.German"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "de",
+          "legacy_subtitle_id": 4149323,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 41,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s9.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/de/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s8.opensubtitles.com/features/9/1/7/57719.jpg",
+              "label": "All subtitles for Episode earthfall",
+              "url": "https://www.opensubtitles.com/de/features/redirect/57719"
+            }
+          ],
+          "release": "Pioneer.One.S01E01.REFIX.Xvid-VODO",
+          "slug": "4149323-pioneer-one-s01e01-refix-xvid-vodo",
+          "subtitle_id": "1716996",
+          "thanks": 0,
+          "upload_date": "2011-03-28T08:48:25Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/de/subtitles/4149323-pioneer-one-s01e01-refix-xvid-vodo",
+          "votes": 0
+        },
+        "id": "1716996",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 167,
+          "feature_details": {
+            "episode_number": 1,
+            "feature_id": 57719,
+            "feature_type": "Episode",
+            "imdb_id": 1834084,
+            "movie_name": "Pioneer One - S01E01  Earthfall",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "Earthfall",
+            "tmdb_id": 773844,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1804468,
+              "file_name": "Pioneer.One.S01E01.REFIX.Xvid-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": true,
+          "hd": true,
+          "hearing_impaired": false,
+          "language": "pt-BR",
+          "legacy_subtitle_id": 4053933,
+          "legacy_uploader_id": 504116,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 11,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s4.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/pt-BR/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s8.opensubtitles.com/features/9/1/7/57719.jpg",
+              "label": "All subtitles for Episode earthfall",
+              "url": "https://www.opensubtitles.com/pt-BR/features/redirect/57719"
+            }
+          ],
+          "release": "Pioneer.One.S01E01.REFIX.Xvid-VODO",
+          "slug": "4053933-pioneer-one-s01e01-refix-xvid-vodo",
+          "subtitle_id": "1716830",
+          "thanks": 0,
+          "upload_date": "2011-01-16T00:37:24Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/pt-BR/subtitles/4053933-pioneer-one-s01e01-refix-xvid-vodo",
+          "votes": 0
+        },
+        "id": "1716830",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 158,
+          "feature_details": {
+            "episode_number": 1,
+            "feature_id": 57719,
+            "feature_type": "Episode",
+            "imdb_id": 1834084,
+            "movie_name": "Pioneer One - S01E01  Earthfall",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "Earthfall",
+            "tmdb_id": 773844,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1804391,
+              "file_name": "Pioneer.One.S01E01.REFIX.Xvid-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "pt-BR",
+          "legacy_subtitle_id": 4042343,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 18,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s9.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/pt-BR/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s1.opensubtitles.com/features/9/1/7/57719.jpg",
+              "label": "All subtitles for Episode earthfall",
+              "url": "https://www.opensubtitles.com/pt-BR/features/redirect/57719"
+            }
+          ],
+          "release": "Pioneer.One.S01E01.REFIX.Xvid-VODO",
+          "slug": "pioneer-one-s01e01-refix-xvid-vodo",
+          "subtitle_id": "1716751",
+          "thanks": 0,
+          "upload_date": "2011-01-08T16:58:57Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/pt-BR/subtitles/pioneer-one-s01e01-refix-xvid-vodo",
+          "votes": 0
+        },
+        "id": "1716751",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 232,
+          "feature_details": {
+            "episode_number": 1,
+            "feature_id": 57719,
+            "feature_type": "Episode",
+            "imdb_id": 1834084,
+            "movie_name": "Pioneer One - S01E01  Earthfall",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "Earthfall",
+            "tmdb_id": 773844,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1804336,
+              "file_name": "Pioneer.One.S01E01.REFIX.720p.x264-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": true,
+          "hearing_impaired": false,
+          "language": "bg",
+          "legacy_subtitle_id": 4030241,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 22,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s2.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/bg/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s4.opensubtitles.com/features/9/1/7/57719.jpg",
+              "label": "All subtitles for Episode earthfall",
+              "url": "https://www.opensubtitles.com/bg/features/redirect/57719"
+            }
+          ],
+          "release": "Pioneer.One.S01E01.REFIX.720p.x264-VODO",
+          "slug": "4030241-pioneer-one-s01e01-refix-720p-x264-vodo",
+          "subtitle_id": "1716692",
+          "thanks": 0,
+          "upload_date": "2011-01-02T00:19:08Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/bg/subtitles/4030241-pioneer-one-s01e01-refix-720p-x264-vodo",
+          "votes": 0
+        },
+        "id": "1716692",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 103,
+          "feature_details": {
+            "episode_number": 1,
+            "feature_id": 57719,
+            "feature_type": "Episode",
+            "imdb_id": 1834084,
+            "movie_name": "Pioneer One - S01E01  Earthfall",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "Earthfall",
+            "tmdb_id": 773844,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1804283,
+              "file_name": "Pioneer.One.S01E01.REFIX-VODO.Itialian"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "it",
+          "legacy_subtitle_id": 4023959,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 19,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s1.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/it/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s8.opensubtitles.com/features/9/1/7/57719.jpg",
+              "label": "All subtitles for Episode earthfall",
+              "url": "https://www.opensubtitles.com/it/features/redirect/57719"
+            }
+          ],
+          "release": "Pioneer.One.S01E01.REFIX-VODO.Itialian",
+          "slug": "pioneer-one-s01e01-refix-vodo-itialian",
+          "subtitle_id": "1716638",
+          "thanks": 0,
+          "upload_date": "2010-12-26T22:14:53Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/it/subtitles/pioneer-one-s01e01-refix-vodo-itialian",
+          "votes": 0
+        },
+        "id": "1716638",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 1539,
+          "feature_details": {
+            "episode_number": 1,
+            "feature_id": 57719,
+            "feature_type": "Episode",
+            "imdb_id": 1834084,
+            "movie_name": "Pioneer One - S01E01  Earthfall",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "Earthfall",
+            "tmdb_id": 773844,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1804232,
+              "file_name": "Pioneer.One.S01E01.REFIX.720p.x264-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 23.976,
+          "from_trusted": false,
+          "hd": true,
+          "hearing_impaired": false,
+          "language": "en",
+          "legacy_subtitle_id": 3935548,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 1763,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s4.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/en/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s5.opensubtitles.com/features/9/1/7/57719.jpg",
+              "label": "All subtitles for Episode earthfall",
+              "url": "https://www.opensubtitles.com/en/features/redirect/57719"
+            }
+          ],
+          "release": "Pioneer.One.S01E01.REFIX.720p.x264-VODO",
+          "slug": "pioneer-one-s01e01-refix-720p-x264-vodo",
+          "subtitle_id": "1716585",
+          "thanks": 1,
+          "upload_date": "2010-11-05T03:26:01Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/en/subtitles/pioneer-one-s01e01-refix-720p-x264-vodo",
+          "votes": 0
+        },
+        "id": "1716585",
+        "type": "subtitle"
+      },
+      {
+        "attributes": {
+          "ai_translated": false,
+          "comments": "<hidden>",
+          "download_count": 1309,
+          "feature_details": {
+            "episode_number": 1,
+            "feature_id": 57719,
+            "feature_type": "Episode",
+            "imdb_id": 1834084,
+            "movie_name": "Pioneer One - S01E01  Earthfall",
+            "parent_feature_id": 10840,
+            "parent_imdb_id": 1748166,
+            "parent_title": "Pioneer One",
+            "parent_tmdb_id": 33050,
+            "season_number": 1,
+            "title": "Earthfall",
+            "tmdb_id": 773844,
+            "year": 2010
+          },
+          "files": [
+            {
+              "cd_number": 1,
+              "file_id": 1804090,
+              "file_name": "Pioneer.One.S01E01.XviD-VODO"
+            }
+          ],
+          "foreign_parts_only": false,
+          "fps": 24.0,
+          "from_trusted": false,
+          "hd": false,
+          "hearing_impaired": false,
+          "language": "ro",
+          "legacy_subtitle_id": 3717852,
+          "legacy_uploader_id": 0,
+          "machine_translated": false,
+          "moviehash_match": true,
+          "nb_cd": 1,
+          "new_download_count": 18,
+          "ratings": 0.0,
+          "related_links": [
+            {
+              "img_url": "https://s5.opensubtitles.com/features/0/4/8/10840.jpg",
+              "label": "All subtitles for Tv Show Pioneer One",
+              "url": "https://www.opensubtitles.com/ro/features/redirect/10840"
+            },
+            {
+              "img_url": "https://s5.opensubtitles.com/features/9/1/7/57719.jpg",
+              "label": "All subtitles for Episode earthfall",
+              "url": "https://www.opensubtitles.com/ro/features/redirect/57719"
+            }
+          ],
+          "release": "Pioneer.One.S01E01.XviD-VODO",
+          "slug": "3717852-pioneer-one-s01e01-xvid-vodo",
+          "subtitle_id": "1716435",
+          "thanks": 0,
+          "upload_date": "2010-08-01T20:22:22Z",
+          "uploader": "<hidden>",
+          "url": "https://www.opensubtitles.com/ro/subtitles/3717852-pioneer-one-s01e01-xvid-vodo",
+          "votes": 0
+        },
+        "id": "1716435",
+        "type": "subtitle"
+      }
+    ],
+    "page": 1,
+    "per_page": 50,
+    "total_count": 9,
+    "total_pages": 1
+  }
+}

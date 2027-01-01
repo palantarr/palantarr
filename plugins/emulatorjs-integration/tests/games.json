@@ -1,0 +1,19 @@
+[
+  {"why": "its platform before its file", "item": {"types": ["platform:megadrive"], "files": [{"filename": "cover.png", "content_type": "application/octet-stream"}, {"filename": "x.bin", "content_type": "application/octet-stream"}]}, "game": ["segaMD", "x.bin"]},
+  {"why": "a system of two platforms", "item": {"types": ["platform:gbc"], "files": [{"filename": "x.gb", "content_type": "application/octet-stream"}]}, "game": ["gb", "x.gb"]},
+  {"why": "a type isn't a platform: by the file", "item": {"types": ["application/x-gba-rom"], "files": [{"filename": "x.gba", "content_type": "application/octet-stream"}]}, "game": ["gba", "x.gba"]},
+  {"why": "an extension only one has, in capitals", "item": {"types": [], "files": [{"filename": "X.NDS", "content_type": "application/octet-stream"}]}, "game": ["nds", "X.NDS"]},
+  {"why": "an extension many have doesn't say whose it is", "item": {"types": [], "files": [{"filename": "x.bin", "content_type": "application/octet-stream"}]}, "game": null},
+  {"why": "a platform no system has", "item": {"types": ["platform:elsewhere"], "files": [{"filename": "x.iso", "content_type": "application/octet-stream"}]}, "game": null},
+  {"why": "a disc's sheet, listed before the data it names", "item": {"types": ["platform:ps1"], "files": [{"filename": "x.cue", "content_type": "application/octet-stream"}, {"filename": "x.bin", "content_type": "application/octet-stream"}]}, "game": ["psx", "x.cue"]},
+  {"why": "the first of several discs", "item": {"types": ["platform:ps1"], "files": [{"filename": "x (Disc 1).chd", "content_type": "application/octet-stream"}, {"filename": "x (Disc 2).chd", "content_type": "application/octet-stream"}]}, "game": ["psx", "x (Disc 1).chd"]},
+  {"why": "a disk, not the icon beside it", "item": {"types": ["platform:amiga"], "files": [{"filename": "x.info", "content_type": "application/octet-stream"}, {"filename": "x.lha", "content_type": "application/octet-stream"}]}, "game": ["amiga", "x.lha"]},
+  {"why": "a sheet, where there's no image", "item": {"types": ["platform:pcfx"], "files": [{"filename": "x.cue", "content_type": "application/octet-stream"}]}, "game": ["pcfx", "x.cue"]},
+  {"why": "a ZIP, for what's in it", "item": {"types": ["platform:megadrive"], "files": [{"filename": "x.zip", "content_type": "application/octet-stream"}]}, "game": ["segaMD", "x.zip"]},
+  {"why": "a ROM before a ZIP", "item": {"types": ["platform:n64"], "files": [{"filename": "x.zip", "content_type": "application/octet-stream"}, {"filename": "x.z64", "content_type": "application/octet-stream"}]}, "game": ["n64", "x.z64"]},
+  {"why": "a ZIP where the system reads them", "item": {"types": ["platform:arcade"], "files": [{"filename": "x.zip", "content_type": "application/octet-stream"}, {"filename": "x.bin", "content_type": "application/octet-stream"}]}, "game": ["arcade", "x.zip"]},
+  {"why": "the ROM listed inside a ZIP, by its type", "item": {"types": [], "files": [{"filename": "Shock Lobster.zip", "content_type": "application/octet-stream"}, {"filename": "Shock Lobster.gb", "content_type": "application/x-gameboy-rom"}]}, "game": ["gb", "Shock Lobster.gb"]},
+  {"why": "the ROM listed inside a ZIP, by its platform", "item": {"types": ["platform:gb"], "files": [{"filename": "Shock Lobster.zip", "content_type": "application/octet-stream"}, {"filename": "Shock Lobster.gb", "content_type": "application/x-gameboy-rom"}]}, "game": ["gb", "Shock Lobster.gb"]},
+  {"why": "a ZIP with no ROM listed inside and no platform", "item": {"types": [], "files": [{"filename": "Shock Lobster.zip", "content_type": "application/octet-stream"}]}, "game": null},
+  {"why": "a file of no system's", "item": {"types": [], "files": [{"filename": "readme.txt", "content_type": "text/plain"}]}, "game": null}
+]

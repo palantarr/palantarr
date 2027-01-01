@@ -1,0 +1,14 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-grimmory-integration
+
+env: []
+  # - name: PALANTARR_GRIMMORY_INTEGRATION_URL
+  #   value: http://grimmory:6060
+  # - name: PALANTARR_GRIMMORY_INTEGRATION_USERNAME
+  #   value: palantarr
+  # - name: PALANTARR_GRIMMORY_INTEGRATION_PASSWORD
+  #   valueFrom: { secretKeyRef: { name: grimmory, key: password } }
+  # - name: PALANTARR_GRIMMORY_INTEGRATION_PUBLIC_URL
+  #   value: https://grimmory.example
+  # - name: PALANTARR_GRIMMORY_INTEGRATION_MEDIA_ROOT
+  #   value: /books

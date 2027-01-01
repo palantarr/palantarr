@@ -1,0 +1,1293 @@
+{
+  "fields": [
+    {
+      "id": "author",
+      "label": "Authors",
+      "kind": "tags",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "id": "year",
+      "label": "Year",
+      "kind": "number",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "id": "genre",
+      "label": "Genres",
+      "kind": "tags",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "id": "rating",
+      "label": "Rating",
+      "kind": "rating",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "id": "format",
+      "label": "Format",
+      "kind": "enum",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "filter": true,
+      "group": true,
+      "id": "platform",
+      "kind": "enum",
+      "label": "Platform",
+      "sort": true
+    },
+    {
+      "id": "volumes",
+      "label": "Volumes",
+      "kind": "number",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "id": "runtime",
+      "label": "Runtime (min)",
+      "kind": "number",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "id": "status",
+      "label": "Status",
+      "kind": "enum",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "id": "studio",
+      "label": "Studios",
+      "kind": "tags",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "id": "collection",
+      "label": "Collections",
+      "kind": "tags",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "id": "certification",
+      "label": "Certification",
+      "kind": "enum",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "id": "artist",
+      "label": "Artists",
+      "kind": "tags",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "id": "narrator",
+      "label": "Narrators",
+      "kind": "tags",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "id": "director",
+      "label": "Directors",
+      "kind": "tags",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "id": "cast",
+      "label": "Cast",
+      "kind": "tags",
+      "filter": true,
+      "sort": true,
+      "group": true
+    },
+    {
+      "id": "tag",
+      "label": "Tags",
+      "kind": "tags",
+      "filter": true,
+      "sort": false,
+      "group": true
+    }
+  ],
+  "items": [
+    {
+      "plugin": "demo-books",
+      "added_at": "2026-11-25T18:00:00Z",
+      "available": true,
+      "external_ids": {
+        "librivox": "4135"
+      },
+      "fields": {
+        "author": [
+          "Arthur Conan Doyle"
+        ],
+        "collection": [
+          "Sherlock Holmes"
+        ],
+        "format": "Audiobook",
+        "genre": [
+          "Mystery",
+          "Detective"
+        ],
+        "licence": "Public Domain (LibriVox)",
+        "narrator": [
+          "Ruth Golding"
+        ],
+        "year": 1892
+      },
+      "id": "a3",
+      "image": "/api/v1/plugins/demo-books/images/cover/audiobook/a3.jpg",
+      "link": "https://librivox.org/the-adventures-of-sherlock-holmes-by-sir-arthur-conan-doyle/",
+      "media_type": "audiobook",
+      "overview": "The twelve Adventures, read by Ruth Golding. LibriVox recordings are in the public domain.",
+      "subtitle": "Arthur Conan Doyle · 1892",
+      "title": "Adventures of Sherlock Holmes (version 2)"
+    },
+    {
+      "plugin": "demo-films-music",
+      "added_at": "2026-10-18T18:00:00Z",
+      "available": true,
+      "external_ids": {
+        "imdb": "tt1254207"
+      },
+      "fields": {
+        "author": [
+          "Sacha Goedegebure"
+        ],
+        "director": [
+          "Sacha Goedegebure"
+        ],
+        "genre": [
+          "Animation",
+          "Comedy"
+        ],
+        "licence": "CC BY 3.0",
+        "studio": [
+          "Blender Institute"
+        ],
+        "year": 2008
+      },
+      "id": "f4",
+      "image": "/api/v1/plugins/demo-films-music/images/cover/movie/f4.jpg",
+      "link": "https://en.wikipedia.org/wiki/Big_Buck_Bunny",
+      "media_type": "movie",
+      "overview": "A giant rabbit takes his revenge on three rodents who bully the forest's smaller creatures: the Blender Foundation's second open film. © 2008 Blender Foundation, www.bigbuckbunny.org, licensed CC BY 3.0.",
+      "subtitle": "Sacha Goedegebure · 2008",
+      "title": "Big Buck Bunny"
+    },
+    {
+      "plugin": "demo-films-music",
+      "added_at": "2026-10-25T18:00:00Z",
+      "available": true,
+      "external_ids": {
+        "iarchive": "loc-jukebox-651962-danse-macabre"
+      },
+      "fields": {
+        "artist": [
+          "Prince's Orchestra"
+        ],
+        "author": [
+          "Camille Saint-Saëns"
+        ],
+        "genre": [
+          "Classical",
+          "Horror"
+        ],
+        "licence": "Public Domain (US, sound recording published 1915)",
+        "year": 1915
+      },
+      "id": "r1",
+      "image": "/api/v1/plugins/demo-films-music/images/cover/music/r1.jpg",
+      "link": "https://www.loc.gov/item/jukebox-651962/",
+      "media_type": "music",
+      "overview": "Saint-Saëns' tone poem of Death fiddling for the dead at midnight, recorded by Prince's Orchestra for Columbia on 10 August 1915. Public domain.",
+      "subtitle": "Prince's Orchestra · 1915",
+      "title": "Danse macabre"
+    },
+    {
+      "plugin": "demo-books",
+      "added_at": "2026-10-24T18:00:00Z",
+      "available": true,
+      "external_ids": {
+        "gutenberg": "345"
+      },
+      "fields": {
+        "author": [
+          "Bram Stoker"
+        ],
+        "collection": [
+          "Dracula"
+        ],
+        "format": "Ebook",
+        "genre": [
+          "Gothic",
+          "Horror"
+        ],
+        "licence": "Public Domain (Project Gutenberg)",
+        "year": 1897
+      },
+      "id": "b8",
+      "image": "/api/v1/plugins/demo-books/images/cover/book/b8.jpg",
+      "link": "https://www.gutenberg.org/ebooks/345",
+      "media_type": "book",
+      "overview": "Jonathan Harker's journey to Count Dracula's castle, and the hunt for the Count in England, told in letters and diaries. Public domain via Project Gutenberg.",
+      "subtitle": "Bram Stoker · 1897",
+      "title": "Dracula",
+      "variants": [
+        "ebook",
+        "audiobook"
+      ]
+    },
+    {
+      "plugin": "demo-books",
+      "added_at": "2026-10-03T18:00:00Z",
+      "available": true,
+      "external_ids": {
+        "librivox": "10747"
+      },
+      "fields": {
+        "author": [
+          "Bram Stoker"
+        ],
+        "collection": [
+          "Dracula"
+        ],
+        "format": "Audiobook",
+        "genre": [
+          "Gothic",
+          "Horror"
+        ],
+        "licence": "Public Domain (LibriVox)",
+        "narrator": [
+          "Kara Shallenberg"
+        ],
+        "year": 1897
+      },
+      "id": "a2",
+      "image": "/api/v1/plugins/demo-books/images/cover/audiobook/a2.jpg",
+      "link": "https://librivox.org/dracula-by-bram-stoker-2/",
+      "media_type": "audiobook",
+      "overview": "Dracula, read in full by Kara Shallenberg. LibriVox recordings are in the public domain.",
+      "subtitle": "Bram Stoker · 1897",
+      "title": "Dracula (version 3)"
+    },
+    {
+      "plugin": "demo-books",
+      "added_at": "2026-11-07T18:00:00Z",
+      "available": true,
+      "external_ids": {
+        "gutenberg": "158"
+      },
+      "fields": {
+        "author": [
+          "Jane Austen"
+        ],
+        "format": "Ebook",
+        "genre": [
+          "Romance",
+          "Comedy of manners"
+        ],
+        "licence": "Public Domain (Project Gutenberg)",
+        "rating": 8.2,
+        "year": 1815
+      },
+      "id": "b3",
+      "image": "/api/v1/plugins/demo-books/images/cover/book/b3.jpg",
+      "link": "https://www.gutenberg.org/ebooks/158",
+      "media_type": "book",
+      "overview": "Emma Woodhouse meddles in the romantic lives of her neighbours in Highbury. Public domain via Project Gutenberg.",
+      "subtitle": "Jane Austen · 1815",
+      "title": "Emma",
+      "variants": [
+        "ebook",
+        "audiobook"
+      ]
+    },
+    {
+      "plugin": "demo-films-music",
+      "added_at": "2026-11-15T18:00:00Z",
+      "available": true,
+      "external_ids": {
+        "imdb": "tt0001223"
+      },
+      "fields": {
+        "author": [
+          "J. Searle Dawley",
+          "Mary Shelley"
+        ],
+        "cast": [
+          "Augustus Phillips",
+          "Charles Ogle",
+          "Mary Fuller"
+        ],
+        "collection": [
+          "Frankenstein"
+        ],
+        "director": [
+          "J. Searle Dawley"
+        ],
+        "genre": [
+          "Horror",
+          "Silent"
+        ],
+        "licence": "Public Domain (US, published 1910)",
+        "studio": [
+          "Edison Manufacturing Company"
+        ],
+        "year": 1910
+      },
+      "id": "f1",
+      "image": "/api/v1/plugins/demo-films-music/images/cover/movie/f1.jpg",
+      "link": "https://en.wikipedia.org/wiki/Frankenstein_(1910_film)",
+      "media_type": "movie",
+      "overview": "Edison's one-reel Frankenstein, the first film of Mary Shelley's novel: Frankenstein creates his monster in a cauldron, and is haunted by it until his wedding day. Public domain.",
+      "subtitle": "J. Searle Dawley · 1910",
+      "title": "Frankenstein"
+    },
+    {
+      "plugin": "demo-manga-comics",
+      "added_at": "2026-10-29T18:00:00Z",
+      "available": true,
+      "fields": {
+        "artist": [
+          "Dick Briefer"
+        ],
+        "author": [
+          "Dick Briefer",
+          "Mary Shelley"
+        ],
+        "collection": [
+          "Frankenstein"
+        ],
+        "format": "Comic book",
+        "genre": [
+          "Horror",
+          "Humour"
+        ],
+        "licence": "Public Domain (US, copyright not renewed)",
+        "publisher": [
+          "Prize Comics"
+        ],
+        "year": 1948
+      },
+      "id": "c5",
+      "image": "/api/v1/plugins/demo-manga-comics/images/cover/comic/c5.jpg",
+      "link": "https://en.wikipedia.org/wiki/Frankenstein_(Prize_Comics)",
+      "media_type": "comic",
+      "overview": "Dick Briefer's Frankenstein monster in the humorous run of Prize's Frankenstein comic (March–April 1948). Public domain in the US: its copyright was not renewed.",
+      "subtitle": "Dick Briefer · 1948",
+      "title": "Frankenstein #12"
+    },
+    {
+      "plugin": "demo-books",
+      "added_at": "2026-10-10T18:00:00Z",
+      "available": true,
+      "external_ids": {
+        "librivox": "2030"
+      },
+      "fields": {
+        "author": [
+          "Mary Shelley"
+        ],
+        "collection": [
+          "Frankenstein"
+        ],
+        "format": "Audiobook",
+        "genre": [
+          "Gothic",
+          "Horror",
+          "Science fiction"
+        ],
+        "licence": "Public Domain (LibriVox)",
+        "narrator": [
+          "Cori Samuel"
+        ],
+        "year": 1818
+      },
+      "id": "a1",
+      "image": "/api/v1/plugins/demo-books/images/cover/audiobook/a1.jpg",
+      "link": "https://librivox.org/frankenstein-or-the-modern-prometheus-1818-by-mary-wollstonecraft-shelley/",
+      "media_type": "audiobook",
+      "overview": "The 1818 text of Frankenstein, read by Cori Samuel. LibriVox recordings are in the public domain.",
+      "subtitle": "Mary Shelley · 1818",
+      "title": "Frankenstein; or The Modern Prometheus (1818)"
+    },
+    {
+      "plugin": "demo-books",
+      "added_at": "2026-11-14T18:00:00Z",
+      "available": true,
+      "external_ids": {
+        "gutenberg": "84"
+      },
+      "fields": {
+        "author": [
+          "Mary Shelley"
+        ],
+        "collection": [
+          "Frankenstein"
+        ],
+        "format": "Paperback",
+        "genre": [
+          "Gothic",
+          "Horror",
+          "Science fiction"
+        ],
+        "licence": "Public Domain (Project Gutenberg)",
+        "rating": 8.5,
+        "year": 1818
+      },
+      "id": "b2",
+      "image": "/api/v1/plugins/demo-books/images/cover/book/b2.jpg",
+      "link": "https://www.gutenberg.org/ebooks/84",
+      "media_type": "book",
+      "overview": "Victor Frankenstein creates a sapient creature in an unorthodox scientific experiment. Public domain via Project Gutenberg.",
+      "subtitle": "Mary Shelley · 1818",
+      "title": "Frankenstein; or, The Modern Prometheus",
+      "variants": [
+        "ebook",
+        "audiobook"
+      ]
+    },
+    {
+      "plugin": "demo-manga-comics",
+      "added_at": "2026-10-15T18:00:00Z",
+      "available": true,
+      "fields": {
+        "artist": [
+          "Shuho Sato"
+        ],
+        "author": [
+          "Shuho Sato"
+        ],
+        "format": "Tankōbon",
+        "genre": [
+          "Drama",
+          "Medical"
+        ],
+        "licence": "Free secondary-use license (Shuho Sato, 2012)",
+        "rating": 8.6,
+        "volumes": 13,
+        "year": 2002
+      },
+      "id": "m2",
+      "link": "https://densho810.com/free/",
+      "media_type": "manga",
+      "overview": "Medical drama following intern Eijiro Saito at a university hospital. Original 13-volume series released for free secondary use by Shuho Sato (2012); credit: \"Give My Regards to Black Jack\" SHUHO SATO.",
+      "parts": [
+        {
+          "available": true,
+          "id": "vol-1",
+          "kind": "volume",
+          "label": "Volume 1",
+          "number": 1
+        },
+        {
+          "available": true,
+          "id": "vol-2",
+          "kind": "volume",
+          "label": "Volume 2",
+          "number": 2
+        },
+        {
+          "available": true,
+          "id": "vol-3",
+          "kind": "volume",
+          "label": "Volume 3",
+          "number": 3
+        },
+        {
+          "available": true,
+          "id": "vol-4",
+          "kind": "volume",
+          "label": "Volume 4",
+          "number": 4
+        },
+        {
+          "available": true,
+          "id": "vol-5",
+          "kind": "volume",
+          "label": "Volume 5",
+          "number": 5
+        },
+        {
+          "available": true,
+          "id": "vol-6",
+          "kind": "volume",
+          "label": "Volume 6",
+          "number": 6
+        },
+        {
+          "available": true,
+          "id": "vol-7",
+          "kind": "volume",
+          "label": "Volume 7",
+          "number": 7
+        },
+        {
+          "available": true,
+          "id": "vol-8",
+          "kind": "volume",
+          "label": "Volume 8",
+          "number": 8
+        },
+        {
+          "available": true,
+          "id": "vol-9",
+          "kind": "volume",
+          "label": "Volume 9",
+          "number": 9
+        },
+        {
+          "available": true,
+          "id": "vol-10",
+          "kind": "volume",
+          "label": "Volume 10",
+          "number": 10
+        },
+        {
+          "available": true,
+          "id": "vol-11",
+          "kind": "volume",
+          "label": "Volume 11",
+          "number": 11
+        },
+        {
+          "available": true,
+          "id": "vol-12",
+          "kind": "volume",
+          "label": "Volume 12",
+          "number": 12
+        },
+        {
+          "available": true,
+          "id": "vol-13",
+          "kind": "volume",
+          "label": "Volume 13",
+          "number": 13
+        }
+      ],
+      "subtitle": "Shuho Sato · 2002",
+      "title": "Give My Regards to Black Jack"
+    },
+    {
+      "plugin": "radarr-integration",
+      "id": "9104",
+      "media_type": "movie",
+      "title": "Harbour Lights",
+      "subtitle": "2026 · demo",
+      "overview": "A lighthouse keeper's last season.",
+      "available": false,
+      "fields": {
+        "year": 2026,
+        "genre": [
+          "Romance",
+          "Drama"
+        ],
+        "runtime": 122,
+        "release_status": "released",
+        "studio": [
+          "Lowland Pictures"
+        ],
+        "certification": "12A"
+      }
+    },
+    {
+      "plugin": "demo-manga-comics",
+      "added_at": "2026-10-22T18:00:00Z",
+      "available": true,
+      "fields": {
+        "artist": [
+          "Katsushika Hokusai"
+        ],
+        "author": [
+          "Katsushika Hokusai"
+        ],
+        "format": "Sketchbook",
+        "genre": [
+          "Historical",
+          "Art"
+        ],
+        "licence": "Public Domain (CC0)",
+        "rating": 9.1,
+        "volumes": 15,
+        "year": 1814
+      },
+      "id": "m1",
+      "image": "/api/v1/plugins/demo-manga-comics/images/cover/manga/m1.jpg",
+      "link": "https://www.si.edu/spotlight/hokusai-manga",
+      "media_type": "manga",
+      "overview": "Fifteen volumes of woodblock-printed sketches of everyday Edo life, folklore, and nature by Katsushika Hokusai. Public domain (CC0 scans via Smithsonian Libraries).",
+      "parts": [
+        {
+          "available": true,
+          "id": "vol-1",
+          "kind": "volume",
+          "label": "Volume 1",
+          "number": 1
+        },
+        {
+          "available": true,
+          "id": "vol-2",
+          "kind": "volume",
+          "label": "Volume 2",
+          "number": 2
+        },
+        {
+          "available": true,
+          "id": "vol-3",
+          "kind": "volume",
+          "label": "Volume 3",
+          "number": 3
+        },
+        {
+          "available": true,
+          "id": "vol-4",
+          "kind": "volume",
+          "label": "Volume 4",
+          "number": 4
+        },
+        {
+          "available": true,
+          "id": "vol-5",
+          "kind": "volume",
+          "label": "Volume 5",
+          "number": 5
+        },
+        {
+          "available": true,
+          "id": "vol-6",
+          "kind": "volume",
+          "label": "Volume 6",
+          "number": 6
+        },
+        {
+          "available": true,
+          "id": "vol-7",
+          "kind": "volume",
+          "label": "Volume 7",
+          "number": 7
+        },
+        {
+          "available": true,
+          "id": "vol-8",
+          "kind": "volume",
+          "label": "Volume 8",
+          "number": 8
+        },
+        {
+          "available": true,
+          "id": "vol-9",
+          "kind": "volume",
+          "label": "Volume 9",
+          "number": 9
+        },
+        {
+          "available": true,
+          "id": "vol-10",
+          "kind": "volume",
+          "label": "Volume 10",
+          "number": 10
+        },
+        {
+          "available": true,
+          "id": "vol-11",
+          "kind": "volume",
+          "label": "Volume 11",
+          "number": 11
+        },
+        {
+          "available": true,
+          "id": "vol-12",
+          "kind": "volume",
+          "label": "Volume 12",
+          "number": 12
+        },
+        {
+          "available": true,
+          "id": "vol-13",
+          "kind": "volume",
+          "label": "Volume 13",
+          "number": 13
+        },
+        {
+          "available": true,
+          "id": "vol-14",
+          "kind": "volume",
+          "label": "Volume 14",
+          "number": 14
+        },
+        {
+          "available": true,
+          "id": "vol-15",
+          "kind": "volume",
+          "label": "Volume 15",
+          "number": 15
+        }
+      ],
+      "subtitle": "Katsushika Hokusai · 1814",
+      "title": "Hokusai Manga"
+    },
+    {
+      "plugin": "demo-manga-comics",
+      "added_at": "2026-11-05T18:00:00Z",
+      "available": true,
+      "fields": {
+        "artist": [
+          "Winsor McCay"
+        ],
+        "author": [
+          "Winsor McCay"
+        ],
+        "format": "Collected edition",
+        "genre": [
+          "Fantasy",
+          "Surreal"
+        ],
+        "licence": "Public Domain",
+        "publisher": [
+          "New York Herald"
+        ],
+        "rating": 8.8,
+        "year": 1905
+      },
+      "id": "c2",
+      "image": "/api/v1/plugins/demo-manga-comics/images/cover/comic/c2.jpg",
+      "link": "https://comicbookplus.com/?cid=1051",
+      "media_type": "comic",
+      "overview": "Pioneering Sunday newspaper comic strip following young Nemo's surreal dreams in Slumberland. Public domain.",
+      "subtitle": "Winsor McCay · 1905",
+      "title": "Little Nemo in Slumberland"
+    },
+    {
+      "plugin": "demo-games",
+      "added_at": "2026-10-21T18:00:00Z",
+      "available": true,
+      "fields": {
+        "genre": [
+          "Tower Defense",
+          "Automation",
+          "Strategy"
+        ],
+        "licence": "GPL-3.0",
+        "platform": "PC",
+        "players": 16,
+        "year": 2019
+      },
+      "id": "mindustry",
+      "image": "/api/v1/plugins/demo-games/images/cover/game/mindustry.jpg",
+      "link": "https://github.com/Anuken/Mindustry",
+      "media_type": "game",
+      "overview": "Open-source sandbox tower-defense and factory-automation game with cross-platform co-op and PvP multiplayer.",
+      "subtitle": "PC · 2019",
+      "title": "Mindustry"
+    },
+    {
+      "plugin": "radarr-integration",
+      "id": "9103",
+      "media_type": "movie",
+      "title": "Northern Glass",
+      "subtitle": "2026 · demo",
+      "overview": "An ice road, a cargo, a lie.",
+      "available": true,
+      "fields": {
+        "year": 2026,
+        "genre": [
+          "Thriller"
+        ],
+        "runtime": 107,
+        "release_status": "released",
+        "studio": [
+          "Fjord Films"
+        ],
+        "certification": "15"
+      }
+    },
+    {
+      "plugin": "demo-films-music",
+      "added_at": "2026-11-08T18:00:00Z",
+      "available": true,
+      "external_ids": {
+        "imdb": "tt0013442"
+      },
+      "fields": {
+        "author": [
+          "Henrik Galeen",
+          "Bram Stoker"
+        ],
+        "cast": [
+          "Max Schreck",
+          "Gustav von Wangenheim",
+          "Greta Schröder",
+          "Alexander Granach"
+        ],
+        "collection": [
+          "Dracula"
+        ],
+        "director": [
+          "F. W. Murnau"
+        ],
+        "genre": [
+          "Horror",
+          "Silent"
+        ],
+        "licence": "Public Domain (US, published 1922; worldwide since 2019)",
+        "studio": [
+          "Prana Film"
+        ],
+        "year": 1922
+      },
+      "id": "f2",
+      "image": "/api/v1/plugins/demo-films-music/images/cover/movie/f2.jpg",
+      "link": "https://en.wikipedia.org/wiki/Nosferatu",
+      "media_type": "movie",
+      "overview": "Murnau's unauthorised Dracula: the estate agent Hutter travels to Count Orlok's castle, and the vampire follows him home. Public domain.",
+      "subtitle": "F. W. Murnau · 1922",
+      "title": "Nosferatu"
+    },
+    {
+      "plugin": "demo-games",
+      "added_at": "2026-11-11T18:00:00Z",
+      "available": true,
+      "fields": {
+        "genre": [
+          "Platformer",
+          "Homebrew"
+        ],
+        "licence": "GPL-3.0",
+        "platform": "NES",
+        "players": 1,
+        "year": 2018
+      },
+      "id": "nova-the-squirrel",
+      "link": "https://github.com/NovaSquirrel/NovaTheSquirrel",
+      "media_type": "game",
+      "overview": "Open-source NES platformer featuring copyable enemy abilities, puzzle stages, and a built-in level editor.",
+      "subtitle": "NES · 2018",
+      "title": "Nova the Squirrel"
+    },
+    {
+      "plugin": "demo-games",
+      "added_at": "2026-10-14T18:00:00Z",
+      "available": true,
+      "fields": {
+        "genre": [
+          "Simulation",
+          "Strategy"
+        ],
+        "licence": "GPL-2.0",
+        "platform": "PC",
+        "players": 15,
+        "year": 2004
+      },
+      "id": "openttd",
+      "image": "/api/v1/plugins/demo-games/images/cover/game/openttd.jpg",
+      "link": "https://github.com/OpenTTD/OpenTTD",
+      "media_type": "game",
+      "overview": "Open-source transport business simulation game supporting road, rail, water, and air networks in solo or multiplayer.",
+      "subtitle": "PC · 2004",
+      "title": "OpenTTD"
+    },
+    {
+      "plugin": "demo-sessions",
+      "asset_types": [
+        "application/x-demo-screen"
+      ],
+      "available": true,
+      "fields": {
+        "kind": "Still"
+      },
+      "id": "small-text",
+      "media_type": "demo-screen",
+      "overview": "A page of small text that says back each key, the pointer and the gamepads. E ends it, F makes it fail.",
+      "subtitle": "Still",
+      "title": "Page of small text (demo)"
+    },
+    {
+      "plugin": "radarr-integration",
+      "id": "9102",
+      "media_type": "movie",
+      "title": "Paper Cranes",
+      "subtitle": "2022 · demo",
+      "overview": "A girl folds her way across a city.",
+      "available": true,
+      "fields": {
+        "year": 2022,
+        "genre": [
+          "Animation",
+          "Family"
+        ],
+        "rating": 8.1,
+        "runtime": 94,
+        "release_status": "released",
+        "studio": [
+          "Kite Studio"
+        ],
+        "certification": "U",
+        "tag": [
+          "rainy day",
+          "watch with kids"
+        ]
+      }
+    },
+    {
+      "plugin": "demo-manga-comics",
+      "added_at": "2026-11-12T18:00:00Z",
+      "available": true,
+      "fields": {
+        "artist": [
+          "David Revoy"
+        ],
+        "author": [
+          "David Revoy"
+        ],
+        "format": "Webcomic",
+        "genre": [
+          "Fantasy",
+          "Comedy"
+        ],
+        "licence": "CC BY 4.0",
+        "publisher": [
+          "David Revoy"
+        ],
+        "rating": 9,
+        "year": 2014
+      },
+      "id": "c1",
+      "image": "/api/v1/plugins/demo-manga-comics/images/cover/comic/c1.jpg",
+      "link": "https://www.peppercarrot.com/",
+      "media_type": "comic",
+      "overview": "Open-source webcomic about a young witch named Pepper and her cat Carrot in the world of Hereva. Licensed CC BY 4.0 by David Revoy.",
+      "subtitle": "David Revoy · 2014",
+      "title": "Pepper&Carrot"
+    },
+    {
+      "plugin": "demo-books",
+      "added_at": "2026-11-21T18:00:00Z",
+      "available": true,
+      "external_ids": {
+        "gutenberg": "1342"
+      },
+      "fields": {
+        "author": [
+          "Jane Austen"
+        ],
+        "format": "Hardback",
+        "genre": [
+          "Romance",
+          "Classic"
+        ],
+        "licence": "Public Domain (Project Gutenberg)",
+        "rating": 8.9,
+        "year": 1813
+      },
+      "id": "b1",
+      "image": "/api/v1/plugins/demo-books/images/cover/book/b1.jpg",
+      "link": "https://www.gutenberg.org/ebooks/1342",
+      "media_type": "book",
+      "overview": "Elizabeth Bennet navigates manners, upbringing, and marriage in Regency England. Public domain via Project Gutenberg.",
+      "subtitle": "Jane Austen · 1813",
+      "title": "Pride and Prejudice",
+      "variants": [
+        "ebook",
+        "audiobook"
+      ]
+    },
+    {
+      "plugin": "demo-films-music",
+      "added_at": "2026-11-01T18:00:00Z",
+      "available": true,
+      "external_ids": {
+        "iarchive": "SherlockHolmes1916"
+      },
+      "fields": {
+        "author": [
+          "H. S. Sheldon",
+          "William Gillette",
+          "Arthur Conan Doyle"
+        ],
+        "cast": [
+          "William Gillette",
+          "Edward Fielding",
+          "Ernest Maupain"
+        ],
+        "collection": [
+          "Sherlock Holmes"
+        ],
+        "director": [
+          "Arthur Berthelet"
+        ],
+        "genre": [
+          "Mystery",
+          "Silent"
+        ],
+        "licence": "Public Domain (US, published 1916)",
+        "studio": [
+          "Essanay Studios"
+        ],
+        "year": 1916
+      },
+      "id": "f3",
+      "image": "/api/v1/plugins/demo-films-music/images/cover/movie/f3.jpg",
+      "link": "https://en.wikipedia.org/wiki/Sherlock_Holmes_(1916_film)",
+      "media_type": "movie",
+      "overview": "William Gillette plays the Holmes of his own stage play, against Professor Moriarty; thought lost until a print was found in 2014. Public domain.",
+      "subtitle": "Arthur Berthelet · 1916",
+      "title": "Sherlock Holmes"
+    },
+    {
+      "plugin": "demo-games",
+      "added_at": "2026-11-18T18:00:00Z",
+      "available": true,
+      "fields": {
+        "genre": [
+          "Platform Fighter",
+          "Homebrew"
+        ],
+        "licence": "WTFPL",
+        "platform": "NES",
+        "players": 2,
+        "year": 2019
+      },
+      "id": "super-tilt-bro",
+      "image": "/api/v1/plugins/demo-games/images/cover/game/super-tilt-bro.jpg",
+      "link": "https://github.com/sgadrat/super-tilt-bro",
+      "media_type": "game",
+      "overview": "Open-source platform fighter built natively for the NES with local multiplayer and rollback netcode via custom cartridge hardware.",
+      "subtitle": "NES · 2019",
+      "title": "Super Tilt Bro."
+    },
+    {
+      "plugin": "demo-sessions",
+      "asset_types": [
+        "application/x-demo-screen"
+      ],
+      "available": true,
+      "fields": {
+        "kind": "Moving"
+      },
+      "id": "test-picture",
+      "media_type": "demo-screen",
+      "overview": "A moving test picture and a tone. It takes no input.",
+      "subtitle": "Moving",
+      "title": "Test picture (demo)"
+    },
+    {
+      "plugin": "demo-books",
+      "added_at": "2026-10-17T18:00:00Z",
+      "available": true,
+      "external_ids": {
+        "gutenberg": "1661"
+      },
+      "fields": {
+        "author": [
+          "Arthur Conan Doyle"
+        ],
+        "collection": [
+          "Sherlock Holmes"
+        ],
+        "format": "Ebook",
+        "genre": [
+          "Mystery",
+          "Detective"
+        ],
+        "licence": "Public Domain (Project Gutenberg)",
+        "year": 1892
+      },
+      "id": "b9",
+      "image": "/api/v1/plugins/demo-books/images/cover/book/b9.jpg",
+      "link": "https://www.gutenberg.org/ebooks/1661",
+      "media_type": "book",
+      "overview": "Twelve stories of the consulting detective Sherlock Holmes and Dr. Watson, first collected in 1892. Public domain via Project Gutenberg.",
+      "subtitle": "Arthur Conan Doyle · 1892",
+      "title": "The Adventures of Sherlock Holmes",
+      "variants": [
+        "ebook",
+        "audiobook"
+      ]
+    },
+    {
+      "plugin": "radarr-integration",
+      "id": "9101",
+      "media_type": "movie",
+      "title": "The Long Field",
+      "subtitle": "2019 · demo",
+      "overview": "Three summers on a failing farm.",
+      "available": true,
+      "fields": {
+        "year": 2019,
+        "genre": [
+          "Drama"
+        ],
+        "rating": 7.6,
+        "runtime": 118,
+        "release_status": "released",
+        "studio": [
+          "Lowland Pictures"
+        ],
+        "certification": "12A",
+        "tag": [
+          "rainy day"
+        ]
+      }
+    },
+    {
+      "plugin": "demo-books",
+      "added_at": "2026-10-31T18:00:00Z",
+      "available": true,
+      "external_ids": {
+        "gutenberg": "35"
+      },
+      "fields": {
+        "author": [
+          "H. G. Wells"
+        ],
+        "format": "Paperback",
+        "genre": [
+          "Science fiction",
+          "Adventure"
+        ],
+        "licence": "Public Domain (Project Gutenberg)",
+        "rating": 8.4,
+        "year": 1895
+      },
+      "id": "b4",
+      "image": "/api/v1/plugins/demo-books/images/cover/book/b4.jpg",
+      "link": "https://www.gutenberg.org/ebooks/35",
+      "media_type": "book",
+      "overview": "A Victorian scientist builds a machine to travel hundreds of thousands of years into the future. Public domain via Project Gutenberg.",
+      "subtitle": "H. G. Wells · 1895",
+      "title": "The Time Machine",
+      "variants": [
+        "ebook",
+        "audiobook"
+      ]
+    },
+    {
+      "plugin": "demo-games",
+      "added_at": "2026-11-04T18:00:00Z",
+      "available": true,
+      "fields": {
+        "genre": [
+          "Arcade",
+          "Platformer",
+          "Homebrew"
+        ],
+        "licence": "MIT / CC-BY-4.0",
+        "platform": "Game Boy",
+        "players": 1,
+        "year": 2017
+      },
+      "id": "tobu-tobu-girl",
+      "image": "/api/v1/plugins/demo-games/images/cover/game/tobu-tobu-girl.jpg",
+      "link": "https://github.com/SimonLarsen/tobutobugirl",
+      "media_type": "game",
+      "overview": "Fast-paced vertical arcade platformer for the original Game Boy by Tangram Games. Code is MIT-licensed; artwork and audio are CC-BY-4.0.",
+      "subtitle": "Game Boy · 2017",
+      "title": "Tobu Tobu Girl"
+    },
+    {
+      "plugin": "demo-games",
+      "added_at": "2026-10-28T18:00:00Z",
+      "available": true,
+      "fields": {
+        "genre": [
+          "Simulation",
+          "City Builder",
+          "Homebrew"
+        ],
+        "licence": "GPL-3.0",
+        "platform": "Game Boy Color",
+        "players": 1,
+        "year": 2018
+      },
+      "id": "ucity",
+      "image": "/api/v1/plugins/demo-games/images/cover/game/ucity.jpg",
+      "link": "https://github.com/AntonioND/ucity",
+      "media_type": "game",
+      "overview": "Open-source city-building simulation written in assembly for the Game Boy Color.",
+      "subtitle": "Game Boy Color · 2018",
+      "title": "µCity"
+    }
+  ],
+  "failures": [],
+  "places": [
+    {
+      "plugin": "demo-books",
+      "item_id": "b4",
+      "media_type": "book",
+      "title": "",
+      "finished": false,
+      "position": 0.35,
+      "count": 1,
+      "last_at": "2026-12-20T21:10:00Z"
+    },
+    {
+      "plugin": "demo-books",
+      "item_id": "a1",
+      "media_type": "audiobook",
+      "title": "",
+      "finished": false,
+      "position": 0.62,
+      "count": 1,
+      "last_at": "2026-12-18T08:00:00Z"
+    },
+    {
+      "plugin": "demo-manga-comics",
+      "item_id": "c1",
+      "media_type": "comic",
+      "title": "",
+      "finished": false,
+      "position": 0.12,
+      "count": 1,
+      "last_at": "2026-12-14T19:30:00Z"
+    },
+    {
+      "plugin": "demo-films-music",
+      "item_id": "f1",
+      "media_type": "movie",
+      "title": "",
+      "finished": true,
+      "position": 1,
+      "count": 1,
+      "last_at": "2026-12-12T20:00:00Z"
+    },
+    {
+      "plugin": "demo-books",
+      "item_id": "b1",
+      "media_type": "book",
+      "title": "",
+      "finished": true,
+      "position": 1,
+      "count": 1,
+      "last_at": "2026-12-01T22:00:00Z"
+    }
+  ]
+}

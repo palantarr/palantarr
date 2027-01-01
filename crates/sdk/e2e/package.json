@@ -1,0 +1,18 @@
+{
+  "name": "@palantarr/e2e",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Browser tests of palantarr and its plugins' screens: Playwright's test, signed in as a stack's user, with its helpers",
+  "exports": {
+    ".": "./palantarr.mjs",
+    "./config": "./config.mjs",
+    "./doctor": "./doctor.mjs",
+    "./grants": "./grants.mjs",
+    "./listing": "./listing.mjs",
+    "./recording": "./recording.mjs",
+    "./still": "./still.mjs"
+  },
+  "peerDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "request": "GET /discover/movie?api_key=recorded&language=en-US&primary_release_date.gte=2026-06-01&sort_by=primary_release_date.desc&with_genres=37",
+  "status": 200,
+  "answer": {
+    "page": 1,
+    "results": [
+      {
+        "adult": false,
+        "backdrop_path": "/wmPl2h0yHzxWxz9DFo0Dcmfuj17.jpg",
+        "genre_ids": [
+          28,
+          12,
+          37
+        ],
+        "id": 1566914,
+        "original_language": "en",
+        "original_title": "The Silver Bandits",
+        "overview": "Two cowboys, both former outlaws, are forced to find their way home after their camp is raided by the Dust Devils. On their journey to a new camp in Arizona, they must evade both the law and the Dust Devils across Colorado.",
+        "popularity": 0.1411,
+        "poster_path": "/uhLjwIbZx4UzxwplY2oR6KxDkk7.jpg",
+        "release_date": "2028-04-21",
+        "softcore": false,
+        "title": "The Silver Bandits",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          37,
+          10751,
+          18,
+          80
+        ],
+        "id": 1797545,
+        "original_language": "en",
+        "original_title": "Never Call Paul: 2023 + 10",
+        "overview": "The first live-action direct sequel to the crime-comedy podcast Never Call Paul. Ten years after the events of the final season, Cody Davidson resides in Mexico. He is engaged to be married and must decide whether to start a family or let the Davidson bloodline die with him.",
+        "popularity": 0.219,
+        "poster_path": "/uPebiq9BWeGBPW5mWNo3kp2u63g.jpg",
+        "release_date": "2028-01-01",
+        "softcore": false,
+        "title": "Never Call Paul: 2023 + 10",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/uEGHDpslsPu8C8gg9H1fuwxUSgY.jpg",
+        "genre_ids": [
+          18,
+          37
+        ],
+        "id": 1598464,
+        "original_language": "en",
+        "original_title": "Down the Road Apiece",
+        "overview": "A lonely ranch hand in rural West Texas decides to risk the only life he's ever known when he falls for a hard-pressed woman stranded in the nearby town. He makes up his mind to leave with her, but things don't quite work out as planned.",
+        "popularity": 0.4862,
+        "poster_path": "/txvX0We9XKU1IxN61yQg0SiZrK7.jpg",
+        "release_date": "2027-12-31",
+        "softcore": false,
+        "title": "Down the Road Apiece",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          37
+        ],
+        "id": 1874744,
+        "original_language": "en",
+        "original_title": "El último gran adió",
+        "overview": "An aging cowgirl returns for one last mission.",
+        "popularity": 0.0568,
+        "poster_path": null,
+        "release_date": "2027-07-30",
+        "softcore": false,
+        "title": "The Final Hurrah",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          37
+        ],
+        "id": 1760170,
+        "original_language": "en",
+        "original_title": "Rode to Ruin",
+        "overview": "Keaton will portray retired Marshal Henry Tillman, and Freeman is a wanted outlaw named Joseph Mulberry. The U.S. Marshal searched forty years for his wife’s killer, and the cold trail finally heats up and leads him to an aging outlaw losing his memory – and to a buried truth neither man may survive.",
+        "popularity": 1.1133,
+        "poster_path": null,
+        "release_date": "2027-07-03",
+        "softcore": false,
+        "title": "Rode to Ruin",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          37,
+          28
+        ],
+        "id": 1697350,
+        "original_language": "en",
+        "original_title": "Black Creek: Retribution",
+        "overview": "ln 1891 Arizona, a gritty frontier sheriff wages a bloody war against a murderous cult leader and his crazed followers after they kill her deputy, forging  an unlikely alliance with Apache warriors, a grizzled outlaw and a U.S. Marshal to bring retribution to the lawless outlying territory of Black Creek.",
+        "popularity": 0.812,
+        "poster_path": "/faBDXj56pGT88AMaJgYe2ldvMqm.jpg",
+        "release_date": "2027-06-18",
+        "softcore": false,
+        "title": "Black Creek: Retribution",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/yzSMcQdHfhtVoVAHrpT9DARXq57.jpg",
+        "genre_ids": [
+          9648,
+          53,
+          37
+        ],
+        "id": 1363685,
+        "original_language": "en",
+        "original_title": "Juvenile Inspektor: The Shadow Over Jõhvi",
+        "overview": "In Soviet-occupied Estonia, a boy is caught between a broken family, the suffocating grip of state power, and forces far older than the empire itself. As propaganda and betrayal close in, he discovers that the greatest danger emerges where political oppression and ancient myth converge - and that his own bloodline may hold the key to both survival and ruin.",
+        "popularity": 1.268,
+        "poster_path": "/65e9l83yifE3hVvmyjiPaCJuQrc.jpg",
+        "release_date": "2027-05-03",
+        "softcore": false,
+        "title": "Juvenile Inspektor: The Shadow Over Jõhvi",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/1hDUcIyWgjCJZllh9lYGsp8r4fk.jpg",
+        "genre_ids": [
+          37,
+          53
+        ],
+        "id": 1688308,
+        "original_language": "en",
+        "original_title": "Ramon's Revenge",
+        "overview": "A young boy stumbles across a deserted stash of cocaine.",
+        "popularity": 0.1386,
+        "poster_path": "/4t8akHNGk5VUvOKk34R5TADVu4u.jpg",
+        "release_date": "2027-04-15",
+        "softcore": false,
+        "title": "Ramon's Revenge",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/5ltfMZaV2RK3kIaPsGU9YqQQA4B.jpg",
+        "genre_ids": [
+          28,
+          37
+        ],
+        "id": 1666667,
+        "original_language": "te",
+        "original_title": "A Rock",
+        "overview": "TBD",
+        "popularity": 0.153,
+        "poster_path": "/bszT5mgUgrNTQGyYSx0fa055OkT.jpg",
+        "release_date": "2027-04-07",
+        "softcore": false,
+        "title": "flipside",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/pFXx8BM0jRsm0G59kwqCIzsM7FU.jpg",
+        "genre_ids": [
+          37,
+          35
+        ],
+        "id": 1875035,
+        "original_language": "fr",
+        "original_title": "On ne fait pas de fromage sans taper un flic",
+        "overview": "",
+        "popularity": 0.2618,
+        "poster_path": null,
+        "release_date": "2027-03-13",
+        "softcore": false,
+        "title": "On ne fait pas de fromage sans taper un flic",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/6B9X8wp9XvjlucbWi03c94AMK0y.jpg",
+        "genre_ids": [
+          37
+        ],
+        "id": 1705660,
+        "original_language": "it",
+        "original_title": "Django Undisputed 2 Justice is done",
+        "overview": "",
+        "popularity": 0.8492,
+        "poster_path": "/1K4p0wR08CTpBs6uCRRfQZrqDae.jpg",
+        "release_date": "2027-02-08",
+        "softcore": false,
+        "title": "Django Undisputed 2 Justice is done",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/oAnoPXMcyfiDkWwbVyyhO5KLo1e.jpg",
+        "genre_ids": [
+          35,
+          37,
+          10749
+        ],
+        "id": 1466228,
+        "original_language": "en",
+        "original_title": "The Comeback King",
+        "overview": "A country western star named Aubrey must return to college to earn his long-abandoned degree after a false rumor that he cheated on his girlfriend throws his career into free fall.",
+        "popularity": 3.4904,
+        "poster_path": "/dHMQSBUsIh3epsx9MbFzG6RfsGK.jpg",
+        "release_date": "2027-02-04",
+        "softcore": false,
+        "title": "The Comeback King",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/jTcIjXXc7ZBYyvaojGYtKOsOl0H.jpg",
+        "genre_ids": [
+          37,
+          53
+        ],
+        "id": 1425472,
+        "original_language": "en",
+        "original_title": "The Rescue",
+        "overview": "A former rodeo cowboy takes matters into his own hands when his daughter is kidnapped for ransom. With her devoted dog by his side, he sets out to bring her home and will stop at nothing to find her.",
+        "popularity": 2.1802,
+        "poster_path": "/nb7NUk2fOqeA8FLlRqG2LqKezPW.jpg",
+        "release_date": "2027-01-28",
+        "softcore": false,
+        "title": "The Rescue",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          37,
+          99
+        ],
+        "id": 1872816,
+        "original_language": "en",
+        "original_title": "Rites Today for R. Harlan",
+        "overview": "\"Harlan is considered one of the foremost cinematographers of western stories. As a former cowboy in Arizona and Texas, Harlan acquired a substantial western background and a natural love for wild, western scenery which he so aptly translates to his cinematic compositions.\" -- American Cinematographer, 1949",
+        "popularity": 0.1469,
+        "poster_path": "/aSYV4vBLnAOPBpvXPoDp4XKHdBp.jpg",
+        "release_date": "2027-01-01",
+        "softcore": false,
+        "title": "Rites Today for R. Harlan",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          18,
+          37
+        ],
+        "id": 1756069,
+        "original_language": "en",
+        "original_title": "The People Below",
+        "overview": "The People Below is a poignant drama about human connection, loneliness, and the unseen struggles people carry beneath the surface of everyday life. Through an intimate and emotionally grounded journey, the film explores how one encounter can change the way we understand ourselves and the people around us.",
+        "popularity": 0.2035,
+        "poster_path": "/zS01eom5Uji7ZJ0ZT9HPZzNdYXu.jpg",
+        "release_date": "2026-12-25",
+        "softcore": false,
+        "title": "The People Below",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/2tDsKFUbgmlcoocT8iQG2mPgYLo.jpg",
+        "genre_ids": [
+          80,
+          37,
+          53
+        ],
+        "id": 1305546,
+        "original_language": "en",
+        "original_title": "Los Vaqueros",
+        "overview": "In the early 1990s in West Texas, three ambitious young men begin their ascent to notoriety within their small town crime organization as they navigate the treacherous underworld of drugs, gambling, and illicit deals. Their rise to power brings both wealth and danger, testing their bonds and morality in a world where trust is fragile and betrayal is commonplace.",
+        "popularity": 0.1699,
+        "poster_path": "/qrosFuW6x9plvuc71gfI8tELH30.jpg",
+        "release_date": "2026-12-24",
+        "softcore": false,
+        "title": "Los Vaqueros",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/gkMgLC2wXPLdF440I2h6nnWcG6f.jpg",
+        "genre_ids": [
+          37,
+          10402,
+          18
+        ],
+        "id": 1874692,
+        "original_language": "en",
+        "original_title": "Coyote",
+        "overview": "A troubled young country musician, haunted by the loss of the woman he once loved, hitchhikes across the American South in search of someone he left behind. Along the way, he is picked up by April, a free-spirited young woman, and Hunter, her wealthy but insecure musician boyfriend. As the three travel toward Florida, an unlikely friendship develops through music, shared experiences, and conversations. But as old wounds resurface, Coyote is forced to confront the past he has spent years running from.",
+        "popularity": 0.4365,
+        "poster_path": "/ca5amzGOoTL5MEz4E459Lsn1ZLc.jpg",
+        "release_date": "2026-12-21",
+        "softcore": false,
+        "title": "Coyote",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/fZHICtIMPAvkVowsNZn8O62QddH.jpg",
+        "genre_ids": [
+          18,
+          80,
+          37
+        ],
+        "id": 1653495,
+        "original_language": "es",
+        "original_title": "Ex Situ",
+        "overview": "A paleontologist obsessed with making a historic discovery illegally returns to excavate a unique fossil, but her ambition drives her to sacrifice everything.",
+        "popularity": 1.096,
+        "poster_path": "/kK9QRLRzo7yrVrYyXg6lkhTFuF6.jpg",
+        "release_date": "2026-12-17",
+        "softcore": false,
+        "title": "Ex Situ",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/jfHsmTiMT1NVCwdGMFgHs3Eeudj.jpg",
+        "genre_ids": [
+          18,
+          37
+        ],
+        "id": 1607826,
+        "original_language": "ar",
+        "original_title": "Route Algéricaine",
+        "overview": "Slimane, an old, weary, and sick trucker, and Smaïn, his loader, are tasked with transporting a cargo deep into the Algerian Sahara. Along the way, they are violently attacked and their truck is stolen. When Anna, a young French researcher, and Sofiane, her traveling companion, come to their aid, the film plunges with them into the desert.",
+        "popularity": 1.0198,
+        "poster_path": "/3RKCfzCBmS1TynFZP1NYZd58eek.jpg",
+        "release_date": "2026-12-16",
+        "softcore": false,
+        "title": "Algerican Road",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          37
+        ],
+        "id": 1486012,
+        "original_language": "en",
+        "original_title": "No More Time",
+        "overview": "After he finds himself alone again in the Wild West, Doctor Professor Genius continues his everyday life, as one day a mysterious bounty hunter suddenly enters his saloon and forces him to leave his so-called home. On his journey to flee from this new threat, he gets confronted with his past and former time-travelling.",
+        "popularity": 0.2936,
+        "poster_path": "/9Sz758f9sUpUCDVvML6m9FhVWHu.jpg",
+        "release_date": "2026-12-12",
+        "softcore": false,
+        "title": "No More Time",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      }
+    ],
+    "total_pages": 7,
+    "total_results": 136
+  }
+}

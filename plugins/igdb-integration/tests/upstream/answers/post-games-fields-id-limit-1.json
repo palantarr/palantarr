@@ -1,0 +1,9 @@
+{
+  "request": "POST /games fields id; limit 1;",
+  "status": 200,
+  "answer": [
+    {
+      "id": 350392
+    }
+  ]
+}

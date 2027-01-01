@@ -1,0 +1,78 @@
+{
+  "request": "GET /Users/recorded-user/Items?Fields=Overview%2CGenres%2CDateCreated%2CProductionYear%2CCommunityRating%2COfficialRating%2CStudios%2CRunTimeTicks%2CProviderIds&IncludeItemTypes=Movie&Limit=20&Recursive=true&SortBy=DateCreated&SortOrder=Descending",
+  "status": 200,
+  "answer": {
+    "Items": [
+      {
+        "BackdropImageTags": [],
+        "DateCreated": "2026-11-02T12:00:00.0000000Z",
+        "GenreItems": [
+          {
+            "Id": 11,
+            "Name": "Classics"
+          }
+        ],
+        "Genres": [
+          "Classics"
+        ],
+        "Id": "10",
+        "ImageTags": {
+          "Primary": "7f0ae60648f4771bb7f21d07a920e17f_639343387831103533"
+        },
+        "IsFolder": false,
+        "MediaType": "Video",
+        "Name": "The General",
+        "ProductionYear": 1926,
+        "ProviderIds": {
+          "Imdb": "tt0017925",
+          "Tmdb": "961"
+        },
+        "RunTimeTicks": 20000000,
+        "ServerId": "8e24ba25ce374075a115c40168cb17bd",
+        "Studios": [],
+        "Type": "Movie",
+        "UserData": {
+          "IsFavorite": false,
+          "PlayCount": 0,
+          "PlaybackPositionTicks": 0,
+          "Played": true
+        }
+      },
+      {
+        "BackdropImageTags": [],
+        "DateCreated": "2026-11-01T12:00:00.0000000Z",
+        "GenreItems": [
+          {
+            "Id": 11,
+            "Name": "Classics"
+          }
+        ],
+        "Genres": [
+          "Classics"
+        ],
+        "Id": "9",
+        "ImageTags": {
+          "Primary": "9e94ffe9118e6a3cf546257049889cac_639343387830186323"
+        },
+        "IsFolder": false,
+        "MediaType": "Video",
+        "Name": "Night of the Living Dead",
+        "ProductionYear": 1968,
+        "ProviderIds": {
+          "Tmdb": "10331"
+        },
+        "RunTimeTicks": 20000000,
+        "ServerId": "8e24ba25ce374075a115c40168cb17bd",
+        "Studios": [],
+        "Type": "Movie",
+        "UserData": {
+          "IsFavorite": false,
+          "PlayCount": 0,
+          "PlaybackPositionTicks": 0,
+          "Played": false
+        }
+      }
+    ],
+    "TotalRecordCount": 2
+  }
+}

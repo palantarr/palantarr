@@ -1,0 +1,266 @@
+{
+  "request": "GET /metadata/prideandprejudi06austgoog",
+  "status": 200,
+  "answer": {
+    "alternate_locations": {
+      "servers": [
+        {
+          "dir": "/0/items/prideandprejudi06austgoog",
+          "server": "dn711005.ca.upstream.invalid"
+        },
+        {
+          "dir": "/0/items/prideandprejudi06austgoog",
+          "server": "dn760007.eu.upstream.invalid"
+        }
+      ],
+      "workable": [
+        {
+          "dir": "/0/items/prideandprejudi06austgoog",
+          "server": "dn711005.ca.upstream.invalid"
+        },
+        {
+          "dir": "/0/items/prideandprejudi06austgoog",
+          "server": "dn760007.eu.upstream.invalid"
+        }
+      ]
+    },
+    "created": 1798496401,
+    "d1": "ia902808.us.upstream.invalid",
+    "d2": "ia802808.us.upstream.invalid",
+    "dir": "/34/items/prideandprejudi06austgoog",
+    "files": [
+      {
+        "crc32": "4ce7b520",
+        "format": "Item Tile",
+        "md5": "0557bf72ed1ce0b2b890998bad97b8e4",
+        "mtime": "1726434471",
+        "name": "__ia_thumb.jpg",
+        "rotation": "0",
+        "sha1": "01cfa6c7f55a75a307a6fe84531c1c9a56cba08a",
+        "size": "11713",
+        "source": "original"
+      },
+      {
+        "crc32": "cf66a997",
+        "format": "DjVu",
+        "md5": "a61c58aa0ac4b7fd89080a50b3947a9e",
+        "mtime": "1220280361",
+        "name": "prideandprejudi06austgoog.djvu",
+        "original": "prideandprejudi06austgoog_djvu.xml",
+        "sha1": "23d99fe15bbf08a8a6fae6e2289c8a183f2eff18",
+        "size": "4287389",
+        "source": "derivative"
+      },
+      {
+        "crc32": "913df418",
+        "format": "EPUB",
+        "md5": "83309963d7857b9110ead8e5fc6591bd",
+        "mtime": "1726434470",
+        "name": "prideandprejudi06austgoog.epub",
+        "original": "prideandprejudi06austgoog_abbyy.gz",
+        "sha1": "2530af06fc1aa8e70192cd384b9adbed8c6991b2",
+        "size": "393734",
+        "source": "derivative"
+      },
+      {
+        "crc32": "9c236494",
+        "format": "Animated GIF",
+        "md5": "84434d6575712c0649cfcc78cf4752cb",
+        "mtime": "1220268474",
+        "name": "prideandprejudi06austgoog.gif",
+        "original": "prideandprejudi06austgoog_tif.zip",
+        "sha1": "953b9dab9ceeaf717ffdf8fedeaca2a86ba85631",
+        "size": "123854",
+        "source": "derivative"
+      },
+      {
+        "atime": "1217337268",
+        "crc32": "ba2df578",
+        "ctime": "1217337268",
+        "format": "Image Container PDF",
+        "md5": "0c83e1d0a44b7caf54ee96211fc4b698",
+        "mtime": "1217337260",
+        "name": "prideandprejudi06austgoog.pdf",
+        "original-name": "Pride_and_Prejudice.pdf?id=61cVAAAAYAAJ&output=pdf&sig=ACfU3U1z12puwRgM9h6JQQOaCbNxJskd4w&source=gbs_summary_r&cad=0",
+        "sha1": "cdb9d316aeda582d054beed6dbaa66d6ceb840f7",
+        "size": "4096179",
+        "source": "original"
+      },
+      {
+        "crc32": "a46f57d",
+        "format": "Abbyy GZ",
+        "md5": "9c03d720070666939e0046ee7991c372",
+        "mtime": "1220280071",
+        "name": "prideandprejudi06austgoog_abbyy.gz",
+        "original": "prideandprejudi06austgoog_tif.zip",
+        "sha1": "501d32b8f14a23031886c533850c2be6b04b70a4",
+        "size": "5276077",
+        "source": "derivative"
+      },
+      {
+        "btih": "5045232cd0b398ebd8d13ecdbd33649b2281ea1f",
+        "crc32": "9ffdc0ae",
+        "format": "Archive BitTorrent",
+        "md5": "0f8da25e9ef1a18a578748091a46f64c",
+        "mtime": "1726434471",
+        "name": "prideandprejudi06austgoog_archive.torrent",
+        "sha1": "e8e419488bc8fe12fe3d9de3d19e97410a057bd2",
+        "size": "5232",
+        "source": "metadata"
+      },
+      {
+        "crc32": "61ded373",
+        "format": "Dublin Core",
+        "md5": "0ebf2fbfdbccbc313f15617e71ed8793",
+        "mtime": "1243765389",
+        "name": "prideandprejudi06austgoog_dc.xml",
+        "sha1": "b0dc4940168f48df205a14d8ad139eb4c8b01ad3",
+        "size": "633",
+        "source": "original"
+      },
+      {
+        "atime": "1216778389",
+        "crc32": "faf242d9",
+        "ctime": "1216798363",
+        "format": "Metadata",
+        "md5": "b01bec2a06a47db43d18061a86bf2563",
+        "mtime": "1216666989",
+        "name": "prideandprejudi06austgoog_desc.html",
+        "original-name": "books?id=61cVAAAAYAAJ&oe=UTF-8",
+        "sha1": "a5e195e5fb2b87b94fe92434054f6dbe09b93548",
+        "size": "51527",
+        "source": "original"
+      },
+      {
+        "crc32": "b17f1302",
+        "format": "DjVuTXT",
+        "md5": "a25cdcb547f66c52f12ad13d6996b082",
+        "mtime": "1220280374",
+        "name": "prideandprejudi06austgoog_djvu.txt",
+        "original": "prideandprejudi06austgoog.djvu",
+        "sha1": "6c6dcc84b98adb485b5941c1aae569f789579551",
+        "size": "350985",
+        "source": "derivative"
+      },
+      {
+        "crc32": "f73ca57f",
+        "format": "Djvu XML",
+        "md5": "acfc394d482c6abcf270550c98cb5e62",
+        "mtime": "1220280213",
+        "name": "prideandprejudi06austgoog_djvu.xml",
+        "original": "prideandprejudi06austgoog_abbyy.gz",
+        "sha1": "36c1eb12e5625bebb09692acc1bbffcb34f4d177",
+        "size": "3467806",
+        "source": "derivative"
+      },
+      {
+        "format": "Metadata",
+        "md5": "80dd0a1ee5c2f311630fe301b100e2bd",
+        "name": "prideandprejudi06austgoog_files.xml",
+        "source": "metadata",
+        "summation": "md5"
+      },
+      {
+        "crc32": "289f03cd",
+        "format": "MARC",
+        "md5": "999b31f92931c9ed301cb874740468ee",
+        "mtime": "1243765389",
+        "name": "prideandprejudi06austgoog_marc.xml",
+        "sha1": "318558b5f47e764cb6d8ce2e25885f826024ba90",
+        "size": "2644",
+        "source": "original"
+      },
+      {
+        "crc32": "b62ec3af",
+        "format": "MARC Binary",
+        "md5": "26a67ec897547d83403b138792877595",
+        "mtime": "1243765389",
+        "name": "prideandprejudi06austgoog_meta.mrc",
+        "sha1": "eff97e6386f13801a89d236671eb92ef397d4e9f",
+        "size": "733",
+        "source": "original"
+      },
+      {
+        "crc32": "604e2287",
+        "format": "Metadata",
+        "md5": "2397859cce57287810879c8d3e530a8a",
+        "mtime": "1641737510",
+        "name": "prideandprejudi06austgoog_meta.xml",
+        "sha1": "d077284f8958fe2c38fe8e5c54935af3576dd71d",
+        "size": "1577",
+        "source": "metadata"
+      },
+      {
+        "crc32": "6c424c76",
+        "format": "Scandata",
+        "md5": "382c601cd228a770e8dcea4465e8cbc8",
+        "mtime": "1243765395",
+        "name": "prideandprejudi06austgoog_scandata.xml",
+        "original": "prideandprejudi06austgoog_djvu.xml",
+        "sha1": "73524aad152342c451ef4b50642d42648ea2d8d5",
+        "size": "87371",
+        "source": "derivative"
+      },
+      {
+        "crc32": "cdf01e9c",
+        "filecount": "291",
+        "format": "Single Page Processed TIFF ZIP",
+        "md5": "c14950be8cc09abfb2ce5a3a8e6537b8",
+        "mtime": "1220268461",
+        "name": "prideandprejudi06austgoog_tif.zip",
+        "original": "prideandprejudi06austgoog.pdf",
+        "sha1": "3d4c5c0d7e98b4cef900ff640af7d1bd21b8ceb3",
+        "size": "13932936",
+        "source": "derivative"
+      }
+    ],
+    "files_count": 17,
+    "item_last_updated": 1726434471,
+    "item_size": 32090390,
+    "metadata": {
+      "addeddate": "2008-09-01 14:46:12",
+      "backup_location": "ia903602_11",
+      "collection": "americana",
+      "contributor": "Harvard University",
+      "copyright-region": "US",
+      "creator": "<hidden>",
+      "date": "1892",
+      "description": "Book digitized by Google from the library of Harvard University and uploaded to the Internet Archive by user tpb.",
+      "identifier": "prideandprejudi06austgoog",
+      "identifier-access": "http://www.upstream.invalid/details/prideandprejudi06austgoog",
+      "identifier-ark": "ark:/13960/t1sf2zj44",
+      "imagecount": "291",
+      "language": "eng",
+      "lccn": "00007090",
+      "mediatype": "texts",
+      "oclc-id": "06520275",
+      "openlibrary_edition": "OL20520215M",
+      "openlibrary_work": "OL27025377W",
+      "possible-copyright-status": "NOT_IN_COPYRIGHT",
+      "publicdate": "2008-09-01 14:46:12",
+      "publisher": "Boston, Roberts Brothers",
+      "repub_state": "4",
+      "scandate": "20080212",
+      "scanner": "google",
+      "source": "http://books.google.com/books?id=61cVAAAAYAAJ&oe=UTF-8",
+      "sponsor": "Google",
+      "subject": [
+        "Social classes",
+        "Young women",
+        "Courtship",
+        "Sisters"
+      ],
+      "title": "Pride and prejudice",
+      "uploader": "<hidden>",
+      "usl_hit": "auto",
+      "volume": "1",
+      "year": "1893"
+    },
+    "server": "ia802808.us.upstream.invalid",
+    "uniq": 1076159281,
+    "workable_servers": [
+      "ia802808.us.upstream.invalid",
+      "ia902808.us.upstream.invalid"
+    ]
+  }
+}

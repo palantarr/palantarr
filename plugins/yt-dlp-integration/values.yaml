@@ -1,0 +1,27 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-yt-dlp-integration
+
+env: []
+  # - name: PALANTARR_YT_DLP_INTEGRATION_DOWNLOAD_DIR
+  #   value: /media/downloads
+  # - name: PALANTARR_YT_DLP_INTEGRATION_YT_DLP_BIN
+  #   value: yt-dlp
+  # - name: PALANTARR_YT_DLP_INTEGRATION_FORMAT
+  #   value: bestvideo+bestaudio/best
+  # - name: PALANTARR_YT_DLP_INTEGRATION_MAX_CONCURRENT
+  #   value: "2"
+  # - name: PALANTARR_YT_DLP_INTEGRATION_ALLOWED_HOSTS
+  #   value: "youtube.com,youtu.be"
+
+# yt-dlp (its own Python), deno for YouTube's pages and ffmpeg merging run
+# in the pod, maxConcurrent downloads at once: past the chart's 64Mi. Two
+# at once, each merging 700 MB, need 192Mi without deno (128Mi kills one);
+# two denos at once took 642Mi (512Mi kills one).
+resources:
+  limits: { memory: 768Mi }
+
+# The shared media volume (docs/administering/storage.md), the same claim
+# as every plugin working on it:
+# mediaStorage:
+#   enabled: true
+#   existingClaim: palantarr-media

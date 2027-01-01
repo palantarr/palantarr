@@ -1,0 +1,29 @@
+# On top of compose.yaml and compose.media.yaml, for the server of the
+# second device's scenario (run.sh): published on a home network by a name,
+# as on a household's, its media in a volume, and the browser the specs run
+# in, which has both sides' files to check and to change.
+services:
+  server:
+    environment: { PALANTARR_PUBLISHED_ON: server.test }
+  web:
+    ports: !reset []
+    networks: { ui: {}, home: { aliases: [server.test] } }
+  browser:
+    image: ${E2E_IMAGE:?run.sh sets it}
+    command: [sleep, infinity]
+    init: true
+    ipc: host
+    networks: [home]
+    volumes:
+      - .:/w
+      - e2e-npm:/root/.npm
+      - media:/server/media
+      - device:/device
+
+networks:
+  home: { name: "${E2E_HOME:?run.sh sets it}" }
+
+volumes:
+  media:
+  device: { name: "${E2E_HOME}-device" }
+  e2e-npm: { name: palantarr-e2e-npm, external: true }

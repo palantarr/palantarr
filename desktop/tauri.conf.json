@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "palantarr",
+  "identifier": "io.github.palantarr.desktop",
+  "build": {
+    "frontendDist": "../web"
+  },
+  "app": {
+    "windows": [],
+    "security": { "dangerousDisableAssetCspModification": ["style-src"], "csp": "default-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob: https: http:; font-src 'self' data:; media-src 'self' blob: https: http:; connect-src * blob: data:; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png", "icons/icon.icns", "icons/icon.ico"],
+    "category": "Entertainment",
+    "linux": { "appimage": { "bundleMediaFramework": true } }
+  }
+}

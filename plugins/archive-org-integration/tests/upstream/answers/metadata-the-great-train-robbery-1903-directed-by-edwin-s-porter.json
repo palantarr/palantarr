@@ -1,0 +1,440 @@
+{
+  "request": "GET /metadata/the-great-train-robbery-1903-directed-by-edwin-s.-porter",
+  "status": 200,
+  "answer": {
+    "alternate_locations": {
+      "servers": [
+        {
+          "dir": "/0/items/the-great-train-robbery-1903-directed-by-edwin-s.-porter",
+          "server": "dn721909.ca.upstream.invalid"
+        }
+      ],
+      "workable": [
+        {
+          "dir": "/0/items/the-great-train-robbery-1903-directed-by-edwin-s.-porter",
+          "server": "dn721909.ca.upstream.invalid"
+        }
+      ]
+    },
+    "created": 1798491719,
+    "d1": "dn601203.us.upstream.invalid",
+    "dir": "/0/items/the-great-train-robbery-1903-directed-by-edwin-s.-porter",
+    "files": [
+      {
+        "crc32": "df1d4d92",
+        "format": "JPEG",
+        "md5": "091d0aeb4bdcdcc69630aa4a24e4ae4c",
+        "mtime": "1721794790",
+        "name": "The Great Train Robbery (1903) Directed by Edwin S. Porter.jpg",
+        "sha1": "a566adbe3b4e6a3b0d14d0817da8af4d231136b5",
+        "size": "64819",
+        "source": "original"
+      },
+      {
+        "crc32": "8930af21",
+        "format": "MPEG4",
+        "height": "360",
+        "length": "771.09",
+        "md5": "e4b4dadd10af7a4780310e762938836d",
+        "mtime": "1721794399",
+        "name": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "2a5dc195ae407f4a38c0038953c886669cbdbe0e",
+        "size": "80510316",
+        "source": "original",
+        "width": "640"
+      },
+      {
+        "crc32": "c50fb96f",
+        "format": "JPEG Thumb",
+        "md5": "dc6728abe67b1288e8645e0c88ad0a2e",
+        "mtime": "1721795435",
+        "name": "The Great Train Robbery (1903) Directed by Edwin S. Porter_thumb.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.jpg",
+        "sha1": "4a02b50ccb0f3dc283e9453c81f5b894de98e697",
+        "size": "9018",
+        "source": "derivative"
+      },
+      {
+        "crc32": "2def14f3",
+        "format": "Item Tile",
+        "md5": "6afe5b489f839c9a27786dfd58deca1a",
+        "mtime": "1721795518",
+        "name": "__ia_thumb.jpg",
+        "sha1": "8bbe227883a7b9d59d304ce5430c5c57311bb72d",
+        "size": "4134",
+        "source": "original"
+      },
+      {
+        "crc32": "89fcac2d",
+        "format": "Thumbnail",
+        "md5": "d997df76a6ce9ed894f4c7f1bd282ccf",
+        "mtime": "1721794887",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000001.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "c31f93c09d029b616e882056cc06324f85b38d88",
+        "size": "19389",
+        "source": "derivative"
+      },
+      {
+        "crc32": "dac73ee6",
+        "format": "Thumbnail",
+        "md5": "48fe52edd1106b740fd880689ebdc238",
+        "mtime": "1721794889",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000057.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "80e70fbdcba5856dbec18a8069f335c384201658",
+        "size": "12699",
+        "source": "derivative"
+      },
+      {
+        "crc32": "7a222c6f",
+        "format": "Thumbnail",
+        "md5": "e78e3e2ade56f2e50b569ac62a700c7d",
+        "mtime": "1721794891",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000090.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "9bc28cfd8c4f28c66f3623d0d3990db5e1b654bb",
+        "size": "19257",
+        "source": "derivative"
+      },
+      {
+        "crc32": "bca2ae92",
+        "format": "Thumbnail",
+        "md5": "882a9c19cb6884b1e68256f80fd7fcd7",
+        "mtime": "1721794893",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000120.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "a11ea80bd7ff2e9505c41566d10e64cb4187a7a7",
+        "size": "23182",
+        "source": "derivative"
+      },
+      {
+        "crc32": "32e12b10",
+        "format": "Thumbnail",
+        "md5": "c833454dc2202e5db3782abb21258230",
+        "mtime": "1721794896",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000150.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "5efcf7b2755028f88d8e543526efb608a9f452f4",
+        "size": "24399",
+        "source": "derivative"
+      },
+      {
+        "crc32": "e3a9de66",
+        "format": "Thumbnail",
+        "md5": "d28bea4891b81bc297ab2706b3af4f59",
+        "mtime": "1721794898",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000179.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "29e07abf8b1722ff2a56e11b5d3a253e3bab7ce5",
+        "size": "23464",
+        "source": "derivative"
+      },
+      {
+        "crc32": "08e764c8",
+        "format": "Thumbnail",
+        "md5": "8c4c0123c1fec9d2bdd2cc111b5c0e0b",
+        "mtime": "1721794901",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000211.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "d9dc0995a530858dd39e344052900ec7b5838483",
+        "size": "17620",
+        "source": "derivative"
+      },
+      {
+        "crc32": "d990bb4c",
+        "format": "Thumbnail",
+        "md5": "c307b65ba8266e442de049396ad18487",
+        "mtime": "1721794904",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000237.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "949a047004ed414ba9580c7e8dde9b8304c07bbc",
+        "size": "19264",
+        "source": "derivative"
+      },
+      {
+        "crc32": "3211c133",
+        "format": "Thumbnail",
+        "md5": "8408f4a9987c1dfb69a480ee241eb05b",
+        "mtime": "1721794907",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000269.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "7e45186e7a4eaa25be78c45f57e4d2870e3ff6c5",
+        "size": "19374",
+        "source": "derivative"
+      },
+      {
+        "crc32": "276747ca",
+        "format": "Thumbnail",
+        "md5": "dd0f88fe89d6164bb15a0c8a223b2691",
+        "mtime": "1721794910",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000298.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "f002cd85b64aa4169affa4b9eb9cdddade7216e8",
+        "size": "21812",
+        "source": "derivative"
+      },
+      {
+        "crc32": "1f5c1f14",
+        "format": "Thumbnail",
+        "md5": "8ffdd08a94eb0a40c87ed22a14920935",
+        "mtime": "1721794913",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000330.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "b870657cbc095a2f8618315c0f4b6488b3765af3",
+        "size": "29500",
+        "source": "derivative"
+      },
+      {
+        "crc32": "aeccf335",
+        "format": "Thumbnail",
+        "md5": "4051aca1460b5bbbcecdf708f5541cc6",
+        "mtime": "1721794916",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000358.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "9e580ee4207724bd498af97b8c0155dd1570410c",
+        "size": "27708",
+        "source": "derivative"
+      },
+      {
+        "crc32": "220f9cba",
+        "format": "Thumbnail",
+        "md5": "6668753469f9ce7eaa0f8208ec2d5aa2",
+        "mtime": "1721794919",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000388.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "19c0eee32435c99bd3d29749f7a620c3c547510b",
+        "size": "27101",
+        "source": "derivative"
+      },
+      {
+        "crc32": "f943f0e6",
+        "format": "Thumbnail",
+        "md5": "6d14a71f079a18750c8e105f2d0aa3a3",
+        "mtime": "1721794922",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000418.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "ce7fc6e0ea79b6f75dfe05bc74821c99bcec9906",
+        "size": "28720",
+        "source": "derivative"
+      },
+      {
+        "crc32": "8d89b492",
+        "format": "Thumbnail",
+        "md5": "2143087dc5c7c4696cb852e544fe079c",
+        "mtime": "1721794925",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000450.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "8fa79a4ad95538755ac501403d879a2a014aa835",
+        "size": "28609",
+        "source": "derivative"
+      },
+      {
+        "crc32": "60507ed7",
+        "format": "Thumbnail",
+        "md5": "37d52a660ade1a9dfe1b3f10d98d2fa7",
+        "mtime": "1721794927",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000477.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "f541a65cb5e79c4887d2dca05fd284246436443f",
+        "size": "23729",
+        "source": "derivative"
+      },
+      {
+        "crc32": "7bfbc1b5",
+        "format": "Thumbnail",
+        "md5": "321f8f161a3ac9a74a5173f139e85196",
+        "mtime": "1721794930",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000510.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "0a77d05b544dfbe97c527e586aef542ba4b14fcb",
+        "size": "16708",
+        "source": "derivative"
+      },
+      {
+        "crc32": "84610cba",
+        "format": "Thumbnail",
+        "md5": "687dd591ac441745559fffccf5c41380",
+        "mtime": "1721794933",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000541.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "a0a5ec7b58bb1b73fa90fa3005b18b4931b0a9fd",
+        "size": "59648",
+        "source": "derivative"
+      },
+      {
+        "crc32": "2fda6f45",
+        "format": "Thumbnail",
+        "md5": "e061bdbb4a29be4e266435e7795835e4",
+        "mtime": "1721794936",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000571.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "634268f2b286f65e8fd2c1d87825e8ba2cdb2b80",
+        "size": "20222",
+        "source": "derivative"
+      },
+      {
+        "crc32": "70691b92",
+        "format": "Thumbnail",
+        "md5": "ea2575bde1df6e7338a0e93a3e13ebc7",
+        "mtime": "1721794938",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000601.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "12e76d2f18819f1e072a45e027ffa8af5ba5acd4",
+        "size": "21267",
+        "source": "derivative"
+      },
+      {
+        "crc32": "98aa57d3",
+        "format": "Thumbnail",
+        "md5": "5adcd77f0f089506bb51932ae02381dd",
+        "mtime": "1721794942",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000631.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "f413117358ab191590a7414d962bcdb0a4c93bfa",
+        "size": "35159",
+        "source": "derivative"
+      },
+      {
+        "crc32": "46623b25",
+        "format": "Thumbnail",
+        "md5": "ef8d380a3cbca337add773df0806c1e4",
+        "mtime": "1721794944",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000657.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "10d5092811422ac0308a6acbfe24f8b57ad8a9b3",
+        "size": "31904",
+        "source": "derivative"
+      },
+      {
+        "crc32": "10008789",
+        "format": "Thumbnail",
+        "md5": "bf71132867bdddc8602cc6134e7163ba",
+        "mtime": "1721794946",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000687.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "d7fbeaf01180797f5a2a4239517a6a99f2505f0b",
+        "size": "34255",
+        "source": "derivative"
+      },
+      {
+        "crc32": "f0c915de",
+        "format": "Thumbnail",
+        "md5": "9c82847b663609add71b280fa2069216",
+        "mtime": "1721794949",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000717.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "0fd4920fd1b60c34c69a740798f0578e94b00cb0",
+        "size": "32831",
+        "source": "derivative"
+      },
+      {
+        "crc32": "0ecb6253",
+        "format": "Thumbnail",
+        "md5": "466d42428197f5cf5f7795ca1839776a",
+        "mtime": "1721794951",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000747.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "f6d7b45392f3975f4d9e6599d974dfbe3e859a40",
+        "size": "51241",
+        "source": "derivative"
+      },
+      {
+        "crc32": "cb9a8e5e",
+        "format": "Thumbnail",
+        "md5": "c42b51126620380ba43ebd071875a770",
+        "mtime": "1721794952",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter.thumbs/The Great Train Robbery (1903) Directed by Edwin S. Porter_000770.jpg",
+        "original": "The Great Train Robbery (1903) Directed by Edwin S. Porter.mp4",
+        "sha1": "39e1bce573f90493a1a8a4bb61af0715c2b75905",
+        "size": "48463",
+        "source": "derivative"
+      },
+      {
+        "btih": "6d1082c6a8fb5fa9d9a771e511b8d98b7371d43d",
+        "crc32": "eaebf305",
+        "format": "Archive BitTorrent",
+        "md5": "7243873502c7078275faefe58573b15a",
+        "mtime": "1766027658",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter_archive.torrent",
+        "sha1": "bc3468c1654e86fefcfadce6cfd7f18d9b8e4983",
+        "size": "5761",
+        "source": "metadata"
+      },
+      {
+        "format": "Metadata",
+        "md5": "224cecde3e68c885bfdd2bd3b167217c",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter_files.xml",
+        "source": "original",
+        "summation": "md5"
+      },
+      {
+        "crc32": "a9168312",
+        "format": "Metadata",
+        "md5": "e0fa8eff02243868ef0cea5ce770674d",
+        "mtime": "1721794793",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter_meta.sqlite",
+        "sha1": "9cd0cfa4ddf336dbaa0bf78640559e2a23d5b120",
+        "size": "28672",
+        "source": "original"
+      },
+      {
+        "crc32": "37671660",
+        "format": "Metadata",
+        "md5": "064bf94aca236d3a181206f13ec4c9b6",
+        "mtime": "1766027657",
+        "name": "the-great-train-robbery-1903-directed-by-edwin-s.-porter_meta.xml",
+        "sha1": "95817230e606890727dbb0a2ebf96ebb5bfdb2da",
+        "size": "3852",
+        "source": "original"
+      }
+    ],
+    "files_count": 34,
+    "item_last_updated": 1766027658,
+    "item_size": 81344097,
+    "metadata": {
+      "addeddate": "2024-07-24 04:13:37",
+      "collection": [
+        "feature_films_unsorted",
+        "feature_films",
+        "moviesandfilms"
+      ],
+      "collection_added": [
+        "feature_films",
+        "moviesandfilms"
+      ],
+      "creator": "<hidden>",
+      "curation": "[curator]validator@upstream.invalid[/curator][date]20240724041407[/date][comment]checked for malware[/comment]",
+      "date": "1903",
+      "description": "The Great Train Robbery (1903) Directed by Edwin S. Porter<br />Director: Edwin S. Porter<br /><br />The Great Train Robbery is a 1903 American silent film made by Edwin S. Porter for the Edison Manufacturing Company. It follows a gang of outlaws who hold up and rob a steam train at a station in the American West, flee across mountainous terrain, and are finally defeated by a posse of locals. The short film draws on many sources, including a robust existing tradition of Western films, recent European innovations in film technique, the play of the same name by Scott Marble, the popularity of train-themed films, and possibly real-life incidents involving outlaws such as Butch Cassidy.<br /><br />Porter supervised and photographed the film in New York and New Jersey in November 1903; the Edison studio began selling it to vaudeville houses and other venues in the following month. The cast included Justus D. Barnes and G. M. Anderson, who may have also helped with planning and staging. Porter's storytelling approach, though not particularly innovative or unusual for 1903, allowed him to include many popular techniques of the time, including scenes staged in wide shots, a matte effect, and an attempt to indicate simultaneous action across multiple scenes. Camera pans, location shooting, and moments of violent action helped give The Great Train Robbery a sense of rough-edged immediacy. A special close-up shot, which was unconnected to the story and could either begin or end the film depending on the projectionist's whim, showed Barnes, as the outlaw leader, emptying his gun directly into the camera.<br /><br />Due in part to its popular and accessible subject matter, as well as to its dynamic action and violence, The Great Train Robbery was an unprecedented commercial success. Though it did not significantly influence or advance the Western film genre, it was widely distributed and copied, including in a parody by Porter himself. During the twentieth century, inaccurate legends about The Great Train Robbery developed, claiming it was the first Western or even the first film to tell a story. Film scholars have repeatedly disproved these claims, demonstrating that The Great Train Robbery was a stylistic dead-end for its maker and genre; its commercial success and mythic place in American film lore nonetheless remain undisputed. The film, especially the close-up of Barnes, has become iconic in American culture, appearing in numerous film and television references and homages. In 1990, The Great Train Robbery was selected for preservation in the United States National Film Registry by the Library of Congress as being \"culturally, historically, or aesthetically significant\". <br /><br /><br />-From Wikipedia",
+      "identifier": "the-great-train-robbery-1903-directed-by-edwin-s.-porter",
+      "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "mediatype": "movies",
+      "publicdate": "2024-07-24 04:13:37",
+      "scanner": "Internet Archive HTML5 Uploader 1.7.0",
+      "subject": [
+        "Edwin S. Porter",
+        "1903"
+      ],
+      "title": "The Great Train Robbery (1903) Directed By Edwin S. Porter",
+      "uploader": "<hidden>"
+    },
+    "server": "dn601203.us.upstream.invalid",
+    "simplelists": {
+      "solo_manifest": {
+        "solo_manifest_dn601203": {
+          "sys_changed_by": {
+            "source": "task",
+            "task_id": "5433411358"
+          },
+          "sys_last_changed": "2026-06-12 14:14:19.221051"
+        }
+      }
+    },
+    "solo": true,
+    "uniq": 1219867725,
+    "workable_servers": [
+      "dn601203.us.upstream.invalid"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.jpg binary
+*.mp4 binary
+*.m4s binary
+# Vendored files stay byte-for-byte as published.
+plugins/calendar/vendor/** -text
+plugins/llm/ui/vendor/** -text
+plugins/palantarr-player/vendor/** -text
+plugins/palantarr-reader/vendor/** -text
+plugins/emulatorjs-integration/vendor/** -text

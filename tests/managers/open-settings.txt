@@ -1,0 +1,44 @@
+# The settings that take any text because the plugin has no list of what they
+# may say: `plugin setting: why`, a list's field as `list.field`. Any other has
+# its options, or its plugin's "settings" check says what isn't known in it
+# (crates/conformance/src/settings.rs).
+palantarr-comics remotePathMappings.client: the plugins installed say which there are
+palantarr-comics remotePathMappings.remote: a folder as the client sees it
+palantarr-comics variant: the admin's own tag
+palantarr-games platforms.extensions: a platform's files may end in anything
+palantarr-games platforms.folder: the admin's own folder
+palantarr-games platforms.icon: a picture's data
+palantarr-games platforms.id: the admin's own slug
+palantarr-games platforms.name: the admin's own name
+palantarr-games remotePathMappings.client: the plugins installed say which there are
+palantarr-games remotePathMappings.remote: a folder as the client sees it
+palantarr-games variant: the admin's own tag
+palantarr-http-directory sources.cover: a picture's address or path
+palantarr-http-directory sources.include: a pattern of any file's name
+palantarr-http-directory sources.label: the admin's own name
+palantarr-http-directory sources.media_type: the plugins installed say which there are, and it may be a new one
+palantarr-http-directory sources.name: the admin's own name
+palantarr-http-directory userAgent: a header, sent as it is
+palantarr-http-download allowedHosts: hosts of the admin's own choosing
+palantarr-http-download userAgent: a header, sent as it is
+palantarr-movies remotePathMappings.client: the plugins installed say which there are
+palantarr-movies remotePathMappings.remote: a folder as the client sees it
+palantarr-movies variant: the admin's own tag
+palantarr-quality customFormats.name: the admin's own name
+palantarr-quality profiles.id: the admin's own slug
+palantarr-quality profiles.mediaTypes: the plugins installed say which there are, and one may come later
+palantarr-quality profiles.name: the admin's own name
+palantarr-tv remotePathMappings.client: the plugins installed say which there are
+palantarr-tv remotePathMappings.remote: a folder as the client sees it
+palantarr-tv variant: the admin's own tag
+palantarr-videos libraryRoot: a folder, made when it isn't there
+palantarr-videos mediaType: the admin's own, a new one or another plugin's
+palantarr-videos mediaTypeLabel: the admin's own name
+palantarr-wanted mediaTypes.id: the admin's own slug
+palantarr-wanted mediaTypes.label: the admin's own name
+palantarr-wanted subscriptions.media_type: one of the kept ones, which may be added after it
+palantarr-wanted subscriptions.terms: any words a release may have
+palantarr-wanted subscriptions.title: the admin's own name
+yt-dlp-integration allowedHosts: hosts of the admin's own choosing
+yt-dlp-integration format: yt-dlp's own language, which it answers for
+yt-dlp-integration ytDlpBin: a program where the plugin runs

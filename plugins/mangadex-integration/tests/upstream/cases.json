@@ -1,0 +1,135 @@
+[
+  {
+    "case": "MangaDex answers its ping",
+    "call": "check.upstream",
+    "expect": {
+      "ok": true
+    }
+  },
+  {
+    "case": "catalogue.search: manga by title, in MangaDex's order of relevance",
+    "call": "catalogue.search",
+    "input": {
+      "query": "Kimi no Na wa",
+      "media_type": "comic",
+      "limit": 3
+    },
+    "expect": {
+      "items": [
+        {},
+        {
+          "id": "c071276e-abd4-4711-8b14-544431eb152a",
+          "media_type": "comic",
+          "title": "Kimi no Na wa.",
+          "year": 2016,
+          "subtitle": "Manga · 2016",
+          "link": "https://mangadex.org/title/c071276e-abd4-4711-8b14-544431eb152a"
+        },
+        {
+          "id": "0a13dd9b-fb3c-4724-b125-591c5d270ff3"
+        }
+      ]
+    }
+  },
+  {
+    "case": "catalogue.search: another media type is none of its business",
+    "call": "catalogue.search",
+    "input": {
+      "query": "Kimi no Na wa",
+      "media_type": "game"
+    },
+    "expect": {
+      "items": []
+    }
+  },
+  {
+    "case": "catalogue.lookup: a manga by its id, with its links' ids, its volumes and chapters",
+    "call": "catalogue.lookup",
+    "input": {
+      "id": "c071276e-abd4-4711-8b14-544431eb152a",
+      "media_type": "comic"
+    },
+    "expect": {
+      "item": {
+        "id": "c071276e-abd4-4711-8b14-544431eb152a",
+        "title": "Kimi no Na wa.",
+        "year": 2016,
+        "genres": [
+          "Romance",
+          "Drama",
+          "Slice of Life"
+        ],
+        "external_ids": {
+          "mangadex": "c071276e-abd4-4711-8b14-544431eb152a",
+          "anilist": "97337",
+          "myanimelist": "99314",
+          "mangaupdates": "6qs8wsc",
+          "kitsu": "38482"
+        },
+        "fields": {
+          "format": "manga",
+          "volumes": 3,
+          "chapters": 9,
+          "publication": "Completed",
+          "author": ["Shinkai Makoto"],
+          "artist": ["Kotone Ranmaru"],
+          "aliases": null
+        },
+        "aliases": [
+          { "title": "Your name.", "lang": "en" },
+          { "title": "君の名は。", "lang": "ja" }
+        ],
+        "overview": "The story is set one month after a comet has fallen for the first time in a thousand years in Japan. Mitsuha, a high school girl living in the countryside, wants to live in the city because she is tired of life in the country. Then, there's Taki. He's a high school student living in Tokyo with his friends while working as a part-timer at an Italian restaurant. He also has a strong interest in fine arts involving architecture. One day, Mitsuha dreams of herself as a young man. On the other hand, Taki also has a dream where he is a female student attending high school in the countryside. What's the secret behind their dreams?",
+        "image": "plugin-image:cover/c071276e-abd4-4711-8b14-544431eb152a/0097bfd5-2360-462b-8884-b91db6def044.jpg",
+        "parts": [
+          {
+            "id": "vol-2",
+            "label": "Volume 2",
+            "kind": "volume",
+            "number": 2,
+            "parts": [
+              {
+                "id": "ch-6",
+                "label": "Chapter 6",
+                "kind": "issue",
+                "number": 6
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case": "catalogue.lookup: a one-shot by its MangaDex id among others, its chapter in no volume",
+    "call": "catalogue.lookup",
+    "input": {
+      "external_ids": {
+        "anilist": "132327",
+        "mangadex": "ba7908db-5c9e-4f78-9fc1-3b3581f752e9"
+      }
+    },
+    "expect": {
+      "item": {
+        "id": "ba7908db-5c9e-4f78-9fc1-3b3581f752e9",
+        "title": "Look Back",
+        "parts": [
+          {
+            "id": "ch-none",
+            "kind": "issue"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case": "catalogue.lookup: an id MangaDex hasn't is none",
+    "call": "catalogue.lookup",
+    "input": {
+      "id": "00000000-0000-4000-8000-000000000000"
+    },
+    "expect": {
+      "item": null
+    }
+  }
+]

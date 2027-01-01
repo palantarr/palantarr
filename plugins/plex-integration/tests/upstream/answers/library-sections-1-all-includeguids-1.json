@@ -1,0 +1,669 @@
+{
+  "request": "GET /library/sections/1/all?includeGuids=1",
+  "status": 200,
+  "answer": {
+    "MediaContainer": {
+      "Metadata": [
+        {
+          "Director": [
+            {
+              "tag": "Sergei Eisenstein"
+            }
+          ],
+          "Genre": [
+            {
+              "tag": "Drama"
+            },
+            {
+              "tag": "War"
+            }
+          ],
+          "Guid": [
+            {
+              "id": "imdb://tt0015648"
+            },
+            {
+              "id": "tmdb://643"
+            },
+            {
+              "id": "tvdb://3120"
+            }
+          ],
+          "Image": [
+            {
+              "alt": "Battleship Potemkin",
+              "type": "coverPoster",
+              "url": "/library/metadata/6/thumb/1795486668"
+            },
+            {
+              "alt": "Battleship Potemkin",
+              "type": "background",
+              "url": "/library/metadata/6/art/1795486668"
+            },
+            {
+              "alt": "Battleship Potemkin",
+              "type": "clearLogo",
+              "url": "/library/metadata/6/clearLogo/1795486668"
+            },
+            {
+              "alt": "Battleship Potemkin",
+              "type": "backgroundSquare",
+              "url": "/library/metadata/6/squareArt/1795486668"
+            }
+          ],
+          "Media": [
+            {
+              "Part": [
+                {
+                  "container": "mp4",
+                  "duration": 4297200,
+                  "file": "<hidden>",
+                  "has64bitOffsets": false,
+                  "id": 6,
+                  "key": "/library/parts/6/1795471536/file.mp4",
+                  "optimizedForStreaming": true,
+                  "size": 1406275936,
+                  "videoProfile": "main"
+                }
+              ],
+              "aspectRatio": 1.33,
+              "audioChannels": 2,
+              "audioCodec": "aac",
+              "bitrate": 2614,
+              "container": "mp4",
+              "duration": 4297200,
+              "has64bitOffsets": false,
+              "hasVoiceActivity": false,
+              "height": 720,
+              "id": 6,
+              "optimizedForStreaming": 1,
+              "videoCodec": "h264",
+              "videoProfile": "main",
+              "videoResolution": "720",
+              "width": 918
+            }
+          ],
+          "Role": [
+            {
+              "tag": "Aleksandr Antonov"
+            },
+            {
+              "tag": "Vladimir Barsky"
+            },
+            {
+              "tag": "Grigori Aleksandrov"
+            }
+          ],
+          "UltraBlurColors": {
+            "bottomLeft": "9c3634",
+            "bottomRight": "494241",
+            "topLeft": "55130f",
+            "topRight": "a1312c"
+          },
+          "Writer": [
+            {
+              "tag": "Sergei Tretyakov"
+            },
+            {
+              "tag": "Sergei Eisenstein"
+            }
+          ],
+          "addedAt": 1795471552,
+          "art": "/library/metadata/6/art/1795486668",
+          "audienceRating": 8.5,
+          "audienceRatingImage": "rottentomatoes://image.rating.upright",
+          "contentRating": "Not Rated",
+          "duration": 4297200,
+          "guid": "plex://movie/5d7768276f4521001ea98f75",
+          "key": "/library/metadata/6",
+          "loudnessAnalysisVersion": "0.02",
+          "originalTitle": "Броненосец Потёмкин",
+          "originallyAvailableAt": "1925-12-24",
+          "primaryExtraKey": "/library/metadata/7",
+          "rating": 10.0,
+          "ratingImage": "rottentomatoes://image.rating.ripe",
+          "ratingKey": "6",
+          "slug": "battleship-potemkin-1925",
+          "studio": "Mosfilm",
+          "summary": "In the midst of the Russian Revolution of 1905, the crew of the battleship Potemkin mutiny against the brutal, tyrannical regime of the vessel's officers. The resulting street demonstration in Odessa brings on a police massacre.",
+          "tagline": "Revolution is the only lawful, equal, effectual war. It was in Russia that this war was declared and begun.",
+          "thumb": "/library/metadata/6/thumb/1795486668",
+          "title": "Battleship Potemkin",
+          "type": "movie",
+          "updatedAt": 1795486668,
+          "year": 1925
+        },
+        {
+          "Country": [
+            {
+              "tag": "Netherlands"
+            }
+          ],
+          "Director": [
+            {
+              "tag": "Sacha Goedegebure"
+            }
+          ],
+          "Genre": [
+            {
+              "tag": "Animation"
+            },
+            {
+              "tag": "Comedy"
+            }
+          ],
+          "Guid": [
+            {
+              "id": "imdb://tt1254207"
+            },
+            {
+              "id": "tmdb://10378"
+            },
+            {
+              "id": "tvdb://12352"
+            }
+          ],
+          "Image": [
+            {
+              "alt": "Big Buck Bunny",
+              "type": "coverPoster",
+              "url": "/library/metadata/3/thumb/1795486668"
+            },
+            {
+              "alt": "Big Buck Bunny",
+              "type": "background",
+              "url": "/library/metadata/3/art/1795486668"
+            },
+            {
+              "alt": "Big Buck Bunny",
+              "type": "clearLogo",
+              "url": "/library/metadata/3/clearLogo/1795486668"
+            },
+            {
+              "alt": "Big Buck Bunny",
+              "type": "backgroundSquare",
+              "url": "/library/metadata/3/squareArt/1795486668"
+            }
+          ],
+          "Media": [
+            {
+              "Part": [
+                {
+                  "container": "mp4",
+                  "duration": 634566,
+                  "file": "<hidden>",
+                  "has64bitOffsets": false,
+                  "id": 3,
+                  "key": "/library/parts/3/1795466982/file.mp4",
+                  "optimizedForStreaming": true,
+                  "size": 673223862,
+                  "videoProfile": "high"
+                }
+              ],
+              "aspectRatio": 1.78,
+              "audioChannels": 6,
+              "audioCodec": "ac3",
+              "bitrate": 8482,
+              "container": "mp4",
+              "duration": 634566,
+              "has64bitOffsets": false,
+              "hasVoiceActivity": false,
+              "height": 2160,
+              "id": 3,
+              "optimizedForStreaming": 1,
+              "videoCodec": "h264",
+              "videoFrameRate": "60p",
+              "videoProfile": "high",
+              "videoResolution": "4k",
+              "width": 3840
+            }
+          ],
+          "UltraBlurColors": {
+            "bottomLeft": "49602d",
+            "bottomRight": "2d644e",
+            "topLeft": "043051",
+            "topRight": "266662"
+          },
+          "Writer": [
+            {
+              "tag": "Sacha Goedegebure"
+            }
+          ],
+          "addedAt": 1795468478,
+          "art": "/library/metadata/3/art/1795486668",
+          "audienceRating": 5.3,
+          "audienceRatingImage": "rottentomatoes://image.rating.spilled",
+          "contentRating": "G",
+          "duration": 634566,
+          "guid": "plex://movie/5d7768352e80df001ebde4c9",
+          "key": "/library/metadata/3",
+          "loudnessAnalysisVersion": "0.02",
+          "originallyAvailableAt": "2008-04-10",
+          "primaryExtraKey": "/library/metadata/5",
+          "ratingKey": "3",
+          "slug": "big-buck-bunny-2008",
+          "studio": "Blender Foundation",
+          "summary": "In the thick and undisturbed forest, sparkling spring has finally arrived, and all creatures, big or small, enjoy life. However, Big Buck Bunny--an enormous, fluffy, and utterly adorable rabbit--is facing a crisis: the ruthless, loud, bullying gang of a flying squirrel is heartlessly harassing him, determined to squash his happiness. Now, this means war. But who will win?",
+          "tagline": "Don't Mess with the Bunny.",
+          "thumb": "/library/metadata/3/thumb/1795486668",
+          "title": "Big Buck Bunny",
+          "type": "movie",
+          "updatedAt": 1795486668,
+          "year": 2008
+        },
+        {
+          "Country": [
+            {
+              "tag": "Germany"
+            }
+          ],
+          "Director": [
+            {
+              "tag": "Robert Wiene"
+            }
+          ],
+          "Genre": [
+            {
+              "tag": "Horror"
+            },
+            {
+              "tag": "Mystery"
+            }
+          ],
+          "Guid": [
+            {
+              "id": "imdb://tt0010323"
+            },
+            {
+              "id": "tmdb://234"
+            },
+            {
+              "id": "tvdb://2388"
+            }
+          ],
+          "Image": [
+            {
+              "alt": "The Cabinet of Dr. Caligari",
+              "type": "coverPoster",
+              "url": "/library/metadata/16/thumb/1795486669"
+            },
+            {
+              "alt": "The Cabinet of Dr. Caligari",
+              "type": "background",
+              "url": "/library/metadata/16/art/1795486669"
+            },
+            {
+              "alt": "The Cabinet of Dr. Caligari",
+              "type": "clearLogo",
+              "url": "/library/metadata/16/clearLogo/1795486669"
+            },
+            {
+              "alt": "The Cabinet of Dr. Caligari",
+              "type": "backgroundSquare",
+              "url": "/library/metadata/16/squareArt/1795486669"
+            }
+          ],
+          "Media": [
+            {
+              "Part": [
+                {
+                  "audioProfile": "lc",
+                  "container": "mp4",
+                  "duration": 4637709,
+                  "file": "<hidden>",
+                  "has64bitOffsets": false,
+                  "id": 14,
+                  "key": "/library/parts/14/1795484211/file.mp4",
+                  "optimizedForStreaming": true,
+                  "size": 1470989746,
+                  "videoProfile": "high"
+                }
+              ],
+              "aspectRatio": 1.33,
+              "audioChannels": 6,
+              "audioCodec": "aac",
+              "audioProfile": "lc",
+              "bitrate": 2530,
+              "container": "mp4",
+              "duration": 4637709,
+              "has64bitOffsets": false,
+              "hasVoiceActivity": false,
+              "height": 1072,
+              "id": 14,
+              "optimizedForStreaming": 1,
+              "videoCodec": "h264",
+              "videoProfile": "high",
+              "videoResolution": "1080",
+              "width": 1424
+            }
+          ],
+          "Role": [
+            {
+              "tag": "Werner Krauss"
+            },
+            {
+              "tag": "Conrad Veidt"
+            },
+            {
+              "tag": "Friedrich Fehér"
+            }
+          ],
+          "UltraBlurColors": {
+            "bottomLeft": "044304",
+            "bottomRight": "1e1d1d",
+            "topLeft": "2e2e2e",
+            "topRight": "044304"
+          },
+          "Writer": [
+            {
+              "tag": "Hans Janowitz"
+            },
+            {
+              "tag": "Carl Mayer"
+            }
+          ],
+          "addedAt": 1795484306,
+          "art": "/library/metadata/16/art/1795486669",
+          "audienceRating": 8.9,
+          "audienceRatingImage": "rottentomatoes://image.rating.upright",
+          "contentRating": "Not Rated",
+          "duration": 4637709,
+          "guid": "plex://movie/5d776d1447dd6e001f6efb9b",
+          "key": "/library/metadata/16",
+          "loudnessAnalysisVersion": "0.02",
+          "originalTitle": "Das Cabinet des Dr. Caligari",
+          "originallyAvailableAt": "1920-02-27",
+          "primaryExtraKey": "/library/metadata/17",
+          "rating": 9.6,
+          "ratingImage": "rottentomatoes://image.rating.ripe",
+          "ratingKey": "16",
+          "slug": "the-cabinet-of-dr-caligari-1920",
+          "studio": "Decla Film Gesellschaft Holz & Co.",
+          "summary": "Francis, a young man, recalls in his memory the horrible experiences he and his fiancée Jane recently went through. Francis and his friend Alan visit The Cabinet of Dr. Caligari, an exhibit where the mysterious doctor shows the somnambulist Cesare, and awakens him for some moments from his death-like sleep.",
+          "tagline": "You must become Caligari!",
+          "thumb": "/library/metadata/16/thumb/1795486669",
+          "title": "The Cabinet of Dr. Caligari",
+          "titleSort": "Cabinet of Dr. Caligari",
+          "type": "movie",
+          "updatedAt": 1795486669,
+          "year": 1920
+        },
+        {
+          "Country": [
+            {
+              "tag": "United States of America"
+            }
+          ],
+          "Director": [
+            {
+              "tag": "Edwin S. Porter"
+            }
+          ],
+          "Genre": [
+            {
+              "tag": "Western"
+            },
+            {
+              "tag": "Action"
+            }
+          ],
+          "Guid": [
+            {
+              "id": "imdb://tt0000439"
+            },
+            {
+              "id": "tmdb://5698"
+            },
+            {
+              "id": "tvdb://8491"
+            }
+          ],
+          "Image": [
+            {
+              "alt": "The Great Train Robbery",
+              "type": "coverPoster",
+              "url": "/library/metadata/2/thumb/1795486668"
+            },
+            {
+              "alt": "The Great Train Robbery",
+              "type": "background",
+              "url": "/library/metadata/2/art/1795486668"
+            },
+            {
+              "alt": "The Great Train Robbery",
+              "type": "clearLogo",
+              "url": "/library/metadata/2/clearLogo/1795486668"
+            }
+          ],
+          "Media": [
+            {
+              "Part": [
+                {
+                  "container": "mp4",
+                  "duration": 689962,
+                  "file": "<hidden>",
+                  "has64bitOffsets": false,
+                  "id": 2,
+                  "key": "/library/parts/2/1795467219/file.mp4",
+                  "optimizedForStreaming": true,
+                  "size": 206710327,
+                  "videoProfile": "high"
+                }
+              ],
+              "aspectRatio": 1.33,
+              "audioChannels": 2,
+              "audioCodec": "aac",
+              "bitrate": 2385,
+              "container": "mp4",
+              "duration": 689962,
+              "has64bitOffsets": false,
+              "hasVoiceActivity": false,
+              "height": 1080,
+              "id": 2,
+              "optimizedForStreaming": 1,
+              "videoCodec": "h264",
+              "videoProfile": "high",
+              "videoResolution": "1080",
+              "width": 1440
+            }
+          ],
+          "Role": [
+            {
+              "tag": "Gilbert M. Anderson"
+            },
+            {
+              "tag": "John Manus Dougherty Sr."
+            },
+            {
+              "tag": "Frank Hanaway"
+            }
+          ],
+          "UltraBlurColors": {
+            "bottomLeft": "1c1c1c",
+            "bottomRight": "4f1013",
+            "topLeft": "272827",
+            "topRight": "232423"
+          },
+          "Writer": [
+            {
+              "tag": "Edwin S. Porter"
+            }
+          ],
+          "addedAt": 1795468477,
+          "art": "/library/metadata/2/art/1795486668",
+          "audienceRating": 7.5,
+          "audienceRatingImage": "rottentomatoes://image.rating.upright",
+          "contentRating": "TV-G",
+          "duration": 689962,
+          "guid": "plex://movie/5d776d00ad5437001f7ca626",
+          "key": "/library/metadata/2",
+          "loudnessAnalysisVersion": "0.02",
+          "originallyAvailableAt": "1903-12-07",
+          "primaryExtraKey": "/library/metadata/4",
+          "rating": 10.0,
+          "ratingImage": "rottentomatoes://image.rating.ripe",
+          "ratingKey": "2",
+          "slug": "the-great-train-robbery-1903",
+          "studio": "Edison Manufacturing Company",
+          "summary": "Among the earliest existing films in American cinema - notable as an early film to present a narrative story to tell - it depicts a group of outlaws who hold up a train and rob the passengers. They are then pursued by a Sheriff's posse. Several scenes have color included - all hand tinted.",
+          "tagline": "It electrified dad! It terrified mother! It will amuse you!",
+          "thumb": "/library/metadata/2/thumb/1795486668",
+          "title": "The Great Train Robbery",
+          "titleSort": "Great Train Robbery",
+          "type": "movie",
+          "updatedAt": 1795486668,
+          "year": 1903
+        },
+        {
+          "Country": [
+            {
+              "tag": "France"
+            }
+          ],
+          "Director": [
+            {
+              "tag": "Georges Méliès"
+            }
+          ],
+          "Genre": [
+            {
+              "tag": "Science Fiction"
+            },
+            {
+              "tag": "Fantasy"
+            }
+          ],
+          "Guid": [
+            {
+              "id": "imdb://tt0000417"
+            },
+            {
+              "id": "tmdb://775"
+            },
+            {
+              "id": "tvdb://3066"
+            }
+          ],
+          "Image": [
+            {
+              "alt": "A Trip to the Moon",
+              "type": "coverPoster",
+              "url": "/library/metadata/1/thumb/1795486667"
+            },
+            {
+              "alt": "A Trip to the Moon",
+              "type": "background",
+              "url": "/library/metadata/1/art/1795486667"
+            },
+            {
+              "alt": "A Trip to the Moon",
+              "type": "clearLogo",
+              "url": "/library/metadata/1/clearLogo/1795486667"
+            },
+            {
+              "alt": "A Trip to the Moon",
+              "type": "backgroundSquare",
+              "url": "/library/metadata/1/squareArt/1795486667"
+            }
+          ],
+          "Media": [
+            {
+              "Part": [
+                {
+                  "container": "mp4",
+                  "duration": 936276,
+                  "file": "<hidden>",
+                  "has64bitOffsets": false,
+                  "id": 1,
+                  "key": "/library/parts/1/1795467325/file.mp4",
+                  "optimizedForStreaming": true,
+                  "size": 309254080,
+                  "videoProfile": "high"
+                }
+              ],
+              "aspectRatio": 1.33,
+              "audioChannels": 6,
+              "audioCodec": "aac",
+              "bitrate": 2635,
+              "container": "mp4",
+              "duration": 936276,
+              "has64bitOffsets": false,
+              "hasVoiceActivity": false,
+              "height": 1072,
+              "id": 1,
+              "optimizedForStreaming": 1,
+              "videoCodec": "h264",
+              "videoFrameRate": "24p",
+              "videoProfile": "high",
+              "videoResolution": "1080",
+              "width": 1440
+            }
+          ],
+          "Role": [
+            {
+              "tag": "Georges Méliès"
+            },
+            {
+              "tag": "Bleuette Bernon"
+            },
+            {
+              "tag": "François Lallement"
+            }
+          ],
+          "UltraBlurColors": {
+            "bottomLeft": "5b4c1b",
+            "bottomRight": "57171b",
+            "topLeft": "1c1c1c",
+            "topRight": "141314"
+          },
+          "Writer": [
+            {
+              "tag": "Jules Verne"
+            },
+            {
+              "tag": "Georges Méliès"
+            }
+          ],
+          "addedAt": 1795468477,
+          "art": "/library/metadata/1/art/1795486667",
+          "audienceRating": 9.0,
+          "audienceRatingImage": "rottentomatoes://image.rating.upright",
+          "contentRating": "G",
+          "duration": 936276,
+          "guid": "plex://movie/5d776d0c9ab544002151afdb",
+          "key": "/library/metadata/1",
+          "loudnessAnalysisVersion": "0.02",
+          "originalTitle": "Le Voyage dans la Lune",
+          "originallyAvailableAt": "1902-09-01",
+          "rating": 10.0,
+          "ratingImage": "rottentomatoes://image.rating.ripe",
+          "ratingKey": "1",
+          "slug": "a-trip-to-the-moon-1902",
+          "studio": "Star Film",
+          "summary": "Professor Barbenfouillis and five of his colleagues from the Academy of Astronomy travel to the Moon aboard a rocket propelled by a giant cannon. Once on the lunar surface, the bold explorers face the many perils hidden in the caves of the mysterious planet.",
+          "tagline": "The first science fiction film!",
+          "thumb": "/library/metadata/1/thumb/1795486667",
+          "title": "A Trip to the Moon",
+          "titleSort": "Trip to the Moon",
+          "type": "movie",
+          "updatedAt": 1795486667,
+          "year": 1902
+        }
+      ],
+      "allowSync": true,
+      "art": "/:/resources/movie-fanart.jpg",
+      "identifier": "com.plexapp.plugins.library",
+      "librarySectionID": 1,
+      "librarySectionTitle": "Films",
+      "librarySectionUUID": "18eb71cc-b173-4194-906c-2b6098ffc66b",
+      "mediaTagPrefix": "/system/bundle/media/flags/",
+      "mediaTagVersion": 1792751798,
+      "size": 5,
+      "thumb": "/:/resources/movie.png",
+      "title1": "Films",
+      "title2": "All Films",
+      "viewGroup": "movie",
+      "viewMode": 65592
+    }
+  }
+}

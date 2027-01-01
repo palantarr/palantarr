@@ -1,0 +1,168 @@
+[
+  {
+    "case": "reachable",
+    "call": "check.upstream",
+    "expect": { "ok": true }
+  },
+  {
+    "case": "a fresh Sonarr reports itself unhealthy (no indexer or download client)",
+    "call": "check.health",
+    "expect": { "ok": false }
+  },
+  {
+    "case": "its library: the series, on hand with its pilot, its seasons counted, its network its studio tag",
+    "call": "library",
+    "input": {},
+    "expect": [
+      {
+        "id": "81189", "media_type": "series", "title": "Breaking Bad", "subtitle": "2008",
+        "image": "plugin-image:1/poster", "link": "https://sonarr.example/series/breaking-bad", "available": true,
+        "content_rating": { "label": "TV-MA", "min_age": 17 },
+        "external_ids": { "imdb": "tt0903747", "tmdb": "1396", "tvdb": "81189" },
+        "fields": { "year": 2008, "seasons": 5, "episodes_have": 1, "episodes_total": 62, "missing_episodes": 61, "studio": ["AMC"], "release_status": "ended", "certification": "TV-MA" },
+        "parts": [
+          { "id": "s0", "kind": "season", "number": 0, "label": "Season 0", "available": false },
+          { "id": "s1", "kind": "season", "number": 1, "label": "Season 1 (1/7)", "available": false },
+          { "id": "s2", "kind": "season", "number": 2, "label": "Season 2 (0/13)" },
+          { "id": "s3", "kind": "season", "number": 3, "label": "Season 3 (0/13)" },
+          { "id": "s4", "kind": "season", "number": 4, "label": "Season 4 (0/13)" },
+          { "id": "s5", "kind": "season", "number": 5, "label": "Season 5 (0/16)" }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "a month's episodes: the premiere labelled and on hand, each at its air time",
+    "call": "calendar",
+    "input": { "start": "2008-01-01", "end": "2008-02-29" },
+    "expect": [
+      { "media_type": "series", "title": "Breaking Bad", "subtitle": "S01E01 · Pilot", "label": "Series premiere", "at": "2008-01-21T02:00:00Z", "all_day": false, "available": true, "link": "https://sonarr.example/series/breaking-bad" },
+      { "subtitle": "S01E02 · Cat's in the Bag...", "label": "Airs", "at": "2008-01-28T02:00:00Z", "available": false },
+      { "subtitle": "S01E03 · ...And the Bag's in the River", "label": "Airs", "at": "2008-02-11T02:00:00Z" },
+      { "subtitle": "S01E04 · Cancer Man", "label": "Airs", "at": "2008-02-18T02:00:00Z" },
+      { "subtitle": "S01E05 · Gray Matter", "label": "Airs", "at": "2008-02-25T02:00:00Z" }
+    ]
+  },
+  {
+    "case": "search: the series it has, as it has it, then others it hasn't",
+    "call": "search",
+    "input": { "q": "Breaking Bad", "media_type": "series" },
+    "expect": [
+      { "id": "81189", "title": "Breaking Bad", "in_library": true, "available": true, "link": "https://sonarr.example/series/breaking-bad" },
+      { "id": "306432", "in_library": false, "link": null, "external_ids": { "imdb": "tt4854852", "tvdb": "306432" } },
+      "..."
+    ]
+  },
+  {
+    "case": "a series it has by its TVDB id, from its library: on hand, its seasons counted and holding their episodes, the pilot on hand in its file",
+    "call": "item",
+    "input": { "media_type": "series", "item_id": "81189" },
+    "expect": {
+      "id": "81189", "title": "Breaking Bad", "image": "plugin-image:1/poster", "available": true,
+      "parts": [
+        { "id": "s0", "label": "Season 0", "parts": [{ "id": "s0e1", "label": "E01 · Good Cop / Bad Cop (unmonitored)", "kind": "episode", "released": "2009-02-17" }, "..."] },
+        {
+          "id": "s1", "label": "Season 1 (1/7)",
+          "parts": [
+            { "id": "s1e1", "label": "E01 · Pilot", "kind": "episode", "number": 1, "available": true, "released": "2008-01-20" },
+            { "id": "s1e2", "available": false },
+            "..."
+          ]
+        },
+        { "id": "s2" }, { "id": "s3" }, { "id": "s4" }, { "id": "s5" }
+      ],
+      "files": [{ "name": "Season 01/Breaking.Bad.S01E01.1080p.mkv", "size_bytes": 146994, "parts": ["s1e1"] }]
+    }
+  },
+  {
+    "case": "requesting a series it has some of: partially available, already in Sonarr",
+    "call": "request",
+    "input": { "media_type": "series", "item_id": "81189" },
+    "expect": { "status": "partially_available", "message": "Already in Sonarr" }
+  },
+  {
+    "case": "request status: a series it has some of is partially available, one it hasn't is left out",
+    "call": "request_status",
+    "input": [
+      { "media_type": "series", "item_id": "81189" },
+      { "media_type": "series", "item_id": "121361" }
+    ],
+    "expect": [{ "media_type": "series", "item_id": "81189", "status": "partially_available" }]
+  },
+  {
+    "case": "the series dataset counts its episodes, the pilot on hand",
+    "call": "dataset",
+    "input": "series",
+    "expect": {
+      "rows": [
+        { "title": "Breaking Bad", "year": 2008, "seasons": 5, "episodes_total": 62, "episodes_have": 1, "missing_episodes": 61, "available": "yes", "size_bytes": 146994, "network": "AMC", "status": "ended", "certification": "TV-MA", "rating": 9.5 }
+      ]
+    }
+  },
+  {
+    "case": "artwork by TVDB id; none for a series it hasn't",
+    "call": "artwork_resolve",
+    "input": {
+      "items": [
+        { "media_type": "series", "external_ids": { "tvdb": "81189" } },
+        { "media_type": "series", "external_ids": { "tvdb": "121361" } }
+      ]
+    },
+    "expect": [{ "roles": { "cover": "1/poster", "backdrop": "1/fanart" } }, { "roles": null }]
+  },
+  {
+    "case": "an empty queue",
+    "call": "queue",
+    "input": {},
+    "expect": { "items": [] }
+  },
+  {
+    "case": "an empty history",
+    "call": "history",
+    "input": {},
+    "expect": { "items": [] }
+  },
+  {
+    "case": "its series exported with seasons and episodes",
+    "call": "catalogue.export",
+    "input": {},
+    "expect": {
+      "titles": [
+        {
+          "title": "Breaking Bad", "monitored": true, "folder": "/tv/Breaking Bad",
+          "external_ids": { "imdb": "tt0903747", "tmdb": "1396", "tvdb": "81189" },
+          "fields": { "certification": "TV-MA", "network": "AMC" },
+          "parts": [
+            {
+              "kind": "season", "number": 1, "monitored": true,
+              "parts": [
+                { "kind": "episode", "number": 1, "title": "Pilot", "released": "2008-01-20", "monitored": true },
+                { "number": 2 }, { "number": 3 }, { "number": 4 }, { "number": 5 }, { "number": 6 },
+                { "number": 7, "title": "A No-Rough-Stuff-Type Deal", "released": "2008-03-09" }
+              ]
+            },
+            { "number": 2 }, { "number": 3 }, { "number": 4 }, { "number": 5 }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "case": "a problem with a title it has: it searches for it again",
+    "call": "problem.report",
+    "input": { "media_type": "series", "item_id": "81189", "message": "no sound" },
+    "expect": { "handled": true, "action": "search_triggered" }
+  },
+  {
+    "case": "a problem with a title it hasn't: not handled",
+    "call": "problem.report",
+    "input": { "media_type": "series", "item_id": "121361", "message": "no sound" },
+    "expect": { "handled": false, "message": "Item not in library" }
+  },
+  {
+    "case": "a removal not asking for the files keeps them (last: it takes the title out)",
+    "call": "media.remove",
+    "input": { "media_type": "series", "item_id": "81189" },
+    "expect": { "item_id": "81189", "title": "Breaking Bad", "deleted_files": false }
+  }
+]

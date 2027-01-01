@@ -1,0 +1,5 @@
+{
+  "request": "GET /api/v1/indexerstatus",
+  "status": 200,
+  "answer": []
+}

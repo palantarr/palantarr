@@ -1,0 +1,11 @@
+{
+  "LivePlugin.for_devices: gone": "272 (c): one field, `on_devices`, for three switches that could contradict",
+  "LivePlugin.needs_shared_folders: gone": "272 (c): `on_devices`",
+  "LivePlugin.offered_to_devices: gone": "272 (c): `on_devices`",
+  "Manifest.for_devices: gone": "272 (c): one field, `on_devices`, for three switches that could contradict",
+  "Manifest.needs_shared_folders: gone": "272 (c): `on_devices`",
+  "Manifest.offered_to_devices: gone": "272 (c): `on_devices`",
+  "NeededFile.program: gone": "272 (d): a plugin's files to fetch are declared on their own, in `file_sets`",
+  "NeededFile.set: now required": "272 (d): a plugin's files to fetch are declared on their own, in `file_sets`",
+  "Program.files: gone": "272 (d): a plugin's files to fetch are declared on their own, in `file_sets`"
+}

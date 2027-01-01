@@ -1,0 +1,52 @@
+[
+  {
+    "case": "a book's files, named within its author's folder",
+    "author_folders": ["/books/ebooks/Bram Stoker"],
+    "book_files": [
+      {
+        "id": 3, "authorId": 1, "bookId": 9, "path": "/books/ebooks/Bram Stoker/Dracula (1897)/Dracula - Bram Stoker.epub",
+        "size": 880000, "dateAdded": "2026-11-28T09:30:00Z",
+        "quality": { "quality": { "id": 3, "name": "EPUB" }, "revision": { "version": 1 } }, "qualityWeight": 301
+      }
+    ],
+    "expect": [{ "name": "Dracula (1897)/Dracula - Bram Stoker.epub", "size_bytes": 880000 }]
+  },
+  {
+    "case": "an audiobook's parts, each a file, with the release they came from where it's known",
+    "author_folders": ["/books/audiobooks/Bram Stoker"],
+    "book_files": [
+      {
+        "id": 4, "bookId": 10, "path": "/books/audiobooks/Bram Stoker/Dracula (1897)/Dracula - Part 01.mp3", "size": 52428800,
+        "dateAdded": "2026-11-28T10:00:00Z", "sceneName": "Bram.Stoker-Dracula.Unabridged.MP3-GRP",
+        "quality": { "quality": { "id": 10, "name": "MP3" } }
+      },
+      {
+        "id": 5, "bookId": 10, "path": "/books/audiobooks/Bram Stoker/Dracula (1897)/Dracula - Part 02.mp3", "size": 50331648,
+        "dateAdded": "2026-11-28T10:00:00Z", "sceneName": "Bram.Stoker-Dracula.Unabridged.MP3-GRP",
+        "quality": { "quality": { "id": 10, "name": "MP3" } }
+      }
+    ],
+    "expect": [
+      {
+        "name": "Dracula (1897)/Dracula - Part 01.mp3", "size_bytes": 52428800,
+        "release": { "name": "Bram.Stoker-Dracula.Unabridged.MP3-GRP", "quality": "MP3", "imported_at": "2026-11-28T10:00:00Z" }
+      },
+      {
+        "name": "Dracula (1897)/Dracula - Part 02.mp3", "size_bytes": 50331648,
+        "release": { "name": "Bram.Stoker-Dracula.Unabridged.MP3-GRP", "quality": "MP3", "imported_at": "2026-11-28T10:00:00Z" }
+      }
+    ]
+  },
+  {
+    "case": "Chaptarr's author, its folder the audiobooks': an ebook named within its ebooks folder",
+    "author_folders": ["/books/audiobooks/Bram Stoker", "/books/ebooks/Bram Stoker", "/books/audiobooks/Bram Stoker"],
+    "book_files": [{ "id": 1, "bookId": 1, "mediaType": "ebook", "path": "/books/ebooks/Bram Stoker/Dracula/Dracula - Bram Stoker.epub", "size": 1247 }],
+    "expect": [{ "name": "Dracula/Dracula - Bram Stoker.epub", "size_bytes": 1247 }]
+  },
+  {
+    "case": "an author whose folder isn't given: each file's whole path",
+    "author_folders": [],
+    "book_files": [{ "id": 6, "bookId": 11, "path": "/books/ebooks/Le Guin/The Left Hand of Darkness.epub", "size": 1 }],
+    "expect": [{ "name": "/books/ebooks/Le Guin/The Left Hand of Darkness.epub", "size_bytes": 1 }]
+  }
+]

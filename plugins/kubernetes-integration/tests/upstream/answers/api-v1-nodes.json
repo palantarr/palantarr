@@ -1,0 +1,164 @@
+{
+  "request": "GET /api/v1/nodes",
+  "status": 200,
+  "answer": {
+    "apiVersion": "v1",
+    "items": [
+      {
+        "metadata": {
+          "annotations": {
+            "alpha.kubernetes.io/provided-node-ip": "172.17.0.4",
+            "flannel.alpha.coreos.com/backend-data": "{\"VNI\":1,\"VtepMAC\":\"3a:71:db:3e:be:64\"}",
+            "flannel.alpha.coreos.com/backend-type": "vxlan",
+            "flannel.alpha.coreos.com/kube-subnet-manager": "true",
+            "flannel.alpha.coreos.com/public-ip": "172.17.0.4",
+            "k3s.io/hostname": "2fb007139477",
+            "k3s.io/internal-ip": "172.17.0.4",
+            "k3s.io/node-args": "[\"server\",\"--disable\",\"traefik,servicelb,metrics-server,local-storage\"]",
+            "k3s.io/node-config-hash": "Y47WYRTYL4ICCDL4DBN7AEJT5JYBJCG2N2XRJHJWJZWOGGPNG37Q====",
+            "k3s.io/node-env": "{}",
+            "node.alpha.kubernetes.io/ttl": "0",
+            "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+          },
+          "creationTimestamp": "2026-12-03T12:17:43Z",
+          "finalizers": [
+            "wrangler.cattle.io/node"
+          ],
+          "labels": {
+            "beta.kubernetes.io/arch": "amd64",
+            "beta.kubernetes.io/instance-type": "k3s",
+            "beta.kubernetes.io/os": "linux",
+            "kubernetes.io/arch": "amd64",
+            "kubernetes.io/hostname": "2fb007139477",
+            "kubernetes.io/os": "linux",
+            "node-role.kubernetes.io/control-plane": "true",
+            "node.kubernetes.io/instance-type": "k3s"
+          },
+          "managedFields": "<hidden>",
+          "name": "2fb007139477",
+          "resourceVersion": "391",
+          "uid": "bb825522-4fa4-4b39-aaea-d7396a06d3b3"
+        },
+        "spec": {
+          "podCIDR": "10.42.0.0/24",
+          "podCIDRs": [
+            "10.42.0.0/24"
+          ],
+          "providerID": "k3s://2fb007139477"
+        },
+        "status": {
+          "addresses": [
+            {
+              "address": "172.17.0.4",
+              "type": "InternalIP"
+            },
+            {
+              "address": "2fb007139477",
+              "type": "Hostname"
+            }
+          ],
+          "allocatable": {
+            "cpu": "32",
+            "ephemeral-storage": "1027046117185",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "31348436Ki",
+            "pods": "110"
+          },
+          "capacity": {
+            "cpu": "32",
+            "ephemeral-storage": "1055762868Ki",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "31348436Ki",
+            "pods": "110"
+          },
+          "conditions": [
+            {
+              "lastHeartbeatTime": "2026-12-03T12:17:53Z",
+              "lastTransitionTime": "2026-12-03T12:17:43Z",
+              "message": "kubelet has sufficient memory available",
+              "reason": "KubeletHasSufficientMemory",
+              "status": "False",
+              "type": "MemoryPressure"
+            },
+            {
+              "lastHeartbeatTime": "2026-12-03T12:17:53Z",
+              "lastTransitionTime": "2026-12-03T12:17:43Z",
+              "message": "kubelet has no disk pressure",
+              "reason": "KubeletHasNoDiskPressure",
+              "status": "False",
+              "type": "DiskPressure"
+            },
+            {
+              "lastHeartbeatTime": "2026-12-03T12:17:53Z",
+              "lastTransitionTime": "2026-12-03T12:17:43Z",
+              "message": "kubelet has sufficient PID available",
+              "reason": "KubeletHasSufficientPID",
+              "status": "False",
+              "type": "PIDPressure"
+            },
+            {
+              "lastHeartbeatTime": "2026-12-03T12:17:53Z",
+              "lastTransitionTime": "2026-12-03T12:17:43Z",
+              "message": "kubelet is posting ready status",
+              "reason": "KubeletReady",
+              "status": "True",
+              "type": "Ready"
+            }
+          ],
+          "daemonEndpoints": {
+            "kubeletEndpoint": {
+              "Port": 10250
+            }
+          },
+          "features": {
+            "supplementalGroupsPolicy": true
+          },
+          "nodeInfo": {
+            "architecture": "amd64",
+            "bootID": "<hidden>",
+            "containerRuntimeVersion": "containerd://2.1.4-k3s2",
+            "kernelVersion": "<hidden>",
+            "kubeProxyVersion": "",
+            "kubeletVersion": "v1.34.1+k3s1",
+            "machineID": "<hidden>",
+            "operatingSystem": "linux",
+            "osImage": "K3s v1.34.1+k3s1",
+            "swap": {
+              "capacity": 8589934592
+            },
+            "systemUUID": "<hidden>"
+          },
+          "runtimeHandlers": [
+            {
+              "features": {
+                "recursiveReadOnlyMounts": true,
+                "userNamespaces": true
+              },
+              "name": ""
+            },
+            {
+              "features": {
+                "recursiveReadOnlyMounts": true,
+                "userNamespaces": true
+              },
+              "name": "runc"
+            },
+            {
+              "features": {
+                "recursiveReadOnlyMounts": false,
+                "userNamespaces": false
+              },
+              "name": "runhcs-wcow-process"
+            }
+          ]
+        }
+      }
+    ],
+    "kind": "NodeList",
+    "metadata": {
+      "resourceVersion": "410"
+    }
+  }
+}

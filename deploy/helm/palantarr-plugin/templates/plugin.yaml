@@ -1,0 +1,44 @@
+{{- /* One plugin: the shared plugin pod (_plugin-pod.tpl) from this release's values. */ -}}
+{{- $selector := dict "app.kubernetes.io/part-of" "palantarr" "app.kubernetes.io/component" "plugin" "app.kubernetes.io/instance" .Release.Name -}}
+{{- $tokenSecret := .Values.pluginToken.existingSecret -}}
+{{- if .Values.pluginToken.value }}
+{{- $tokenSecret = printf "%s-token" (.Release.Name | trunc 57 | trimSuffix "-") }}
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ $tokenSecret }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- toYaml $selector | nindent 4 }}
+type: Opaque
+data:
+  {{ .Values.pluginToken.key }}: {{ .Values.pluginToken.value | b64enc }}
+---
+{{ end -}}
+{{- include "palantarr.pluginPod" (dict
+  "name" (.Release.Name | trunc 63 | trimSuffix "-")
+  "namespace" .Release.Namespace
+  "labels" (merge (dict "helm.sh/chart" (printf "%s-%s" .Chart.Name .Chart.Version)) $selector)
+  "selector" $selector
+  "image" (include "palantarr.imageRef" (dict "repo" (required "image.repository is required" .Values.image.repository) "image" .Values.image "appVersion" .Chart.AppVersion))
+  "pullPolicy" .Values.image.pullPolicy
+  "pullSecrets" .Values.image.pullSecrets
+  "serverUrl" (required "serverUrl is required" .Values.serverUrl)
+  "installSource" "helm"
+  "installName" .Release.Name
+  "pluginId" .Values.pluginId
+  "pluginName" .Values.pluginName
+  "tokenSecret" $tokenSecret
+  "tokenKey" .Values.pluginToken.key
+  "otlpEndpoint" .Values.observability.otlpEndpoint
+  "logFormat" .Values.observability.logFormat
+  "logLevel" .Values.logLevel
+  "env" .Values.env
+  "resources" .Values.resources
+  "media" .Values.mediaStorage
+  "runs" .Values.runs
+  "networkPolicy" .Values.networkPolicy.enabled
+  "upstreams" .Values.networkPolicy.upstreams
+  "dns" .Values.networkPolicy.dns
+  "serverSelector" (dict "app.kubernetes.io/part-of" "palantarr" "app.kubernetes.io/component" "server")
+  "serverNamespaceSelector" .Values.networkPolicy.serverNamespaceSelector) }}

@@ -1,0 +1,624 @@
+{
+  "request": "GET /advancedsearch.php?fl%5B%5D=creator&fl%5B%5D=description&fl%5B%5D=downloads&fl%5B%5D=identifier&fl%5B%5D=licenseurl&fl%5B%5D=mediatype&fl%5B%5D=possible-copyright-status&fl%5B%5D=rights&fl%5B%5D=subject&fl%5B%5D=title&fl%5B%5D=year&output=json&q=title%3A%28The%20Great%20Train%20Robbery%29%20AND%20mediatype%3Amovies&rows=50",
+  "status": 200,
+  "answer": {
+    "response": {
+      "docs": [
+        {
+          "creator": "<hidden>",
+          "description": "From Edison films catalog: This sensational and highly tragic subject will certainly make a decided \"hit\" whenever shown. In every respect we consider it absolutely the superior of any moving picture ever made. It has been posed and acted in faithful duplication of the genuine \"Hold Ups\" made famous by various outlaw bands in the far West, and only recently the East has been shocked by several crimes of the frontier order, which fact will increase the popular interest in this great Headline Attraction. Scene 1 -- Interior of Railroad Telegraph Office. Two masked robbers enter and compel the operator to set the \"signal block\" to stop the approaching train, also making him write a fictitious order to the engineer to take water at this station, instead of at \"Red Lodge,\" their regular watering stop. The train comes to a standstill; conductor comes to the window, and the frightened operator delivers the order while the bandits crouch out of sight, at the same time keeping their revolvers trained on him. No sooner does the conductor leave than they fall upon the operator, bind and gag him, then hastily depart to catch the moving train. Scene 2 -- At the Railroad Water Tank. The bandit band are seen hiding behind the tank as a train stops to take water (according to false order). Just before she pulls out they stealthily board the train between the express car and the tender. Scene 3 -- Interior of Express Car. Messenger is busily engaged with his duties. Becoming alarmed at an unusual sound, he goes to the door, and peeping through the keyhole, discovers two men trying to break in. He starts back in a bewildered manner. Quickly recovering, his first thought is of the valuables in the strong box, which he hastily locks, and throws the key through the open side door. Pulling his revolver, he fortifies himself behind a pile of trunks, etc. In the meantime, the two robbers have succeeded in effecting an entrance. They enter cautiously. The messenger opens fire on them. A desperate pistol duel takes place, in which the messenger is killed. One of the robbers stands watch while the other tries to open the treasure box. Finding it locked, he searches the messenger for the key. Not finding it, he blows the safe up with dynamite. After securing the valuables and mail bags, they leave the car. [end of part 1] Scene 4 -- The Fight on the Tender. This thrilling scene was taken from the mail car showing the tender and interior of locomotive cab, while the train is running forty miles an hour. While some of the bandits are robbing the mail car, two others are seen climbing over the tender. One of them holds up the engineer, and the other covers the fireman. The latter secures a coal shovel and climbs up on the tender, where a desperate fight takes place with the outlaw. They struggle fiercely all over the tank, having several narrow escapes from being hurled over the side of the tender. Finally they fall, with the robber on top. He grabs a lump of coal, and strikes the fireman on the head, rendering him senseless. He then hurls the body from the swiftly moving train. The bandits then compel the engineer to bring the train to a stop. Scene 5 -- The Train Uncoupled. Shows the train coming to a stop. With the robbers' pistols close to his head, the engineer leaves the locomotive, uncouples it from the train, and pulls ahead about one hundred feet. Scene 6 -- Exterior of Passenger Coaches. The bandits compel the passengers to leave coaches with hands aloft, and line up along the tracks. One of the robbers covers them with large pistols in either hand, while the others ransack the travelers' pockets. A passenger makes an attempt to escape, but is instantly shot down. After securing everything of value, the band terrorize the passengers by firing their revolvers in the air, and then make safe their escape on the locomotive. Scene 7 -- The Escape. The desperadoes board the locomotive with their booty, command the engineer to start his machine, and disappear in the distance. Scene 8 -- Off to the Mountains. The robbers bring the engine to a stop several miles from the scene of the \"Hold Up,\" and take to the mountains. [end of part 2] Scene 9 -- A Beautiful Scene in a Valley. The bandits come down the side of a hill on a run and cross a narrow stream. Mounting their horses, which were tied to nearby trees, they vanish into the wilderness. Scene 10 -- Interior of Telegraph Office. The operator lies bound and gagged on the floor. After a desperate struggle, he succeeds in standing up. Leaning on the table, he telegraphs for assistance by manipulating the key with his chin, and then faints from exhaustion. His little daughter enters with his dinner pail. Discovering his condition, she cuts the ropes, and throwing a glass of water in his face, restores him to consciousness. Arousing in a bewildered manner, he suddenly recalls his thrilling experience, and rushes forth to summon assistance. Scene 11 -- Interior of a Dance Hall. This typical Western dance house scene shows a large number of men and women in a lively quadrille. A \"Tenderfoot\" appears on the scene. He is quickly spotted, pushed to the center of the hall, and compelled to dance a jig, while the bystanders amuse themselves by shooting dangerously close to his feet. Suddenly the door opens and the half dead telegraph operator staggers in. The crowd gather around him, while he relates what has happened. Immediately the dance breaks up in confusion. The men secure their guns and hastily leave in pursuit of the outlaws. Scene 12 -- The Posse in Pursuit. Shows the robbers dashing down a rugged mountain at a terrible pace, followed closely by a large posse, both parties firing as they proceed. One of the desperados is shot and plunges head first from his horse. Staggering to his feet, he fires at his nearest pursuer, only to be shot dead. Scene 13 -- Battle to the Death. The remaining three bandits, thinking they had eluded their pursuers, have dismounted from their horses. After carefully surveying their surroundings, they begin to examine the contents of the mail bags. Deeply engaged in this work, they do not perceive the approach of the posse. The pursuers, having left their horses, steal noiselessly down upon them until they are completely surrounded. A desperate battle then takes place. After a brave stand, all of the robbers and several of the posse bite the dust. Scene 14 -- Realism. A life size picture of Barnes, leader of the outlaw band, taking aim and firing point blank at each individual in the audience. (This effect is gained by foreshortening in making the picture.) The resulting excitement is great. This section of the scene can be used either to begin the subject or to end it, as the operator may choose. The End. Sold in one length only.",
+          "downloads": 5898,
+          "identifier": "TheGreatTrainRobbery1903SilentFilm",
+          "mediatype": "movies",
+          "subject": [
+            "Short",
+            "Crime",
+            "Western"
+          ],
+          "title": "The Great Train Robbery (1903 silent film)"
+        },
+        {
+          "creator": "<hidden>",
+          "description": "A group of children try to save an old steam locomotive from the scrap yard with the help of the engine's driver and his dog.",
+          "downloads": 263,
+          "identifier": "old-no.-587-the-great-train-robbery",
+          "mediatype": "movies",
+          "subject": [
+            "Nickel Plate Road 587",
+            "NKP 587",
+            "2-8-2",
+            "Old No. 587: The Great Train Robbery"
+          ],
+          "title": "Old 587: The Great Train Robbery",
+          "year": 2000
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Bunny y Clayde en el gran robo del tren de zanahorias",
+          "downloads": 425,
+          "identifier": "thegreatcarrottrain-robbery",
+          "mediatype": "movies",
+          "subject": "Looney Tunes Latino",
+          "title": "The Great Carrot Train Robbery 1969"
+        },
+        {
+          "description": "Faroeste",
+          "downloads": 2835,
+          "identifier": "1926-the-great-k-a-train-robbery",
+          "mediatype": "movies",
+          "subject": "Faroeste",
+          "title": "1926 - The Great K & A Train Robbery",
+          "year": 1926
+        },
+        {
+          "downloads": 318,
+          "identifier": "turner_video_135815",
+          "mediatype": "movies",
+          "subject": [
+            "trailer",
+            "Movie",
+            "Drama"
+          ],
+          "title": "The Great Train Robbery",
+          "year": 2013
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Here’s the ugly truth: Society wants to break down. There’s a natural tendency among human beings to get up to skullduggery the moment they begin to collectively sense that the risk is worth the reward. It’s the reason that we have a criminal justice system in this country in the first place. As our Founding Fathers noted, governments are instituted among men to protect our God-given rights. ► Click HERE to subscribe to BlazeTV! https://get.blazetv.com/chad-prather/ Connect with Chad on Social Media: https://twitter.com/WatchChad https://www.instagram.com/watchchad/ http://facebook.com/watchchadprather About Chad Prather: Chad Prather is known for his way with words. He is a comedian, armchair philosopher, musician, and observational humorist. Often called “the modern day Will Rogers” and “the voice of the everyman,” Chad brings you his armchair philosophy and observational humor four times a week. Politics, inspiration, comedy, and fun — nothing is off limits on The Chad Prather Show! Some of Prather’s most popular videos are shot in the front seat of his truck as he delivers his fast talking, rabid fire rants. CNN has labeled him the “Pick-up Pundit” and Fox News’ Tucker Carlson has called Prather, “supernaturally articulate.” Prather has mad numerous appearances on Fox News, CNN, A&E, MSN. He is the host of BlazeTV’s “The Chad Prather Show” and “Humor Me with Chad Prather.” His wildly successful 2016 “Kings of Cowtown Comedy: was a hit and his current “Star Spangled Banter Comedy Tour” is selling out theaters all over America. Chad’s guests include: Phil Robertson, Glenn Beck, Jon Miller, Elizabeth Johnston, Jeff Kyle, Jason Piccolo, Matt Kibbe, Sara Gonzales, Mark Maxwell, Mike Stewart, Jennifer Nickerson, David Harris Jr., Mike Ritland, Heath Oakes, Kendall Jones, Rob Redwine, Trey Chapman, Katie Thulin, and many more! #ChadPrather #UnionPacific",
+          "downloads": 210,
+          "identifier": "youtube-qeIHWEshA-c",
+          "mediatype": "movies",
+          "subject": [
+            "Youtube",
+            "video",
+            "News & Politics",
+            "watchchad",
+            "watch chad prather",
+            "chad prather",
+            "chad prather videos",
+            "prather",
+            "the chad prather show",
+            "chad prather show",
+            "youtube chad prather",
+            "chad prather funny",
+            "chad prather texas",
+            "chad prather youtube",
+            "blaze tv",
+            "the blaze tv",
+            "theblaze"
+          ],
+          "title": "The Great Train Robbery Nonsense | The Chad Prather Show",
+          "year": 2022
+        },
+        {
+          "creator": "<hidden>",
+          "description": "05:41:38 Man in office - two gunmen burst in to rob him 05:45:32 Gunmen stop train - everyone gets off with hands off 05:47:14 Robbers run to detached locomotive with sacks of loot 05:47:55 Bandits run through woods 05:50:35 Shootout on horseback 05:51:23 Robbers get surrounded and a shoot out ensues 05:52:03 Classic CU Cowboy shoots at screen *",
+          "downloads": 11985,
+          "identifier": "0053_Great_Train_Robbery_The",
+          "mediatype": "movies",
+          "title": "Great Train Robbery, The",
+          "year": 1903
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Filmed in November 1903 at Edison's New York studio, at Essex County Park in New Jersey, and along the Lackawanna railroad and released in December 1903, \"The Great Train Robbery\" is considered to be one of the first significant early US narrative films. Greatly influenced by the British film \"Daring Daylight Robbery\" (1903) it introduced many new cinematic techniques (cross cutting, double exposure, camera movement and location shooting) to American audiences. It was directed by Edwin S Porter and stars Justus D. Barnes as the head bandit, G. M. Anderson as a slain passenger and a robber, Walter Cameron as the sheriff. From the Edison Film Catalogue 1904: This sensational and highly tragic subject will certainly make a decided `hit' whenever shown. In every respect we consider it absolutely the superior of any moving picture ever made. It has been posed and acted in faithful duplication of the genuine `Hold Ups' made famous by various outlaw bands in the far West, and only recently the East has been shocked by several crimes of the frontier order, which fact will increase the popular interest in this great Headline Attraction. Scene 1 - Interior of railroad telegraph office. Two masked robbers enter and compel the operator to set the `signal block' to stop the approaching train, also making him write an order to the engineer to take water at this station.... Scene 2 - At the railroad water tank. The bandit band are seen hiding behind the tank as a train stops to take water (according to false order). Just before she pulls out they stealthily board the train between the express car and the tender. Scene 3 - Interior of express car.... the two robbers have succeeded in effecting an entrance. They enter cautiously. The messenger opens fire on them. A desperate pistol duel takes place, in which the messenger is killed. One of the robbers stands watch while the other tries to open the treasure box. Finding it locked, he searches the messenger for the key. Not finding it, he blows the safe up with dynamite.... Scene 4 - The fight on the tender. This thrilling scene was taken from the mail car showing the tender and interior of locomotive cab, while the train is running forty miles an hour.... Scene 5 - The train uncoupled.... Scene 6 - Exterior of passenger coaches. The bandits compel the passengers to leave coaches with hands aloft, and line up along the tracks. One of the robbers covers them with large pistols in either hand, while the others ransack travelers' pockets. A passenger makes an attempt to escape, but is instantly shot down.... Scene 7 - The escape. The desperadoes board the locomotive with their booty, command the engineer to start his machine, and disappear in the distance. Scene 8 - Off to the mountains. The robbers bring the engine to a stop several miles from the scene of the `Hold Up,' and take to the mountains. Scene 9 - A beautiful scene in a valley. The bandits come down the side of a hill on a run and cross a narrow stream. Mounting their horses, which were tied to nearby trees, they vanish into the wilderness. Scene 10 - Interior of telegraph office. The operator lies bound and gagged on the floor. After a desperate struggle, he succeeds in standing up. Leaning on the table, he telegraphs for assistance by manipulating the key with his chin, and then faints from exhaustion. His little daughter enters.... cuts the ropes, and, throwing a glass of water in his face, restores him to consciousness. Arising in a bewildered manner, he suddenly recalls his thrilling experience, and rushes forth to summon assistance. Scene 11 - Interior of a dance hall.... typical Western dance house scene.... Suddenly the door opens and the half dead telegraph operator staggers in. The crowd gathers around him, while he relates what has happened.... The men secure their guns and hastily leave in pursuit of the outlaws. Scene 12 - The posse in pursuit. Shows the robbers dashing down a rugged mountain at a terrible pace, followed closely by a large posse, both parties firing as they proceed. One of the desperadoes is shot.... Scene 13 - The remaining three bandits, thinking they had eluded their pursuers, have dismounted from their horses.... and begin to examine the contents of the mail bags.... The pursuers, having left their horses, steal noiselessly down upon them until they are completely surrounded. A desperate battle then takes place. After a brave stand, all of the robbers and several of the posse bite the dust. Scene 14 - Realism. Full frame of Barnes, leader of the outlaw band, taking aim and firing point blank at the audience. (This effect was gained by foreshortening in making the picture). \"The resulting excitement is great. This section of the scene can be used either to begin the subject or to end it, as the operator may choose. Remastered, tinted and new soundtrack added in 2010.",
+          "downloads": 252002,
+          "identifier": "TheGreatTrainRobbery_555",
+          "licenseurl": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+          "mediatype": "movies",
+          "subject": [
+            "1903",
+            "Silent",
+            "Thomas Edison",
+            "Edwin S Porter",
+            "Great Train Robbery",
+            "pdmovies"
+          ],
+          "title": "The Great Train Robbery",
+          "year": 1903
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Poco después uno de los primeros taquillazos fue  Asalto y robo de un tren   (título original:   The Great Train Robbery ) un cortometraje mudo estadounidense estrenado el 1 de diciembre de 1903, del género  Wéstern  escrito, producido y dirigido por  Edwin S. Porter . Y está considerada como una de las primeras películas con una trama y edición de diferentes planos. La cinta causó verdadera conmoción en el público cuando el actor  Justus D. Barnes , en el papel del jefe de la banda, apunta y dispara al público a quemarropa.",
+          "downloads": 648,
+          "identifier": "the-great-train-robbery-1903-remastered-hd-1080-p-silent",
+          "mediatype": "movies",
+          "subject": [
+            "películas",
+            "silentes",
+            "el gran robo del tren",
+            "B&N",
+            "Andrés Bermea"
+          ],
+          "title": "The Great Train Robbery - (1903) [Silente]",
+          "year": 1903
+        },
+        {
+          "description": "4 St Trinians - The Great Train Robbery [1966]",
+          "downloads": 5012,
+          "identifier": "4-st-trinians-the-great-train-robbery-1966",
+          "mediatype": "movies",
+          "subject": "4 St Trinians - The Great Train Robbery [1966]",
+          "title": "4 St Trinians The Great Train Robbery [ 1966]"
+        },
+        {
+          "downloads": 249,
+          "identifier": "turner_video_108232",
+          "mediatype": "movies",
+          "subject": [
+            "trailer",
+            "Movie"
+          ],
+          "title": "Old No. 587: The Great Train Robbery",
+          "year": 2000
+        },
+        {
+          "creator": "<hidden>",
+          "description": "The Great Train Robbery is a 1903 American Western film by Edwin S. Porter. Twelve minutes long, it is considered a milestone in film making, expanding on Porter's previous work Life of an American Fireman. The film used a number of innovative techniques including cross cutting, double exposure composite editing, camera movement and on location shooting. Cross-cuts were a new, sophisticated editing technique. Some prints were also hand colored in certain scenes. None of the techniques were original to The Great Train Robbery, and it is now considered that it was heavily influenced by Frank Mottershaw's earlier British film A Daring Daylight Burglary.[1] The film uses simple editing techniques (each scene is a single shot) and the story is mostly linear (with only a few \"meanwhile\" moments), but it represents a significant step in movie making, being one of the first \"narrative\" movies of significant length. It was quite successful in theaters and was imitated many times. The movie was directed and photographed by Edwin S. Porter, a former Edison Studios cameraman. Actors in the movie included A. C. Abadie, Broncho Billy Anderson and Justus D. Barnes, although there were no credits. Though a Western, it was filmed in Milltown, New Jersey. The film has been selected for preservation in the United States National Film Registry.",
+          "downloads": 5506,
+          "identifier": "TheGreatTrainRobbery1903Film",
+          "mediatype": "movies",
+          "subject": "Short, Crime, Western",
+          "title": "The Great Train Robbery (1903 film)"
+        },
+        {
+          "creator": "<hidden>",
+          "description": "The Great Train Robbery  is a 1903 American  Western film  written, produced, and directed by  Edwin S. Porter . 12 minutes long, it is considered a milestone in film making, expanding on Porter's previous work  Life of an American Fireman . The film used a number of innovative  techniques  including composite editing, camera movement and  on location  shooting. It is a common misconception that the film contains  cross cutting , although the technique does not appear in the film. Some prints were also hand colored in certain scenes. The film was directed and photographed by  Edwin S. Porter , a former  Edison Studios  cameraman. Actors in the movie included  Alfred C. Abadie ,  Broncho Billy Anderson  and  Justus D. Barnes , although there were no credits. Though a Western, it was filmed in  Milltown, New Jersey . The film has been selected for preservation in the United States  National Film Registry . ( Wikipedia )",
+          "downloads": 80471,
+          "identifier": "TheGreatTrainRobbery1903_201307",
+          "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+          "mediatype": "movies",
+          "subject": [
+            "thomas edison",
+            "trains",
+            "edwin. s. porter"
+          ],
+          "title": "The Great Train Robbery ( 1903)",
+          "year": 1903
+        },
+        {
+          "creator": "<hidden>",
+          "description": "After the train station clerk is assaulted and left bound and gagged, then the departing train and its passengers robbed, a posse goes in hot pursuit of the fleeing bandits. Public domain in the United States — released 1903, more than 95 years ago. US copyright term for works from this era has fully expired; no renewal exceptions apply. Resolution: 1440x1080",
+          "downloads": 207,
+          "identifier": "the-great-train-robbery-1903-tmdb5698",
+          "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "mediatype": "movies",
+          "subject": [
+            "Western",
+            "Crime",
+            "Action",
+            "Adventure",
+            "Edwin S. Porter",
+            "Public Domain"
+          ],
+          "title": "The Great Train Robbery",
+          "year": 1903
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Henry and Mrs. Ford at Martha-Mary Chapel, Greenfield Village / The Great Train Robbery, Part 3 Produced: 1937 Description The original catalog description provided by the Ford Motor Company reads as follows: a. Henry and Mrs. Ford at Martha-Mary Chapel, Greenfield Village. [1937] b. Scenes from \"The Great Train Robbery.\" Costumed group dancing in small cabin, band playing - horses on path in woods, firing of guns, one group chasing the other - three men in woods, other men sneaking up on them, gun fight, first three men killed - close-up of man in cowboy outfit pointing pistol at camera. [1903] https://catalog.archives.gov/id/7422302",
+          "downloads": 253,
+          "identifier": "fc-fc-3850",
+          "mediatype": "movies",
+          "subject": "National Archives",
+          "title": "Henry and Mrs. Ford at Martha-Mary Chapel, Greenfield Village / The Great Train Robbery, Part 3",
+          "year": 1937
+        },
+        {
+          "creator": "<hidden>",
+          "downloads": 2360,
+          "identifier": "silent-the-great-train-robbery",
+          "mediatype": "movies",
+          "title": "The Great Train Robbery",
+          "year": 1903
+        },
+        {
+          "creator": "<hidden>",
+          "description": "The Great Train Robbery is a 1903 American silent short Western film directed by Edwin S. Porter that follows a gang of bandits who hold up a steam train and are later tracked down and defeated by a local posse.",
+          "downloads": 165,
+          "identifier": "the-great-train-robbery-1903_202609",
+          "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "mediatype": "movies",
+          "subject": [
+            "Western film",
+            "silent film",
+            "short film",
+            "heist film",
+            "crime drama"
+          ],
+          "title": "The Great Train Robbery (1903)",
+          "year": 1903
+        },
+        {
+          "creator": "<hidden>",
+          "description": "The clerk at the train station is assaulted and left tied by four men, then they rob the train threatening the operator. (They) take all the money and shoot a passenger when trying to run away. A little girl discovers the clerk tied and gives notice to the sheriff, who at once goes along with his men hunting the bandits. Director: Edwin S. Porter Stars: Gilbert M. 'Broncho Billy' Anderson, A.C. Abadie and George Barnes",
+          "downloads": 2055,
+          "identifier": "TheGreatTrainRobbery1903EdwinS.PorterUsa",
+          "mediatype": "movies",
+          "subject": [
+            "Short",
+            "Western"
+          ],
+          "title": "The Great Train Robbery (1903, Edwin S. Porter, USA)"
+        },
+        {
+          "downloads": 367,
+          "identifier": "A2Video_Case_of_the_Great_Train_Robbery",
+          "mediatype": "movies",
+          "subject": [
+            "apple2",
+            "video"
+          ],
+          "title": "Case of the Great Train Robbery boot video",
+          "year": 2017
+        },
+        {
+          "creator": "<hidden>",
+          "description": "In this silent short, bandits rob the passengers on a train in this pioneering western. In 1903, an employee of Thomas Edison's motion picture company produced a movie with a story. It was called \"The Great TrainRobbery.\" It told a simple story of a group of western criminals who steal money from a train. Later they are killed by a group of police in a gun fight. The movie was extremely popular. \"The Great TrainRobbery\" started the huge motion picture industry. The Great Train Robbery was directed and photographed by Edwin S. Porter - a former Thomas Edison cameraman. It was a primitive one-reeler action picture, about 10 minutes long, with 14-scenes, filmed in November 1903 - not in the western expanse of Wyoming but on the East Coast in various locales in New Jersey (at Edison's New York studio, at Essex County Park in New Jersey, and along the Lackawanna railroad). The precursor to the western film genre was based on an 1896 story by Scott Marble. The film's title was also the same as a popular contemporary stage melodrama. It was the most popular and commercially successful film of the pre-nickelodeon era, and established the notion that film could be a commercially-viable medium. The film was originally advertised as \"a faithful duplication of the genuine 'Hold Ups' made famous by various outlaw bands in the far West.\" The plot was inspired by a true event that occurred on August 29, 1900, when four members of George Leroy Parker's (Butch Cassidy) 'Hole in the Wall' gang halted the No. 3 train on the Union Pacific Railroad tracks toward Table Rock, Wyoming. The bandits forced the conductor to uncouple the passenger cars from the rest of the train and then blew up the safe in the mail car to escape with about $5,000 in cash. The film used a number of innovative techniques, many of them for the first time, including parallel editing, minor camera movement, location shooting and less stage-bound camera placement. Jump-cuts or cross-cuts were a new, sophisticated editing technique, showing two separate lines of action or events happening continuously at identical times but in different places. The film is intercut from the bandits beating up the telegraph operator (scene one) to the operator's daughter discovering her father (scene ten), to the operator's recruitment of a dance hall posse (scene eleven), to the bandits being pursued (scene twelve), and splitting up the booty and having a final shoot-out (scene thirteen). The film also employed the first pan shots (in scenes eight and nine), and the use of an ellipsis (in scene eleven). Rather than follow the telegraph operator to the dance, the film cut directly to the dance where the telegraph operator enters. It was also the first film in which gunshots forced someone to dance (in scene eleven) - an oft-repeated, cliched action in many westerns. And the spectacle of the fireman (replaced by a dummy with a jump cut in scene four) being thrown off the moving train was a first in screen history. In the film's fourteen scenes, a narrative story with multiple plot lines was told - with elements that were copied repeatedly afterwards by future westerns - of a train holdup with six-shooters, a daring robbery accompanied by violence and death, a hastily-assembled posse's chase on horseback after the fleeing bandits, and the apprehension of the desperadoes after a showdown in the woods. The steam locomotive always provided a point of reference from different filming perspectives. The first cowboy star, Gilbert M. 'Broncho Billy' Anderson played several roles: a bandit, a wounded passenger, and a tenderfoot dancer.",
+          "downloads": 25114,
+          "identifier": "TheGreatTrainRobbery1903",
+          "mediatype": "movies",
+          "subject": [
+            "robbery",
+            "edison",
+            "train",
+            "theft",
+            "steal"
+          ],
+          "title": "The Great Train Robbery 1903"
+        },
+        {
+          "description": " \"The Great St. Trinian's Train Robbery is a British comedy film, directed by Frank Launder and Sidney Gilliat, written by Sidney and Leslie Gilliat, and released on 4 April 1966. It is the last of the original series of films based on the St Trinian's School set of images and comics, and the only one to be produced in colour. The film stars a selection of actors from previous films in the series, including George Cole, Richard Wattis, Eric Barker, Michael Ripper, and Raymond Huntley, alongside Frankie Howerd, Reg Varney, Dora Bryan, and the voice of Stratford Johns. The film's story focuses on St Trinian's becoming caught up in a train robbery, after the gang who conducted it attempts to reclaim their loot from the building that the students and teachers now inhabit. The story itself is based on the actual Great Train Robbery that took place in 1963, and includes numerous parodies of the technocratic ideas of the Harold Wilson government and its support of the comprehensive school system, and spoof elements based upon those from the James Bond spy films of the Sixties.\" Wikipedia: https://en.wikipedia.org/wiki/The_Great_St._Trinian%27s_Train_Robbery",
+          "downloads": 1767,
+          "identifier": "the-great-st-trinians-train-robbery-1966_202310",
+          "mediatype": "movies",
+          "subject": [
+            "Movies",
+            "Films"
+          ],
+          "title": "The Great St. Trinian's Train Robbery (1966)",
+          "year": 1966
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Twenty-Five Millionth Ford / The Great Train Robbery, Part 2 Produced: 1936 Description The original catalog description provided by the Ford Motor Company reads as follows: a. Henry Ford sitting in Quadricycle beside Twenty-Five Millionth Ford, Edsel Ford in Twenty-Five Millionth Ford - Henry and Edsel Ford sitting in Quadricycle - Henry Ford in Quadricycle, Edsel Ford in Twenty-Five Millionth Ford - shaking hands - photographers taking picture - two men wheeling Quadricycle away, Henry and Edsel Ford looking at both cars - both bending over rear of Quadricycle, Henry explaining something to Edsel - Henry and Edsel posing by Twenty-Five Millionth Ford - Henry in Quadricycle, Edsel in Twenty-Five Millionth Ford - Henry Ford cutting cake on table - Henry Ford, Edsel Ford, Charles Sorensen, and other men posing around table with cake in center - view through front windows of Twenty-Five Millionth Ford, Edsel and Henry Ford in front seat, Sorensen and another man in back. [1937] b. View of train traveling down tracks, shot front rear of train toward engine - men climbing over tender to engine - two men fighting on top of tender - bandit throwing one engineer off train, other bandit holding gun on other engineer - train coming to a stop, bandit leaping down from cab, engineer and other bandit getting down, walking away from engine - engineer unhooking engine and tender from rest of train, bandits and engineer getting back in engine, pulling away from rest of train - bandit herding passengers off train, passengers standing beside train with arms raised - one man running from crowd, bandit shooting him - bandits taking valuables from passenger, putting them valuables in sack. [1903] https://catalog.archives.gov/id/7422307",
+          "downloads": 294,
+          "identifier": "fc-fc-3895",
+          "mediatype": "movies",
+          "subject": "National Archives",
+          "title": "Twenty-Five Millionth Ford / The Great Train Robbery, Part 2",
+          "year": 1936
+        },
+        {
+          "creator": "<hidden>",
+          "description": "No copyright infringement is intended. I DO NOT OWN THIS MOTION PICTURE AT ALL! Credit to Lucky Chaster and Mavis for the original motion picture This film is rated G Sorry if there are ads in this archive I ripped it from youtube.",
+          "downloads": 235,
+          "identifier": "old-587-the-great-train-robbery",
+          "mediatype": "movies",
+          "subject": [
+            "Films",
+            "Adventure",
+            "Animals",
+            "Family"
+          ],
+          "title": "Old 587: The Great Train Robbery (2000)",
+          "year": 2000
+        },
+        {
+          "downloads": 525,
+          "identifier": "turner_video_12119",
+          "mediatype": "movies",
+          "subject": [
+            "clip",
+            "Movie",
+            "Western"
+          ],
+          "title": "The Great Train Robbery",
+          "year": 1903
+        },
+        {
+          "description": "A rare HQ version of the 1978 mystery classic. ",
+          "downloads": 4418,
+          "identifier": "the.-great.-train.-robbery.-1978.1080p.-blu-ray.x-264.-yify",
+          "mediatype": "movies",
+          "subject": "1978 movie",
+          "title": "The. Great. Train. Robbery. 1978.1080p. Blu Ray.x 264. YIFY",
+          "year": 2023
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Directed by Edwin S. Porter. Highest available picture quality. ",
+          "downloads": 123,
+          "identifier": "the-great-train-robbery-1903_202610",
+          "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "mediatype": "movies",
+          "subject": "Silent",
+          "title": "The Great Train Robbery (1903)",
+          "year": 1903
+        },
+        {
+          "description": "film",
+          "downloads": 48,
+          "identifier": "the-great-train-robbery-buyuk-tren-soygunu-1978-1080p.-blu-ray.x-265.tr-en",
+          "mediatype": "movies",
+          "subject": "The Great Train Robbery",
+          "title": "The Great Train Robbery Büyük Tren Soygunu ( 1978) 1080p. Blu Ray.x 265.tr En"
+        },
+        {
+          "creator": "<hidden>",
+          "description": "The Great Train Robbery is a two-part British television miniseries,written by Chris Chibnall, that was first broadcast on BBC One on 18 and 19 December 2013. The series is distributed worldwide by Kew Media. It tells the story of the Great Train Robbery on 8 August 1963, first from the perspective of the robbers, and then from the perspective of the police. Episode one, A Robber's Tale, details the organisation of and successful completion of the robbery. Episode two, A Copper's Tale, follows the police investigation into the crime and subsequent arrest of many of the perpetrators. Coincidentally, the first part, A Robber's Tale, was shown on the same day that train robber Ronnie Biggs died.",
+          "downloads": 1019,
+          "identifier": "the-great-train-robbery-p-2-2013-5y-ng-8m-qnzqs",
+          "mediatype": "movies",
+          "subject": [
+            "the great train",
+            "great",
+            "train",
+            "robbery",
+            "heist",
+            "bbc",
+            "tv",
+            "television",
+            "series",
+            "show",
+            "british",
+            "1963",
+            "ronnie biggs",
+            "ronnie",
+            "biggs",
+            "ronny",
+            "bigs",
+            "robber",
+            "2013",
+            "watch",
+            "online",
+            "free",
+            "123movies",
+            "magnet"
+          ],
+          "title": "The Great Train Robbery (BBC -- 2013)",
+          "year": 2013
+        },
+        {
+          "description": "ℹ️ The First Great Train Robbery (1978) \"England, 1850s. A master criminal aims to rob a train of a large sum of gold. Security is incredibly tight and the task seems an impossible one. However, he has a plan and just the right people to carry it out.\" - Wikipedia , IMDB ⬇️ Download: The First Great Train Robbery (1978).mkv (~14GB) 📋 File information: General Complete name: The First Great Train Robbery (1978).mkv Format: Matroska Format version: Version 4 File size: 13.7 GiB Duration: 1 h 50 min Overall bit rate mode: Variable Overall bit rate: 17.7 Mb/s Frame rate: 23.976 FPS Video ID: 1 Format: HEVC Format/Info: High Efficiency Video Coding Format profile: Main 10@L4@High Codec ID: V_MPEGH/ISO/HEVC Duration: 1 h 50 min Bit rate: 15.0 Mb/s Width: 1 920 pixels Height: 1 040 pixels Display aspect ratio: 1.85:1 Frame rate mode: Constant Frame rate: 23.976 (24000/1001) FPS Color space: YUV Chroma subsampling: 4:2:0 (Type 0) Bit depth: 10 bits Bits/(Pixel*Frame): 0.313 Stream size: 11.6 GiB (85%) Default: Yes Forced: No Color range: Limited Color primaries: BT.709 Transfer characteristics: BT.709 Matrix coefficients: BT.709 Audio #1 ID: 2 Format: AAC LC Format/Info: Advanced Audio Codec Low Complexity Codec ID: A_AAC-2 Duration: 1 h 50 min Bit rate: 629 kb/s Channel(s): 6 channels Channel layout: C L R Ls Rs LFE Sampling rate: 48.0 kHz Frame rate: 46.875 FPS (1024 SPF) Compression mode: Lossy Delay relative to video: -21 ms Stream size: 499 MiB (4%) Title: English AAC 5.1 Language: English Default: Yes Forced: No Audio #2 ID: 3 Format: DTS XLL Format/Info: Digital Theater Systems Commercial name: DTS-HD Master Audio Codec ID: A_DTS Duration: 1 h 50 min Bit rate mode: Variable Bit rate: 2 108 kb/s Channel(s): 6 channels Channel layout: C L R Ls Rs LFE Sampling rate: 48.0 kHz Frame rate: 93.750 FPS (512 SPF) Bit depth: 16 bits Compression mode: Lossless Stream size: 1.63 GiB (12%) Title: English DTS-HD Language: English Default: Yes Forced: No Text ID: 4 Format: UTF-8 Codec ID: S_TEXT/UTF8 Codec ID/Info: UTF-8 Plain Text Duration: 1 h 47 min Bit rate: 40 b/s Frame rate: 0.146 FPS Count of elements: 942 Stream size: 32.3 KiB (0%) Title: English Language: English Default: No Forced: No Menu 00:00:00.000: en:Chapter 1 00:14:41.547: en:Chapter 2 00:26:13.363: en:Chapter 3 00:34:42.998: en:Chapter 4 00:58:16.451: en:Chapter 5 01:15:54.508: en:Chapter 6 01:26:50.414: en:Chapter 7 01:41:11.274: en:Chapter 8",
+          "downloads": 1747,
+          "identifier": "the-first-great-train-robbery-1978",
+          "mediatype": "movies",
+          "subject": [
+            "The First Great Train Robbery",
+            "The Great Train Robbery",
+            "Sean Connery",
+            "Donald Sutherland",
+            "Lesley-Anne Down",
+            "Michael Crichton",
+            "Films",
+            "Movies"
+          ],
+          "title": "The First Great Train Robbery (1978)",
+          "year": 1978
+        },
+        {
+          "creator": "<hidden>",
+          "description": "The Great Train Robbery Produced: 1903 Description The original catalog description provided by the Ford Motor Company reads as follows: [part 1] Stationmaster sitting at desk in station - two bandits enter through door, guns in hand - stationmaster points to clock on wall - train seen through window - stationmaster hands paper to man at window, bandits hiding - bandit hits stationmaster over head with gun, tie him up, gag him - bandits rush out - view of water tower, train pulling up - engineer lowering boon to take on water - bandits climbing aboard as train leaves water tower - view inside baggage car, attendant sorting mail - hears commotion, throws safe’s key out of open door - attendant firing at bandits, bandits enter baggage car, shoot attendant - bandits blowing lock on safe, gather up money and mail sacks - view of passengers outside train, bandits robbing them - bandits running away, passengers run to man that was shot - bandits running to engine, climbing aboard, engine moving down tracks - engine stopping, bandits hop off, throwing sacks to ground - bandits running through woods to horses, galloping away - view of stationmaster lying tied and gagged on floor - trying to get up - his daughter entering the room, untying him. [1903] https://catalog.archives.gov/id/93049",
+          "downloads": 2580,
+          "identifier": "fc-fc-3898",
+          "mediatype": "movies",
+          "subject": "National Archives",
+          "title": "The Great Train Robbery",
+          "year": 1903
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Directed by Edvin S. Porter. ",
+          "downloads": 543,
+          "identifier": "the-great-train-robbery-1903",
+          "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "mediatype": "movies",
+          "subject": [
+            "Western",
+            "Silent"
+          ],
+          "title": "The Great Train Robbery (1903)",
+          "year": 1903
+        },
+        {
+          "creator": "<hidden>",
+          "description": "The Great Train Robbery (1903) Directed by Edwin S. Porter Director: Edwin S. Porter The Great Train Robbery is a 1903 American silent film made by Edwin S. Porter for the Edison Manufacturing Company. It follows a gang of outlaws who hold up and rob a steam train at a station in the American West, flee across mountainous terrain, and are finally defeated by a posse of locals. The short film draws on many sources, including a robust existing tradition of Western films, recent European innovations in film technique, the play of the same name by Scott Marble, the popularity of train-themed films, and possibly real-life incidents involving outlaws such as Butch Cassidy. Porter supervised and photographed the film in New York and New Jersey in November 1903; the Edison studio began selling it to vaudeville houses and other venues in the following month. The cast included Justus D. Barnes and G. M. Anderson, who may have also helped with planning and staging. Porter's storytelling approach, though not particularly innovative or unusual for 1903, allowed him to include many popular techniques of the time, including scenes staged in wide shots, a matte effect, and an attempt to indicate simultaneous action across multiple scenes. Camera pans, location shooting, and moments of violent action helped give The Great Train Robbery a sense of rough-edged immediacy. A special close-up shot, which was unconnected to the story and could either begin or end the film depending on the projectionist's whim, showed Barnes, as the outlaw leader, emptying his gun directly into the camera. Due in part to its popular and accessible subject matter, as well as to its dynamic action and violence, The Great Train Robbery was an unprecedented commercial success. Though it did not significantly influence or advance the Western film genre, it was widely distributed and copied, including in a parody by Porter himself. During the twentieth century, inaccurate legends about The Great Train Robbery developed, claiming it was the first Western or even the first film to tell a story. Film scholars have repeatedly disproved these claims, demonstrating that The Great Train Robbery was a stylistic dead-end for its maker and genre; its commercial success and mythic place in American film lore nonetheless remain undisputed. The film, especially the close-up of Barnes, has become iconic in American culture, appearing in numerous film and television references and homages. In 1990, The Great Train Robbery was selected for preservation in the United States National Film Registry by the Library of Congress as being \"culturally, historically, or aesthetically significant\". -From Wikipedia",
+          "downloads": 1916,
+          "identifier": "the-great-train-robbery-1903-directed-by-edwin-s.-porter",
+          "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "mediatype": "movies",
+          "subject": [
+            "Edwin S. Porter",
+            "1903"
+          ],
+          "title": "The Great Train Robbery (1903) Directed By Edwin S. Porter",
+          "year": 1903
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Directed by Edwin S. Porter.",
+          "downloads": 326,
+          "identifier": "the-great-train-robbery-1903_202605",
+          "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "mediatype": "movies",
+          "subject": "Silent",
+          "title": "The Great Train Robbery (1903)",
+          "year": 1903
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Not surprising. SUPPORT THE CHANNEL ➡️YouTube Memberships: https://bit.ly/39yRdh8 ➡️PayPal: https://www.paypal.me/Memology101 ➡️Patreon: https://www.patreon.com/AntonioChavez SOURCES ➡️https://mobile.twitter.com/johnschreiber/status/1481770722271760384 CREDITS ➡️Background visuals: @Royaltyfreetube ➡️Background music: https://www.youtube.com/watch?v=vq0UYWkCBhU FOLLOW ME ➡️Main channel - Memology 101: https://www.youtube.com/channel/UC1X9HTMhyL4UpmjgkrN41oQ ➡️Parler: https://parler.com/profile/M101News ➡️Bitchute: https://bit.ly/2TK6sNu ➡️Odysee: https://odysee.com/@Memology101:e0 ➡️Discord: https://discord.gg/UPh5F4E ➡️TikTok: https://www.tiktok.com/@memology101 OTHER CHANNELS ➡️Memology 102: https://www.youtube.com/channel/UCBfB4NCL1v1Wx_tMD6hpLkw ➡️DSP Tries It - Memology 101: https://www.youtube.com/channel/UCTGXPDKjEKJcM9eCVFq5LRw ➡️M101 News: https://www.youtube.com/channel/UC9M0fKN795Qje1I5E5w7xZw ADDITIONAL CREDITS ➡️Memology 101 Netflix Intro: https://www.youtube.com/user/pleasesubscribedad Trends: #LOSANGELES #LINCOLNHEIGHTS",
+          "downloads": 215,
+          "identifier": "youtube-16dLrRxMujw",
+          "mediatype": "movies",
+          "subject": [
+            "Youtube",
+            "video",
+            "Entertainment",
+            "memology 101",
+            "memology 102",
+            "m101 news",
+            "LOS ANGELES",
+            "TRAIN ROBBERY",
+            "AMAZON",
+            "LINCOLN HEIGHTS"
+          ],
+          "title": "The Great Train Robbery",
+          "year": 2022
+        },
+        {
+          "downloads": 374,
+          "identifier": "turner_video_135814",
+          "mediatype": "movies",
+          "subject": [
+            "trailer",
+            "Movie",
+            "Drama"
+          ],
+          "title": "The Great Train Robbery",
+          "year": 2013
+        },
+        {
+          "creator": "<hidden>",
+          "description": "#OnThisDay 1964: The public was introduced to some new vocabulary from an unexpected source - Charlie Wilson, of the Great Train Robbery gang. https://t.co/PWyTMmQlqs Source: https://twitter.com/BBCArchive/status/1160951579941302272 Uploader: BBC Archive",
+          "downloads": 240,
+          "identifier": "twitter-1160951579941302272",
+          "mediatype": "movies",
+          "subject": [
+            "Twitter",
+            "video",
+            "OnThisDay"
+          ],
+          "title": "BBC Archive - #OnThisDay 1964: The public was introduced to some new vocabulary from an unexpected source - Charlie Wilson, of the Great Train Robbery gang.",
+          "year": 2019
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Downloaded from US National Archives Youtube channel on 2025-02-07 02:50:43 https://youtube.com/watch?v=XDwVVVkwUDw -------- Find out more about this film, featured in \"Media Matters,\" the National Archives blog of the Special Media Archives Services Division: http://blogs.archives.gov/mediamatters/2013/12/03/the-great-train-robbery/ Series: Motion Picture Films Relating to the Ford Motor Company, the Henry Ford Family, Noted Personalities, Industry, and Numerous Americana and Other Subjects, compiled ca. 1903 - ca. 1954 Collection FC: Ford Motor Company Collection, ca. 1903 - ca. 1954 Contact(s): National Archives at College Park - Motion Pictures (RD-DC-M), National Archives at College Park, 8601 Adelphi Road, College Park, MD 20740-6001 Phone: 301-837-3540, Fax: 301-837-3620, Email: mopix@nara.gov Access Restriction(s): Unrestricted Use Restriction(s): Restricted - Possibly Specific Use Restriction: Copyright Note: All rights were conveyed to the U.S. Government on Nov. 28, 1962. However, proprietary rights or existing copyright in footage obtained from other sources by Ford Motor Company may exist. National Archives Identifier: 93049 Local Identifier: FC-FC-3898 Permanent URL: http://research.archives.gov/description/93049",
+          "downloads": 293,
+          "identifier": "yt_XDwVVVkwUDw",
+          "mediatype": "movies",
+          "title": "US National Archives - The Great Train Robbery, ca. 1903 (YouTube)",
+          "year": 2013
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Danny is flying to America, so Seb and Cam plan a heist that sees them parachute to safety on the back of a moving train. Watch more GTA Diaries! http://www.youtube.com/playlist?list=SPpg6WLs8kxGNzQCEZbuzvD3egqTS7QXLT Follow GTA V at GameSpot.com! http://www.gamespot.com/grand-theft-auto-v Official Site - http://www.rockstargames.com/V Watch our GTA Online review! http://www.youtube.com/watch?v=Ra5IgyQoC78 Visit all of our channels: Features & Reviews - http://www.youtube.com/user/gamespot Gameplay & Guides - http://www.youtube.com/user/gamespotgameplay Trailers - http://www.youtube.com/user/gamespottrailers MLG, NASL & eSports - http://www.youtube.com/user/gamespotesports Mobile Gaming - http://www.youtube.com/user/gamespotmobile Like - http://www.facebook.com/GameSpot Follow - http://www.twitter.com/GameSpot Stream Live - http://twitch.tv/GameSpot http://www.gamespot.com",
+          "downloads": 228,
+          "identifier": "youtube-9-ZyXhcOO90",
+          "mediatype": "movies",
+          "subject": [
+            "Youtube",
+            "video",
+            "Gaming",
+            "GTA",
+            "Grand Theft Auto V",
+            "challenges",
+            "rockstar",
+            "train",
+            "robbery",
+            "heist",
+            "parachute",
+            "game",
+            "games",
+            "video game",
+            "gaming",
+            "gameplay",
+            "juego",
+            "gamespot",
+            "gamespot.com",
+            "gta diaries"
+          ],
+          "title": "The Great Train Robbery - GTA Diaries",
+          "year": 2013
+        },
+        {
+          "creator": "<hidden>",
+          "description": "For years SCADA StrangeLove team speaks about vulnerabilities in Industrial Control Systems. Now we want to show by example of railway the link between information security and industrial safety and demonstrate how a root access gained in a few minutes can bring to naught all the years of efforts that were devoted to the improvement of fail-safety and reliability of the ICS system. Railroads is a complex systems and process automation is used in different areas: to control power, switches, signals and locomotives. At this talk we will analyze threats and vulnerabilities of fundamental rail-road automation systems such as computer based interlocking, automatic train control and automatic train protection. No vendor names and vulnerabilities details will be released, for obvious reasons. By the way, all research based on hands-on security exercises and most of issues are confirmed and processed by vendors. Sergey Gordeychik, Aleksandr Timorin, repdet Source: https://www.youtube.com/watch?v=IWAoAq6sz8w Uploader: media.ccc.de",
+          "downloads": 217,
+          "identifier": "youtube-IWAoAq6sz8w",
+          "licenseurl": "https://creativecommons.org/licenses/by/3.0/",
+          "mediatype": "movies",
+          "subject": [
+            "Youtube",
+            "video",
+            "Science & Technology",
+            "CCC",
+            "32C3",
+            "Gated",
+            "Communities"
+          ],
+          "title": "The Great Train Cyber Robbery",
+          "year": 2015
+        },
+        {
+          "creator": "<hidden>",
+          "description": "For years SCADA StrangeLove team speaks about vulnerabilities in Industrial Control Systems. Now we want to show by example of railway the link between information security and industrial safety and demonstrate how a root access gained in a few minutes can bring to naught all the years of efforts that were devoted to the improvement of fail-safety and reliability of the ICS system. Railroads is a complex systems and process automation is used in different areas: to control power, switches, signals and locomotives. At this talk we will analyze threats and vulnerabilities of fundamental rail-road automation systems such as computer based interlocking, automatic train control and automatic train protection. No vendor names and vulnerabilities details will be released, for obvious reasons. By the way, all research based on hands-on security exercises and most of issues are confirmed and processed by vendors. Sergey Gordeychik, Aleksandr Timorin, repdet Source: https://www.youtube.com/watch?v=25CuCCATHw0 Uploader: media.ccc.de",
+          "downloads": 221,
+          "identifier": "youtube-25CuCCATHw0",
+          "licenseurl": "https://creativecommons.org/licenses/by/3.0/",
+          "mediatype": "movies",
+          "subject": [
+            "Youtube",
+            "video",
+            "Science & Technology",
+            "CCC",
+            "32C3",
+            "Gated",
+            "Communities"
+          ],
+          "title": "The Great Train Cyber Robbery (deutsche Übersetzung)",
+          "year": 2015
+        },
+        {
+          "description": "The Great St. Trinian's Train Robbery Complications arise when a group of train robbers stash over two-million pounds under the stage of St. Trinian's school and try to collect it on Parents' day. Starring: Reg Varney, Frankie Howard, Dora Bryan",
+          "downloads": 1198,
+          "identifier": "the-great-st.-trinian-s-train-robbery-1966",
+          "mediatype": "movies",
+          "subject": [
+            "1966",
+            "9Honey Movies"
+          ],
+          "title": "The Great St. Trinian's Train Robbery (1966)",
+          "year": 1966
+        },
+        {
+          "creator": "<hidden>",
+          "description": "Ennio Morricone/The Great Train Robbery 0:00 The Carriage Of The Spirits, Album: The Good, The Bad And The Ugly Soundtrack Track 9 2:07 The Good, The Bad And The Ugly, Album: The Good, The Bad And The Ugly Soundtrack Track 1 4:50 The Chase, Album: The Good, The Bad And The Ugly Soundtrack Track 7 7:16 The Ecstasy Of Gold, Album: The Good, The Bad And The Ugly Soundtrack Track 20 Ennio Morricone Ennio Morricone (10 November 1928 – 6 July 2020) was an Italian composer, orchestrator, conductor, trumpeter, and pianist who wrote music in a wide range of styles. With more than 400 scores for cinema and television, as well as more than 100 classical works, Morricone is widely considered one of the greatest and most prolific film composers of all time. He received numerous accolades throughout his career, including two Academy Awards, three Grammy Awards, three Golden Globes, six BAFTAs, ten David di Donatello, eleven Nastro d’Argento, two European Film Awards, the Golden Lion Honorary Award, and the Polar Music Prize. The Great Train Robbery The Great Train Robbery is a 1903 American silent Western action film made by Edwin S. Porter for the Edison Manufacturing Company. It follows a gang of outlaws who hold up and rob a steam train at a station in the American West, flee across mountainous terrain, and are finally defeated by a posse of locals. The short film draws many sources, including a robust existing tradition of Western films, recent European innovations in film technique, the play of the same name by Scott Marble, the popularity of train-themed films, and possibly real-life incidents involving outlaws such as Butch Cassidy.",
+          "downloads": 22,
+          "identifier": "rocking-silents-presents-the-great-train-robbery-music-by-ennio-morricone",
+          "mediatype": "movies",
+          "subject": [
+            "Ennio Morricone",
+            "The Great Train Robbery",
+            "Music",
+            "Orchestral Music",
+            "Soundtrack Music",
+            "Film",
+            "Movie",
+            "Silent Film",
+            "Silent Movie",
+            "Music Video"
+          ],
+          "title": "Ennio Morricone/The Great Train Robbery",
+          "year": 2026
+        }
+      ],
+      "numFound": 42,
+      "start": 0
+    },
+    "responseHeader": {
+      "QTime": 131,
+      "params": {
+        "fields": "identifier,title,creator,subject,description,mediatype,year,downloads,licenseurl,rights,possible-copyright-status",
+        "qin": "title:(The Great Train Robbery) AND mediatype:movies",
+        "query": "title:(The Great Train Robbery) AND mediatype:movies",
+        "rows": 50,
+        "start": 0,
+        "wt": "json"
+      },
+      "status": 0
+    }
+  }
+}

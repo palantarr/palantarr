@@ -1,0 +1,17 @@
+# Values for deploy/helm/palantarr-plugin, installing the Mylar3 plugin:
+#
+#   helm install palantarr-plugin-mylar3-integration deploy/helm/palantarr-plugin \
+#     -f plugins/mylar3-integration/values.yaml --set serverUrl=http://palantarr-server:8081
+#
+# Its settings are set here (and then locked in the app) or by an admin in
+# palantarr's Settings. See plugins/mylar3-integration/docs/README.md.
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-mylar3-integration
+
+env: []
+  # - name: PALANTARR_MYLAR3_INTEGRATION_URL
+  #   value: http://mylar3:8090
+  # - name: PALANTARR_MYLAR3_INTEGRATION_API_KEY
+  #   valueFrom: { secretKeyRef: { name: mylar3, key: api-key } }
+  # - name: PALANTARR_MYLAR3_INTEGRATION_PUBLIC_URL
+  #   value: https://mylar.example

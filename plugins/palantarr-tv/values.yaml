@@ -1,0 +1,35 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-palantarr-tv
+
+# A manager holds its whole library while it scans and answers for it, past
+# the chart's 64Mi: docs/administering/configuration.md.
+resources:
+  limits: { memory: 256Mi }
+
+env: []
+  # - name: PALANTARR_TV_LIBRARY_ROOT
+  #   value: /media/library/tv
+  # - name: PALANTARR_TV_DOWNLOADS_ROOT
+  #   value: /media/downloads/tv
+  # - name: PALANTARR_TV_RECYCLE_DIR
+  #   value: /media/recycle/tv
+  # - name: PALANTARR_TV_REMOTE_PATH_MAPPINGS
+  #   value: "[{\"client\":\"a-client\",\"remote\":\"/downloads\",\"local\":\"/media/downloads\"}]"
+  # - name: PALANTARR_TV_SEED_RATIO
+  #   value: "1"
+  # - name: PALANTARR_TV_SEED_MINUTES
+  #   value: "4320"
+  # - name: PALANTARR_TV_VARIANT
+  #   value: ""
+  # - name: PALANTARR_TV_RENAME_TEMPLATE
+  #   value: "{series} ({year})/Season {season:02}/{series} - S{season:02}E{episode:02} - {episode_title}.{ext}"
+  # - name: PALANTARR_TV_RENAME_ASSIST
+  #   value: "false"
+  # - name: PALANTARR_TV_RENAME_ASSIST_CONFIDENCE
+  #   value: "0.8"
+
+# The shared media volume (docs/administering/storage.md), the same claim
+# as every plugin working on it:
+# mediaStorage:
+#   enabled: true
+#   existingClaim: palantarr-media

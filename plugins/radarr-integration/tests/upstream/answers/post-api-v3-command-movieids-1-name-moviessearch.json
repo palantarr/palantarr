@@ -1,0 +1,32 @@
+{
+  "request": "POST /api/v3/command {\"movieIds\":[1],\"name\":\"MoviesSearch\"}",
+  "status": 201,
+  "answer": {
+    "body": {
+      "isExclusive": false,
+      "isLongRunning": false,
+      "isTypeExclusive": false,
+      "movieIds": [
+        1
+      ],
+      "name": "MoviesSearch",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Movies Search",
+    "id": 6,
+    "name": "MoviesSearch",
+    "priority": "normal",
+    "queued": "2026-12-04T08:08:21Z",
+    "result": "unknown",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-04T08:08:21Z",
+    "stateChangeTime": "2026-12-04T08:08:21Z",
+    "status": "started",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  }
+}

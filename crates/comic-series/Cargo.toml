@@ -1,0 +1,27 @@
+[package]
+name = "palantarr-comic-series"
+description = "Comic series for palantarr's comic-manager integrations: what an item and a dataset row show of a series, its subtitle and its fields, and the capabilities a manager answers brokered"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+futures.workspace = true
+palantarr-titles.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+palantarr-sdk = { workspace = true, features = ["plugin"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+palantarr-sdk = { workspace = true, features = ["wasm"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+chrono.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

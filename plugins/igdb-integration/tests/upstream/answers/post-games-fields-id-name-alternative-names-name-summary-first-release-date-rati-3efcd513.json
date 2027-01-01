@@ -1,0 +1,275 @@
+{
+  "request": "POST /games fields id,name,alternative_names.name,summary,first_release_date,rating,url,cover.image_id,screenshots.image_id,platforms.name,genres.name,involved_companies.company.name,involved_companies.developer,involved_companies.publisher,collections.name,franchises.name; where involved_companies.company = (1012) & involved_companies.developer = true; sort first_release_date desc; limit 3;",
+  "status": 200,
+  "answer": [
+    {
+      "alternative_names": [
+        {
+          "id": 306141,
+          "name": "ARMORED CORE PRISONER'S VIGIL"
+        }
+      ],
+      "collections": [
+        {
+          "id": 804,
+          "name": "Armored Core"
+        }
+      ],
+      "cover": {
+        "id": 649753,
+        "image_id": "codxcp"
+      },
+      "first_release_date": 1830211200,
+      "genres": [
+        {
+          "id": 5,
+          "name": "Shooter"
+        }
+      ],
+      "id": 434491,
+      "involved_companies": [
+        {
+          "company": {
+            "id": 1012,
+            "name": "FromSoftware"
+          },
+          "developer": true,
+          "id": 434802,
+          "publisher": false
+        },
+        {
+          "company": {
+            "id": 248,
+            "name": "Bandai Namco Entertainment"
+          },
+          "developer": false,
+          "id": 434803,
+          "publisher": true
+        }
+      ],
+      "name": "Armored Core Prisoner's Vigil",
+      "platforms": [
+        {
+          "id": 169,
+          "name": "Xbox Series X|S"
+        },
+        {
+          "id": 6,
+          "name": "PC (Microsoft Windows)"
+        },
+        {
+          "id": 167,
+          "name": "PlayStation 5"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": 2016771,
+          "image_id": "sc1785f"
+        },
+        {
+          "id": 2016774,
+          "image_id": "sc1785i"
+        },
+        {
+          "id": 2016772,
+          "image_id": "sc1785g"
+        },
+        {
+          "id": 2016769,
+          "image_id": "sc1785d"
+        },
+        {
+          "id": 2016770,
+          "image_id": "sc1785e"
+        },
+        {
+          "id": 2016773,
+          "image_id": "sc1785h"
+        },
+        {
+          "id": 2016768,
+          "image_id": "sc1785c"
+        },
+        {
+          "id": 2016767,
+          "image_id": "sc1785b"
+        }
+      ],
+      "summary": "Armored Core Prisoner's Vigil is the largest entry in the Armored Core franchise. Players assemble and customize their own unique mech from a vast selection of parts and pilot it through high-intensity missions.",
+      "url": "https://www.igdb.com/games/armored-core-prisoners-vigil"
+    },
+    {
+      "cover": {
+        "id": 649794,
+        "image_id": "codxdu"
+      },
+      "first_release_date": 1805328000,
+      "id": 338104,
+      "involved_companies": [
+        {
+          "company": {
+            "id": 1012,
+            "name": "FromSoftware"
+          },
+          "developer": true,
+          "id": 313967,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 70,
+            "name": "Nintendo"
+          },
+          "developer": false,
+          "id": 314071,
+          "publisher": true
+        }
+      ],
+      "name": "The Duskbloods",
+      "platforms": [
+        {
+          "id": 508,
+          "name": "Nintendo Switch 2"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": 1496764,
+          "image_id": "scw2ws"
+        },
+        {
+          "id": 1496765,
+          "image_id": "scw2wt"
+        },
+        {
+          "id": 1496766,
+          "image_id": "scw2wu"
+        },
+        {
+          "id": 1498722,
+          "image_id": "scw4f6"
+        },
+        {
+          "id": 1498723,
+          "image_id": "scw4f7"
+        },
+        {
+          "id": 1498724,
+          "image_id": "scw4f8"
+        },
+        {
+          "id": 1498727,
+          "image_id": "scw4fb"
+        },
+        {
+          "id": 1498728,
+          "image_id": "scw4fc"
+        },
+        {
+          "id": 1498721,
+          "image_id": "scw4f5"
+        },
+        {
+          "id": 1496767,
+          "image_id": "scw2wv"
+        },
+        {
+          "id": 1498725,
+          "image_id": "scw4f9"
+        },
+        {
+          "id": 1498726,
+          "image_id": "scw4fa"
+        }
+      ],
+      "summary": "An online multiplayer PvPvE game where players vie for supremacy among themselves and against challenging foes. Play as the \"Bloodsworn\"; a group that has transcended human strength thanks to their special blood, and throw yourself into a violent fray for \"First Blood\" as the twilight of humanity approaches. The moontears will flow for one and one alone.",
+      "url": "https://www.igdb.com/games/the-duskbloods"
+    },
+    {
+      "alternative_names": [
+        {
+          "id": 169978,
+          "name": "ELDEN RING Tarnished Edition"
+        }
+      ],
+      "cover": {
+        "id": 570754,
+        "image_id": "coc8ea"
+      },
+      "first_release_date": 1787875200,
+      "franchises": [
+        {
+          "id": 8190,
+          "name": "Elden Ring"
+        }
+      ],
+      "genres": [
+        {
+          "id": 12,
+          "name": "Role-playing (RPG)"
+        },
+        {
+          "id": 31,
+          "name": "Adventure"
+        }
+      ],
+      "id": 338079,
+      "involved_companies": [
+        {
+          "company": {
+            "id": 248,
+            "name": "Bandai Namco Entertainment"
+          },
+          "developer": false,
+          "id": 314125,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 1012,
+            "name": "FromSoftware"
+          },
+          "developer": true,
+          "id": 314126,
+          "publisher": false
+        }
+      ],
+      "name": "Elden Ring: Tarnished Edition",
+      "platforms": [
+        {
+          "id": 508,
+          "name": "Nintendo Switch 2"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": 1856004,
+          "image_id": "sc13s3o"
+        },
+        {
+          "id": 1856003,
+          "image_id": "sc13s3n"
+        },
+        {
+          "id": 1856006,
+          "image_id": "sc13s3q"
+        },
+        {
+          "id": 1856001,
+          "image_id": "sc13s3l"
+        },
+        {
+          "id": 1856007,
+          "image_id": "sc13s3r"
+        },
+        {
+          "id": 1855999,
+          "image_id": "sc13s3j"
+        }
+      ],
+      "summary": "This edition of the game includes the original game “Elden Ring” , the expansion “Shadow of the Erdtree”, a new armor and horse appearance customization features.",
+      "url": "https://www.igdb.com/games/elden-ring-tarnished-edition"
+    }
+  ]
+}

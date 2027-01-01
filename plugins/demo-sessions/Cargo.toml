@@ -1,0 +1,25 @@
+[package]
+name = "palantarr-plugin-demo-sessions"
+description = "palantarr demo plugin: a test picture and a page of small text, each opened as a session"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+font8x8 = "0.3"
+image.workspace = true
+palantarr-demo-catalogue.workspace = true
+palantarr-sdk = { workspace = true, features = ["plugin"] }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+palantarr-sdk = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

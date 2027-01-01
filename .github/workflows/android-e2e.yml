@@ -1,0 +1,91 @@
+name: android-e2e
+
+# The installed Android app's journeys, on an emulator with a throwaway
+# server beside it (./palantarr.sh android-e2e). On demand only: it builds
+# the whole app first.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-e2e
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      # As ci.yml's android job builds it, with its cache.
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup && df -h /
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - run: echo "RUST_IMAGE=$(sed -n 's/^# image = //p' rust-toolchain.toml)" >> "$GITHUB_ENV"
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: desktop
+          file: desktop/android.Dockerfile
+          build-args: |
+            RUST_IMAGE=${{ env.RUST_IMAGE }}
+            ANDROID_ACCEPT_LICENSES=yes
+          tags: palantarr-android-build
+          load: true
+          cache-from: type=gha,scope=android
+      - run: ./palantarr.sh android
+        env:
+          ANDROID_ACCEPT_LICENSES: "yes"
+          PALANTARR_ANDROID_IMAGE: palantarr-android-build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: android-e2e-apk
+          path: desktop/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  journeys:
+    needs: [apk]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: read
+    env:
+      AVD_IMAGE: system-images;android-35;google_apis;x86_64
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup "$ANDROID_HOME/ndk" && df -h /
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: android-e2e-apk
+          path: desktop/gen/android/app/build/outputs/apk/universal/debug
+      # The server and the plugins beside the app are main's images.
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Let the emulator use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      # The SDK's license, accepted by the project as for its builds.
+      - name: Make the emulator's device
+        run: |
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          (yes || true) | "$tools/sdkmanager" --licenses >/dev/null
+          "$tools/sdkmanager" --install emulator platform-tools "$AVD_IMAGE" >/dev/null
+          echo no | "$tools/avdmanager" create avd --name palantarr --package "$AVD_IMAGE" --device pixel_6
+      - run: ./palantarr.sh android-e2e
+        env:
+          PALANTARR_TAG: main
+          # The runner has no GPU.
+          PALANTARR_EMULATOR_GPU: software
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: failure()
+        with:
+          name: android-e2e-results
+          path: tests/e2e/results/android
+          if-no-files-found: warn

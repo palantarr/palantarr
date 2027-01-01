@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Plain http is allowed: the page talks to this device's server on loopback,
+  and a client opens a server on the home network by its address or local
+  name, which no list here can name; the certificate verifier fetches CAs'
+  revocation lists over http. Certificates: the system's only.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

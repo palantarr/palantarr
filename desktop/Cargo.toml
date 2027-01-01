@@ -1,0 +1,49 @@
+[package]
+name = "palantarr-desktop"
+description = "The palantarr app: the web UI in a native window, with an embedded server and Wasm plugin host on desktop and Android"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+# The phone builds load the app as a library (cdylib on Android, staticlib on
+# iOS); the desktop binary links it as an rlib.
+[lib]
+name = "palantarr_desktop"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+# The embedded server: desktop and Android. iOS opens a server's page instead.
+[target.'cfg(not(target_os = "ios"))'.dependencies]
+async-trait.workspace = true
+axum.workspace = true
+getrandom.workspace = true
+palantarr-device-login.workspace = true
+palantarr-sdk.workspace = true
+palantarr-server = { workspace = true, features = ["plugin-host"] }
+palantarr-store.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+palantarr-android = { path = "android" }
+
+[dev-dependencies]
+chrono.workspace = true
+palantarr-device-login = { workspace = true, features = ["testing"] }
+palantarr-sdk = { workspace = true, features = ["plugin", "testing"] }
+palantarr-server = { workspace = true, features = ["testing"] }
+# Plugins built as components, for the offline start's test.
+palantarr-stack-tests = { path = "../tests/stack" }
+
+[lints]
+workspace = true

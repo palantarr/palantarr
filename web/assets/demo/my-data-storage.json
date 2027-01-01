@@ -1,0 +1,73 @@
+{
+  "_anchor": "2026-12-29",
+  "data": {
+    "offered": [
+      {
+        "plugin": "own-storage",
+        "name": "Own storage",
+        "kinds": [
+          {
+            "id": "webdav",
+            "label": "WebDAV",
+            "description": "A folder on a server that speaks WebDAV, as many cloud drives do.",
+            "fields": [
+              {
+                "id": "url",
+                "label": "Address",
+                "kind": "url",
+                "required": true,
+                "example": "https://cloud.example/dav"
+              },
+              {
+                "id": "user",
+                "label": "User",
+                "kind": "text",
+                "required": false
+              },
+              {
+                "id": "password",
+                "label": "Password",
+                "kind": "secret",
+                "required": false,
+                "description": "One made for this app alone, where the drive makes those."
+              },
+              {
+                "id": "folder",
+                "label": "Folder",
+                "kind": "text",
+                "required": false,
+                "default": "palantarr"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "linked": [
+      {
+        "id": "5e1f0a9c2b7d",
+        "plugin": "own-storage",
+        "kind": "webdav",
+        "label": "WebDAV",
+        "values": {
+          "url": "https://cloud.example/dav",
+          "user": "ada",
+          "folder": "palantarr"
+        },
+        "secrets": [
+          "password"
+        ],
+        "options": {
+          "when": "soon",
+          "keep": 7,
+          "form": "files"
+        },
+        "copied_at": "2026-12-28T19:05:00Z",
+        "checked_at": "2026-12-28T19:05:00Z",
+        "files": 14,
+        "bytes": 1468006
+      }
+    ],
+    "unasked": []
+  }
+}

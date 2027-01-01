@@ -1,0 +1,37 @@
+[
+  {
+    "case": "a running cluster reaches its check, its node ready",
+    "call": "check.clusters",
+    "expect": { "ok": true }
+  },
+  {
+    "case": "annotated ingresses are tiles, with their pods' state; an opted-out one and a plain one aren't",
+    "call": "dashboard.tiles",
+    "expect": {
+      "tiles": [
+        { "name": "Docs", "group": "media", "url": "http://docs.example", "description": "The manuals" },
+        { "name": "Web", "group": "Media", "url": "https://web.example", "order": 1, "status": "up" }
+      ]
+    }
+  },
+  {
+    "case": "every pod is a row, the system's too",
+    "call": "dataset.pods",
+    "expect": {
+      "rows": [
+        { "cluster": "LAB", "namespace": "kube-system", "phase": "Running", "ready": "yes" },
+        { "cluster": "LAB", "namespace": "media", "phase": "Running", "ready": "yes", "restarts": 0 }
+      ]
+    }
+  },
+  {
+    "case": "every deployment is a row",
+    "call": "dataset.deployments",
+    "expect": {
+      "rows": [
+        { "namespace": "kube-system", "deployment": "coredns", "status": "healthy" },
+        { "namespace": "media", "deployment": "web", "desired": 1, "ready": 1, "status": "healthy" }
+      ]
+    }
+  }
+]

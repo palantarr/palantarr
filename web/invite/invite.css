@@ -1,0 +1,28 @@
+/* An invite's page, and the one to get the app from (get/). On its own: the app's styles are behind the login. */
+:root { color-scheme: light dark; --bg: #fcfcfd; --fg: #1b1c1f; --muted: #5d626b; --line: #dfe1e6; --accent: #4a52c4; --ink: #fff; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #101113; --fg: #e3e4e6; --muted: #9a9fa8; --line: #2c2e34; --accent: #7c85e8; --ink: #101113; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 480px; margin: 0 auto; padding: clamp(20px, 7vh, 72px) 20px 40px; }
+h1 { font-size: 27px; line-height: 1.2; margin: 0 0 16px; }
+h2 { font-size: 19px; margin: 36px 0 4px; }
+p { margin: 0 0 12px; }
+ul { margin: 0 0 16px; padding-left: 20px; }
+li { margin: 0 0 12px; }
+.address { font-size: 21px; font-weight: 600; overflow-wrap: anywhere; }
+.button {
+  display: inline-block; min-height: 44px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 9px;
+  background: transparent; color: inherit; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.muted { color: var(--muted); font-size: 15px; }
+ol { margin: 0 0 16px; padding-left: 22px; }
+section { margin: 0 0 8px; }
+.file { margin: 0 0 16px; }
+.file p { margin: 8px 0 0; }
+.checksum { color: var(--muted); font-size: 13px; }
+.checksum code { overflow-wrap: anywhere; user-select: all; }
+.qr { display: block; width: min(100%, 240px); height: auto; margin: 0 0 20px; border-radius: 8px; }

@@ -1,0 +1,30 @@
+The plugin's image has these programs and libraries, each Debian's own
+package, unmodified, its licence in /usr/share/doc/<package>/copyright:
+
+- X.Org's virtual server and libraries (xvfb, libx11-6 and the rest), MIT:
+  https://www.x.org/
+- Mesa (libgl1-mesa-dri), MIT, which draws with LLVM, Apache-2.0 with its
+  exceptions: https://mesa3d.org/
+- ALSA's libraries (libasound2t64, libasound2-plugins), LGPL-2.1+:
+  https://www.alsa-project.org/
+- x264 (libx264-164), GPL-2+: https://www.videolan.org/developers/x264.html
+- FFmpeg's libraries, GPL-2+ as Debian builds them: https://ffmpeg.org/
+- Opus (libopus0), BSD; libjpeg-turbo (libturbojpeg0), BSD and IJG;
+  libseccomp (libseccomp2), LGPL-2.1.
+- Mozilla's list of certificate authorities (ca-certificates), MPL-2.0.
+
+Dolphin isn't in the image. The server fetches Debian's package of it, GPL-2+,
+from https://snapshot.debian.org/ once an administrator approves it; its
+source is beside it there, at the address src/package.rs names.
+
+The program that runs it (plugins/dolphin-integration/player) links GPL-2+
+libraries: the image's copy of it is distributed under the GPL, version 3. Its
+source is in palantarr's repository, at the commit the image is labelled with:
+https://github.com/palantarr/palantarr/tree/main/plugins/dolphin-integration/player
+https://github.com/palantarr/palantarr/tree/main/crates/session-program/c
+
+Every package's source, at its exact version, is in the snapshot of Debian the
+image is built from (SNAPSHOT and SECURITY_SNAPSHOT in the plugin's
+Dockerfile): http://snapshot.debian.org/
+
+H.264 and other codecs it has may be covered by patents where it's used.

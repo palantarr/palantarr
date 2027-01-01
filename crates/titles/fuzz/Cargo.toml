@@ -1,0 +1,40 @@
+# cargo-fuzz targets for the name parsers. Not a workspace member: it builds
+# on nightly, in a container (run.sh).
+[package]
+name = "palantarr-titles-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+palantarr-titles = { path = ".." }
+
+[workspace]
+
+[[bin]]
+name = "film"
+path = "fuzz_targets/film.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "episode"
+path = "fuzz_targets/episode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "comic"
+path = "fuzz_targets/comic.rs"
+test = false
+doc = false
+bench = false
+
+[lints]
+workspace = true

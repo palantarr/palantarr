@@ -1,0 +1,14 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-emby-integration
+
+env: []
+  # - name: PALANTARR_EMBY_INTEGRATION_URL
+  #   value: http://emby:8096
+  # - name: PALANTARR_EMBY_INTEGRATION_API_KEY
+  #   valueFrom: { secretKeyRef: { name: emby, key: api-key } }
+  # - name: PALANTARR_EMBY_INTEGRATION_PUBLIC_URL
+  #   value: https://emby.example
+  # - name: PALANTARR_EMBY_INTEGRATION_USER_ID
+  #   value: ""
+  # - name: PALANTARR_EMBY_INTEGRATION_MEDIA_ROOT
+  #   value: /media

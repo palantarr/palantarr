@@ -1,0 +1,21 @@
+# On top of compose.yaml, for the device of the second device's scenario
+# (run.sh): the server binary, set as the app sets it when it keeps a copy
+# (desktop/src/embedded.rs): following the server, with no plugin of its
+# own. With a folder of the person's, and the app's page by a name of this
+# machine's own.
+services:
+  server:
+    environment:
+      PALANTARR_FOLLOWS: http://server.test:8080
+      PALANTARR_DEPLOYED_PLUGINS: ""
+    volumes: [device:/home/player]
+    networks: { home: {} }
+  web:
+    ports: !reset []
+    networks: { ui: {}, home: { aliases: [device, device.localhost] } }
+
+networks:
+  home: { name: "${E2E_HOME:?run.sh sets it}", external: true }
+
+volumes:
+  device: { name: "${E2E_HOME}-device", external: true }

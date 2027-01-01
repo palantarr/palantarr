@@ -1,0 +1,16 @@
+{
+  "screens": [
+    {
+      "id": "test-picture",
+      "title": "Test picture (demo)",
+      "kind": "Moving",
+      "overview": "A moving test picture and a tone. It takes no input."
+    },
+    {
+      "id": "small-text",
+      "title": "Page of small text (demo)",
+      "kind": "Still",
+      "overview": "A page of small text that says back each key, the pointer and the gamepads. E ends it, F makes it fail."
+    }
+  ]
+}

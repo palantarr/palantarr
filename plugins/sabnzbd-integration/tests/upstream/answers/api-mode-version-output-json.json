@@ -1,0 +1,7 @@
+{
+  "request": "GET /api?mode=version&output=json",
+  "status": 200,
+  "answer": {
+    "version": "5.1.3"
+  }
+}

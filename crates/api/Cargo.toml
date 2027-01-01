@@ -1,0 +1,22 @@
+[package]
+name = "palantarr-api"
+description = "What palantarr's server sends its own UI and takes from it: the admin and shell types beside the plugin contract"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+chrono.workspace = true
+palantarr-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars = { version = "1", optional = true, features = ["chrono04"] }
+
+[features]
+# JSON Schema for the types: the generated server reference and public media OpenAPI document.
+schema = ["dep:schemars", "palantarr-sdk/schema"]
+
+[lints]
+workspace = true

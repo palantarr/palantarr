@@ -1,0 +1,46 @@
+[
+  {
+    "case": "a running engine reaches its check",
+    "call": "check.upstream",
+    "expect": { "ok": true }
+  },
+  {
+    "case": "labelled containers are tiles, newest first; an opted-out one and an unlabelled one aren't",
+    "call": "dashboard.tiles",
+    "input": {},
+    "expect": {
+      "tiles": [
+        { "name": "Backup", "group": "Storage", "status": "down", "source": "docker" },
+        { "name": "Database", "group": "Storage", "status": "up", "description": "Keeps the records" },
+        { "name": "Web", "group": "Media", "status": "up", "url": "https://web.example", "order": 1,
+          "stats": [{ "label": "Image", "value": "busybox:1.36" }, { "label": "State", "value": "running" }] }
+      ]
+    }
+  },
+  {
+    "case": "unlabelled containers too, when asked, under Docker",
+    "call": "dashboard.tiles",
+    "input": { "includeUnlabelled": true },
+    "expect": {
+      "tiles": [
+        { "name": "sidecar", "group": "Docker", "status": "up" },
+        { "name": "Backup" },
+        { "name": "Database" },
+        { "name": "Web" }
+      ]
+    }
+  },
+  {
+    "case": "every container is a row, with its tile group",
+    "call": "dataset.containers",
+    "expect": {
+      "rows": [
+        { "name": "sidecar", "group": "(none)", "health": "up", "state": "running" },
+        { "name": "hidden", "group": "(none)" },
+        { "name": "backup", "group": "Storage", "health": "down", "state": "exited" },
+        { "name": "db", "group": "Storage", "image": "busybox:1.36" },
+        { "name": "web", "group": "Media" }
+      ]
+    }
+  }
+]

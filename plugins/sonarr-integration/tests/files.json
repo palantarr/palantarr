@@ -1,0 +1,53 @@
+[
+  {
+    "case": "a series' episode files, each with its episode and the release it came from",
+    "episodes": [
+      { "id": 101, "seriesId": 1, "seasonNumber": 1, "episodeNumber": 1, "title": "Pilot", "hasFile": true, "episodeFileId": 40 },
+      { "id": 102, "seriesId": 1, "seasonNumber": 1, "episodeNumber": 2, "title": "Cat's in the Bag...", "hasFile": true, "episodeFileId": 41 },
+      { "id": 103, "seriesId": 1, "seasonNumber": 1, "episodeNumber": 3, "title": "...And the Bag's in the River", "hasFile": false, "episodeFileId": 0 }
+    ],
+    "episode_files": [
+      {
+        "id": 40, "seriesId": 1, "seasonNumber": 1, "relativePath": "Season 01/Breaking Bad - S01E01 - Pilot WEBDL-1080p.mkv",
+        "path": "/tv/Breaking Bad/Season 01/Breaking Bad - S01E01 - Pilot WEBDL-1080p.mkv", "size": 1468006400,
+        "dateAdded": "2026-11-30T21:04:11Z", "sceneName": "Breaking.Bad.S01E01.1080p.WEB-DL.DD5.1.H.264-GRP", "releaseGroup": "GRP",
+        "quality": { "quality": { "id": 3, "name": "WEBDL-1080p", "source": "web", "resolution": 1080 }, "revision": { "version": 1, "real": 0, "isRepack": false } }
+      },
+      {
+        "id": 41, "seriesId": 1, "seasonNumber": 1, "relativePath": "Season 01/Breaking Bad - S01E02 - Cat's in the Bag... HDTV-720p.mkv",
+        "size": 734003200, "dateAdded": "2026-11-30T21:05:00Z",
+        "quality": { "quality": { "id": 4, "name": "HDTV-720p", "source": "television", "resolution": 720 } }
+      }
+    ],
+    "expect": [
+      {
+        "name": "Season 01/Breaking Bad - S01E01 - Pilot WEBDL-1080p.mkv", "size_bytes": 1468006400, "parts": ["s1e1"],
+        "release": { "name": "Breaking.Bad.S01E01.1080p.WEB-DL.DD5.1.H.264-GRP", "quality": "WEBDL-1080p", "imported_at": "2026-11-30T21:04:11Z" }
+      },
+      { "name": "Season 01/Breaking Bad - S01E02 - Cat's in the Bag... HDTV-720p.mkv", "size_bytes": 734003200, "parts": ["s1e2"] }
+    ]
+  },
+  {
+    "case": "a multi-episode file holds each of its episodes",
+    "episodes": [
+      { "id": 201, "seasonNumber": 2, "episodeNumber": 12, "hasFile": true, "episodeFileId": 50 },
+      { "id": 202, "seasonNumber": 2, "episodeNumber": 13, "hasFile": true, "episodeFileId": 50 }
+    ],
+    "episode_files": [
+      { "id": 50, "seasonNumber": 2, "relativePath": "Season 02/Breaking Bad - S02E12-E13.mkv", "size": 2000 }
+    ],
+    "expect": [{ "name": "Season 02/Breaking Bad - S02E12-E13.mkv", "size_bytes": 2000, "parts": ["s2e12", "s2e13"] }]
+  },
+  {
+    "case": "a special's file is season 0's",
+    "episodes": [{ "id": 301, "seasonNumber": 0, "episodeNumber": 1, "hasFile": true, "episodeFileId": 60 }],
+    "episode_files": [{ "id": 60, "seasonNumber": 0, "relativePath": "Specials/Breaking Bad - S00E01.mkv", "size": 9 }],
+    "expect": [{ "name": "Specials/Breaking Bad - S00E01.mkv", "size_bytes": 9, "parts": ["s0e1"] }]
+  },
+  {
+    "case": "a series with no files has none",
+    "episodes": [{ "id": 401, "seasonNumber": 1, "episodeNumber": 1, "hasFile": false, "episodeFileId": 0 }],
+    "episode_files": [],
+    "expect": []
+  }
+]

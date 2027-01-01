@@ -1,0 +1,66 @@
+name: lifted
+
+# The checks of a repository lifted out of this one (tools/lift-plugin.mjs),
+# called by its ci.yml at the commit its Cargo.toml names. Nothing is pushed
+# or signed. Where this repository is private, its Actions access has to
+# allow the caller, and `palantarr` be a token that reads its contents alone
+# (docs/developing/plugins/rust.md#in-a-repository-of-its-own).
+on:
+  workflow_call:
+    secrets:
+      palantarr:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  # One job, so the workspace compiles once. On a change, everything at the
+  # commit named; weekly, only the contract, as main and the last release
+  # speak it now.
+  check:
+    runs-on: ubuntu-latest
+    # Its own, whatever the caller grants: it compiles, so it can sign nothing.
+    permissions:
+      contents: read
+    env:
+      CARGO_PROFILE_DEV_DEBUG: line-tables-only
+      CARGO_PROFILE_TEST_DEBUG: line-tables-only
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      # Git alone holds the login, in a header it never prints: cargo and
+      # check.sh fetch through git. Its encoded form is masked too.
+      - name: Let git read palantarr's repository
+        env:
+          TOKEN: ${{ secrets.palantarr }}
+        run: |
+          [ -n "$TOKEN" ] || exit 0
+          login="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          echo "::add-mask::$login"
+          git config --global "http.https://github.com/palantarr/palantarr.extraheader" "Authorization: Basic $login"
+      - run: rustup toolchain install && rustup target add wasm32-wasip2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+      - uses: taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519 # v2.90.5
+        with:
+          tool: cargo-deny@0.20.2
+      - if: github.event_name != 'schedule'
+        run: bash check.sh web rust supply-chain
+      - if: github.event_name != 'schedule'
+        run: bash check.sh specs
+      # Only when what makes an image changed (or it can't be told): its
+      # binary is tested above.
+      - if: github.event_name != 'schedule'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          made='(^|/)Dockerfile$|^deploy/docker/|^docker-bake\.hcl$|^rust-toolchain\.toml$'
+          if ! git fetch -q --depth=1 origin "$BASE" || git diff --name-only "$BASE" HEAD | grep -Eq "$made"; then
+            PALANTARR_GITCONFIG="$HOME/.gitconfig" bash check.sh images
+          fi
+      - if: github.event_name == 'schedule'
+        run: PALANTARR_AT=release bash check.sh conformance
+      - if: github.event_name == 'schedule' && !cancelled()
+        run: PALANTARR_AT=main bash check.sh conformance

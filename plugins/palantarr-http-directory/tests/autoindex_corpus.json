@@ -1,0 +1,135 @@
+[
+  {
+    "name": "apache-pre-listing",
+    "base_url": "https://mirror.example.org/pub/linux/",
+    "html": "<!DOCTYPE HTML><html><head><title>Index of /pub/linux</title></head><body><h1>Index of /pub/linux</h1><pre><a href=\"?C=N;O=D\">Name</a> <a href=\"?C=M;O=A\">Last modified</a> <a href=\"?C=S;O=A\">Size</a><hr><a href=\"/pub/\">Parent Directory</a> - \n<a href=\"alpine/\">alpine/</a> 2026-10-12 09:15 - \n<a href=\"SHA256SUMS.txt\">SHA256SUMS.txt</a> 2026-10-12 09:16 4.0K \n<a href=\"debian-13-netinst.iso\">debian-13-netinst.iso</a> 2026-10-12 09:20 640M \n</pre></body></html>",
+    "expected": [
+      {
+        "name": "alpine",
+        "url": "https://mirror.example.org/pub/linux/alpine/",
+        "is_dir": true,
+        "size_bytes": null
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "url": "https://mirror.example.org/pub/linux/SHA256SUMS.txt",
+        "is_dir": false,
+        "size_bytes": 4096
+      },
+      {
+        "name": "debian-13-netinst.iso",
+        "url": "https://mirror.example.org/pub/linux/debian-13-netinst.iso",
+        "is_dir": false,
+        "size_bytes": 671088640
+      }
+    ]
+  },
+  {
+    "name": "apache-table-listing",
+    "base_url": "https://files.example.org/books/",
+    "html": "<table><tr><th><a href=\"?C=N;O=D\">Name</a></th><th><a href=\"?C=M;O=A\">Last modified</a></th><th><a href=\"?C=S;O=A\">Size</a></th></tr><tr><td><a href=\"/\">Parent Directory</a></td><td>&nbsp;</td><td>-</td></tr><tr><td><a href=\"Frankenstein%20%281818%29.epub\">Frankenstein (1818).epub</a></td><td>2026-08-01 14:22</td><td>1.5M</td></tr></table>",
+    "expected": [
+      {
+        "name": "Frankenstein (1818).epub",
+        "url": "https://files.example.org/books/Frankenstein%20%281818%29.epub",
+        "is_dir": false,
+        "size_bytes": 1572864
+      }
+    ]
+  },
+  {
+    "name": "nginx-autoindex",
+    "base_url": "https://cdn.example.org/roms/",
+    "html": "<html><head><title>Index of /roms/</title></head><body><h1>Index of /roms/</h1><hr><pre><a href=\"../\">../</a>\n<a href=\"homebrew/\">homebrew/</a>                                          15-Sep-2026 11:02                   -\n<a href=\"tobu-tobu-girl.gb\">tobu-tobu-girl.gb</a>                                  15-Sep-2026 11:05              262144\n</pre><hr></body></html>",
+    "expected": [
+      {
+        "name": "homebrew",
+        "url": "https://cdn.example.org/roms/homebrew/",
+        "is_dir": true,
+        "size_bytes": null
+      },
+      {
+        "name": "tobu-tobu-girl.gb",
+        "url": "https://cdn.example.org/roms/tobu-tobu-girl.gb",
+        "is_dir": false,
+        "size_bytes": 262144
+      }
+    ]
+  },
+  {
+    "name": "caddy-file-server",
+    "base_url": "https://share.example.org/audio/",
+    "html": "<table><tbody><tr class=\"file\"><td><a href=\"./chapter01.mp3\"><span class=\"name\">chapter01.mp3</span></a></td><td>12.5 MiB</td><td>2026-11-01 07:30</td></tr><tr class=\"file\"><td><a href=\"./notes/\"><span class=\"name\">notes/</span></a></td><td>-</td><td>2026-11-01 07:31</td></tr></tbody></table>",
+    "expected": [
+      {
+        "name": "chapter01.mp3",
+        "url": "https://share.example.org/audio/chapter01.mp3",
+        "is_dir": false,
+        "size_bytes": 13107200
+      },
+      {
+        "name": "notes",
+        "url": "https://share.example.org/audio/notes/",
+        "is_dir": true,
+        "size_bytes": null
+      }
+    ]
+  },
+  {
+    "name": "a-row-running-on-in-multibyte-text",
+    "base_url": "https://mirror.example.org/pub/",
+    "html": "<html><body><pre><a href=\"anime/\">anime/</a> 日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明日本語の説明</pre></body></html>",
+    "expected": [
+      {
+        "name": "anime",
+        "url": "https://mirror.example.org/pub/anime/",
+        "is_dir": true,
+        "size_bytes": null
+      }
+    ]
+  },
+  {
+    "name": "a-row-with-a-second-link",
+    "base_url": "https://files.example.org/download/homebrew-1.3/",
+    "html": "<table class=\"directory-listing-table\"><thead><th>Name</th><th>Last modified</th><th>Size</th></thead><tbody>\n<tr><td><a href=\"/details/homebrew-1.3\"><span title=\"Parent Directory\"></span> Go to parent directory</a></td><td></td><td></td></tr>\n<tr><td><a href=\"Homebrew%20Game%20%28V1.3%29.zip\">Homebrew Game (V1.3).zip</a> (<a href=\"Homebrew%20Game%20%28V1.3%29.zip/\">View Contents</a>)</td>\n<td>14-Oct-2022 12:23</td>\n<td>24.8K</td>\n</tr>\n<tr><td><a href=\"homebrew.gbc\">homebrew.gbc</a></td>\n<td>06-Jul-2020 03:21</td>\n<td>128.0K</td>\n</tr>\n</tbody></table>",
+    "expected": [
+      {
+        "name": "Homebrew Game (V1.3).zip",
+        "url": "https://files.example.org/download/homebrew-1.3/Homebrew%20Game%20%28V1.3%29.zip",
+        "is_dir": false,
+        "size_bytes": 25395
+      },
+      {
+        "name": "View Contents",
+        "url": "https://files.example.org/download/homebrew-1.3/Homebrew%20Game%20%28V1.3%29.zip/",
+        "is_dir": true,
+        "size_bytes": null
+      },
+      {
+        "name": "homebrew.gbc",
+        "url": "https://files.example.org/download/homebrew-1.3/homebrew.gbc",
+        "is_dir": false,
+        "size_bytes": 131072
+      }
+    ]
+  },
+  {
+    "name": "a-listing-in-one-table-cell",
+    "base_url": "https://mirror.example.org/isos/",
+    "html": "<table><tr><td><pre>\n<a href=\"one.iso\">one.iso</a>  2026-11-01 10:00  1.0M\n<a href=\"two.iso\">two.iso</a>  2026-11-02 10:00  2.0M\n</pre></td></tr></table>",
+    "expected": [
+      {
+        "name": "one.iso",
+        "url": "https://mirror.example.org/isos/one.iso",
+        "is_dir": false,
+        "size_bytes": 1048576
+      },
+      {
+        "name": "two.iso",
+        "url": "https://mirror.example.org/isos/two.iso",
+        "is_dir": false,
+        "size_bytes": 2097152
+      }
+    ]
+  }
+]

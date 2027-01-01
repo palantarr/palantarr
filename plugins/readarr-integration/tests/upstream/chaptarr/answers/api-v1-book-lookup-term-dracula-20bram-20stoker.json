@@ -1,0 +1,615 @@
+{
+  "request": "GET /api/v1/book/lookup?term=Dracula%20Bram%20Stoker",
+  "status": 200,
+  "answer": [
+    {
+      "addOptions": {
+        "addType": "automatic",
+        "searchForNewBook": false
+      },
+      "added": "0001-01-01T00:00:00Z",
+      "anyEditionOk": true,
+      "audiobookMonitored": false,
+      "author": {
+        "added": "0001-01-01T00:00:00Z",
+        "audiobookTags": [],
+        "authorName": "Matt Kirkland",
+        "cleanName": "mattkirkland",
+        "ebookTags": [],
+        "ended": false,
+        "foreignAuthorId": "gr:4156127",
+        "genres": [],
+        "images": [],
+        "initialScanPaths": [],
+        "lastSelectedMediaType": "audiobook",
+        "links": [
+          {
+            "name": "goodreads",
+            "url": "https://www.goodreads.com/author/show/4156127.Matt_Kirkland"
+          }
+        ],
+        "monitored": false,
+        "pseudonyms": [],
+        "ratings": {
+          "popularity": 0,
+          "value": 0,
+          "votes": 0
+        },
+        "statistics": {
+          "availableBookCount": 0,
+          "bookCount": 0,
+          "bookFileCount": 0,
+          "percentOfBooks": 0,
+          "sizeOnDisk": 0,
+          "totalBookCount": 0
+        },
+        "status": "continuing",
+        "tags": []
+      },
+      "authorId": 0,
+      "authorTitle": " Dracula Daily: Reading Bram Stoker's Dracula in Real Time With Commentary by the Internet",
+      "availableNarratorCredits": [],
+      "availableNarrators": [],
+      "ebookMonitored": false,
+      "editions": [
+        {
+          "asins": [],
+          "bookFileCount": 0,
+          "bookId": 0,
+          "chapters": [],
+          "foreignEditionId": "gr:100698692",
+          "goodreadsEditionId": 100698692,
+          "hasChapters": false,
+          "images": [
+            {
+              "coverType": "cover",
+              "extension": ".jpg",
+              "url": "/MediaCoverProxy/fd7b7a5c7ebb62b44a6add931827a4ac969f9f17cb36a15c2db35e5f8888cb50/100698692._SX500_.jpg"
+            }
+          ],
+          "isEbook": false,
+          "links": [],
+          "manualAdd": false,
+          "monitored": true,
+          "narratorNames": [],
+          "narrators": [],
+          "overview": "The wildly popular email newsletter that has been described as an &quot;internet sensation&quot; ( The New York Times ) and &quot;the coolest book club on the internet&quot; ( Fast Company ) is b…",
+          "pageCount": 304,
+          "ratings": {
+            "popularity": 3932.04,
+            "value": 4.34,
+            "votes": 906
+          },
+          "title": "Dracula Daily: Reading Bram Stoker's Dracula in Real Time With Commentary by the Internet",
+          "titleSlug": "124248952"
+        }
+      ],
+      "foreignBookId": "gr:124248952",
+      "foreignEditionId": "gr:100698692",
+      "genres": [],
+      "goodreadsBookId": "gr:100698692",
+      "goodreadsWorkId": "gr:124248952",
+      "hasFiles": false,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1677424660i/100698692._SX500_.jpg",
+          "url": "/MediaCoverProxy/fd7b7a5c7ebb62b44a6add931827a4ac969f9f17cb36a15c2db35e5f8888cb50/100698692._SX500_.jpg"
+        }
+      ],
+      "isOmnibus": false,
+      "links": [],
+      "localAudiobookBooks": [],
+      "localBookId": "0",
+      "localEbookBooks": [],
+      "mediaType": "audiobook",
+      "monitored": false,
+      "narratorNames": [],
+      "narrators": [],
+      "overview": "The wildly popular email newsletter that has been described as an &quot;internet sensation&quot; ( The New York Times ) and &quot;the coolest book club on the internet&quot; ( Fast Company ) is b…",
+      "pageCount": 0,
+      "ratings": {
+        "popularity": 3932.04,
+        "value": 4.34,
+        "votes": 906
+      },
+      "remoteCover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1677424660i/100698692._SX500_.jpg",
+      "seriesLabels": [],
+      "seriesTitle": "",
+      "title": "Dracula Daily: Reading Bram Stoker's Dracula in Real Time With Commentary by the Internet",
+      "titleSlug": "124248952"
+    },
+    {
+      "addOptions": {
+        "addType": "automatic",
+        "searchForNewBook": false
+      },
+      "added": "0001-01-01T00:00:00Z",
+      "anyEditionOk": true,
+      "audiobookMonitored": false,
+      "author": {
+        "added": "0001-01-01T00:00:00Z",
+        "audiobookTags": [],
+        "authorName": "Jim Steinmeyer",
+        "cleanName": "jimsteinmeyer",
+        "ebookTags": [],
+        "ended": false,
+        "foreignAuthorId": "gr:118245",
+        "genres": [],
+        "images": [],
+        "initialScanPaths": [],
+        "lastSelectedMediaType": "audiobook",
+        "links": [
+          {
+            "name": "goodreads",
+            "url": "https://www.goodreads.com/author/show/118245.Jim_Steinmeyer"
+          }
+        ],
+        "monitored": false,
+        "pseudonyms": [],
+        "ratings": {
+          "popularity": 0,
+          "value": 0,
+          "votes": 0
+        },
+        "statistics": {
+          "availableBookCount": 0,
+          "bookCount": 0,
+          "bookFileCount": 0,
+          "percentOfBooks": 0,
+          "sizeOnDisk": 0,
+          "totalBookCount": 0
+        },
+        "status": "continuing",
+        "tags": []
+      },
+      "authorId": 0,
+      "authorTitle": " Who Was Dracula?: Bram Stoker's Trail of Blood",
+      "availableNarratorCredits": [],
+      "availableNarrators": [],
+      "ebookMonitored": false,
+      "editions": [
+        {
+          "asins": [],
+          "bookFileCount": 0,
+          "bookId": 0,
+          "chapters": [],
+          "foreignEditionId": "gr:15814888",
+          "goodreadsEditionId": 15814888,
+          "hasChapters": false,
+          "images": [
+            {
+              "coverType": "cover",
+              "extension": ".jpg",
+              "url": "/MediaCoverProxy/473a5c831730b54043e450ceb24585396a0e5c2a6768765bff7681c0ce81f511/15814888._SY750_.jpg"
+            }
+          ],
+          "isEbook": false,
+          "links": [],
+          "manualAdd": false,
+          "monitored": true,
+          "narratorNames": [],
+          "narrators": [],
+          "overview": "<b>An acclaimed historian sleuths out literature’s most famous vampire, uncovering the source material – from folklore and history, to personas including Oscar Wilde and Walt Whi…</b>",
+          "pageCount": 318,
+          "ratings": {
+            "popularity": 1196.67,
+            "value": 3.39,
+            "votes": 353
+          },
+          "title": "Who Was Dracula?: Bram Stoker's Trail of Blood",
+          "titleSlug": "21541349"
+        }
+      ],
+      "foreignBookId": "gr:21541349",
+      "foreignEditionId": "gr:15814888",
+      "genres": [],
+      "goodreadsBookId": "gr:15814888",
+      "goodreadsWorkId": "gr:21541349",
+      "hasFiles": false,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1354824515i/15814888._SY750_.jpg",
+          "url": "/MediaCoverProxy/473a5c831730b54043e450ceb24585396a0e5c2a6768765bff7681c0ce81f511/15814888._SY750_.jpg"
+        }
+      ],
+      "isOmnibus": false,
+      "links": [],
+      "localAudiobookBooks": [],
+      "localBookId": "0",
+      "localEbookBooks": [],
+      "mediaType": "audiobook",
+      "monitored": false,
+      "narratorNames": [],
+      "narrators": [],
+      "overview": "<b>An acclaimed historian sleuths out literature’s most famous vampire, uncovering the source material – from folklore and history, to personas including Oscar Wilde and Walt Whi…</b>",
+      "pageCount": 0,
+      "ratings": {
+        "popularity": 1196.67,
+        "value": 3.39,
+        "votes": 353
+      },
+      "remoteCover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1354824515i/15814888._SY750_.jpg",
+      "seriesLabels": [],
+      "seriesTitle": "",
+      "title": "Who Was Dracula?: Bram Stoker's Trail of Blood",
+      "titleSlug": "21541349"
+    },
+    {
+      "addOptions": {
+        "addType": "automatic",
+        "searchForNewBook": false
+      },
+      "added": "0001-01-01T00:00:00Z",
+      "anyEditionOk": true,
+      "audiobookMonitored": false,
+      "author": {
+        "added": "0001-01-01T00:00:00Z",
+        "audiobookTags": [],
+        "authorName": "Bram Stoker",
+        "cleanName": "bramstoker",
+        "ebookTags": [],
+        "ended": false,
+        "foreignAuthorId": "gr:6988",
+        "genres": [],
+        "images": [],
+        "initialScanPaths": [],
+        "lastSelectedMediaType": "audiobook",
+        "links": [
+          {
+            "name": "goodreads",
+            "url": "https://www.goodreads.com/author/show/6988.Bram_Stoker"
+          }
+        ],
+        "monitored": false,
+        "pseudonyms": [],
+        "ratings": {
+          "popularity": 0,
+          "value": 0,
+          "votes": 0
+        },
+        "statistics": {
+          "availableBookCount": 0,
+          "bookCount": 0,
+          "bookFileCount": 0,
+          "percentOfBooks": 0,
+          "sizeOnDisk": 0,
+          "totalBookCount": 0
+        },
+        "status": "continuing",
+        "tags": []
+      },
+      "authorId": 0,
+      "authorTitle": " Dracula by Bram Stoker: The Original Gothic Horror Classic (Kindle eBook) - Complete & Unabridged Edition",
+      "availableNarratorCredits": [],
+      "availableNarrators": [],
+      "ebookMonitored": false,
+      "editions": [
+        {
+          "asins": [],
+          "bookFileCount": 0,
+          "bookId": 0,
+          "chapters": [],
+          "foreignEditionId": "gr:223107295",
+          "goodreadsEditionId": 223107295,
+          "hasChapters": false,
+          "images": [
+            {
+              "coverType": "cover",
+              "extension": ".jpg",
+              "url": "/MediaCoverProxy/38f4bbf9eb92ee6e7be6b22e068ea9534b05afedf43fec5a11c36b1e9d2f61f1/223107295._SY750_.jpg"
+            }
+          ],
+          "isEbook": false,
+          "links": [],
+          "manualAdd": false,
+          "monitored": true,
+          "narratorNames": [],
+          "narrators": [],
+          "overview": "Download instantly and begin your journey into darkness with the timeless vampire tale that inspired &apos;Nosferatu&apos; and defined the horror genre forever.<br/>Experience Bram Stoker&apos;s …",
+          "pageCount": 396,
+          "ratings": {
+            "popularity": 484.5,
+            "value": 4.25,
+            "votes": 114
+          },
+          "title": "Dracula by Bram Stoker: The Original Gothic Horror Classic (Kindle eBook) - Complete & Unabridged Edition",
+          "titleSlug": "230161094"
+        }
+      ],
+      "foreignBookId": "gr:230161094",
+      "foreignEditionId": "gr:223107295",
+      "genres": [],
+      "goodreadsBookId": "gr:223107295",
+      "goodreadsWorkId": "gr:230161094",
+      "hasFiles": false,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1735579697i/223107295._SY750_.jpg",
+          "url": "/MediaCoverProxy/38f4bbf9eb92ee6e7be6b22e068ea9534b05afedf43fec5a11c36b1e9d2f61f1/223107295._SY750_.jpg"
+        }
+      ],
+      "isOmnibus": false,
+      "links": [],
+      "localAudiobookBooks": [],
+      "localBookId": "0",
+      "localEbookBooks": [],
+      "mediaType": "audiobook",
+      "monitored": false,
+      "narratorNames": [],
+      "narrators": [],
+      "overview": "Download instantly and begin your journey into darkness with the timeless vampire tale that inspired &apos;Nosferatu&apos; and defined the horror genre forever.<br/>Experience Bram Stoker&apos;s …",
+      "pageCount": 0,
+      "ratings": {
+        "popularity": 484.5,
+        "value": 4.25,
+        "votes": 114
+      },
+      "remoteCover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1735579697i/223107295._SY750_.jpg",
+      "seriesLabels": [],
+      "seriesTitle": "",
+      "title": "Dracula by Bram Stoker: The Original Gothic Horror Classic (Kindle eBook) - Complete & Unabridged Edition",
+      "titleSlug": "230161094"
+    },
+    {
+      "addOptions": {
+        "addType": "automatic",
+        "searchForNewBook": false
+      },
+      "added": "0001-01-01T00:00:00Z",
+      "anyEditionOk": true,
+      "audiobookMonitored": false,
+      "author": {
+        "added": "0001-01-01T00:00:00Z",
+        "audiobookTags": [],
+        "authorName": "Bram Stoker",
+        "cleanName": "bramstoker",
+        "ebookTags": [],
+        "ended": false,
+        "foreignAuthorId": "gr:6988",
+        "genres": [],
+        "images": [],
+        "initialScanPaths": [],
+        "lastSelectedMediaType": "audiobook",
+        "links": [
+          {
+            "name": "goodreads",
+            "url": "https://www.goodreads.com/author/show/6988.Bram_Stoker"
+          }
+        ],
+        "monitored": false,
+        "pseudonyms": [],
+        "ratings": {
+          "popularity": 0,
+          "value": 0,
+          "votes": 0
+        },
+        "statistics": {
+          "availableBookCount": 0,
+          "bookCount": 0,
+          "bookFileCount": 0,
+          "percentOfBooks": 0,
+          "sizeOnDisk": 0,
+          "totalBookCount": 0
+        },
+        "status": "continuing",
+        "tags": []
+      },
+      "authorId": 0,
+      "authorTitle": " Dracula: Bram Stoker's Classic Horror Thriller by Bram Stoker: Dracula is an 1897 Gothic horror novel by Irish author Bram Stoker. (Best Classic Horror Novels of All Time)",
+      "availableNarratorCredits": [],
+      "availableNarrators": [],
+      "ebookMonitored": false,
+      "editions": [
+        {
+          "asins": [],
+          "bookFileCount": 0,
+          "bookId": 0,
+          "chapters": [],
+          "foreignEditionId": "gr:36069388",
+          "goodreadsEditionId": 36069388,
+          "hasChapters": false,
+          "images": [
+            {
+              "coverType": "cover",
+              "extension": ".jpg",
+              "url": "/MediaCoverProxy/85b21d1c67860761fc4ff0c0f95845484eb94604267507fde07099d2e5a68052/36069388._SY750_.jpg"
+            }
+          ],
+          "isEbook": false,
+          "links": [],
+          "manualAdd": false,
+          "monitored": true,
+          "narratorNames": [],
+          "narrators": [],
+          "overview": "<b>&quot; Bram Stoker&apos;s Classic Horror Thriller&quot;</b> is a gothic masterpiece that has captivated readers since its publication in 1897. This chilling novel tells the terrifying story of C…",
+          "pageCount": 398,
+          "ratings": {
+            "popularity": 6387231.630000001,
+            "value": 4.03,
+            "votes": 1584921
+          },
+          "title": "Dracula: Bram Stoker's Classic Horror Thriller by Bram Stoker: Dracula is an 1897 Gothic horror novel by Irish author Bram Stoker. (Best Classic Horror Novels of All Time)",
+          "titleSlug": "3165724"
+        }
+      ],
+      "foreignBookId": "gr:3165724",
+      "foreignEditionId": "gr:36069388",
+      "genres": [],
+      "goodreadsBookId": "gr:36069388",
+      "goodreadsWorkId": "gr:3165724",
+      "hasFiles": false,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1503155214i/36069388._SY750_.jpg",
+          "url": "/MediaCoverProxy/85b21d1c67860761fc4ff0c0f95845484eb94604267507fde07099d2e5a68052/36069388._SY750_.jpg"
+        }
+      ],
+      "isOmnibus": false,
+      "links": [],
+      "localAudiobookBooks": [
+        {
+          "hasFiles": false,
+          "id": 1267,
+          "mediaType": "audiobook",
+          "monitored": true,
+          "narrator": "Alan Cumming, Graeme Malcolm, John Lee, Katherine Kellgren, Simon Vance, Steven Crossley, Susan Duerden, Tim Curry",
+          "title": "Dracula",
+          "titleSlug": "dracula-09a1d659-a61a-47aa-8387-39ce0359e0ac"
+        }
+      ],
+      "localBookId": "0",
+      "localEbookBooks": [
+        {
+          "hasFiles": true,
+          "id": 1,
+          "mediaType": "ebook",
+          "monitored": true,
+          "title": "Dracula",
+          "titleSlug": "dracula-09a1d659-a61a-47aa-8387-39ce0359e0ac"
+        }
+      ],
+      "mediaType": "audiobook",
+      "monitored": false,
+      "narratorNames": [],
+      "narrators": [],
+      "overview": "<b>&quot; Bram Stoker&apos;s Classic Horror Thriller&quot;</b> is a gothic masterpiece that has captivated readers since its publication in 1897. This chilling novel tells the terrifying story of C…",
+      "pageCount": 0,
+      "ratings": {
+        "popularity": 6387231.630000001,
+        "value": 4.03,
+        "votes": 1584921
+      },
+      "remoteCover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1503155214i/36069388._SY750_.jpg",
+      "seriesLabels": [],
+      "seriesTitle": "",
+      "title": "Dracula: Bram Stoker's Classic Horror Thriller by Bram Stoker: Dracula is an 1897 Gothic horror novel by Irish author Bram Stoker. (Best Classic Horror Novels of All Time)",
+      "titleSlug": "3165724"
+    },
+    {
+      "addOptions": {
+        "addType": "automatic",
+        "searchForNewBook": false
+      },
+      "added": "0001-01-01T00:00:00Z",
+      "anyEditionOk": true,
+      "audiobookMonitored": false,
+      "author": {
+        "added": "0001-01-01T00:00:00Z",
+        "audiobookTags": [],
+        "authorName": "Georges Bess",
+        "cleanName": "georgesbess",
+        "ebookTags": [],
+        "ended": false,
+        "foreignAuthorId": "gr:31790",
+        "genres": [],
+        "images": [],
+        "initialScanPaths": [],
+        "lastSelectedMediaType": "audiobook",
+        "links": [
+          {
+            "name": "goodreads",
+            "url": "https://www.goodreads.com/author/show/31790.Georges_Bess"
+          }
+        ],
+        "monitored": false,
+        "pseudonyms": [],
+        "ratings": {
+          "popularity": 0,
+          "value": 0,
+          "votes": 0
+        },
+        "statistics": {
+          "availableBookCount": 0,
+          "bookCount": 0,
+          "bookFileCount": 0,
+          "percentOfBooks": 0,
+          "sizeOnDisk": 0,
+          "totalBookCount": 0
+        },
+        "status": "continuing",
+        "tags": []
+      },
+      "authorId": 0,
+      "authorTitle": " Bram Stoker Dracula",
+      "availableNarratorCredits": [],
+      "availableNarrators": [],
+      "ebookMonitored": false,
+      "editions": [
+        {
+          "asins": [],
+          "bookFileCount": 0,
+          "bookId": 0,
+          "chapters": [],
+          "foreignEditionId": "gr:48974590",
+          "goodreadsEditionId": 48974590,
+          "hasChapters": false,
+          "images": [
+            {
+              "coverType": "cover",
+              "extension": ".jpg",
+              "url": "/MediaCoverProxy/bb3ca1f6027ddf4e1891f47b8f0e12e798454eccee109d849161d24eeffcde4f/48974590._SX500_.jpg"
+            }
+          ],
+          "isEbook": false,
+          "links": [],
+          "manualAdd": false,
+          "monitored": true,
+          "narratorNames": [],
+          "narrators": [],
+          "overview": "<b>Un chef d’œuvre gothique à la beauté ténébreuse...</b><br/><br/>En 1897, le public découvre dans les pages d’un roman épistolaire écrit par Bram Stoker l’extraordinaire personnage de Dracul…",
+          "pageCount": 208,
+          "ratings": {
+            "popularity": 4558.799999999999,
+            "value": 4.35,
+            "votes": 1048
+          },
+          "title": "Bram Stoker Dracula",
+          "titleSlug": "74384321"
+        }
+      ],
+      "foreignBookId": "gr:74384321",
+      "foreignEditionId": "gr:48974590",
+      "genres": [],
+      "goodreadsBookId": "gr:48974590",
+      "goodreadsWorkId": "gr:74384321",
+      "hasFiles": false,
+      "images": [
+        {
+          "coverType": "cover",
+          "extension": ".jpg",
+          "remoteUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1574710838i/48974590._SX500_.jpg",
+          "url": "/MediaCoverProxy/bb3ca1f6027ddf4e1891f47b8f0e12e798454eccee109d849161d24eeffcde4f/48974590._SX500_.jpg"
+        }
+      ],
+      "isOmnibus": false,
+      "links": [],
+      "localAudiobookBooks": [],
+      "localBookId": "0",
+      "localEbookBooks": [],
+      "mediaType": "audiobook",
+      "monitored": false,
+      "narratorNames": [],
+      "narrators": [],
+      "overview": "<b>Un chef d’œuvre gothique à la beauté ténébreuse...</b><br/><br/>En 1897, le public découvre dans les pages d’un roman épistolaire écrit par Bram Stoker l’extraordinaire personnage de Dracul…",
+      "pageCount": 0,
+      "ratings": {
+        "popularity": 4558.799999999999,
+        "value": 4.35,
+        "votes": 1048
+      },
+      "remoteCover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1574710838i/48974590._SX500_.jpg",
+      "seriesLabels": [],
+      "seriesTitle": "",
+      "title": "Bram Stoker Dracula",
+      "titleSlug": "74384321"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-archive-org-integration
+
+env: []
+  # - name: PALANTARR_ARCHIVE_ORG_INTEGRATION_API_URL
+  #   value: https://archive.org

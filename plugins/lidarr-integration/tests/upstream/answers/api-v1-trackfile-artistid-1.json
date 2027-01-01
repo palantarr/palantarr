@@ -1,0 +1,37 @@
+{
+  "request": "GET /api/v1/trackfile?artistId=1",
+  "status": 200,
+  "answer": [
+    {
+      "albumId": 1,
+      "artistId": 1,
+      "customFormatScore": 0,
+      "customFormats": [],
+      "dateAdded": "2026-12-07T20:50:44Z",
+      "id": 1,
+      "indexerFlags": 0,
+      "mediaInfo": {
+        "audioBitRate": "1 kbps",
+        "audioBits": "16bit",
+        "audioChannels": 1,
+        "audioCodec": "FLAC",
+        "audioSampleRate": "22.1kHz"
+      },
+      "path": "/music/Daft Punk/Discovery (2001)/01 - One More Time.flac",
+      "quality": {
+        "quality": {
+          "id": 6,
+          "name": "FLAC"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 23,
+      "size": 8875
+    }
+  ]
+}

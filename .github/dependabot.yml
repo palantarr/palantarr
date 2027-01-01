@@ -1,0 +1,14 @@
+# Pinned digests and actions, bumped weekly: a pin that never moves goes
+# stale. The chart's third-party images (values.yaml) aren't covered: bump
+# them with compose.auth.yaml's, which are the same images.
+version: 2
+updates:
+  - package-ecosystem: docker
+    directories: ["/deploy/docker", "/web"]
+    schedule: { interval: weekly }
+  - package-ecosystem: docker-compose
+    directory: "/"
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: weekly }

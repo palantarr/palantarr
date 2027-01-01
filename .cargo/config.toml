@@ -1,0 +1,4 @@
+# Windows links with rust-lld, which ships with the toolchain: link.exe was
+# about 30% of an incremental test build. Other targets keep their default.
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld"

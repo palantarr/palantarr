@@ -1,0 +1,2722 @@
+{
+  "components": {
+    "schemas": {
+      "AssetRole": {
+        "description": "Role of a downloadable file belonging to an item.",
+        "oneOf": [
+          {
+            "const": "primary",
+            "description": "Primary media file (movie, episode, audiobook track, comic/book archive).",
+            "type": "string"
+          },
+          {
+            "const": "subtitle",
+            "description": "External subtitle track (`.srt`, `.ass`, `.vtt`, etc.).",
+            "type": "string"
+          },
+          {
+            "const": "artwork",
+            "description": "Cover, poster, or backdrop artwork image.",
+            "type": "string"
+          },
+          {
+            "const": "metadata",
+            "description": "Sidecar metadata file (`.nfo`, `.json`, `.opf`, etc.).",
+            "type": "string"
+          },
+          {
+            "const": "other",
+            "description": "Any other auxiliary file.",
+            "type": "string"
+          }
+        ]
+      },
+      "BrowseValue": {
+        "description": "One value of the field a library is browsed by.",
+        "properties": {
+          "total": {
+            "description": "The items with it, wanted ones too: as many as the library filtered\nby it shows.",
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "total"
+        ],
+        "type": "object"
+      },
+      "BrowseValues": {
+        "description": "The values of the field a library is browsed by, as far as they're\nlisted: those on the most items, the most first.",
+        "properties": {
+          "field": {
+            "description": "The field's id.",
+            "type": "string"
+          },
+          "more": {
+            "description": "How many values it has besides those listed.",
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "values": {
+            "items": {
+              "$ref": "#/components/schemas/BrowseValue"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "field",
+          "values",
+          "more"
+        ],
+        "type": "object"
+      },
+      "CalendarEntryFromPlugin": {
+        "description": "One plugin's answer within a merged one, tagged with the plugin.",
+        "properties": {
+          "all_day": {
+            "default": false,
+            "type": "boolean"
+          },
+          "at": {
+            "description": "When. Midnight UTC, with `all_day`, for events that have only a date.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "available": {
+            "default": false,
+            "description": "Whether it's already in the library.",
+            "type": "boolean"
+          },
+          "content_rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContentRating"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who it suits, for the policies. None: unrated."
+          },
+          "external_ids": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Provider-qualified cross-plugin identifiers (e.g. `filmref`, `showref`).",
+            "type": "object"
+          },
+          "id": {
+            "description": "Unique within the plugin, stable across calls.",
+            "type": "string"
+          },
+          "image": {
+            "description": "A poster or cover, as a URL a browser can load or a `plugin-image:` ref.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "description": "What happens on the date, e.g. `In cinemas`, `Digital release`.",
+            "type": "string"
+          },
+          "link": {
+            "description": "Where to see it in the upstream app, if there is one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "media_type": {
+            "description": "One of the plugin's [`MediaType`] ids.",
+            "type": "string"
+          },
+          "plugin": {
+            "type": "string"
+          },
+          "subtitle": {
+            "description": "e.g. `S02E05 · The Episode`, or a year.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "description": "e.g. the film's title, or the series' for an episode.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plugin",
+          "id",
+          "media_type",
+          "title",
+          "label",
+          "at"
+        ],
+        "type": "object"
+      },
+      "CellFrom": {
+        "description": "What's in a column: empty, for a title that has none.",
+        "oneOf": [
+          {
+            "properties": {
+              "kind": {
+                "const": "title",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "Its id of a scheme ([`Item::external_ids`]).",
+            "properties": {
+              "kind": {
+                "const": "id",
+                "type": "string"
+              },
+              "length": {
+                "description": "Only one of so many characters, where a scheme has two forms.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "scheme": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "scheme"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "A field of its ([`Item::fields`]), a list's values with a comma\nbetween.",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "field",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "field"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "The day it was finished: `2026-03-01`.",
+            "properties": {
+              "kind": {
+                "const": "finished_at",
+                "type": "string"
+              },
+              "slashes": {
+                "description": "As `2026/03/01`.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "One word for a title finished, another for one only started.",
+            "properties": {
+              "finished": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "state",
+                "type": "string"
+              },
+              "started": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "finished",
+              "started"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "The user's tags on it, a comma between.",
+            "properties": {
+              "kind": {
+                "const": "tags",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "One a newer SDK names: left empty.",
+            "properties": {
+              "kind": {
+                "const": "unknown",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "ContentRating": {
+        "description": "Who an item suits, whatever its media type: what the policies are told,\nand what the app shows. The server passes it on unread.",
+        "properties": {
+          "label": {
+            "description": "The rating to show, as its source gives it (e.g. a board's code).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "min_age": {
+            "description": "The youngest age it suits, in whole years: the plugin's mapping of its\nsource's rating, documented by the plugin. None: not mapped.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "ErrorBody": {
+        "description": "The body of an error response, from the server or a plugin.",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/FailureKind",
+            "description": "Why, in words any view can say: `error` is detail, maybe an\nupstream's, and never shown for it."
+          },
+          "permission": {
+            "description": "The permission refused, when an admin's approval would allow it: an\nacting permission (`acts-with.<permission>`) or a capability.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retry_after": {
+            "description": "`limited`: when it may be asked again, if it said.",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "type": "object"
+      },
+      "Failure": {
+        "description": "A plugin that didn't answer a merged call: shown beside what the others\nreturned.",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/FailureKind",
+            "description": "Why, in words any view can say: `error` is detail, maybe an\nupstream's, and never shown for it."
+          },
+          "plugin": {
+            "type": "string"
+          },
+          "retry_after": {
+            "description": "`limited`: when it may be asked again, if it said.",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stale": {
+            "description": "Shown in its place: the plugin's last good answer.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "plugin",
+          "error"
+        ],
+        "type": "object"
+      },
+      "FailureKind": {
+        "description": "Why a plugin failed a call.",
+        "oneOf": [
+          {
+            "const": "not_set_up",
+            "description": "Missing settings it requires: never asked until an admin sets it up.",
+            "type": "string"
+          },
+          {
+            "const": "timed_out",
+            "description": "It, or what it asked, ran out of time.",
+            "type": "string"
+          },
+          {
+            "const": "refused",
+            "description": "What it talks to refused its credentials: an admin sets working\nones.",
+            "type": "string"
+          },
+          {
+            "const": "limited",
+            "description": "What it talks to is limiting its requests: ask again after\n`retry_after`, if it said.",
+            "type": "string"
+          },
+          {
+            "const": "unanswered",
+            "description": "It didn't answer, or answered wrong: why is in its `error`. A kind\nfrom a newer contract is this one.",
+            "type": "string"
+          }
+        ]
+      },
+      "Field": {
+        "description": "One piece of an item's metadata, e.g. a genre or a rating. Fields with\nthe same id are the same field, whichever plugin or media type they come\nfrom: `year` on films and on books sorts together. A field several\nplugins fill is declared with its constructor (`Field::year()`), so\nthey agree on its kind and values.\n\nA field of kind [`FieldKind::Tags`] is a tag: its id the prefix, each\nvalue a tag (`genre:horror`), and the library is filtered by them\nacross media types. Ids are singular (`genre`, `author`).",
+        "properties": {
+          "filter": {
+            "default": true,
+            "description": "Whether the UI offers to filter, sort and group by it.",
+            "type": "boolean"
+          },
+          "group": {
+            "default": true,
+            "type": "boolean"
+          },
+          "id": {
+            "description": "The key in [`Item::fields`], e.g. `year`, `genre`, `author`.",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/FieldKind"
+          },
+          "label": {
+            "description": "As shown in the UI, e.g. `Year`.",
+            "type": "string"
+          },
+          "options": {
+            "description": "Optional known values with display labels and icons (e.g. platforms).",
+            "items": {
+              "$ref": "#/components/schemas/FieldOption"
+            },
+            "type": "array"
+          },
+          "personal": {
+            "description": "Its value comes from what the plugin's one upstream account did (how\noften it played a title), so it's one user's: the server drops the\nfield, and its values, for everyone but the user whose account an\nadmin said that is.",
+            "type": "boolean"
+          },
+          "sort": {
+            "default": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "FieldKind": {
+        "description": "What a [`Field`]'s values are, and so how the UI treats them.",
+        "oneOf": [
+          {
+            "const": "text",
+            "description": "A string.",
+            "type": "string"
+          },
+          {
+            "const": "number",
+            "description": "A JSON number.",
+            "type": "string"
+          },
+          {
+            "const": "date",
+            "description": "A `YYYY-MM-DD` string.",
+            "type": "string"
+          },
+          {
+            "const": "enum",
+            "description": "A string from a small set (a status, a format).",
+            "type": "string"
+          },
+          {
+            "const": "tags",
+            "description": "An array of strings (genres, tags).",
+            "type": "string"
+          },
+          {
+            "const": "rating",
+            "description": "A number from 0 to 10.",
+            "type": "string"
+          },
+          {
+            "const": "bytes",
+            "description": "A JSON number of bytes: a size, shown in its largest whole unit.",
+            "type": "string"
+          },
+          {
+            "const": "unknown",
+            "description": "A kind from a newer contract: shown as text.",
+            "type": "string"
+          }
+        ]
+      },
+      "FieldOption": {
+        "description": "One declared choice for a filterable [`Field`] (e.g. a platform, status, or\ngenre), optionally carrying a display label and a `data:image/` icon URL.",
+        "properties": {
+          "icon": {
+            "description": "Optional icon as a `data:image/` URL (usually a small inline SVG).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "description": "Optional human-readable label (defaults to `value` in the UI).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value": {
+            "description": "Raw field value matched against [`Item::fields`], e.g. `nes`, `snes`, `pc`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "FileRelease": {
+        "description": "The release an [`ItemFile`] came from: its name, and what else is known.",
+        "properties": {
+          "external_ids": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "The ids its indexer named it by.",
+            "type": "object"
+          },
+          "grabbed_at": {
+            "description": "When it was handed to a download client (RFC 3339).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "imported_at": {
+            "description": "When its file was imported (RFC 3339).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "indexer": {
+            "description": "The indexer it was found on.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Its name, as published.",
+            "type": "string"
+          },
+          "quality": {
+            "description": "Its quality, as its name was read (`WEB-DL 1080p`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "ItemAssetsView": {
+        "description": "Downloadable assets for one library item (`GET /api/media/v1/downloads/{plugin}/{media_type}/{item_id}/assets`).",
+        "properties": {
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/MediaAsset"
+            },
+            "type": "array"
+          },
+          "item_id": {
+            "type": "string"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "plugin": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "plugin",
+          "media_type",
+          "item_id",
+          "assets"
+        ],
+        "type": "object"
+      },
+      "ItemFile": {
+        "description": "A file an [`Item`] is in: the media itself, or what comes with it.",
+        "properties": {
+          "kind": {
+            "description": "What it is beside the media itself, in the plugin's words: a\n`pack`, an `addon`, an `update`, an `extra`; or one of\n[`file_kind`]'s.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Its name, or its path within the library.",
+            "type": "string"
+          },
+          "parts": {
+            "description": "The parts it holds, by [`ItemPart::id`]: a pack holds several.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "release": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FileRelease"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The release it came from, when that's known."
+          },
+          "size_bytes": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "variant": {
+            "description": "The variant it is, one of the item's `variants`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "ItemFromPlugin": {
+        "description": "One plugin's answer within a merged one, tagged with the plugin.",
+        "properties": {
+          "count": {
+            "default": 0,
+            "description": "Times taken up.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "cursor": {
+            "description": "Opaque viewer-defined position token (e.g. page number, CFI, seconds).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "external_ids": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "finished": {
+            "default": false,
+            "description": "Got to the end.",
+            "type": "boolean"
+          },
+          "item_id": {
+            "type": "string"
+          },
+          "last_at": {
+            "description": "Last taken up.",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "plugin": {
+            "type": "string"
+          },
+          "position": {
+            "description": "How far, from 0 to 1, into one started and not finished.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "size_bytes": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "plugin",
+          "item_id",
+          "media_type",
+          "title"
+        ],
+        "type": "object"
+      },
+      "ItemPart": {
+        "description": "A hierarchical part of an [`Item`] (e.g. season → episode, volume → issue).",
+        "properties": {
+          "absolute": {
+            "description": "Its number counted through the whole item, across its parents,\nwhere its source numbers it so (an episode's absolute number).",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "available": {
+            "default": false,
+            "description": "Whether this part is already on hand.",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "Stable id within the item, e.g. `s1`, `s1e3`, `vol-2`.",
+            "type": "string"
+          },
+          "image": {
+            "description": "Its own picture (a season's poster, an episode's still): a\n`plugin-image:` ref, as an item's image is.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "description": "Optional plugin-defined kind (`season`, `episode`, `volume`, `issue`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "description": "Display label, e.g. `Season 1`, `Volume 2`.",
+            "type": "string"
+          },
+          "number": {
+            "description": "Optional ordering number (season number, volume number, etc.).",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "parts": {
+            "description": "Nested child parts (e.g. episodes inside a season).",
+            "items": {
+              "$ref": "#/components/schemas/ItemPart"
+            },
+            "type": "array"
+          },
+          "position": {
+            "description": "Its place among its siblings where `number` can't say it: an issue\n1.5, a special between episodes. See [`ItemPart::numbered`].",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "released": {
+            "description": "Optional release/air date (`YYYY-MM-DD`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "type": "object"
+      },
+      "ItemSource": {
+        "description": "Another plugin that also offers the same [`Item`] (matched by `external_ids`).",
+        "properties": {
+          "asset_types": {
+            "description": "This copy's [`Item::asset_types`]: which viewers can open it.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "available": {
+            "default": false,
+            "type": "boolean"
+          },
+          "item_id": {
+            "type": "string"
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "plugin": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "plugin",
+          "item_id"
+        ],
+        "type": "object"
+      },
+      "LibraryCount": {
+        "description": "How big one media type's library is.",
+        "properties": {
+          "available": {
+            "description": "Of those, the ones on hand (not just wanted).",
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "browse": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BrowseValues"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Its field browsed by ([`MediaType::browse_by`]) and the field's\nvalues; none when it names none, or its items have fewer than two."
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "total": {
+            "description": "Items in the library.",
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "media_type",
+          "total",
+          "available"
+        ],
+        "type": "object"
+      },
+      "LibraryFacets": {
+        "description": "Counts of matching items per media type, plugin, and filterable field.",
+        "properties": {
+          "fields": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "description": "Each filterable field's values (enum, tags, and text with few), with\nhow many items have each.",
+            "type": "object"
+          },
+          "media_types": {
+            "additionalProperties": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "plugins": {
+            "additionalProperties": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "media_types",
+          "plugins",
+          "fields"
+        ],
+        "type": "object"
+      },
+      "LibraryPage": {
+        "description": "A filtered, sorted, grouped page of the merged library (`GET\n/api/v1/library/page`).",
+        "properties": {
+          "available_here": {
+            "description": "`available` means playable from this device (kept here, or in its\nown library), not held by a server: the page of a device's server\nkeeping a copy of the server it follows, as last seen there.",
+            "type": "boolean"
+          },
+          "facets": {
+            "$ref": "#/components/schemas/LibraryFacets"
+          },
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/Failure"
+            },
+            "type": "array"
+          },
+          "fields": {
+            "description": "The fields of the media types in the page.",
+            "items": {
+              "$ref": "#/components/schemas/Field"
+            },
+            "type": "array"
+          },
+          "limit": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "offset": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/LibraryRow"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": "Rows in all pages.",
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "fields",
+          "rows",
+          "total",
+          "offset",
+          "limit",
+          "facets",
+          "failures"
+        ],
+        "type": "object"
+      },
+      "LibraryRow": {
+        "description": "One row of a paged library response (`GET /api/media/v1/library/page`).",
+        "properties": {
+          "added_at": {
+            "description": "When it came into the library, or the newest of its files did, where\nthe plugin knows: see [`Item::arrived`].",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "aliases": {
+            "description": "Alternate and localised titles, searched alongside `title`.",
+            "items": {
+              "$ref": "#/components/schemas/TitleAlias"
+            },
+            "type": "array"
+          },
+          "artwork": {
+            "additionalProperties": false,
+            "description": "Resolved artwork URLs by semantic role (`cover`, `backdrop`, `logo`, `thumbnail`).",
+            "properties": {
+              "backdrop": {
+                "type": "string"
+              },
+              "cover": {
+                "type": "string"
+              },
+              "logo": {
+                "type": "string"
+              },
+              "thumbnail": {
+                "type": "string"
+              },
+              "unknown": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "asset_types": {
+            "description": "Content types of this item's primary/playable assets (opaque strings such as\n`application/epub+zip` or `video/mp4`), used to match contributed [`crate::Viewer`]s\nwithout per-row applicability calls.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "available": {
+            "default": false,
+            "description": "Whether the media itself is on hand, not just wanted.",
+            "type": "boolean"
+          },
+          "available_variants": {
+            "description": "Which of `variants` are on hand.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "content_rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContentRating"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who it suits, for the policies. None: unrated."
+          },
+          "external_ids": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Provider-qualified cross-plugin identifiers (`{\"filmref\": \"4031\", \"titleref\": \"t0040310\"}`).\nA scheme is opaque here: each is named by the catalogue plugin that\nowns it, and the core only compares equal pairs.",
+            "type": "object"
+          },
+          "fields": {
+            "additionalProperties": true,
+            "description": "Values for the media type's [`Field`]s, by field id. A field may be\nmissing; a value of the wrong kind is ignored.",
+            "type": "object"
+          },
+          "files": {
+            "description": "The files it's in.",
+            "items": {
+              "$ref": "#/components/schemas/ItemFile"
+            },
+            "type": "array"
+          },
+          "group": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Unique within the plugin and media type, stable across calls, and the\nsame in the library, search and requests: what an [`ItemRef`] names.",
+            "type": "string"
+          },
+          "image": {
+            "description": "A poster or cover, as a URL a browser can load or a `plugin-image:` ref.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link": {
+            "description": "Where to see it in the upstream app, if there is one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "media_type": {
+            "description": "One of the plugin's [`MediaType`] ids.",
+            "type": "string"
+          },
+          "overview": {
+            "description": "A sentence or a paragraph about it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parts": {
+            "description": "Hierarchical sub-items (seasons/episodes, volumes/issues).",
+            "items": {
+              "$ref": "#/components/schemas/ItemPart"
+            },
+            "type": "array"
+          },
+          "plugin": {
+            "type": "string"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProgressItem"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the user got to in it, on a shelf of what they started or\nfinished."
+          },
+          "sources": {
+            "description": "Populated by the server when multiple plugins offer this same item (matched via `external_ids`).",
+            "items": {
+              "$ref": "#/components/schemas/ItemSource"
+            },
+            "type": "array"
+          },
+          "subtitle": {
+            "description": "e.g. a year, an author, a volume.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "variants": {
+            "description": "Named variant ids present or selectable on this item (e.g. `[\"hd\", \"4k\"]`).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "plugin",
+          "id",
+          "media_type",
+          "title"
+        ],
+        "type": "object"
+      },
+      "LibrarySummary": {
+        "description": "Counts per media type (`GET /api/v1/library/summary`).",
+        "properties": {
+          "counts": {
+            "description": "One per media type a library-capable plugin offers, by id; a type\nwith nothing in it yet counts zero.",
+            "items": {
+              "$ref": "#/components/schemas/LibraryCount"
+            },
+            "type": "array"
+          },
+          "failures": {
+            "description": "Plugins that didn't answer: their types' counts are short by theirs.",
+            "items": {
+              "$ref": "#/components/schemas/Failure"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "counts",
+          "failures"
+        ],
+        "type": "object"
+      },
+      "MediaAsset": {
+        "description": "One downloadable file or sidecar asset belonging to a media item.",
+        "properties": {
+          "content_type": {
+            "type": "string"
+          },
+          "converts": {
+            "description": "The id of the asset, listed beside it, that this is converted from\nas it plays, for who can't play that one: only to play, never\ndownloaded, and kept only if it's `keepable`. It's asked for in\nparts, each `GET\n/v1/asset/{id}/{part}`: an `application/vnd.apple.mpegurl` one is a\nplaylist at `index.m3u8`, naming the others relative to itself.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "filename": {
+            "description": "Suggested download filename (sanitized by the server before serving or zipping).",
+            "type": "string"
+          },
+          "id": {
+            "description": "Opaque plugin-scoped asset identifier passed back to `GET /v1/asset/{id}`.",
+            "type": "string"
+          },
+          "inside": {
+            "description": "The id of the asset these bytes are also inside, listed beside it\n(an archive's entries and pages). Setting it promises that all the\nmedia in that asset is listed too, each part answered by its own id:\nwho keeps the parts needn't keep the asset. With any of it unlisted\n(too big to unpack, or of a format the lister doesn't know), no part\nsets this, and the asset is kept as well. What comes with media and\nisn't any (a readme, art, sidecar metadata) may go unlisted: only the\nasset itself has every byte.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keepable": {
+            "description": "One that `converts` can be kept by a device, whole, for playing with\nthe server out of reach: its part [`AssetParts::NAME`] lists the\nothers.",
+            "type": "boolean"
+          },
+          "kind": {
+            "description": "What its file is beside the media itself, as\n`ItemFile::kind` says; none, the media.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "part_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "$ref": "#/components/schemas/AssetRole"
+          },
+          "size_bytes": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "version": {
+            "description": "Which bytes these are: another when they change, compared only for\nbeing the same. A hash already held, or [`file_version`]; none when\nthat isn't known, and nobody takes them for unchanged.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "filename",
+          "content_type"
+        ],
+        "type": "object"
+      },
+      "MediaTypeView": {
+        "description": "A media type as the live plugins offer it, merged (`GET /api/v1/media-types`).",
+        "properties": {
+          "browse_by": {
+            "description": "The id of the one of its `fields` a library of it is browsed by\n(`genre`): one it offers to filter and group by, of a short, settled set\nof values, not one that grows with the library (`author`). The sidebar\nlists the field's values under the library, each opening it filtered to\nthat value; each user can turn it off. It's the one most of the type's\nplugins name, of as many the first's (by id). None: it isn't split; a\nplugin offering a library names one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fields": {
+            "description": "What this type's [`Item`]s carry in [`Item::fields`], so the UI can\nshow, filter, sort and group by them knowing nothing of the type.",
+            "items": {
+              "$ref": "#/components/schemas/Field"
+            },
+            "type": "array"
+          },
+          "icon": {
+            "description": "An icon the browser can show without reaching the plugin: a `data:`\nURL, usually a small SVG. The UI has a generic one for types without.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "e.g. `movie`, `series`, `book`, `comic`.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Plural, as shown in the UI, e.g. `Movies`.",
+            "type": "string"
+          },
+          "plugins": {
+            "description": "The ids of the plugins offering it.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "services": {
+            "description": "The services those plugins offer for it, merged.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "tables": {
+            "description": "Tables of a user's own titles of this type, as another program\nimports them: in what they take away of theirs.",
+            "items": {
+              "$ref": "#/components/schemas/UserTable"
+            },
+            "type": "array"
+          },
+          "variants": {
+            "description": "Named variants selectable on requests or carried on items (e.g. `4k`, `ebook`).",
+            "items": {
+              "$ref": "#/components/schemas/Variant"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "plugins",
+          "services"
+        ],
+        "type": "object"
+      },
+      "MergedCalendar": {
+        "description": "Every calendar-capable plugin's entries in a range, in date order.",
+        "properties": {
+          "end": {
+            "format": "date",
+            "type": "string"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/CalendarEntryFromPlugin"
+            },
+            "type": "array"
+          },
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/Failure"
+            },
+            "type": "array"
+          },
+          "start": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "entries",
+          "failures"
+        ],
+        "type": "object"
+      },
+      "MergedProgress": {
+        "description": "Merged playback/reading progress for an item across all plugins offering `progress`.",
+        "properties": {
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/Failure"
+            },
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ItemFromPlugin"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "failures"
+        ],
+        "type": "object"
+      },
+      "MergedSearch": {
+        "description": "Every search-capable plugin's results, each plugin's in its own order.",
+        "properties": {
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/Failure"
+            },
+            "type": "array"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/SearchResultFromPlugin"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results",
+          "failures"
+        ],
+        "type": "object"
+      },
+      "PlaceReached": {
+        "description": "Where the signed-in user got to in an item\n(`PUT /api/v1/progress/{plugin}/{media_type}/{item_id}`). One with a\n`reached_at` was reached before now, on a device out of the server's\nreach: it's kept only if nothing later stands.",
+        "properties": {
+          "cursor": {
+            "description": "Opaque viewer-defined position token (e.g. page number, CFI, seconds).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "external_ids": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "finished": {
+            "default": false,
+            "description": "Got to the end.",
+            "type": "boolean"
+          },
+          "item_id": {
+            "default": "",
+            "description": "The server says which item it is, to a plugin, from the address the\nplace was saved at: a viewer needn't.",
+            "type": "string"
+          },
+          "media_type": {
+            "default": "",
+            "type": "string"
+          },
+          "position": {
+            "description": "Fraction in `0.0..=1.0`, when known.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "reached_at": {
+            "description": "When they got there: before now for a place reached offline and sent\non. Now, if none; the server always says it to a plugin.",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sent_at": {
+            "description": "The sender's clock as it was sent: what it's out by is taken off\n`reached_at`, which is never later than its arrival.",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user": {
+            "description": "Whose place it is, by their id there: refused (403) as anyone else's.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "PluginEvent": {
+        "description": "A stamped event published on the server's event stream (delivered to\nsubscribed plugins at `POST /v1/events` and browsers over SSE `GET /api/v1/events`).",
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "item_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "media_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payload": {
+            "default": null
+          },
+          "plugin": {
+            "type": "string"
+          },
+          "users": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "plugin",
+          "at"
+        ],
+        "type": "object"
+      },
+      "ProgressItem": {
+        "description": "A title, how far it got and when.",
+        "properties": {
+          "count": {
+            "default": 0,
+            "description": "Times taken up.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "cursor": {
+            "description": "Opaque viewer-defined position token (e.g. page number, CFI, seconds).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "external_ids": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "finished": {
+            "default": false,
+            "description": "Got to the end.",
+            "type": "boolean"
+          },
+          "item_id": {
+            "type": "string"
+          },
+          "last_at": {
+            "description": "Last taken up.",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "position": {
+            "description": "How far, from 0 to 1, into one started and not finished.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "size_bytes": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_id",
+          "media_type",
+          "title"
+        ],
+        "type": "object"
+      },
+      "ProgressWriteResult": {
+        "description": "Result of saving a place: broadcast (`progress.write`) to all offering plugins.",
+        "properties": {
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/Failure"
+            },
+            "type": "array"
+          },
+          "later": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProgressItem"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The place that stands instead, reached later than the one sent:\nnothing was saved."
+          },
+          "updated": {
+            "description": "Plugin ids that accepted the update.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "updated",
+          "failures"
+        ],
+        "type": "object"
+      },
+      "SearchResultFromPlugin": {
+        "description": "One plugin's answer within a merged one, tagged with the plugin.",
+        "properties": {
+          "added_at": {
+            "description": "When it came into the library, or the newest of its files did, where\nthe plugin knows: see [`Item::arrived`].",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "aliases": {
+            "description": "Alternate and localised titles, searched alongside `title`.",
+            "items": {
+              "$ref": "#/components/schemas/TitleAlias"
+            },
+            "type": "array"
+          },
+          "artwork": {
+            "additionalProperties": false,
+            "description": "Resolved artwork URLs by semantic role (`cover`, `backdrop`, `logo`, `thumbnail`).",
+            "properties": {
+              "backdrop": {
+                "type": "string"
+              },
+              "cover": {
+                "type": "string"
+              },
+              "logo": {
+                "type": "string"
+              },
+              "thumbnail": {
+                "type": "string"
+              },
+              "unknown": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "asset_types": {
+            "description": "Content types of this item's primary/playable assets (opaque strings such as\n`application/epub+zip` or `video/mp4`), used to match contributed [`crate::Viewer`]s\nwithout per-row applicability calls.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "available": {
+            "default": false,
+            "description": "Whether the media itself is on hand, not just wanted.",
+            "type": "boolean"
+          },
+          "available_variants": {
+            "description": "Which of `variants` are on hand.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "content_rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContentRating"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who it suits, for the policies. None: unrated."
+          },
+          "external_ids": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Provider-qualified cross-plugin identifiers (`{\"filmref\": \"4031\", \"titleref\": \"t0040310\"}`).\nA scheme is opaque here: each is named by the catalogue plugin that\nowns it, and the core only compares equal pairs.",
+            "type": "object"
+          },
+          "fields": {
+            "additionalProperties": true,
+            "description": "Values for the media type's [`Field`]s, by field id. A field may be\nmissing; a value of the wrong kind is ignored.",
+            "type": "object"
+          },
+          "files": {
+            "description": "The files it's in.",
+            "items": {
+              "$ref": "#/components/schemas/ItemFile"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique within the plugin and media type, stable across calls, and the\nsame in the library, search and requests: what an [`ItemRef`] names.",
+            "type": "string"
+          },
+          "image": {
+            "description": "A poster or cover, as a URL a browser can load or a `plugin-image:` ref.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "in_library": {
+            "default": false,
+            "description": "Already in the library (so there's nothing to request).",
+            "type": "boolean"
+          },
+          "link": {
+            "description": "Where to see it in the upstream app, if there is one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "media_type": {
+            "description": "One of the plugin's [`MediaType`] ids.",
+            "type": "string"
+          },
+          "overview": {
+            "description": "A sentence or a paragraph about it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parts": {
+            "description": "Hierarchical sub-items (seasons/episodes, volumes/issues).",
+            "items": {
+              "$ref": "#/components/schemas/ItemPart"
+            },
+            "type": "array"
+          },
+          "plugin": {
+            "type": "string"
+          },
+          "sources": {
+            "description": "Populated by the server when multiple plugins offer this same item (matched via `external_ids`).",
+            "items": {
+              "$ref": "#/components/schemas/ItemSource"
+            },
+            "type": "array"
+          },
+          "subtitle": {
+            "description": "e.g. a year, an author, a volume.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "variants": {
+            "description": "Named variant ids present or selectable on this item (e.g. `[\"hd\", \"4k\"]`).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "plugin",
+          "id",
+          "media_type",
+          "title"
+        ],
+        "type": "object"
+      },
+      "TableColumn": {
+        "description": "A column, by the heading the other program reads.",
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/CellFrom"
+          },
+          "heading": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "heading",
+          "from"
+        ],
+        "type": "object"
+      },
+      "TableRows": {
+        "description": "Which titles a table has.",
+        "oneOf": [
+          {
+            "const": "started",
+            "description": "Those started, finished or not.",
+            "type": "string"
+          },
+          {
+            "const": "finished",
+            "description": "Those finished: for a program that takes each row for one.",
+            "type": "string"
+          },
+          {
+            "const": "unknown",
+            "description": "One a newer SDK names: the table isn't written.",
+            "type": "string"
+          }
+        ]
+      },
+      "TitleAlias": {
+        "description": "An alternate or localised title on an [`Item`].",
+        "properties": {
+          "lang": {
+            "description": "Optional BCP-47 language tag (e.g. `ja`, `fr`, `en-GB`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "type": "object"
+      },
+      "UserTable": {
+        "description": "A table of the titles of a media type its user started or finished, a\nrow each. Of several plugins' of the same `file`, the first's (by id).",
+        "properties": {
+          "columns": {
+            "items": {
+              "$ref": "#/components/schemas/TableColumn"
+            },
+            "type": "array"
+          },
+          "file": {
+            "description": "What it's called, without its ending: `Movies (watch log)`.",
+            "type": "string"
+          },
+          "rows": {
+            "$ref": "#/components/schemas/TableRows"
+          }
+        },
+        "required": [
+          "file",
+          "columns"
+        ],
+        "type": "object"
+      },
+      "Variant": {
+        "description": "A named variant a [`MediaType`] supports (e.g. `4k`, `hd`, `ebook`, `audiobook`).",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "bearerFormat": "JWT",
+        "description": "OIDC ID/JWT bearer token validated by the deployment's login proxy (oauth2-proxy with --skip-jwt-bearer-tokens).",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Versioned, additive media API for external scripts and apps. Exposes merged library, search, calendar, downloadable assets, and live events while keeping admin and plugin-management endpoints internal.",
+    "title": "Palantarr Public Media API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/media/v1/calendar": {
+      "get": {
+        "operationId": "getCalendar",
+        "parameters": [
+          {
+            "description": "Start date (YYYY-MM-DD, inclusive).",
+            "in": "query",
+            "name": "start",
+            "required": false,
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "End date (YYYY-MM-DD, inclusive).",
+            "in": "query",
+            "name": "end",
+            "required": false,
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Comma-separated media type ids (omit for all).",
+            "in": "query",
+            "name": "media_types",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergedCalendar"
+                }
+              }
+            },
+            "description": "Merged, policy-filtered calendar entries"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Invalid query parameter"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Permission or policy denied"
+          }
+        },
+        "summary": "List upcoming and recent calendar entries"
+      }
+    },
+    "/api/media/v1/downloads/{plugin}/{media_type}/{item_id}/assets": {
+      "get": {
+        "operationId": "listItemAssets",
+        "parameters": [
+          {
+            "description": "Plugin id owning the item.",
+            "in": "path",
+            "name": "plugin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Media type id of the item.",
+            "in": "path",
+            "name": "media_type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Plugin-local item id.",
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemAssetsView"
+                }
+              }
+            },
+            "description": "Downloadable assets for the item"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Permission or policy denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Plugin, item, or asset not found"
+          }
+        },
+        "summary": "List downloadable assets for an item"
+      }
+    },
+    "/api/media/v1/downloads/{plugin}/{media_type}/{item_id}/bundle": {
+      "get": {
+        "operationId": "downloadAssetBundle",
+        "parameters": [
+          {
+            "description": "Plugin id owning the item.",
+            "in": "path",
+            "name": "plugin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Media type id of the item.",
+            "in": "path",
+            "name": "media_type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Plugin-local item id.",
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Comma-separated asset roles to include.",
+            "in": "query",
+            "name": "roles",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Streaming STORE-mode ZIP archive"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Permission or policy denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Plugin, item, or asset not found"
+          }
+        },
+        "summary": "Stream a ZIP bundle of an item's assets"
+      }
+    },
+    "/api/media/v1/downloads/{plugin}/{media_type}/{item_id}/file/{asset_id}": {
+      "get": {
+        "operationId": "downloadAssetFile",
+        "parameters": [
+          {
+            "description": "Plugin id owning the item.",
+            "in": "path",
+            "name": "plugin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Media type id of the item.",
+            "in": "path",
+            "name": "media_type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Plugin-local item id.",
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Asset id returned by listItemAssets.",
+            "in": "path",
+            "name": "asset_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Raw asset byte stream"
+          },
+          "206": {
+            "description": "Partial content for HTTP Range request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Permission or policy denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Plugin, item, or asset not found"
+          }
+        },
+        "summary": "Stream a single media asset (supports HTTP Range)"
+      }
+    },
+    "/api/media/v1/events": {
+      "get": {
+        "operationId": "streamEvents",
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/PluginEvent"
+                }
+              }
+            },
+            "description": "Server-Sent Events stream of `PluginEvent` JSON payloads"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Permission or policy denied"
+          }
+        },
+        "summary": "Subscribe to live policy-filtered media events (SSE)"
+      }
+    },
+    "/api/media/v1/library/page": {
+      "get": {
+        "operationId": "getLibraryPage",
+        "parameters": [
+          {
+            "description": "Comma-separated media type ids (omit for all).",
+            "in": "query",
+            "name": "media_types",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Comma-separated plugin ids.",
+            "in": "query",
+            "name": "plugins",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "One item, `<plugin>:<media_type>:<id>` (its media type the one asked, unless `media_types` says).",
+            "in": "query",
+            "name": "key",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Words and terms. A term is `<field>:<value>` (quote a value with spaces: `author:\"Ana Bell\"`) on a filterable field the media types declare: an item one of whose values of it is the value, whole, ignoring case; every term must hold. A tag is a term on a `tags` field (`genre:horror`); `tag` is the user's own. The other words: a case-insensitive substring match against the title, subtitle, aliases, overview, and the values of fields declared as `text` or `tags`.",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by availability (`yes` or `no`).",
+            "in": "query",
+            "name": "have",
+            "required": false,
+            "schema": {
+              "enum": [
+                "yes",
+                "no"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only what the user started and hasn't finished (`in_progress`) or has finished (`finished`), each row with where they got to (`progress`), or what says when it came in (`added`): the latest first, unless `sort` says otherwise.",
+            "in": "query",
+            "name": "shelf",
+            "required": false,
+            "schema": {
+              "enum": [
+                "in_progress",
+                "finished",
+                "added"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Field id, `title`, `media_type`, `plugin`, or `available`.",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort direction (`asc` or `desc`).",
+            "in": "query",
+            "name": "dir",
+            "required": false,
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Field id or built-in key to group rows by.",
+            "in": "query",
+            "name": "group",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page size (1-500, default 100).",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 500,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Zero-based row offset.",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LibraryPage"
+                }
+              }
+            },
+            "description": "Paged, policy-filtered library response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Permission or policy denied"
+          }
+        },
+        "summary": "Fetch a filtered, sorted, grouped page of the merged library"
+      }
+    },
+    "/api/media/v1/library/summary": {
+      "get": {
+        "operationId": "getLibrarySummary",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LibrarySummary"
+                }
+              }
+            },
+            "description": "Policy-filtered item counts per media type"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Permission or policy denied"
+          }
+        },
+        "summary": "Counts of items per media type"
+      }
+    },
+    "/api/media/v1/media-types": {
+      "get": {
+        "operationId": "listMediaTypes",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MediaTypeView"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Merged media types across live plugins"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Permission or policy denied"
+          }
+        },
+        "summary": "List declared media types and merged fields"
+      }
+    },
+    "/api/media/v1/openapi.json": {
+      "get": {
+        "operationId": "getOpenApi",
+        "responses": {
+          "200": {
+            "content": {
+              "application/openapi+json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OpenAPI 3.1.0 JSON document"
+          }
+        },
+        "security": [],
+        "summary": "OpenAPI 3.1.0 specification for the public media API"
+      }
+    },
+    "/api/media/v1/progress/{plugin}/{media_type}/{item_id}": {
+      "get": {
+        "operationId": "getItemProgress",
+        "parameters": [
+          {
+            "description": "Plugin id owning the item.",
+            "in": "path",
+            "name": "plugin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Media type id of the item.",
+            "in": "path",
+            "name": "media_type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Plugin-local item id.",
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergedProgress"
+                }
+              }
+            },
+            "description": "Merged progress across all offering plugins"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Permission or policy denied"
+          }
+        },
+        "summary": "Read merged playback or reading progress for an item"
+      },
+      "put": {
+        "operationId": "putItemProgress",
+        "parameters": [
+          {
+            "description": "Plugin id owning the item.",
+            "in": "path",
+            "name": "plugin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Media type id of the item.",
+            "in": "path",
+            "name": "media_type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Plugin-local item id.",
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlaceReached"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressWriteResult"
+                }
+              }
+            },
+            "description": "Progress update broadcast results"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Permission or policy denied"
+          }
+        },
+        "summary": "Record playback or reading progress to all offering plugins"
+      }
+    },
+    "/api/media/v1/search": {
+      "get": {
+        "operationId": "searchMedia",
+        "parameters": [
+          {
+            "description": "Search query string.",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Comma-separated media type ids (omit for all).",
+            "in": "query",
+            "name": "media_types",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergedSearch"
+                }
+              }
+            },
+            "description": "Merged, policy-filtered search results"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Invalid query parameter"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Permission or policy denied"
+          }
+        },
+        "summary": "Search across search-capable plugins"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ]
+}

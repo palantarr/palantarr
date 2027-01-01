@@ -1,0 +1,152 @@
+{{- /* oauth2-proxy's alpha config: files/oauth2-proxy.yaml, which Compose
+       runs too, with the chart's own provider in place of Compose's. The
+       only way it passes a claim of choice (the picture) as a header.
+       ${PALANTARR_OIDC_CLIENT_ID} is filled in from its environment as
+       it's read. */ -}}
+{{- define "palantarr.oauth2ProxyAlpha" -}}
+{{- $fullname := include "palantarr.fullname" . -}}
+{{- $base := include "palantarr.baseUrl" . -}}
+{{- $dex := printf "http://%s-dex:5556/dex" $fullname }}
+{{- $alpha := .Files.Get "files/oauth2-proxy.yaml" | fromYaml }}
+{{- $override := .Values.auth.oauth2Proxy.provider | default dict }}
+{{- $provider := pick (first $alpha.providers) "id" "clientID" "additionalClaims" }}
+{{- $_ := set $provider "provider" "oidc" }}
+{{- $_ := set $provider "clientSecretFile" "/etc/oauth2-proxy/client/client-secret" }}
+{{- if eq ($override.provider | default "oidc") "oidc" }}
+{{- $oidc := dict "issuerURL" (include "palantarr.issuerUrl" .) }}
+{{- if .Values.auth.bearerTokens.enabled }}
+{{- $_ := set $oidc "extraAudiences" .Values.auth.bearerTokens.audiences }}
+{{- end }}
+{{- if .Values.auth.dex.enabled }}
+{{- /* The browser logs in at the public /dex; tokens and keys are fetched
+       from Dex in-cluster, where the public host may not resolve. */ -}}
+{{- $_ := set $oidc "skipDiscovery" true }}
+{{- $_ := set $oidc "jwksURL" (printf "%s/keys" $dex) }}
+{{- $_ := set $provider "loginURL" (printf "%s/dex/auth" $base) }}
+{{- $_ := set $provider "redeemURL" (printf "%s/token" $dex) }}
+{{- end }}
+{{- $_ := set $provider "oidcConfig" $oidc }}
+{{- end }}
+{{- $_ := set $alpha "providers" (list (mustMergeOverwrite $provider (deepCopy $override))) }}
+{{- toJson $alpha }}
+{{- end -}}
+{{- if .Values.auth.enabled }}
+{{- $fullname := include "palantarr.fullname" . -}}
+{{- $name := printf "%s-oauth2-proxy" $fullname -}}
+{{- $base := include "palantarr.baseUrl" . -}}
+{{- $trusted := .Values.auth.oauth2Proxy.trustedProxies -}}
+{{- if not $trusted }}
+{{- fail "auth.oauth2Proxy.trustedProxies: the addresses the ingress controller (or the gateway's proxies) connects to oauth2-proxy from, as CIDRs: its pods' range (kubectl get pods -o wide in its namespace)" }}
+{{- end }}
+# Its alpha config (above).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+    app.kubernetes.io/component: oauth2-proxy
+data:
+  alpha.yaml: |
+    {{- include "palantarr.oauth2ProxyAlpha" . | nindent 4 }}
+---
+# Signs people in. The Ingress asks it about every request (auth-url) and
+# sends the browser to it to log in (auth-signin); it never carries app
+# traffic itself.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+    app.kubernetes.io/component: oauth2-proxy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: oauth2-proxy
+  template:
+    metadata:
+      labels:
+        {{- include "palantarr.labels" . | nindent 8 }}
+        app.kubernetes.io/component: oauth2-proxy
+      annotations:
+        checksum/config: {{ include "palantarr.oauth2ProxyAlpha" . | sha256sum }}
+    spec:
+      {{- include "palantarr.pullSecrets" $ | nindent 6 }}
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      volumes:
+        - name: config
+          configMap: { name: {{ $name }} }
+        - name: client
+          secret:
+            secretName: {{ include "palantarr.authSecret" . }}
+            items: [{ key: client-secret, path: client-secret }]
+      containers:
+        - name: oauth2-proxy
+          image: {{ .Values.auth.oauth2Proxy.image }}
+          args:
+            - --alpha-config=/etc/oauth2-proxy/config/alpha.yaml
+            - --reverse-proxy=true
+            # X-Forwarded-* only from the ingress controller or gateway.
+            {{- range $trusted }}
+            - --trusted-proxy-ip={{ . }}
+            {{- end }}
+            - --skip-provider-button=true
+            - --cookie-secure={{ .Values.auth.cookieSecure }}
+            # Lax: the cookie has to survive the provider's redirect back.
+            - --cookie-samesite=lax
+            # The UI fires several API calls at once on load; one CSRF cookie
+            # per login flow stops them clobbering each other's.
+            - --cookie-csrf-per-request=true
+            - --redirect-url={{ $base }}/oauth2/callback
+            {{- if .Values.auth.bearerTokens.enabled }}
+            # Non-browser clients (the CLI, scripts): OIDC JWT bearer tokens.
+            - --skip-jwt-bearer-tokens=true
+            {{- end }}
+            {{- range .Values.auth.emailDomains }}
+            - --email-domain={{ . }}
+            {{- end }}
+            {{- with .Values.auth.oauth2Proxy.extraArgs }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          volumeMounts:
+            - { name: config, mountPath: /etc/oauth2-proxy/config, readOnly: true }
+            - { name: client, mountPath: /etc/oauth2-proxy/client, readOnly: true }
+          env:
+            - name: PALANTARR_OIDC_CLIENT_ID
+              valueFrom: { secretKeyRef: { name: {{ include "palantarr.authSecret" . }}, key: client-id } }
+            - name: OAUTH2_PROXY_COOKIE_SECRET
+              valueFrom: { secretKeyRef: { name: {{ include "palantarr.authCoreSecret" . }}, key: cookie-secret } }
+          ports:
+            - { name: http, containerPort: 4180 }
+          readinessProbe:
+            httpGet: { path: /ready, port: http }
+          livenessProbe:
+            httpGet: { path: /ping, port: http }
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          resources:
+            {{- toYaml .Values.auth.oauth2Proxy.resources | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+    app.kubernetes.io/component: oauth2-proxy
+spec:
+  selector:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: oauth2-proxy
+  ports:
+    - { name: http, port: 4180, targetPort: http }
+{{- end }}

@@ -1,0 +1,4 @@
+{
+  "palantarr": { "schema": 1, "owner": "user@example.com" },
+  "settings": { "start_page": "plugins" }
+}

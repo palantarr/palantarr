@@ -1,0 +1,16 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-youtube-integration
+
+env: []
+  # - name: PALANTARR_YOUTUBE_INTEGRATION_CHANNELS
+  #   value: "[{\"name\":\"Blender Studio\",\"channel_id\":\"UCWWybvw9jnpOdJq_6wTHryA\",\"label\":\"Open Movies\",\"enabled\":true}]"
+  # - name: PALANTARR_YOUTUBE_INTEGRATION_USER_AGENT
+  #   value: palantarr-youtube-integration/0.1
+  # - name: PALANTARR_YOUTUBE_INTEGRATION_API_KEY
+  #   valueFrom: { secretKeyRef: { name: youtube, key: api-key } }
+  # - name: PALANTARR_YOUTUBE_INTEGRATION_FEED_URL
+  #   value: https://www.youtube.com/feeds/videos.xml
+  # - name: PALANTARR_YOUTUBE_INTEGRATION_API_URL
+  #   value: https://www.googleapis.com/youtube/v3
+  # - name: PALANTARR_YOUTUBE_INTEGRATION_THUMBNAIL_URL
+  #   value: https://i.ytimg.com

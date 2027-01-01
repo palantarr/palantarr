@@ -1,0 +1,51 @@
+# Bundled Dex configuration for local multi-user testing with `compose.auth.yaml`.
+#
+# Local test accounts (password for both: `password`):
+#   - admin@example.com
+#   - user@example.com
+# PALANTARR_ADMINS names the admins (admin@example.com, to try it).
+#
+# For real deployments, point `PALANTARR_OIDC_*` in `.env` at your own OIDC
+# provider (Authentik, Authelia, Keycloak, Pocket ID, etc.) instead of using
+# these static test accounts.
+
+issuer: http://localhost:8080/dex
+
+storage:
+  type: memory
+
+web:
+  http: 0.0.0.0:5556
+
+oauth2:
+  skipApprovalScreen: true
+  # The browser's, the device flow's and refreshing: no other.
+  grantTypes: [authorization_code, refresh_token, "urn:ietf:params:oauth:grant-type:device_code"]
+
+staticClients:
+  - id: palantarr
+    name: palantarr
+    secretEnv: DEX_CLIENT_SECRET
+    redirectURIs:
+      - http://localhost:8080/oauth2/callback
+  # The command line: a public client, signing in by the device flow
+  # (PALANTARR_AUTH_BEARER_TOKENS=true; in PALANTARR_OIDC_EXTRA_AUDIENCES).
+  - id: palantarr-cli
+    name: palantarr CLI
+    public: true
+    redirectURIs: [/device/callback, /dex/device/callback]
+  # The app, keeping a copy of this server: a client for each sign-in,
+  # palantarr-app-000 to -fff (deploy/helm/palantarr/files/dex-app-clients.tmpl).
+{{ tmpl.Inline (file.Read "/etc/dex/app-clients.tmpl") }}
+
+enablePasswordDB: true
+staticPasswords:
+  # bcrypt hash of "password"
+  - email: admin@example.com
+    username: admin
+    hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"
+    userID: "08a8684b-db88-4b73-90a9-3cd1661f5466"
+  - email: user@example.com
+    username: user
+    hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"
+    userID: "5f1f0c4f-4d7c-4f2b-9d1d-8d8a2d2f4b11"

@@ -1,0 +1,245 @@
+{
+  "counts": [
+    {
+      "media_type": "audiobook",
+      "total": 3,
+      "available": 3,
+      "browse": {
+        "field": "genre",
+        "values": [
+          {
+            "value": "Gothic",
+            "total": 2
+          },
+          {
+            "value": "Horror",
+            "total": 2
+          },
+          {
+            "value": "Detective",
+            "total": 1
+          },
+          {
+            "value": "Mystery",
+            "total": 1
+          },
+          {
+            "value": "Science fiction",
+            "total": 1
+          }
+        ],
+        "more": 0
+      }
+    },
+    {
+      "media_type": "book",
+      "total": 6,
+      "available": 6,
+      "browse": {
+        "field": "genre",
+        "values": [
+          {
+            "value": "Gothic",
+            "total": 2
+          },
+          {
+            "value": "Horror",
+            "total": 2
+          },
+          {
+            "value": "Romance",
+            "total": 2
+          },
+          {
+            "value": "Science fiction",
+            "total": 2
+          },
+          {
+            "value": "Adventure",
+            "total": 1
+          },
+          {
+            "value": "Classic",
+            "total": 1
+          },
+          {
+            "value": "Comedy of manners",
+            "total": 1
+          },
+          {
+            "value": "Detective",
+            "total": 1
+          },
+          {
+            "value": "Mystery",
+            "total": 1
+          }
+        ],
+        "more": 0
+      }
+    },
+    {
+      "media_type": "comic",
+      "total": 3,
+      "available": 3,
+      "browse": {
+        "field": "publisher",
+        "values": [
+          {
+            "value": "David Revoy",
+            "total": 1
+          },
+          {
+            "value": "New York Herald",
+            "total": 1
+          },
+          {
+            "value": "Prize Comics",
+            "total": 1
+          }
+        ],
+        "more": 0
+      }
+    },
+    {
+      "media_type": "demo-screen",
+      "total": 2,
+      "available": 2,
+      "browse": {
+        "field": "kind",
+        "values": [
+          {
+            "value": "Moving",
+            "total": 1
+          },
+          {
+            "value": "Still",
+            "total": 1
+          }
+        ],
+        "more": 0
+      }
+    },
+    {
+      "media_type": "game",
+      "total": 6,
+      "available": 6,
+      "browse": {
+        "field": "platform",
+        "values": [
+          {
+            "value": "NES",
+            "total": 2
+          },
+          {
+            "value": "PC",
+            "total": 2
+          },
+          {
+            "value": "Game Boy",
+            "total": 1
+          },
+          {
+            "value": "Game Boy Color",
+            "total": 1
+          }
+        ],
+        "more": 0
+      }
+    },
+    {
+      "media_type": "manga",
+      "total": 2,
+      "available": 2,
+      "browse": {
+        "field": "genre",
+        "values": [
+          {
+            "value": "Art",
+            "total": 1
+          },
+          {
+            "value": "Drama",
+            "total": 1
+          },
+          {
+            "value": "Historical",
+            "total": 1
+          },
+          {
+            "value": "Medical",
+            "total": 1
+          }
+        ],
+        "more": 0
+      }
+    },
+    {
+      "media_type": "movie",
+      "total": 8,
+      "available": 7,
+      "browse": {
+        "field": "genre",
+        "values": [
+          {
+            "value": "Silent",
+            "total": 3
+          },
+          {
+            "value": "Animation",
+            "total": 2
+          },
+          {
+            "value": "Drama",
+            "total": 2
+          },
+          {
+            "value": "Horror",
+            "total": 2
+          },
+          {
+            "value": "Comedy",
+            "total": 1
+          },
+          {
+            "value": "Family",
+            "total": 1
+          },
+          {
+            "value": "Mystery",
+            "total": 1
+          },
+          {
+            "value": "Romance",
+            "total": 1
+          },
+          {
+            "value": "Thriller",
+            "total": 1
+          }
+        ],
+        "more": 0
+      }
+    },
+    {
+      "media_type": "music",
+      "total": 1,
+      "available": 1,
+      "browse": {
+        "field": "genre",
+        "values": [
+          {
+            "value": "Classical",
+            "total": 1
+          },
+          {
+            "value": "Horror",
+            "total": 1
+          }
+        ],
+        "more": 0
+      }
+    }
+  ],
+  "failures": []
+}

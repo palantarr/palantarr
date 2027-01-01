@@ -1,0 +1,21 @@
+[
+  {"case": "a language", "video": "Sintel (2010).mkv", "sidecar": "Sintel (2010).en.srt", "ours": true, "language": "en"},
+  {"case": "a language, then forced", "video": "Sintel (2010).mkv", "sidecar": "Sintel (2010).en.forced.srt", "ours": true, "language": "en"},
+  {"case": "forced, then a language", "video": "Sintel (2010).mkv", "sidecar": "Sintel (2010).forced.en.srt", "ours": true, "language": "en"},
+  {"case": "ISO 639-2, for the hard of hearing", "video": "Sintel (2010).mkv", "sidecar": "Sintel (2010).eng.sdh.srt", "ours": true, "language": "eng"},
+  {"case": "hearing impaired", "video": "Sintel (2010).mkv", "sidecar": "Sintel (2010).de.hi.srt", "ours": true, "language": "de"},
+  {"case": "a region", "video": "Sintel (2010).mkv", "sidecar": "Sintel (2010).pt-BR.srt", "ours": true, "language": "pt-br"},
+  {"case": "a language's name", "video": "Sintel.2010.1080p.BluRay.x264-GRP.mkv", "sidecar": "Sintel.2010.1080p.BluRay.x264-GRP.English.srt", "ours": true, "language": "english"},
+  {"case": "case aside", "video": "Sintel (2010).mkv", "sidecar": "sintel (2010).NL.SRT", "ours": true, "language": "nl"},
+  {"case": "no language", "video": "Sintel (2010).mkv", "sidecar": "Sintel (2010).srt", "ours": true, "language": null},
+  {"case": "only a number", "video": "Sintel (2010).mkv", "sidecar": "Sintel (2010).2.srt", "ours": true, "language": null},
+  {"case": "WebVTT", "video": "Sintel (2010).mp4", "sidecar": "Sintel (2010).fr.vtt", "ours": true, "language": "fr"},
+  {"case": "Advanced SubStation", "video": "Sintel (2010).mkv", "sidecar": "Sintel (2010).ja.ass", "ours": true, "language": "ja"},
+  {"case": "VobSub's two files", "video": "Sintel (2010).mkv", "sidecar": "Sintel (2010).es.idx", "ours": true, "language": "es"},
+  {"case": "in a folder", "video": "Sintel (2010)/Sintel (2010).mkv", "sidecar": "Sintel (2010)/Sintel (2010).en.srt", "ours": true, "language": "en"},
+  {"case": "another film's", "video": "Sintel (2010).mkv", "sidecar": "Sintel (2010) Extended.en.srt", "ours": false, "language": null},
+  {"case": "a longer name", "video": "Sintel.mkv", "sidecar": "Sintelx.en.srt", "ours": false, "language": null},
+  {"case": "its poster", "video": "Sintel (2010).mkv", "sidecar": "Sintel (2010)-poster.jpg", "ours": false, "language": null},
+  {"case": "its details", "video": "Sintel (2010).mkv", "sidecar": "Sintel (2010).nfo", "ours": false, "language": null},
+  {"case": "itself", "video": "Sintel (2010).mkv", "sidecar": "Sintel (2010).mkv", "ours": false, "language": null}
+]

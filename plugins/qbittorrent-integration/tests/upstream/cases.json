@@ -1,0 +1,48 @@
+[
+  {
+    "case": "a running qBittorrent reaches its check",
+    "call": "check.upstream",
+    "expect": { "ok": true }
+  },
+  {
+    "case": "a magnet added stopped, for a film",
+    "call": "download.submit",
+    "input": {
+      "url": "",
+      "magnet": "magnet:?xt=urn:btih:5d1c3a7e9b2f40e68a1c7d3b9e5f2a4c6b8d0e1f&dn=Night.of.the.Living.Dead.1968.1080p.BluRay.x264",
+      "category": "movies",
+      "media_type": "movie",
+      "item_id": "10331",
+      "paused": true
+    },
+    "expect": { "ok": true, "protocol": "torrent", "id": "5d1c3a7e9b2f40e68a1c7d3b9e5f2a4c6b8d0e1f", "paused": true }
+  },
+  {
+    "case": "the queue has it stopped, what it's for, that it can go, and that it's yet to seed",
+    "call": "queue",
+    "input": {},
+    "expect": {
+      "items": [
+        { "id": "5d1c3a7e9b2f40e68a1c7d3b9e5f2a4c6b8d0e1f", "title": "Night.of.the.Living.Dead.1968.1080p.BluRay.x264", "client": "qbittorrent", "status": "paused", "media_type": "movie", "item_id": "10331", "category": "movies", "removable": true, "seeding": true }
+      ]
+    }
+  },
+  {
+    "case": "the torrents dataset",
+    "call": "dataset",
+    "input": "torrents",
+    "expect": { "rows": [{ "name": "Night.of.the.Living.Dead.1968.1080p.BluRay.x264", "state": "stoppedDL", "category": "movies", "progress_pct": 0.0, "size_bytes": 0 }] }
+  },
+  {
+    "case": "the speed fill",
+    "call": "fill",
+    "input": "speed",
+    "expect": { "kind": "stat", "value": "0", "tone": "ok" }
+  },
+  {
+    "case": "a removal not asking for the files keeps them",
+    "call": "download.remove",
+    "input": { "id": "5d1c3a7e9b2f40e68a1c7d3b9e5f2a4c6b8d0e1f" },
+    "expect": { "ok": true, "id": "5d1c3a7e9b2f40e68a1c7d3b9e5f2a4c6b8d0e1f", "delete_files": false }
+  }
+]

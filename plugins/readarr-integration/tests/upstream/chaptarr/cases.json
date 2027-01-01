@@ -1,0 +1,125 @@
+[
+  {
+    "case": "reachable",
+    "call": "check.upstream",
+    "expect": { "ok": true }
+  },
+  {
+    "case": "a fresh Chaptarr reports itself unhealthy (no indexer or download client)",
+    "call": "check.health",
+    "expect": { "ok": false }
+  },
+  {
+    "case": "its library: one work in both formats, an item each, by work and author id, the ebook on hand",
+    "call": "library",
+    "input": {},
+    "expect": [
+      {
+        "id": "hc:58472|hc:136218", "media_type": "book", "title": "Dracula", "subtitle": "Bram Stoker · 2012",
+        "available": true, "link": "https://chaptarr.example/book/dracula-09a1d659-a61a-47aa-8387-39ce0359e0ac",
+        "image": "plugin-image:Books/1/cover.jpg",
+        "fields": { "author": ["Bram Stoker"], "pages": 238, "year": 2012 },
+        "external_ids": { "goodreads": "109103605", "hardcover": "58472" }
+      },
+      {
+        "id": "hc:58472|hc:136218", "media_type": "audiobook", "title": "Dracula", "subtitle": "Bram Stoker · 2012",
+        "available": false, "image": "plugin-image:Books/1267/cover.jpg",
+        "fields": { "author": ["Bram Stoker"], "pages": null, "year": 2012 },
+        "external_ids": { "goodreads": "109103605", "hardcover": "58472", "asin": "B0078PA1OA" }
+      }
+    ]
+  },
+  {
+    "case": "its library, ebooks only",
+    "call": "library",
+    "input": { "media_type": "book" },
+    "expect": [{ "id": "hc:58472|hc:136218", "media_type": "book", "title": "Dracula" }]
+  },
+  {
+    "case": "the calendar, by default from the library: each monitored book on its edition's release",
+    "call": "calendar",
+    "input": { "start": "2012-02-01", "end": "2012-05-31" },
+    "expect": [
+      { "media_type": "audiobook", "title": "Dracula", "subtitle": "Bram Stoker", "label": "Audiobook release", "at": "2012-02-20T00:00:00Z", "all_day": true, "available": false, "link": "https://chaptarr.example/book/dracula-09a1d659-a61a-47aa-8387-39ce0359e0ac" },
+      { "media_type": "book", "title": "Dracula", "label": "Published", "at": "2012-05-17T00:00:00Z" }
+    ]
+  },
+  {
+    "case": "the calendar from the library leaves out a month with no release",
+    "call": "calendar",
+    "input": { "start": "2012-03-01", "end": "2012-04-30" },
+    "expect": []
+  },
+  {
+    "case": "Chaptarr's own calendar picks books by their work's first release (Dracula's is unknown, kept as 1600), not the edition date it answers with: none in the edition's months",
+    "call": "calendar",
+    "input": { "start": "2012-02-01", "end": "2012-05-31", "settings": { "calendarFromLibrary": false } },
+    "expect": []
+  },
+  {
+    "case": "search: a result in no format can be asked for in either, by work and author id",
+    "call": "search",
+    "input": { "q": "Dracula Bram Stoker" },
+    "expect": [
+      { "id": "gr:124248952|gr:4156127", "media_type": "audiobook", "in_library": false, "subtitle": "Matt Kirkland", "link": null },
+      "..."
+    ]
+  },
+  {
+    "case": "requesting a book it has in that format",
+    "call": "request",
+    "input": { "media_type": "audiobook", "item_id": "hc:58472|hc:136218" },
+    "expect": { "status": "approved", "message": "Already wanted in Chaptarr" }
+  },
+  {
+    "case": "a book in a format, with its file, named within the author's folder for that format (its path is the audiobooks')",
+    "call": "item",
+    "input": { "media_type": "book", "item_id": "hc:58472|hc:136218" },
+    "expect": {
+      "id": "hc:58472|hc:136218", "media_type": "book", "title": "Dracula",
+      "files": [{ "name": "Dracula/Dracula - Bram Stoker.epub", "size_bytes": 1247 }]
+    }
+  },
+  {
+    "case": "request status per format: the ebook on hand, the audiobook wanted; one it hasn't is left out",
+    "call": "request_status",
+    "input": [
+      { "media_type": "book", "item_id": "hc:58472|hc:136218" },
+      { "media_type": "audiobook", "item_id": "hc:58472|hc:136218" },
+      { "media_type": "book", "item_id": "gr:1|gr:2" }
+    ],
+    "expect": [
+      { "media_type": "book", "item_id": "hc:58472|hc:136218", "status": "available" },
+      { "media_type": "audiobook", "item_id": "hc:58472|hc:136218", "status": "approved" }
+    ]
+  },
+  {
+    "case": "the books dataset, a row per format, the ebook on hand",
+    "call": "dataset",
+    "input": "books",
+    "expect": {
+      "rows": [
+        { "title": "Dracula", "author": ["Bram Stoker"], "format": "ebook", "available": "yes", "pages": 238, "year": 2012, "size_bytes": 1247 },
+        { "title": "Dracula", "author": ["Bram Stoker"], "format": "audiobook", "available": "no", "runtime": 0, "year": 2012, "size_bytes": 0 }
+      ]
+    }
+  },
+  {
+    "case": "an empty queue",
+    "call": "queue",
+    "input": {},
+    "expect": { "items": [] }
+  },
+  {
+    "case": "its history: the ebook's import",
+    "call": "history",
+    "input": {},
+    "expect": { "items": [{ "id": "1", "media_type": "book", "title": "Dracula - Bram Stoker", "event_type": "imported", "quality": "EPUB" }] }
+  },
+  {
+    "case": "a removal not asking for the files keeps them (last: it takes the title out)",
+    "call": "media.remove",
+    "input": { "media_type": "book", "item_id": "hc:58472|hc:136218" },
+    "expect": { "item_id": "hc:58472|hc:136218", "title": "Dracula", "deleted_files": false }
+  }
+]

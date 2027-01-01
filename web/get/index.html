@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Get the app</title>
+  <link rel="stylesheet" href="../invite/invite.css" />
+</head>
+<body>
+  <!-- The app files of whoever runs this server (/get/). Open without
+       signing in, like an invite's page, whose look and code it uses. -->
+  <main>
+    <h1>Get the app</h1>
+    <p>palantarr on this device, for the server at</p>
+    <p class="address" id="server"></p>
+    <div id="apps" aria-live="polite"><noscript><p>This page needs JavaScript to list the files.</p></noscript></div>
+    <div id="phone" hidden>
+      <h2>On a phone</h2>
+      <p>Point its camera here to open this page there:</p>
+      <div id="code"></div>
+    </div>
+    <p class="muted">The app lets nobody in by itself: you sign in with your own account. A file's SHA-256 is how to check that it's the one offered here.</p>
+  </main>
+  <script type="module" src="get.js"></script>
+</body>
+</html>

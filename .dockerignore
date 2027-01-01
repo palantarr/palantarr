@@ -1,0 +1,11 @@
+target
+web/assets/docs
+web/assets/demo/media
+desktop/gen
+/apps
+.git
+deploy
+# Agent worktrees (whole checkouts, with their builds) and local secrets
+# never belong in an image build.
+.claude
+.env

@@ -1,0 +1,79 @@
+[
+  {
+    "name": "the challenge solver no longer reads YouTube's player (2026.10.26)",
+    "errors": [
+      "WARNING: [youtube] [jsc] Error solving n challenge request using \"deno\" provider: Error running deno process (returncode: 1): \u001b[0m\u001b[1m\u001b[31merror\u001b[0m: Uncaught (in promise) TypeError: a.addOnDisposeCallback is not a function",
+      "    at \u001b[0m\u001b[2m\u001b[38;5;245mfile:///home/nonroot/\u001b[0m\u001b[0m\u001b[36m$deno$stdin.js\u001b[0m:\u001b[0m\u001b[33m59\u001b[0m:\u001b[0m\u001b[33m36\u001b[0m.",
+      "         Please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U",
+      "WARNING: [youtube] eRsGyueVLvQ: n challenge solving failed: Some formats may be missing. Ensure you have a supported JavaScript runtime and challenge solver script distribution installed. Review any warnings presented before this message. For more details, refer to  https://github.com/yt-dlp/yt-dlp/wiki/EJS",
+      "ERROR: [youtube] eRsGyueVLvQ: Requested format is not available. Use --list-formats for a list of available formats"
+    ],
+    "stale": true,
+    "said": "ERROR: [youtube] eRsGyueVLvQ: Requested format is not available. Use --list-formats for a list of available formats"
+  },
+  {
+    "name": "YouTube no longer answers it (2025.10.14)",
+    "errors": [
+      "WARNING: Your yt-dlp version (2025.10.14) is older than 90 days!",
+      "         It is strongly recommended to always use the latest version.",
+      "         Run \"yt-dlp --update\" or \"yt-dlp -U\" to update.",
+      "         To suppress this warning, add --no-update to your command/config.",
+      "WARNING: [youtube] eRsGyueVLvQ: Some web client https formats have been skipped as they are missing a url. YouTube is forcing SABR streaming for this client. See  https://github.com/yt-dlp/yt-dlp/issues/12482  for more details",
+      "ERROR: [youtube] eRsGyueVLvQ: The page needs to be reloaded."
+    ],
+    "stale": true,
+    "said": "ERROR: [youtube] eRsGyueVLvQ: The page needs to be reloaded."
+  },
+  {
+    "name": "an old one is refused the file (2026.03.17)",
+    "errors": [
+      "WARNING: Your yt-dlp version (2026.03.17) is older than 90 days!",
+      "         It is strongly recommended to always use the latest version.",
+      "         Auto-update is not supported for unpackaged executables; Re-download the latest release.",
+      "         To suppress this warning, add --no-update to your command/config.",
+      "ERROR: unable to download video data: HTTP Error 403: Forbidden"
+    ],
+    "stale": true,
+    "said": "ERROR: unable to download video data: HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "a page it no longer finds its way in, as yt-dlp words it",
+    "errors": [
+      "ERROR: [youtube] eRsGyueVLvQ: Unable to extract title; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+    ],
+    "stale": true,
+    "said": "ERROR: [youtube] eRsGyueVLvQ: Unable to extract title"
+  },
+  {
+    "name": "a refusal alone, from a recent one",
+    "errors": ["ERROR: unable to download video data: HTTP Error 403: Forbidden"],
+    "stale": false,
+    "said": "ERROR: unable to download video data: HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "no such video, even from an old one",
+    "errors": [
+      "WARNING: Your yt-dlp version (2026.03.17) is older than 90 days!",
+      "ERROR: [youtube] aaaaaaaaaaa: This video is unavailable"
+    ],
+    "stale": false,
+    "said": "ERROR: [youtube] aaaaaaaaaaa: This video is unavailable"
+  },
+  {
+    "name": "a page with no video",
+    "errors": [
+      "WARNING: [generic] Falling back on generic information extractor",
+      "ERROR: Unsupported URL: https://example.com/"
+    ],
+    "stale": false,
+    "said": "ERROR: Unsupported URL: https://example.com/"
+  },
+  {
+    "name": "a format setting the page hasn't",
+    "errors": [
+      "ERROR: [youtube] eRsGyueVLvQ: Requested format is not available. Use --list-formats for a list of available formats"
+    ],
+    "stale": false,
+    "said": "ERROR: [youtube] eRsGyueVLvQ: Requested format is not available. Use --list-formats for a list of available formats"
+  }
+]

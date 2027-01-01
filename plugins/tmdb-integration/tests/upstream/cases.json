@@ -1,0 +1,306 @@
+[
+  {
+    "case": "a valid key reaches TMDB",
+    "call": "check.upstream",
+    "expect": {
+      "ok": true
+    }
+  },
+  {
+    "case": "catalogue.search: a film by its title, best match first",
+    "call": "catalogue.search",
+    "input": {
+      "query": "The Matrix",
+      "media_type": "movie",
+      "limit": 3
+    },
+    "expect": {
+      "items": [
+        {
+          "id": "603",
+          "media_type": "movie",
+          "title": "The Matrix",
+          "year": 1999
+        },
+        {}, {}
+      ]
+    }
+  },
+  {
+    "case": "catalogue.search: a series by its title",
+    "call": "catalogue.search",
+    "input": {
+      "query": "Breaking Bad",
+      "media_type": "series",
+      "limit": 1
+    },
+    "expect": {
+      "items": [
+        {
+          "id": "1396",
+          "media_type": "series",
+          "title": "Breaking Bad",
+          "year": 2008
+        }
+      ]
+    }
+  },
+  {
+    "case": "catalogue.search: no media type searches films and series together",
+    "call": "catalogue.search",
+    "input": {
+      "query": "Breaking Bad",
+      "limit": 1
+    },
+    "expect": {
+      "items": [
+        {
+          "id": "1396",
+          "media_type": "series"
+        }
+      ]
+    }
+  },
+  {
+    "case": "catalogue.lookup: a film by its TMDB id, its directors, top-billed cast, writers, studios and collection its tags",
+    "call": "catalogue.lookup",
+    "input": {
+      "media_type": "movie",
+      "id": "603"
+    },
+    "expect": {
+      "item": {
+        "id": "603",
+        "media_type": "movie",
+        "title": "The Matrix",
+        "year": 1999,
+        "fields": {
+          "director": ["Lana Wachowski", "Lilly Wachowski"],
+          "cast": ["Keanu Reeves", "Laurence Fishburne", "Carrie-Anne Moss", "..."],
+          "author": ["Lana Wachowski", "Lilly Wachowski"],
+          "studio": ["Village Roadshow Pictures", "..."],
+          "collection": ["The Matrix Collection"]
+        },
+        "aliases": [
+          { "title": "เพาะพันธุ์มนุษย์เหนือโลก" },
+          { "title": "Μάτριξ" },
+          { "title": "매트릭스" },
+          { "title": "廿二世紀殺人網絡" },
+          { "title": "駭客任務" },
+          { "title": "Մատրիցա" },
+          { "title": "Матрыца" },
+          { "title": "The Matrix 1" },
+          { "title": "Matrix 1" }
+        ]
+      }
+    }
+  },
+  {
+    "case": "catalogue.lookup: a series by its IMDb id, its cast, creators and networks then studios its tags",
+    "call": "catalogue.lookup",
+    "input": {
+      "media_type": "series",
+      "external_ids": {
+        "imdb": "tt0903747"
+      }
+    },
+    "expect": {
+      "item": {
+        "id": "1396",
+        "media_type": "series",
+        "title": "Breaking Bad",
+        "fields": {
+          "cast": ["Bryan Cranston", "Aaron Paul", "..."],
+          "author": ["Vince Gilligan"],
+          "studio": ["AMC", "..."],
+          "seasons": 5
+        },
+        "aliases": [
+          { "title": "Bədbəxt" },
+          { "title": "Breaking Bad: A Química do Mal" },
+          "..."
+        ],
+        "parts": [{ "number": 1, "parts": [{ "number": 1, "absolute": null }, "..."] }, "..."]
+      }
+    }
+  },
+  {
+    "case": "catalogue.lookup: a series' episodes numbered through it, as its absolute order of one list leaving out the most gives them",
+    "call": "catalogue.lookup",
+    "input": {
+      "media_type": "series",
+      "id": "1429"
+    },
+    "expect": {
+      "item": {
+        "id": "1429",
+        "title": "Attack on Titan",
+        "parts": [
+          { "number": 1, "parts": [{ "number": 1, "absolute": 1 }, "..."] },
+          { "number": 2, "parts": [{ "number": 1, "absolute": 26 }, "..."] },
+          "..."
+        ]
+      }
+    }
+  },
+  {
+    "case": "catalogue.tagged: a director's films, newest first, those not dated yet first",
+    "call": "catalogue.tagged",
+    "input": { "prefix": "director", "value": "Denis Villeneuve", "limit": 3 },
+    "expect": {
+      "items": [
+        { "id": "1184696", "media_type": "movie", "title": "Untitled James Bond Film", "release_date": null },
+        { "id": "1269595", "media_type": "movie", "title": "Nuclear War: A Scenario", "release_date": null },
+        { "id": "1170608", "media_type": "movie", "title": "Dune: Part Three", "release_date": "2026-12-15" }
+      ]
+    }
+  },
+  {
+    "case": "catalogue.tagged: an author's series are those they created, not those they wrote for",
+    "call": "catalogue.tagged",
+    "input": { "prefix": "author", "value": "vince gilligan", "media_type": "series" },
+    "expect": {
+      "items": [
+        { "id": "225171", "media_type": "series", "title": "Pluribus", "release_date": "2025-11-06" },
+        { "id": "61676", "media_type": "series", "title": "Battle Creek", "release_date": "2015-03-01" },
+        { "id": "60059", "media_type": "series", "title": "Better Call Saul", "release_date": "2015-02-08" },
+        { "id": "1396", "media_type": "series", "title": "Breaking Bad", "release_date": "2008-01-20" },
+        { "id": "5715", "media_type": "series", "title": "The Lone Gunmen", "release_date": "2001-03-04" }
+      ]
+    }
+  },
+  {
+    "case": "catalogue.tagged: a studio's films out since a date, of every company of its name",
+    "call": "catalogue.tagged",
+    "input": { "prefix": "studio", "value": "A24", "media_type": "movie", "since": "2026-01-01", "limit": 3 },
+    "expect": {
+      "items": [
+        { "id": "1485839", "media_type": "movie", "title": "Elden Ring", "release_date": "2028-03-03" },
+        { "id": "1616347", "media_type": "movie", "title": "Please", "release_date": "2027-11-18" },
+        { "id": "1139422", "media_type": "movie", "title": "The Riders", "release_date": "2027-03-25" }
+      ]
+    }
+  },
+  {
+    "case": "catalogue.tagged: a collection's films",
+    "call": "catalogue.tagged",
+    "input": { "prefix": "collection", "value": "The Matrix Collection" },
+    "expect": {
+      "items": [
+        { "id": "624860", "media_type": "movie", "title": "The Matrix Resurrections", "release_date": "2021-12-16" },
+        { "id": "605", "media_type": "movie", "title": "The Matrix Revolutions", "release_date": "2003-11-05" },
+        { "id": "604", "media_type": "movie", "title": "The Matrix Reloaded", "release_date": "2003-05-15" },
+        { "id": "603", "media_type": "movie", "title": "The Matrix", "release_date": "1999-03-31" }
+      ]
+    }
+  },
+  {
+    "case": "catalogue.tagged: a genre's films and series since a date, newest first",
+    "call": "catalogue.tagged",
+    "input": { "prefix": "genre", "value": "Western", "since": "2026-06-01", "limit": 4 },
+    "expect": {
+      "items": [
+        { "id": "1566914", "media_type": "movie", "title": "The Silver Bandits", "release_date": "2028-04-21" },
+        { "id": "1797545", "media_type": "movie", "title": "Never Call Paul: 2023 + 10", "release_date": "2028-01-01" },
+        { "id": "1598464", "media_type": "movie", "title": "Down the Road Apiece", "release_date": "2027-12-31" },
+        { "id": "339913", "media_type": "series", "title": "1944", "release_date": "2027-12-16" }
+      ]
+    }
+  },
+  {
+    "case": "discover: trending, popular and upcoming, films and series each, to the limit",
+    "call": "discover",
+    "input": {
+      "limit": 2
+    },
+    "expect": {
+      "lists": [
+        {
+          "id": "trending",
+          "label": "Trending movies",
+          "items": [
+            {
+              "media_type": "movie"
+            },
+            {
+              "media_type": "movie"
+            }
+          ]
+        },
+        {
+          "id": "trending",
+          "label": "Trending TV",
+          "items": [
+            {
+              "media_type": "series"
+            },
+            {
+              "media_type": "series"
+            }
+          ]
+        },
+        {
+          "id": "popular",
+          "label": "Popular movies",
+          "items": [{}, {}
+          ]
+        },
+        {
+          "id": "popular",
+          "label": "Popular TV",
+          "items": [{}, {}
+          ]
+        },
+        {
+          "id": "upcoming",
+          "label": "Upcoming movies",
+          "items": [{}, {}
+          ]
+        },
+        {
+          "id": "upcoming",
+          "label": "On the air TV",
+          "items": [{}, {}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "case": "calendar: films released and episodes aired in a week, 40 of them",
+    "call": "calendar",
+    "input": {
+      "start": "2026-12-01",
+      "end": "2026-12-07"
+    },
+    "expect": [
+      {
+        "id": "movie-1137888",
+        "title": "The Man with the Bag",
+        "media_type": "movie",
+        "label": "Release",
+        "at": "2026-12-02T00:00:00Z",
+        "link": "https://www.themoviedb.org/movie/1137888"
+      },
+      {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
+    ]
+  },
+  {
+    "case": "artwork: a film by its TMDB id and a series by its IMDb id, each with its cover, backdrop and logo; none for a book",
+    "call": "artwork_resolve",
+    "input": {
+      "items": [
+        { "media_type": "movie", "external_ids": { "tmdb": "603" } },
+        { "media_type": "series", "external_ids": { "imdb": "tt0903747" } },
+        { "media_type": "book", "external_ids": { "tmdb": "603" } },
+        { "media_type": "movie", "external_ids": { "isbn": "9780441172719" } }
+      ]
+    },
+    "expect": [
+      { "roles": { "cover": "poster/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg", "backdrop": "backdrop/tlm8UkiQsitc8rSuIAscQDCnP8d.jpg", "logo": "logo/xslT5YyQOaqcVKAZxcoq2YbcbEf.svg" } },
+      { "roles": { "cover": "poster/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg", "backdrop": "backdrop/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg", "logo": "logo/chw44B2VnLha8iiTdyZcIW0ZELC.png" } },
+      { "roles": null },
+      { "roles": null }
+    ]
+  }
+]

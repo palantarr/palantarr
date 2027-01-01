@@ -1,0 +1,12 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-palantarr-wanted
+
+env: []
+  # - name: PALANTARR_WANTED_MEDIA_TYPES
+  #   value: ""
+  # - name: PALANTARR_WANTED_SUBSCRIPTIONS
+  #   value: ""
+  # - name: PALANTARR_WANTED_SEED_RATIO
+  #   value: "1"
+  # - name: PALANTARR_WANTED_SEED_MINUTES
+  #   value: "4320"

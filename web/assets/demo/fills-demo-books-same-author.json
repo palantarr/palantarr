@@ -1,0 +1,65 @@
+{
+  "_by": "item_id",
+  "_default": {
+    "kind": "list",
+    "items": []
+  },
+  "b1": {
+    "items": [
+      {
+        "link": "https://www.gutenberg.org/ebooks/158",
+        "subtitle": "1815 · in the library",
+        "title": "Emma"
+      },
+      {
+        "link": "https://www.gutenberg.org/ebooks/105",
+        "subtitle": "1817 · wanted",
+        "title": "Persuasion"
+      }
+    ],
+    "kind": "list"
+  },
+  "b2": {
+    "items": [],
+    "kind": "list"
+  },
+  "b3": {
+    "items": [
+      {
+        "link": "https://www.gutenberg.org/ebooks/1342",
+        "subtitle": "1813 · in the library",
+        "title": "Pride and Prejudice"
+      },
+      {
+        "link": "https://www.gutenberg.org/ebooks/105",
+        "subtitle": "1817 · wanted",
+        "title": "Persuasion"
+      }
+    ],
+    "kind": "list"
+  },
+  "b4": {
+    "items": [],
+    "kind": "list"
+  },
+  "b8": {
+    "items": [],
+    "kind": "list"
+  },
+  "b9": {
+    "items": [],
+    "kind": "list"
+  },
+  "a1": {
+    "items": [],
+    "kind": "list"
+  },
+  "a2": {
+    "items": [],
+    "kind": "list"
+  },
+  "a3": {
+    "items": [],
+    "kind": "list"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "request": "GET /api?apikey=recorded&cat=movies&mode=addurl&name=http%3A%2F%2Fnzb.invalid%2FMetropolis.1927.nzb&output=json&priority=-2",
+  "status": 200,
+  "answer": {
+    "nzo_ids": [
+      "44400abb-62ef-4289-b9b9-6d75aa921397"
+    ],
+    "status": true
+  }
+}

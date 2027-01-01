@@ -1,0 +1,62 @@
+# The settings that take any text because the plugin has no list of what they
+# may say: `plugin setting: why`, a list's field as `list.field`. Any other has
+# its options, or its plugin's "settings" check says what isn't known in it
+# (crates/conformance/src/settings.rs).
+audiobookshelf-integration mediaRoot: a folder, where the plugin sees the media
+comicarr-integration username: the account's own name
+coverartarchive-integration userAgent: a header, sent as it is
+docker-integration labelPrefix: the admin's own prefix
+emby-integration mediaRoot: a folder, where the plugin sees the media
+emby-integration userId: the upstream's own ID
+github-integration projects.cover: a path in the repository
+github-integration projects.include: a pattern of any file's name
+github-integration projects.repository: the upstream has too many to list, and answers for it
+github-integration projects.title: the admin's own name
+grimmory-integration mediaRoot: a folder, where the plugin sees the media
+grimmory-integration username: the account's own name
+gutenberg-integration language: the upstream's own codes
+homepage-integration defaultGroups: the server's own groups
+homepage-integration servicesYaml: a file's own text
+igdb-integration clientId: the upstream's own ID
+jellyfin-integration mediaRoot: a folder, where the plugin sees the media
+jellyfin-integration userId: the upstream's own ID
+kapowarr-integration rootFolder: the upstream's own, said when a request needs it
+kavita-integration mediaRoot: a folder, where the plugin sees the media
+komga-integration mediaRoot: a folder, where the plugin sees the media
+komga-integration username: the account's own name
+kubernetes-integration clusterName: the admin's own name
+librivox-integration language: the upstream's own names
+librivox-integration userAgent: a header, sent as it is
+lidarr-integration metadataProfile: the upstream's own, said when a request needs it
+lidarr-integration qualityProfile: the upstream's own, said when a request needs it
+lidarr-integration rootFolder: the upstream's own, said when a request needs it
+mangadex-integration userAgent: a header, sent as it is
+navidrome-integration username: the account's own name
+newznab-integration indexers.name: the admin's own name
+newznab-integration userAgent: a header, sent as it is
+openlibrary-integration userAgent: a header, sent as it is
+plex-integration mediaRoot: a folder, where the plugin sees the media
+qbittorrent-integration username: the account's own name
+radarr-integration qualityProfile: the upstream's own, said when a request needs it
+radarr-integration rootFolder: the upstream's own, said when a request needs it
+radarr-integration variant: the admin's own tag
+rclone-integration localHosts: hosts of the admin's own choosing
+readarr-integration audiobookQualityProfile: the upstream's own, said when a request needs it
+readarr-integration audiobookRootFolder: the upstream's own, said when a request needs it
+readarr-integration ebookQualityProfile: the upstream's own, said when a request needs it
+readarr-integration ebookRootFolder: the upstream's own, said when a request needs it
+readarr-integration metadataProfile: the upstream's own, said when a request needs it
+romm-integration username: the account's own name
+sonarr-integration languageProfile: the upstream's own, said when a request needs it
+sonarr-integration qualityProfile: the upstream's own, said when a request needs it
+sonarr-integration rootFolder: the upstream's own, said when a request needs it
+sonarr-integration variant: the admin's own tag
+srrdb-integration userAgent: a header, sent as it is
+suwayomi-integration sourceId: the upstream's own ID
+suwayomi-integration username: the account's own name
+tmdb-integration language: any BCP 47 tag, of which the upstream has some
+tmdb-integration region: any country's code
+youtube-integration channels.channel_id: the upstream's own ID
+youtube-integration channels.label: the admin's own name
+youtube-integration channels.name: the admin's own name
+youtube-integration userAgent: a header, sent as it is

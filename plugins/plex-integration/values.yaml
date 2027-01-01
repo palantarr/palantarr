@@ -1,0 +1,12 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-plex-integration
+
+env: []
+  # - name: PALANTARR_PLEX_INTEGRATION_URL
+  #   value: http://plex:32400
+  # - name: PALANTARR_PLEX_INTEGRATION_TOKEN
+  #   valueFrom: { secretKeyRef: { name: plex, key: token } }
+  # - name: PALANTARR_PLEX_INTEGRATION_PUBLIC_URL
+  #   value: https://plex.example
+  # - name: PALANTARR_PLEX_INTEGRATION_MEDIA_ROOT
+  #   value: /media

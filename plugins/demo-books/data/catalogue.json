@@ -1,0 +1,294 @@
+{
+  "books": [
+    {
+      "id": "b1",
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "year": 1813,
+      "genres": ["Romance", "Classic"],
+      "rating": 8.9,
+      "format": "Hardback",
+      "owned": true,
+      "added": "2026-11-21T18:00:00Z",
+      "gutenberg_id": "1342",
+      "license": "Public Domain (Project Gutenberg)",
+      "link": "https://www.gutenberg.org/ebooks/1342",
+      "overview": "Elizabeth Bennet navigates manners, upbringing, and marriage in Regency England. Public domain via Project Gutenberg.",
+      "cover": {
+        "source": "https://raw.githubusercontent.com/standardebooks/jane-austen_pride-and-prejudice/91ffbebc833e7e4d06730afbb81a6024dc92e7cc/src/epub/images/cover.svg",
+        "page": "https://github.com/standardebooks/jane-austen_pride-and-prejudice/blob/91ffbebc833e7e4d06730afbb81a6024dc92e7cc/LICENSE.md",
+        "licence": "CC0 1.0",
+        "credit": "Standard Ebooks' cover"
+      }
+    },
+    {
+      "id": "b2",
+      "title": "Frankenstein; or, The Modern Prometheus",
+      "author": "Mary Shelley",
+      "year": 1818,
+      "genres": ["Gothic", "Horror", "Science fiction"],
+      "rating": 8.5,
+      "format": "Paperback",
+      "owned": true,
+      "added": "2026-11-14T18:00:00Z",
+      "gutenberg_id": "84",
+      "license": "Public Domain (Project Gutenberg)",
+      "link": "https://www.gutenberg.org/ebooks/84",
+      "overview": "Victor Frankenstein creates a sapient creature in an unorthodox scientific experiment. Public domain via Project Gutenberg.",
+      "collection": ["Frankenstein"],
+      "cover": {
+        "source": "https://upload.wikimedia.org/wikipedia/commons/5/53/Christie%27s_auction_scan_of_Frankenstein_1818.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Christie%27s_auction_scan_of_Frankenstein_1818.jpg",
+        "licence": "Public domain",
+        "credit": "Title page of the first edition (1818), scanned by Christie's"
+      }
+    },
+    {
+      "id": "b3",
+      "title": "Emma",
+      "author": "Jane Austen",
+      "year": 1815,
+      "genres": ["Romance", "Comedy of manners"],
+      "rating": 8.2,
+      "format": "Ebook",
+      "owned": true,
+      "added": "2026-11-07T18:00:00Z",
+      "gutenberg_id": "158",
+      "license": "Public Domain (Project Gutenberg)",
+      "link": "https://www.gutenberg.org/ebooks/158",
+      "overview": "Emma Woodhouse meddles in the romantic lives of her neighbours in Highbury. Public domain via Project Gutenberg.",
+      "cover": {
+        "source": "https://raw.githubusercontent.com/standardebooks/jane-austen_emma/68be953da29805a3f0474027f65727c917064c03/src/epub/images/cover.svg",
+        "page": "https://github.com/standardebooks/jane-austen_emma/blob/68be953da29805a3f0474027f65727c917064c03/LICENSE.md",
+        "licence": "CC0 1.0",
+        "credit": "Standard Ebooks' cover"
+      }
+    },
+    {
+      "id": "b4",
+      "title": "The Time Machine",
+      "author": "H. G. Wells",
+      "year": 1895,
+      "genres": ["Science fiction", "Adventure"],
+      "rating": 8.4,
+      "format": "Paperback",
+      "owned": true,
+      "added": "2026-10-31T18:00:00Z",
+      "gutenberg_id": "35",
+      "license": "Public Domain (Project Gutenberg)",
+      "link": "https://www.gutenberg.org/ebooks/35",
+      "overview": "A Victorian scientist builds a machine to travel hundreds of thousands of years into the future. Public domain via Project Gutenberg.",
+      "cover": {
+        "source": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/images/cover.svg",
+        "page": "https://github.com/standardebooks/h-g-wells_the-time-machine/blob/fbd98543d4195ffdd8dbb90facb4309223bcb147/LICENSE.md",
+        "licence": "CC0 1.0",
+        "credit": "Standard Ebooks' cover"
+      }
+    },
+    {
+      "id": "b5",
+      "title": "Alice's Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "year": 1865,
+      "genres": ["Fantasy", "Classic"],
+      "rating": 8.3,
+      "format": "Hardback",
+      "owned": false,
+      "gutenberg_id": "11",
+      "license": "Public Domain (Project Gutenberg)",
+      "link": "https://www.gutenberg.org/ebooks/11",
+      "overview": "Alice tumbles down a rabbit hole into a subterranean world of logic puzzles and curious creatures. Public domain via Project Gutenberg."
+    },
+    {
+      "id": "b6",
+      "title": "Moby-Dick; or, The Whale",
+      "author": "Herman Melville",
+      "year": 1851,
+      "genres": ["Adventure", "Classic"],
+      "rating": 0.0,
+      "format": "Hardback",
+      "owned": false,
+      "gutenberg_id": "2701",
+      "license": "Public Domain (Project Gutenberg)",
+      "link": "https://www.gutenberg.org/ebooks/2701",
+      "overview": "Ishmael sails aboard the whaling ship Pequod under the obsessive Captain Ahab. Public domain via Project Gutenberg."
+    },
+    {
+      "id": "b7",
+      "title": "Persuasion",
+      "author": "Jane Austen",
+      "year": 1817,
+      "genres": ["Romance", "Classic"],
+      "rating": 0.0,
+      "format": "Hardback",
+      "owned": false,
+      "gutenberg_id": "105",
+      "license": "Public Domain (Project Gutenberg)",
+      "link": "https://www.gutenberg.org/ebooks/105",
+      "overview": "Anne Elliot encounters Captain Frederick Wentworth eight years after being persuaded to break off their engagement. Public domain via Project Gutenberg."
+    },
+    {
+      "id": "b8",
+      "title": "Dracula",
+      "author": "Bram Stoker",
+      "year": 1897,
+      "genres": ["Gothic", "Horror"],
+      "collection": ["Dracula"],
+      "rating": 0.0,
+      "format": "Ebook",
+      "owned": true,
+      "added": "2026-10-24T18:00:00Z",
+      "gutenberg_id": "345",
+      "license": "Public Domain (Project Gutenberg)",
+      "link": "https://www.gutenberg.org/ebooks/345",
+      "overview": "Jonathan Harker's journey to Count Dracula's castle, and the hunt for the Count in England, told in letters and diaries. Public domain via Project Gutenberg.",
+      "cover": {
+        "source": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Dracula-First-Edition-1897.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Dracula-First-Edition-1897.jpg",
+        "licence": "Public domain",
+        "credit": "First edition (Archibald Constable and Company, 1897), photographed by the British Library"
+      }
+    },
+    {
+      "id": "b9",
+      "title": "The Adventures of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "year": 1892,
+      "genres": ["Mystery", "Detective"],
+      "collection": ["Sherlock Holmes"],
+      "rating": 0.0,
+      "format": "Ebook",
+      "owned": true,
+      "added": "2026-10-17T18:00:00Z",
+      "gutenberg_id": "1661",
+      "license": "Public Domain (Project Gutenberg)",
+      "link": "https://www.gutenberg.org/ebooks/1661",
+      "overview": "Twelve stories of the consulting detective Sherlock Holmes and Dr. Watson, first collected in 1892. Public domain via Project Gutenberg.",
+      "cover": {
+        "source": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Adventures_of_sherlock_holmes.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Adventures_of_sherlock_holmes.jpg",
+        "licence": "Public domain",
+        "credit": "First edition cover (George Newnes, 1892), from Open Library"
+      }
+    },
+    {
+      "id": "a1",
+      "media_type": "audiobook",
+      "title": "Frankenstein; or The Modern Prometheus (1818)",
+      "author": "Mary Shelley",
+      "year": 1818,
+      "genres": ["Gothic", "Horror", "Science fiction"],
+      "collection": ["Frankenstein"],
+      "narrators": ["Cori Samuel"],
+      "rating": 0.0,
+      "format": "Audiobook",
+      "owned": true,
+      "added": "2026-10-10T18:00:00Z",
+      "librivox_id": "2030",
+      "license": "Public Domain (LibriVox)",
+      "link": "https://librivox.org/frankenstein-or-the-modern-prometheus-1818-by-mary-wollstonecraft-shelley/",
+      "overview": "The 1818 text of Frankenstein, read by Cori Samuel. LibriVox recordings are in the public domain.",
+      "cover": {
+        "source": "https://archive.org/download/LibrivoxCdCoverArt12/Frankenstein_1111.jpg",
+        "page": "https://librivox.org/frankenstein-or-the-modern-prometheus-1818-by-mary-wollstonecraft-shelley/",
+        "licence": "Public domain",
+        "credit": "LibriVox cover art"
+      }
+    },
+    {
+      "id": "a2",
+      "media_type": "audiobook",
+      "title": "Dracula (version 3)",
+      "author": "Bram Stoker",
+      "year": 1897,
+      "genres": ["Gothic", "Horror"],
+      "collection": ["Dracula"],
+      "narrators": ["Kara Shallenberg"],
+      "rating": 0.0,
+      "format": "Audiobook",
+      "owned": true,
+      "added": "2026-10-03T18:00:00Z",
+      "librivox_id": "10747",
+      "license": "Public Domain (LibriVox)",
+      "link": "https://librivox.org/dracula-by-bram-stoker-2/",
+      "overview": "Dracula, read in full by Kara Shallenberg. LibriVox recordings are in the public domain.",
+      "cover": {
+        "source": "https://archive.org/download/dracula_ks_1608_librivox/dracula3_1608.jpg",
+        "page": "https://librivox.org/dracula-by-bram-stoker-2/",
+        "licence": "Public domain",
+        "credit": "LibriVox cover art"
+      }
+    },
+    {
+      "id": "a3",
+      "media_type": "audiobook",
+      "title": "Adventures of Sherlock Holmes (version 2)",
+      "author": "Arthur Conan Doyle",
+      "year": 1892,
+      "genres": ["Mystery", "Detective"],
+      "collection": ["Sherlock Holmes"],
+      "narrators": ["Ruth Golding"],
+      "rating": 0.0,
+      "format": "Audiobook",
+      "owned": true,
+      "added": "2026-11-25T18:00:00Z",
+      "librivox_id": "4135",
+      "license": "Public Domain (LibriVox)",
+      "link": "https://librivox.org/the-adventures-of-sherlock-holmes-by-sir-arthur-conan-doyle/",
+      "overview": "The twelve Adventures, read by Ruth Golding. LibriVox recordings are in the public domain.",
+      "cover": {
+        "source": "https://archive.org/download/LibrivoxCdCoverArt19/Adventures_Sherlock_Holmes_V2_1209.jpg",
+        "page": "https://librivox.org/the-adventures-of-sherlock-holmes-by-sir-arthur-conan-doyle/",
+        "licence": "Public domain",
+        "credit": "LibriVox cover art"
+      }
+    }
+  ],
+  "events": [
+    {
+      "offset_days": -3,
+      "media_type": "book",
+      "title": "Pride and Prejudice",
+      "subtitle": "Jane Austen · Demo edition",
+      "label": "Anniversary edition (demo)",
+      "available": true,
+      "link": "https://www.gutenberg.org/ebooks/1342"
+    },
+    {
+      "offset_days": 5,
+      "media_type": "book",
+      "title": "Alice's Adventures in Wonderland",
+      "subtitle": "Lewis Carroll · Demo edition",
+      "label": "Illustrated edition (demo)",
+      "available": false,
+      "link": "https://www.gutenberg.org/ebooks/11"
+    },
+    {
+      "offset_days": 16,
+      "media_type": "book",
+      "title": "Persuasion",
+      "subtitle": "Jane Austen · Demo edition",
+      "label": "Annotated edition (demo)",
+      "available": false,
+      "link": "https://www.gutenberg.org/ebooks/105"
+    },
+    {
+      "offset_days": -30,
+      "media_type": "book",
+      "title": "Frankenstein; or, The Modern Prometheus",
+      "subtitle": "Mary Shelley · Demo edition",
+      "label": "Centenary edition (demo)",
+      "available": true,
+      "link": "https://www.gutenberg.org/ebooks/84"
+    },
+    {
+      "offset_days": 60,
+      "media_type": "book",
+      "title": "Moby-Dick; or, The Whale",
+      "subtitle": "Herman Melville · Demo edition",
+      "label": "Restored edition (demo)",
+      "available": false,
+      "link": "https://www.gutenberg.org/ebooks/2701"
+    }
+  ]
+}

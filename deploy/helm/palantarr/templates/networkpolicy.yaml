@@ -1,0 +1,211 @@
+{{- if .Values.networkPolicy.enabled }}
+{{- $fullname := include "palantarr.fullname" . -}}
+{{- $release := .Release.Name -}}
+{{- $fromIngress := dict "namespaceSelector" .Values.networkPolicy.ingressNamespaceSelector "podSelector" .Values.networkPolicy.ingressPodSelector -}}
+{{- $out := dict "dns" .Values.networkPolicy.dns "upstreams" .Values.networkPolicy.upstreams -}}
+# Nothing of this release reaches or is reached by anything, either way,
+# unless a policy below (or a plugin's own) allows it. The release's pods
+# only: other apps in the namespace keep their own policies.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $fullname }}-default-deny
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  policyTypes: [Ingress, Egress]
+---
+{{- /* One policy per component, each selecting only that component's pods.
+       (A single release-wide selector would also match the login pods and
+       shut the ingress out of them.) */ -}}
+# The server, one port each way in:
+# - 8080, the app's API, from the web app only (which passes /api through
+#   with the login proxy's user headers, trusted as they arrive);
+# - 8081, the plugins' API, from plugins only (registering, and acting for
+#   a user with a grant; user headers mean nothing there).
+# A plugin reaching 8080 could claim to be any user: that's what this stops.
+# Out: the plugins, DNS, the public internet (plugin indexes), `upstreams`
+# (the telemetry collector), and with the installer the Kubernetes API.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $fullname }}-server
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ $release }}
+      app.kubernetes.io/component: server
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: {{ $release }}
+              app.kubernetes.io/component: web
+      ports:
+        - { port: 8080, protocol: TCP }
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/part-of: palantarr
+              app.kubernetes.io/component: plugin
+          {{- with .Values.networkPolicy.pluginNamespaceSelector }}
+          namespaceSelector:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+      ports:
+        - { port: 8081, protocol: TCP }
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/part-of: palantarr
+              app.kubernetes.io/component: plugin
+          {{- with .Values.networkPolicy.pluginNamespaceSelector }}
+          namespaceSelector:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+      ports:
+        - { port: 8080, protocol: TCP }
+    {{- include "palantarr.egressOut" $out | nindent 4 }}
+    {{- if .Values.server.kubernetesInstaller.enabled }}
+    {{- include "palantarr.kubernetesApi" . | nindent 4 }}
+    {{- end }}
+---
+# The web app: from the ingress controller only (it forwards the user
+# headers to the server, so it's as trusted as the ingress); with
+# auth.basicAuth.paths, its password checks too.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $fullname }}-web
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ $release }}
+      app.kubernetes.io/component: web
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{{ toJson $fromIngress }}]
+      ports:
+        - { port: 8080, protocol: TCP }
+        {{- if include "palantarr.basicAuth" . }}
+        - { port: 8081, protocol: TCP }
+        {{- end }}
+  # Out: the server's app API, and with auth.basicAuth.paths the login's
+  # session checks.
+  egress:
+    {{- include "palantarr.dnsEgress" .Values.networkPolicy.dns | nindent 4 }}
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: {{ $release }}
+              app.kubernetes.io/component: server
+      ports:
+        - { port: 8080, protocol: TCP }
+    {{- if include "palantarr.basicAuth" . }}
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: {{ $release }}
+              app.kubernetes.io/component: oauth2-proxy
+      ports:
+        - { port: 4180, protocol: TCP }
+    {{- end }}
+{{- if .Values.auth.enabled }}
+---
+# oauth2-proxy: from the ingress controller (its auth checks and the login
+# pages), and with auth.basicAuth.paths the web pod's checks.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $fullname }}-oauth2-proxy
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ $release }}
+      app.kubernetes.io/component: oauth2-proxy
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - {{ toJson $fromIngress }}
+        {{- if include "palantarr.basicAuth" . }}
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: {{ $release }}
+              app.kubernetes.io/component: web
+        {{- end }}
+      ports:
+        - { port: 4180, protocol: TCP }
+  # Out: the OIDC provider (Dex here, or one on the internet).
+  egress:
+    {{- if .Values.auth.dex.enabled }}
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: {{ $release }}
+              app.kubernetes.io/component: dex
+      ports:
+        - { port: 5556, protocol: TCP }
+    {{- end }}
+    {{- include "palantarr.egressOut" $out | nindent 4 }}
+{{- if .Values.auth.dex.enabled }}
+---
+# Dex: its login pages from the ingress controller, its tokens and keys from
+# oauth2-proxy.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $fullname }}-dex
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ $release }}
+      app.kubernetes.io/component: dex
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - {{ toJson $fromIngress }}
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: {{ $release }}
+              app.kubernetes.io/component: oauth2-proxy
+      ports:
+        - { port: 5556, protocol: TCP }
+  # Out: its connectors (GitHub, LDAP, another OIDC provider).
+  egress:
+    {{- include "palantarr.egressOut" $out | nindent 4 }}
+{{- end }}
+{{- end }}
+---
+# The secret bootstrap: the Kubernetes API, and nothing reaches it. A hook
+# made before its Job: on an upgrade the default deny already holds.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $fullname }}-secret-bootstrap
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+  annotations:
+    {{- include "palantarr.bootstrapHook" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ $release }}
+      app.kubernetes.io/component: secret-bootstrap
+  policyTypes: [Ingress, Egress]
+  egress:
+    {{- include "palantarr.dnsEgress" .Values.networkPolicy.dns | nindent 4 }}
+    {{- include "palantarr.kubernetesApi" . | nindent 4 }}
+{{- end }}

@@ -1,0 +1,217 @@
+{{- $controller := include "palantarr.ingressController" . -}}
+{{- if and .Values.ingress.enabled (ne $controller "gateway") }}
+{{- $fullname := include "palantarr.fullname" . -}}
+{{- $chain := printf "%s-%s-strip-user@kubernetescrd" .Release.Namespace $fullname -}}
+{{- $login := .Values.auth.external.traefikMiddlewares | default list -}}
+{{- $authUrl := .Values.auth.external.nginxAuthUrl -}}
+{{- $signin := .Values.auth.external.nginxSigninUrl -}}
+{{- if .Values.auth.enabled }}
+{{- $login = prepend $login (printf "%s-%s-login@kubernetescrd" .Release.Namespace $fullname) }}
+{{- $authUrl = printf "http://%s-oauth2-proxy.%s.svc.cluster.local:4180/oauth2/auth" $fullname .Release.Namespace }}
+{{- $signin = printf "%s/oauth2/start?rd=$escaped_request_uri" (include "palantarr.baseUrl" .) }}
+{{- end -}}
+# Everything to the UI pod, which serves the UI and passes /api through to the
+# server: one origin, and the same routing as in compose. With auth on, the
+# controller asks oauth2-proxy about every request first and sends anyone not
+# signed in to log in: nginx by its annotations, Traefik by Middlewares
+# (traefik.yaml). Or the cluster's own login does (auth.external). Behind a
+# Gateway, HTTPRoutes do it instead (httproute.yaml).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $fullname }}
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+  annotations:
+    {{- if eq $controller "traefik" }}
+    # The user's headers cleared first, then the login's set.
+    traefik.ingress.kubernetes.io/router.middlewares: {{ prepend $login $chain | join "," | quote }}
+    {{- else if $authUrl }}
+    nginx.ingress.kubernetes.io/auth-url: {{ $authUrl | quote }}
+    {{- with $signin }}
+    nginx.ingress.kubernetes.io/auth-signin: {{ . | quote }}
+    {{- end }}
+    # Copied from the login's answer onto the forwarded request (replacing
+    # anything the browser sent under those names).
+    nginx.ingress.kubernetes.io/auth-response-headers: "X-Auth-Request-Email,X-Auth-Request-Preferred-Username,X-Auth-Request-Picture"
+    {{- else if include "palantarr.requireAuth" . }}
+    {{- /* No login sets the user's headers, so a client's would pass: nginx
+           can't clear them without a snippet (which current ingress-nginx
+           refuses). Without a login the server ignores them. */ -}}
+    {{- fail "behind nginx, a login sets the user: auth.enabled, or auth.external.nginxAuthUrl (with server.requireAuth, auth.external.traefikMiddlewares or gatewayFilters alone, nothing does)" }}
+    {{- end }}
+    {{- with .Values.ingress.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  {{- with .Values.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- with .Values.ingress.tls }}
+  tls:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    - host: {{ .Values.ingress.host | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $fullname }}-web
+                port: { name: http }
+{{- if .Values.auth.enabled }}
+---
+# The login paths, on a separate Ingress without the auth annotations: asking
+# oauth2-proxy whether you may reach oauth2-proxy would loop.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $fullname }}-auth
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+  {{- with .Values.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with .Values.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- with .Values.ingress.tls }}
+  tls:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    - host: {{ .Values.ingress.host | quote }}
+      http:
+        paths:
+          - path: /oauth2
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $fullname }}-oauth2-proxy
+                port: { name: http }
+          {{- if .Values.auth.dex.enabled }}
+          - path: /dex
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $fullname }}-dex
+                port: { name: http }
+          {{- end }}
+          # Invites: a page of what to do with the link, the web app's own files.
+          - path: /invite
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $fullname }}-web
+                port: { name: http }
+          # Where people get the app: the web app's own page and files too.
+          - path: /get
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $fullname }}-web
+                port: { name: http }
+          {{- if include "palantarr.appLogin" . }}
+          # Where the app signs in: read before it has.
+          - path: /app-login
+            pathType: Exact
+            backend:
+              service:
+                name: {{ $fullname }}-web
+                port: { name: http }
+          {{- end }}
+{{- $stream := dict
+  "nginx.ingress.kubernetes.io/proxy-buffering" "off"
+  "nginx.ingress.kubernetes.io/proxy-read-timeout" "3600"
+  "nginx.ingress.kubernetes.io/proxy-send-timeout" "3600" }}
+{{- range $grants, $theirs := dict "asset-grants" dict "session-grants" (ternary $stream dict (eq $controller "nginx")) }}
+{{- with $ }}
+---
+# Short-lived grant URLs (`/api/v1/asset-grants/<token>` for one file,
+# `/api/v1/session-grants/<token>` for a session's stream, a WebSocket) for
+# sandboxed viewer frames, which have an opaque origin and send no session
+# cookies. The server ignores user headers on these paths and authenticates
+# solely by the 256-bit unguessable token minted after auth + policy checks.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $fullname }}-{{ $grants }}
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+  annotations:
+    {{- if eq $controller "traefik" }}
+    traefik.ingress.kubernetes.io/router.middlewares: {{ $chain | quote }}
+    {{- end }}
+    {{- with merge (dict) $theirs (.Values.ingress.annotations | default dict) }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  {{- with .Values.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- with .Values.ingress.tls }}
+  tls:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    - host: {{ .Values.ingress.host | quote }}
+      http:
+        paths:
+          - path: /api/v1/{{ $grants }}
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $fullname }}-web
+                port: { name: http }
+{{- end }}
+{{- end }}
+{{- end }}
+{{- if and .Values.ingress.publicRoutes .Values.ingress.publicRoutes.enabled }}
+---
+# Opt-in unauthenticated public frontends (`/p` and `/api/v1/public`).
+# Traefik strips incoming `X-Auth-Request-*` headers at the edge; either
+# way, the server ignores them on `/api/v1/public/...` and runs strictly as a
+# read-only `anonymous` principal scoped to frontends with `public: true`.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $fullname }}-public
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+  annotations:
+    {{- if eq $controller "traefik" }}
+    traefik.ingress.kubernetes.io/router.middlewares: {{ $chain | quote }}
+    {{- end }}
+    {{- with .Values.ingress.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  {{- with .Values.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- with .Values.ingress.tls }}
+  tls:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    - host: {{ .Values.ingress.host | quote }}
+      http:
+        paths:
+          - path: /p
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $fullname }}-web
+                port: { name: http }
+          - path: /api/v1/public
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $fullname }}-web
+                port: { name: http }
+{{- end }}
+{{- end }}

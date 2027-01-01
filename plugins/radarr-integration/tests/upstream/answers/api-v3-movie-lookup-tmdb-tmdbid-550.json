@@ -1,0 +1,183 @@
+{
+  "request": "GET /api/v3/movie/lookup/tmdb?tmdbId=550",
+  "status": 200,
+  "answer": {
+    "added": "0001-01-01T00:00:00Z",
+    "alternateTitles": [
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "Mo'adon Krav"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "Borilački klub"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "Boytsovskiy klub"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "Boen klub"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "Biytsivsʹkyy klub"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "Байцоўскі клюб"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "Döyüş Klubu"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "მალჷმორეფიშ კლუბი"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "Մարտական ակումբ"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "النادي د لمدابزة"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "نادى القتال"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "Мушташ клубу"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "فایت کلاب"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "फाइट क्लब"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "ਫ਼ਾਈਟ ਕਲੱਬ"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "搏击会"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "鬥陣俱樂部"
+      },
+      {
+        "movieMetadataId": 0,
+        "sourceType": "tmdb",
+        "title": "Մարտ Ակումբ"
+      }
+    ],
+    "certification": "R",
+    "cleanTitle": "fightclub",
+    "digitalRelease": "2001-05-26T00:00:00Z",
+    "folderName": "",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "images": [
+      {
+        "coverType": "poster",
+        "remoteUrl": "https://image.tmdb.org/t/p/original/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg"
+      },
+      {
+        "coverType": "fanart",
+        "remoteUrl": "https://image.tmdb.org/t/p/original/c6OLXfKAk5BKeR6broC8pYiCquX.jpg"
+      }
+    ],
+    "imdbId": "tt0137523",
+    "inCinemas": "1999-10-15T00:00:00Z",
+    "isAvailable": true,
+    "keywords": [
+      "alter ego",
+      "based on novel or book",
+      "breaking the fourth wall",
+      "dissociative identity disorder",
+      "dual identity",
+      "dystopia",
+      "fight",
+      "insomnia",
+      "nihilism",
+      "quitting a job",
+      "rage and hate",
+      "self destructiveness",
+      "split personality",
+      "support group"
+    ],
+    "minimumAvailability": "tba",
+    "monitored": false,
+    "movieFileId": 0,
+    "originalLanguage": {
+      "id": 1,
+      "name": "English"
+    },
+    "originalTitle": "Fight Club",
+    "overview": "A ticking-time-bomb insomniac and a slippery soap salesman channel primal male aggression into a shocking new form of therapy. Their concept catches on, with underground \"fight clubs\" forming in every town, until an eccentric gets in the way and ignites an out-of-control spiral toward oblivion.",
+    "physicalRelease": "2000-04-25T00:00:00Z",
+    "popularity": 35.4019,
+    "qualityProfileId": 0,
+    "ratings": {
+      "imdb": {
+        "type": "user",
+        "value": 8.8,
+        "votes": 2688957
+      },
+      "metacritic": {
+        "type": "user",
+        "value": 67,
+        "votes": 0
+      },
+      "tmdb": {
+        "type": "user",
+        "value": 8.4,
+        "votes": 33502
+      },
+      "trakt": {
+        "type": "user",
+        "value": 8.68772,
+        "votes": 45684
+      }
+    },
+    "releaseDate": "1999-10-15T00:00:00Z",
+    "runtime": 139,
+    "secondaryYearSourceId": 0,
+    "sortTitle": "fight club",
+    "status": "released",
+    "studio": "Fox 2000 Pictures",
+    "tags": [],
+    "title": "Fight Club",
+    "titleSlug": "550",
+    "tmdbId": 550,
+    "website": "https://www.20thcenturystudios.com/movies/fight-club",
+    "year": 1999,
+    "youTubeTrailerId": "dfeUzm6KF4g"
+  }
+}

@@ -1,0 +1,1513 @@
+{
+  "request": "GET /api/v1/artist?mbId=056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+  "status": 200,
+  "answer": [
+    {
+      "added": "2026-12-07T20:50:41Z",
+      "artistName": "Daft Punk",
+      "artistType": "Group",
+      "cleanName": "daftpunk",
+      "disambiguation": "French electronic duo",
+      "discogsId": 0,
+      "ended": true,
+      "foreignArtistId": "056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+      "genres": [
+        "Electronic",
+        "House",
+        "French House",
+        "Dance",
+        "Disco",
+        "Electro",
+        "Electronica",
+        "Electro House",
+        "Techno",
+        "Nu Disco",
+        "French Electro",
+        "Club",
+        "Electronic Rock",
+        "Funk",
+        "Synth-Pop",
+        "Jackin House",
+        "Electroclash",
+        "Pop",
+        "R&B",
+        "Trap",
+        "Edm",
+        "Organic House"
+      ],
+      "id": 1,
+      "images": [
+        {
+          "coverType": "clearlogo",
+          "extension": ".png",
+          "remoteUrl": "/config/MediaCover/1/clearlogo.png",
+          "url": "/MediaCover/1/clearlogo.png?lastWrite=639322734437468770"
+        },
+        {
+          "coverType": "fanart",
+          "extension": ".jpg",
+          "remoteUrl": "/config/MediaCover/1/fanart.jpg",
+          "url": "/MediaCover/1/fanart.jpg?lastWrite=639322734434866959"
+        },
+        {
+          "coverType": "banner",
+          "extension": ".jpg",
+          "remoteUrl": "/config/MediaCover/1/banner.jpg",
+          "url": "/MediaCover/1/banner.jpg?lastWrite=639322734435785540"
+        },
+        {
+          "coverType": "poster",
+          "extension": ".jpg",
+          "remoteUrl": "/config/MediaCover/1/poster.jpg",
+          "url": "/MediaCover/1/poster.jpg?lastWrite=639322734436556703"
+        }
+      ],
+      "lastAlbum": {
+        "albumType": "Album",
+        "anyReleaseOk": true,
+        "artist": {
+          "added": "2026-12-07T20:50:41Z",
+          "artistName": "Daft Punk",
+          "artistType": "Group",
+          "cleanName": "daftpunk",
+          "disambiguation": "French electronic duo",
+          "discogsId": 0,
+          "ended": true,
+          "foreignArtistId": "056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+          "genres": [
+            "Electronic",
+            "House",
+            "French House",
+            "Dance",
+            "Disco",
+            "Electro",
+            "Electronica",
+            "Electro House",
+            "Techno",
+            "Nu Disco",
+            "French Electro",
+            "Club",
+            "Electronic Rock",
+            "Funk",
+            "Synth-Pop",
+            "Jackin House",
+            "Electroclash",
+            "Pop",
+            "R&B",
+            "Trap",
+            "Edm",
+            "Organic House"
+          ],
+          "id": 1,
+          "images": [],
+          "lastAlbum": null,
+          "links": [
+            {
+              "name": "daftpunk",
+              "url": "https://daftpunk.com/"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/1289"
+            },
+            {
+              "name": "musicmoz",
+              "url": "http://musicmoz.org/Bands_and_Artists/D/Daft_Punk/"
+            },
+            {
+              "name": "imdb",
+              "url": "https://www.imdb.com/name/nm1386916/"
+            },
+            {
+              "name": "myspace",
+              "url": "https://myspace.com/daftpunk"
+            },
+            {
+              "name": "bbc",
+              "url": "https://www.bbc.co.uk/music/artists/056e4f3e-d505-4dad-8ec1-d04f521cbb56"
+            },
+            {
+              "name": "allmusic",
+              "url": "https://www.allmusic.com/artist/mn0000667669"
+            },
+            {
+              "name": "last",
+              "url": "https://www.last.fm/music/Daft+Punk"
+            },
+            {
+              "name": "viaf",
+              "url": "http://viaf.org/viaf/131208258"
+            },
+            {
+              "name": "wikidata",
+              "url": "https://www.wikidata.org/wiki/Q185828"
+            },
+            {
+              "name": "emimusic",
+              "url": "http://emimusic.jp/daftpunk"
+            },
+            {
+              "name": "sonymusic",
+              "url": "http://sonymusic.co.jp/daftpunk"
+            },
+            {
+              "name": "secondhandsongs",
+              "url": "https://secondhandsongs.com/artist/2933"
+            },
+            {
+              "name": "rateyourmusic",
+              "url": "https://rateyourmusic.com/artist/daft-punk"
+            },
+            {
+              "name": "wikimedia",
+              "url": "https://commons.wikimedia.org/wiki/File:Daftpunklapremiere2010.jpg"
+            },
+            {
+              "name": "twitter",
+              "url": "https://twitter.com/daftpunk"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/27"
+            },
+            {
+              "name": "spotify",
+              "url": "https://open.spotify.com/artist/4tZwfgrHOc3mvqYlEYSvVi"
+            },
+            {
+              "name": "genius",
+              "url": "https://genius.com/artists/Daft-punk"
+            },
+            {
+              "name": "mouskni",
+              "url": "http://mouskni.com/artists/daft-punk/"
+            },
+            {
+              "name": "imvdb",
+              "url": "https://imvdb.com/n/daft-punk"
+            },
+            {
+              "name": "tidal",
+              "url": "https://tidal.com/artist/8847"
+            },
+            {
+              "name": "instagram",
+              "url": "https://www.instagram.com/daftpunk/"
+            },
+            {
+              "name": "d-nb",
+              "url": "https://d-nb.info/gnd/10198300-1"
+            },
+            {
+              "name": "loc",
+              "url": "http://id.loc.gov/authorities/names/no97063566"
+            },
+            {
+              "name": "bnf",
+              "url": "https://catalogue.bnf.fr/ark:/12148/cb139764066"
+            },
+            {
+              "name": "dailymotion",
+              "url": "https://www.dailymotion.com/daftpunk"
+            },
+            {
+              "name": "songkick",
+              "url": "https://www.songkick.com/artists/368193"
+            },
+            {
+              "name": "soundcloud",
+              "url": "https://soundcloud.com/daftpunkofficialmusic"
+            },
+            {
+              "name": "cdjapan",
+              "url": "https://www.cdjapan.co.jp/person/700202980"
+            },
+            {
+              "name": "musik-sammler",
+              "url": "https://www.musik-sammler.de/artist/2854/"
+            },
+            {
+              "name": "musixmatch",
+              "url": "https://www.musixmatch.com/artist/Daft-Punk"
+            },
+            {
+              "name": "muzikum",
+              "url": "https://muzikum.eu/en/daft-punk/lyrics"
+            },
+            {
+              "name": "napster",
+              "url": "https://us.napster.com/artist/daft-punk"
+            },
+            {
+              "name": "junodownload",
+              "url": "https://www.junodownload.com/artists/Daft+Punk/releases/"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/fr-fr/interpreter/daft-punk/36819"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://www.qobuz.com/fr-fr/interpreter/daft-punk/36819"
+            },
+            {
+              "name": "ra",
+              "url": "https://ra.co/dj/daftpunk"
+            },
+            {
+              "name": "soundtrackcollector",
+              "url": "http://soundtrackcollector.com/composer/10148/"
+            },
+            {
+              "name": "whosampled",
+              "url": "https://www.whosampled.com/Daft-Punk/"
+            },
+            {
+              "name": "twitch",
+              "url": "https://www.twitch.tv/daftpunk"
+            },
+            {
+              "name": "vgmdb",
+              "url": "https://vgmdb.net/artist/13389"
+            },
+            {
+              "name": "muziekweb",
+              "url": "https://www.muziekweb.nl/Link/M00000098950/POPULAR/"
+            },
+            {
+              "name": "setlist",
+              "url": "https://www.setlist.fm/setlists/daft-punk-bd6d5a2.html"
+            },
+            {
+              "name": "youtube",
+              "url": "https://www.youtube.com/channel/UC_kRDKYrUlrbtrSiyu5Tflg"
+            },
+            {
+              "name": "tiktok",
+              "url": "https://www.tiktok.com/@daftpunk"
+            },
+            {
+              "name": "45cat",
+              "url": "https://www.45cat.com/artist/daft-punk"
+            },
+            {
+              "name": "livefans",
+              "url": "https://www.livefans.jp/artists/2584"
+            },
+            {
+              "name": "mora",
+              "url": "https://mora.jp/artist/332271/"
+            },
+            {
+              "name": "youtube",
+              "url": "https://music.youtube.com/channel/UCRr1xG_2WIDs18a6cIiCxeA"
+            },
+            {
+              "name": "discogs",
+              "url": "https://www.discogs.com/artist/7618671"
+            },
+            {
+              "name": "deezer",
+              "url": "https://www.deezer.com/artist/1477045"
+            },
+            {
+              "name": "oclc",
+              "url": "https://id.oclc.org/worldcat/entity/E39QQPVp836qD8MJb64BpRQfkt"
+            },
+            {
+              "name": "daft",
+              "url": "https://daft.fm/artists/daft-punk/"
+            },
+            {
+              "name": "bandsintown",
+              "url": "https://www.bandsintown.com/a/263"
+            },
+            {
+              "name": "apple",
+              "url": "https://itunes.apple.com/fr/artist/id5468295"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/fr/artist/5468295"
+            },
+            {
+              "name": "apple",
+              "url": "https://music.apple.com/fr/artist/5468295"
+            },
+            {
+              "name": "amazon",
+              "url": "https://music.amazon.fr/artists/B001E8WS3O"
+            },
+            {
+              "name": "worldcat",
+              "url": "https://www.worldcat.org/identities/lccn-no97063566/"
+            },
+            {
+              "name": "idref",
+              "url": "https://www.idref.fr/080492193"
+            },
+            {
+              "name": "jaxsta",
+              "url": "https://jaxsta.com/profile/0c43a427-4e1e-4986-8079-4b7a7359702e"
+            },
+            {
+              "name": "yandex",
+              "url": "https://music.yandex.com/artist/13905"
+            },
+            {
+              "name": "facebook",
+              "url": "https://www.facebook.com/daftpunk"
+            },
+            {
+              "name": "beatport",
+              "url": "https://www.beatport.com/artist/daft-punk/3547"
+            },
+            {
+              "name": "theaudiodb",
+              "url": "https://www.theaudiodb.com/artist/111492-Daft-Punk"
+            },
+            {
+              "name": "ototoy",
+              "url": "https://ototoy.jp/_/default/a/321671"
+            },
+            {
+              "name": "go",
+              "url": "https://id.ndl.go.jp/auth/ndlna/001155868"
+            },
+            {
+              "name": "goodreads",
+              "url": "https://www.goodreads.com/author/show/1032817"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/36819"
+            },
+            {
+              "name": "qobuz",
+              "url": "https://open.qobuz.com/artist/36819"
+            },
+            {
+              "name": "ototoy",
+              "url": "https://ototoy.jp/_/default/a/875226"
+            },
+            {
+              "name": "audiomack",
+              "url": "https://audiomack.com/daftpunk"
+            }
+          ],
+          "metadataProfileId": 1,
+          "monitorNewItems": "all",
+          "monitored": true,
+          "nextAlbum": null,
+          "path": "/music/Daft Punk",
+          "qualityProfileId": 1,
+          "ratings": {
+            "value": 9.3,
+            "votes": 27
+          },
+          "sortName": "daft punk",
+          "status": "ended",
+          "tadbId": 0,
+          "tags": []
+        },
+        "artistId": 1,
+        "disambiguation": "",
+        "duration": 16196600,
+        "foreignAlbumId": "aa997ea0-2936-40bd-884d-3af8a0e064dc",
+        "genres": [
+          "Electronic",
+          "Disco",
+          "Funk",
+          "Electro",
+          "French House",
+          "Pop",
+          "Nu Disco",
+          "Synth Funk",
+          "Club",
+          "Electro-Disco",
+          "Dance",
+          "Electronica",
+          "House",
+          "Progressive House",
+          "Synth-Pop"
+        ],
+        "id": 4,
+        "images": [
+          {
+            "coverType": "cover",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/5000a285-b67e-4cfc-b54b-2b98f1810d2e/46361185179-1200.jpg"
+          },
+          {
+            "coverType": "disc",
+            "extension": ".jpg",
+            "remoteUrl": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/4375c18f-f160-44d0-ae2b-795f1dd5870f/45500018775-1200.jpg"
+          }
+        ],
+        "links": [
+          {
+            "name": "randomaccessmemories",
+            "url": "http://www.randomaccessmemories.com/"
+          },
+          {
+            "name": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q8119033"
+          },
+          {
+            "name": "discogs",
+            "url": "https://www.discogs.com/master/556257"
+          },
+          {
+            "name": "allmusic",
+            "url": "https://www.allmusic.com/album/mw0002521619"
+          },
+          {
+            "name": "thequietus",
+            "url": "http://thequietus.com/articles/12374-daft-punk-random-access-memories-review"
+          },
+          {
+            "name": "rateyourmusic",
+            "url": "https://rateyourmusic.com/release/album/daft_punk/random_access_memories/"
+          },
+          {
+            "name": "pitchfork",
+            "url": "http://pitchfork.com/reviews/albums/18028-daft-punk-random-access-memories/"
+          },
+          {
+            "name": "offiziellecharts",
+            "url": "https://www.offiziellecharts.de/charts/album-details-215083"
+          },
+          {
+            "name": "pitchfork",
+            "url": "https://pitchfork.com/reviews/albums/daft-punk-random-access-memories-10th-anniversary-edition/"
+          },
+          {
+            "name": "last",
+            "url": "https://www.last.fm/music/Daft+Punk/Random+Access+Memories"
+          }
+        ],
+        "media": [
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 1
+          },
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 2
+          },
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 3
+          },
+          {
+            "mediumFormat": "Digital Media",
+            "mediumName": "",
+            "mediumNumber": 4
+          }
+        ],
+        "mediumCount": 4,
+        "monitored": true,
+        "overview": "",
+        "profileId": 1,
+        "ratings": {
+          "value": 8.1,
+          "votes": 42
+        },
+        "releaseDate": "2013-05-17T00:00:00Z",
+        "releases": [
+          {
+            "albumId": 4,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "10th anniversary edition",
+            "duration": 6616285,
+            "foreignReleaseId": "8ecfafd1-89a8-423a-968f-3fff47f0b0f9",
+            "format": "2xCD",
+            "id": 67,
+            "label": [
+              "Columbia"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 22
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "Brazil"
+            ],
+            "disambiguation": "",
+            "duration": 4464000,
+            "foreignReleaseId": "158f94bf-d77f-4055-afa4-8fc7e0b2a004",
+            "format": "CD",
+            "id": 68,
+            "label": [
+              "Columbia"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 13
+          },
+          {
+            "albumId": 4,
+            "country": [],
+            "disambiguation": "",
+            "duration": 4728000,
+            "foreignReleaseId": "b3484b6e-3daf-400c-be4a-f72a10cd66cd",
+            "format": "Unknown",
+            "id": 69,
+            "label": [],
+            "media": [
+              {
+                "mediumFormat": "Unknown",
+                "mediumName": "Unknown",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Pseudo-Release",
+            "title": "ランダム・アクセス・メモリーズ",
+            "trackCount": 14
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "Canada"
+            ],
+            "disambiguation": "",
+            "duration": 4477288,
+            "foreignReleaseId": "e69e2f55-a2c0-472e-b30b-f43b565b3fbe",
+            "format": "CD",
+            "id": 70,
+            "label": [
+              "Columbia"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 13
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "Australia"
+            ],
+            "disambiguation": "",
+            "duration": 4464000,
+            "foreignReleaseId": "bbfc83ad-826f-4957-893d-a808105c828b",
+            "format": "CD",
+            "id": 71,
+            "label": [
+              "Columbia"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 13
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "South Korea"
+            ],
+            "disambiguation": "",
+            "duration": 4464000,
+            "foreignReleaseId": "1f1710cf-17cf-4a5e-80df-d39ce2b191b9",
+            "format": "CD",
+            "id": 72,
+            "label": [
+              "Columbia"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 13
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "France",
+              "Germany",
+              "Italy",
+              "United Kingdom",
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 4464000,
+            "foreignReleaseId": "4867ceba-ffe7-40c0-a093-45be6c03c655",
+            "format": "2x12\" Vinyl",
+            "id": 73,
+            "label": [
+              "Columbia"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 13
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "24bit/88.2kHz",
+            "duration": 4468000,
+            "foreignReleaseId": "42662b17-c1a3-4ae7-9060-da4513798f7f",
+            "format": "Digital Media",
+            "id": 74,
+            "label": [
+              "Sony Records International",
+              "Sony Records International"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Withdrawn",
+            "title": "Random Access Memories",
+            "trackCount": 13
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "United States",
+              "[Worldwide]"
+            ],
+            "disambiguation": "Apple Digital Master",
+            "duration": 4464000,
+            "foreignReleaseId": "36e2aede-346d-4931-8565-78d810d167c7",
+            "format": "Digital Media",
+            "id": 75,
+            "label": [
+              "Columbia"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 13
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "1/2\" 15 IPS",
+            "duration": 5362000,
+            "foreignReleaseId": "c7e5cfae-3313-40d5-88c8-cea90656eb45",
+            "format": "Digital Media",
+            "id": 76,
+            "label": [
+              "[no label]"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Bootleg",
+            "title": "Random Access Memories",
+            "trackCount": 15
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 5372000,
+            "foreignReleaseId": "86b962b4-6cfb-48fc-a313-a58424fcb317",
+            "format": "USB Flash Drive",
+            "id": 77,
+            "label": [
+              "Columbia"
+            ],
+            "media": [
+              {
+                "mediumFormat": "USB Flash Drive",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 15
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "USB FLAC, 24-bit / 88.2kHz",
+            "duration": 5372000,
+            "foreignReleaseId": "873e0cbd-f696-4e79-9868-e469274bbbe4",
+            "format": "USB Flash Drive",
+            "id": 78,
+            "label": [
+              "Columbia"
+            ],
+            "media": [
+              {
+                "mediumFormat": "USB Flash Drive",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 15
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "Japan"
+            ],
+            "disambiguation": "",
+            "duration": 4739557,
+            "foreignReleaseId": "79215cdf-4764-4dee-b0b9-fec1643df7c5",
+            "format": "CD",
+            "id": 79,
+            "label": [
+              "Sony Records International"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 14
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "limited box set edition",
+            "duration": 11418000,
+            "foreignReleaseId": "fc1eb6d6-1c46-429a-8332-4f881c541ae7",
+            "format": "2x12\" Vinyl, 10\" Vinyl, USB Flash Drive",
+            "id": 80,
+            "label": [
+              "Columbia",
+              "Columbia"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 2
+              },
+              {
+                "mediumFormat": "10\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 3
+              },
+              {
+                "mediumFormat": "USB Flash Drive",
+                "mediumName": "",
+                "mediumNumber": 4
+              }
+            ],
+            "mediumCount": 4,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 30
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "Europe"
+            ],
+            "disambiguation": "10th anniversary edition",
+            "duration": 6616285,
+            "foreignReleaseId": "6940fcdf-6e70-4764-8782-18e2c1e600de",
+            "format": "2xCD",
+            "id": 81,
+            "label": [
+              "Columbia",
+              "Legacy",
+              "Sony Music"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 22
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "",
+            "duration": 4464000,
+            "foreignReleaseId": "5000a285-b67e-4cfc-b54b-2b98f1810d2e",
+            "format": "Digital Media",
+            "id": 82,
+            "label": [
+              "Columbia"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 13
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "",
+            "duration": 4477288,
+            "foreignReleaseId": "a8308466-dd18-4912-9192-ccd0eb1878e0",
+            "format": "CD",
+            "id": 83,
+            "label": [
+              "Columbia"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 13
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "France",
+              "Germany",
+              "Netherlands",
+              "United Kingdom"
+            ],
+            "disambiguation": "",
+            "duration": 4477288,
+            "foreignReleaseId": "f6758afb-ecff-410e-8979-b131cfa3c6d3",
+            "format": "CD",
+            "id": 84,
+            "label": [
+              "Columbia"
+            ],
+            "media": [
+              {
+                "mediumFormat": "CD",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 13
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "Europe"
+            ],
+            "disambiguation": "",
+            "duration": 4461000,
+            "foreignReleaseId": "ecf72e5a-e378-485e-bb87-7ebbd0430a79",
+            "format": "2x12\" Vinyl",
+            "id": 85,
+            "label": [
+              "Columbia",
+              "Sony Music"
+            ],
+            "media": [
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "12\" Vinyl",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 13
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "United States"
+            ],
+            "disambiguation": "10th anniversary edition",
+            "duration": 6600000,
+            "foreignReleaseId": "4375c18f-f160-44d0-ae2b-795f1dd5870f",
+            "format": "3xVinyl",
+            "id": 86,
+            "label": [
+              "Rough Trade"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Vinyl",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "Vinyl",
+                "mediumName": "",
+                "mediumNumber": 2
+              },
+              {
+                "mediumFormat": "Vinyl",
+                "mediumName": "",
+                "mediumNumber": 3
+              }
+            ],
+            "mediumCount": 3,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 22
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "88.2kHz/24‐bit",
+            "duration": 4464000,
+            "foreignReleaseId": "ec116461-5b0d-4c98-bb44-a4de5de63076",
+            "format": "Digital Media",
+            "id": 87,
+            "label": [
+              "Columbia"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              }
+            ],
+            "mediumCount": 1,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 13
+          },
+          {
+            "albumId": 4,
+            "country": [],
+            "disambiguation": "Complete Audiophile Edition",
+            "duration": 16196600,
+            "foreignReleaseId": "bd104f75-c502-40cf-b46a-83a0535984d4",
+            "format": "4xDigital Media",
+            "id": 88,
+            "label": [],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 2
+              },
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 3
+              },
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 4
+              }
+            ],
+            "mediumCount": 4,
+            "monitored": true,
+            "status": "Bootleg",
+            "title": "Random Access Memories",
+            "trackCount": 49
+          },
+          {
+            "albumId": 4,
+            "country": [
+              "[Worldwide]"
+            ],
+            "disambiguation": "10th anniversary edition",
+            "duration": 6610659,
+            "foreignReleaseId": "e65fcfb0-02dc-407c-ab28-8168dafcb999",
+            "format": "2xDigital Media",
+            "id": 89,
+            "label": [
+              "Columbia",
+              "Legacy"
+            ],
+            "media": [
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 1
+              },
+              {
+                "mediumFormat": "Digital Media",
+                "mediumName": "",
+                "mediumNumber": 2
+              }
+            ],
+            "mediumCount": 2,
+            "monitored": false,
+            "status": "Official",
+            "title": "Random Access Memories",
+            "trackCount": 22
+          }
+        ],
+        "secondaryTypes": [],
+        "title": "Random Access Memories"
+      },
+      "links": [
+        {
+          "name": "daftpunk",
+          "url": "https://daftpunk.com/"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/1289"
+        },
+        {
+          "name": "musicmoz",
+          "url": "http://musicmoz.org/Bands_and_Artists/D/Daft_Punk/"
+        },
+        {
+          "name": "imdb",
+          "url": "https://www.imdb.com/name/nm1386916/"
+        },
+        {
+          "name": "myspace",
+          "url": "https://myspace.com/daftpunk"
+        },
+        {
+          "name": "bbc",
+          "url": "https://www.bbc.co.uk/music/artists/056e4f3e-d505-4dad-8ec1-d04f521cbb56"
+        },
+        {
+          "name": "allmusic",
+          "url": "https://www.allmusic.com/artist/mn0000667669"
+        },
+        {
+          "name": "last",
+          "url": "https://www.last.fm/music/Daft+Punk"
+        },
+        {
+          "name": "viaf",
+          "url": "http://viaf.org/viaf/131208258"
+        },
+        {
+          "name": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q185828"
+        },
+        {
+          "name": "emimusic",
+          "url": "http://emimusic.jp/daftpunk"
+        },
+        {
+          "name": "sonymusic",
+          "url": "http://sonymusic.co.jp/daftpunk"
+        },
+        {
+          "name": "secondhandsongs",
+          "url": "https://secondhandsongs.com/artist/2933"
+        },
+        {
+          "name": "rateyourmusic",
+          "url": "https://rateyourmusic.com/artist/daft-punk"
+        },
+        {
+          "name": "wikimedia",
+          "url": "https://commons.wikimedia.org/wiki/File:Daftpunklapremiere2010.jpg"
+        },
+        {
+          "name": "twitter",
+          "url": "https://twitter.com/daftpunk"
+        },
+        {
+          "name": "deezer",
+          "url": "https://www.deezer.com/artist/27"
+        },
+        {
+          "name": "spotify",
+          "url": "https://open.spotify.com/artist/4tZwfgrHOc3mvqYlEYSvVi"
+        },
+        {
+          "name": "genius",
+          "url": "https://genius.com/artists/Daft-punk"
+        },
+        {
+          "name": "mouskni",
+          "url": "http://mouskni.com/artists/daft-punk/"
+        },
+        {
+          "name": "imvdb",
+          "url": "https://imvdb.com/n/daft-punk"
+        },
+        {
+          "name": "tidal",
+          "url": "https://tidal.com/artist/8847"
+        },
+        {
+          "name": "instagram",
+          "url": "https://www.instagram.com/daftpunk/"
+        },
+        {
+          "name": "d-nb",
+          "url": "https://d-nb.info/gnd/10198300-1"
+        },
+        {
+          "name": "loc",
+          "url": "http://id.loc.gov/authorities/names/no97063566"
+        },
+        {
+          "name": "bnf",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb139764066"
+        },
+        {
+          "name": "dailymotion",
+          "url": "https://www.dailymotion.com/daftpunk"
+        },
+        {
+          "name": "songkick",
+          "url": "https://www.songkick.com/artists/368193"
+        },
+        {
+          "name": "soundcloud",
+          "url": "https://soundcloud.com/daftpunkofficialmusic"
+        },
+        {
+          "name": "cdjapan",
+          "url": "https://www.cdjapan.co.jp/person/700202980"
+        },
+        {
+          "name": "musik-sammler",
+          "url": "https://www.musik-sammler.de/artist/2854/"
+        },
+        {
+          "name": "musixmatch",
+          "url": "https://www.musixmatch.com/artist/Daft-Punk"
+        },
+        {
+          "name": "muzikum",
+          "url": "https://muzikum.eu/en/daft-punk/lyrics"
+        },
+        {
+          "name": "napster",
+          "url": "https://us.napster.com/artist/daft-punk"
+        },
+        {
+          "name": "junodownload",
+          "url": "https://www.junodownload.com/artists/Daft+Punk/releases/"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://www.qobuz.com/fr-fr/interpreter/daft-punk/36819"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://www.qobuz.com/fr-fr/interpreter/daft-punk/36819"
+        },
+        {
+          "name": "ra",
+          "url": "https://ra.co/dj/daftpunk"
+        },
+        {
+          "name": "soundtrackcollector",
+          "url": "http://soundtrackcollector.com/composer/10148/"
+        },
+        {
+          "name": "whosampled",
+          "url": "https://www.whosampled.com/Daft-Punk/"
+        },
+        {
+          "name": "twitch",
+          "url": "https://www.twitch.tv/daftpunk"
+        },
+        {
+          "name": "vgmdb",
+          "url": "https://vgmdb.net/artist/13389"
+        },
+        {
+          "name": "muziekweb",
+          "url": "https://www.muziekweb.nl/Link/M00000098950/POPULAR/"
+        },
+        {
+          "name": "setlist",
+          "url": "https://www.setlist.fm/setlists/daft-punk-bd6d5a2.html"
+        },
+        {
+          "name": "youtube",
+          "url": "https://www.youtube.com/channel/UC_kRDKYrUlrbtrSiyu5Tflg"
+        },
+        {
+          "name": "tiktok",
+          "url": "https://www.tiktok.com/@daftpunk"
+        },
+        {
+          "name": "45cat",
+          "url": "https://www.45cat.com/artist/daft-punk"
+        },
+        {
+          "name": "livefans",
+          "url": "https://www.livefans.jp/artists/2584"
+        },
+        {
+          "name": "mora",
+          "url": "https://mora.jp/artist/332271/"
+        },
+        {
+          "name": "youtube",
+          "url": "https://music.youtube.com/channel/UCRr1xG_2WIDs18a6cIiCxeA"
+        },
+        {
+          "name": "discogs",
+          "url": "https://www.discogs.com/artist/7618671"
+        },
+        {
+          "name": "deezer",
+          "url": "https://www.deezer.com/artist/1477045"
+        },
+        {
+          "name": "oclc",
+          "url": "https://id.oclc.org/worldcat/entity/E39QQPVp836qD8MJb64BpRQfkt"
+        },
+        {
+          "name": "daft",
+          "url": "https://daft.fm/artists/daft-punk/"
+        },
+        {
+          "name": "bandsintown",
+          "url": "https://www.bandsintown.com/a/263"
+        },
+        {
+          "name": "apple",
+          "url": "https://itunes.apple.com/fr/artist/id5468295"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/fr/artist/5468295"
+        },
+        {
+          "name": "apple",
+          "url": "https://music.apple.com/fr/artist/5468295"
+        },
+        {
+          "name": "amazon",
+          "url": "https://music.amazon.fr/artists/B001E8WS3O"
+        },
+        {
+          "name": "worldcat",
+          "url": "https://www.worldcat.org/identities/lccn-no97063566/"
+        },
+        {
+          "name": "idref",
+          "url": "https://www.idref.fr/080492193"
+        },
+        {
+          "name": "jaxsta",
+          "url": "https://jaxsta.com/profile/0c43a427-4e1e-4986-8079-4b7a7359702e"
+        },
+        {
+          "name": "yandex",
+          "url": "https://music.yandex.com/artist/13905"
+        },
+        {
+          "name": "facebook",
+          "url": "https://www.facebook.com/daftpunk"
+        },
+        {
+          "name": "beatport",
+          "url": "https://www.beatport.com/artist/daft-punk/3547"
+        },
+        {
+          "name": "theaudiodb",
+          "url": "https://www.theaudiodb.com/artist/111492-Daft-Punk"
+        },
+        {
+          "name": "ototoy",
+          "url": "https://ototoy.jp/_/default/a/321671"
+        },
+        {
+          "name": "go",
+          "url": "https://id.ndl.go.jp/auth/ndlna/001155868"
+        },
+        {
+          "name": "goodreads",
+          "url": "https://www.goodreads.com/author/show/1032817"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://open.qobuz.com/artist/36819"
+        },
+        {
+          "name": "qobuz",
+          "url": "https://open.qobuz.com/artist/36819"
+        },
+        {
+          "name": "ototoy",
+          "url": "https://ototoy.jp/_/default/a/875226"
+        },
+        {
+          "name": "audiomack",
+          "url": "https://audiomack.com/daftpunk"
+        }
+      ],
+      "metadataProfileId": 1,
+      "monitorNewItems": "all",
+      "monitored": true,
+      "nextAlbum": null,
+      "path": "/music/Daft Punk",
+      "qualityProfileId": 1,
+      "ratings": {
+        "value": 9.3,
+        "votes": 27
+      },
+      "rootFolderPath": "/music",
+      "sortName": "daft punk",
+      "statistics": {
+        "albumCount": 4,
+        "percentOfTracks": 0.9259259259259259,
+        "sizeOnDisk": 8875,
+        "totalTrackCount": 108,
+        "trackCount": 108,
+        "trackFileCount": 1
+      },
+      "status": "ended",
+      "tadbId": 0,
+      "tags": []
+    }
+  ]
+}

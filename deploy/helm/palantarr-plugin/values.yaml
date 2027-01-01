@@ -1,0 +1,111 @@
+image:
+  # The plugin's image, e.g. ghcr.io/palantarr/images/palantarr-plugin-demo-books.
+  repository: ""
+  # Defaults to the chart's appVersion.
+  tag: ""
+  # Each image's digest by name (palantarr-web, ...): a release's chart
+  # holds its images' and names them by digest while tag is unset.
+  digests: {}
+  pullPolicy: IfNotPresent
+  # Secrets for a private registry, by name.
+  pullSecrets: []
+
+# The palantarr server's plugin port, e.g. http://palantarr-server:8081
+serverUrl: ""
+
+# A second copy of a plugin, for a second upstream: its own id and name
+# (e.g. pluginId: "films-4k", pluginName: "Films 4K"). Its settings follow
+# the id: PALANTARR_FILMS_4K_URL, ...
+pluginId: ""
+pluginName: ""
+
+# Its own token, derived for its id (pluginId, or the plugin's own) from the
+# server's key: from the server's pod,
+#   kubectl exec deploy/palantarr-server -- palantarr-server plugin-token <id>
+# or, with the id in the palantarr chart's plugins.external, the chart's
+# palantarr-plugin-tokens Secret under the id. An existing Secret holding it...
+pluginToken:
+  existingSecret: ""
+  key: plugin-token
+  # ...or the token itself (the chart keeps it in a Secret).
+  value: ""
+
+# The plugin's own settings, as container env entries (value or valueFrom).
+env: []
+
+# The plugin's log filter (RUST_LOG). Empty: info.
+logLevel: ""
+
+# OpenTelemetry OTLP/HTTP export (leave blank to disable).
+observability:
+  otlpEndpoint: ""
+  logFormat: ""
+
+# A plugin needing more sets its own in its values.yaml (limits.memory in Mi
+# or Gi), which .github/scripts/plugin-files.mjs gives Compose too.
+resources:
+  requests: { cpu: 5m, memory: 16Mi }
+  limits: { memory: 64Mi }
+
+# Optional shared media volume mounted at the same path across downloaders
+# and media plugins so hardlinks and atomic moves stay on one filesystem.
+# See docs/administering/storage.md.
+mediaStorage:
+  enabled: false
+  # Name of an existing PersistentVolumeClaim (ReadWriteMany across nodes, or
+  # ReadWriteOnce on a single-node cluster). Required when enabled is true.
+  existingClaim: ""
+  mountPath: /media
+  readOnly: false
+  # More claims, for media kept elsewhere (another disk, a share), each at
+  # its own path, inside mountPath or not, e.g.
+  # - { existingClaim: games-share, mountPath: /media/library/games, readOnly: true }
+  more: []
+  # The user and group its files are written as: the other apps' on the
+  # volume, so each reads what the other writes. Blank: the image's.
+  runAsUser: null
+  runAsGroup: null
+
+# For a plugin that runs programs of its own (session viewers, see
+# docs/developing/plugins/sessions.md): what they need that a pod, read-only
+# and with no rights, hasn't. A GPU is one of `resources`, by the name its
+# device plugin gives it: limits: { example.com/gpu: 1 }.
+runs:
+  # The size of /dev/shm, in memory (it counts towards limits.memory): 1Gi.
+  # Empty: the container runtime's own, 64 MiB.
+  sharedMemory: ""
+  # Folders the programs write in, emptied with the pod, each with the most
+  # it holds, e.g. - { path: /tmp, sizeLimit: 2Gi }. With exec: true, programs
+  # are run from it: a pod always may, Compose only then.
+  writable: []
+  # A claim the programs themselves are on.
+  programs:
+    existingClaim: ""
+    mountPath: /programs
+    readOnly: false
+  # A claim for what they save.
+  saves:
+    existingClaim: ""
+    mountPath: /saves
+  # The RuntimeClass the pod runs under, where a GPU's driver needs one.
+  runtimeClassName: ""
+  # Groups the pod is in besides its own, by number: a device's.
+  supplementalGroups: []
+
+# Only the palantarr server may reach the plugin, and the plugin reaches
+# only the server, the cluster's DNS and the public internet, and these.
+networkPolicy:
+  enabled: true
+  # The server in another namespace: a selector for it. Empty: this namespace.
+  serverNamespaceSelector: {}
+  # NetworkPolicy peers the plugin may also reach: an upstream on the LAN or
+  # in the cluster, the telemetry collector. e.g.
+  #   - ipBlock: { cidr: 192.168.1.20/32 }
+  #   - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: media } }
+  upstreams: []
+  # The cluster's DNS, as NetworkPolicy peers: the only place port 53 goes.
+  # kube-dns's pods by default (CoreDNS keeps the label); a node-local cache
+  # by its address, e.g. - ipBlock: { cidr: 169.254.20.10/32 }. Empty: anywhere.
+  dns:
+    - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } }
+      podSelector: { matchLabels: { k8s-app: kube-dns } }

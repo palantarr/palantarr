@@ -1,0 +1,19 @@
+# On top of compose.yaml, for the phone of the family's reading scenario
+# (run.sh): the server binary, set as the app sets it when it keeps a copy
+# (desktop/src/embedded.rs): following the server as whoever signed in on it,
+# with no plugin of its own; and the app's page by a name of this machine's.
+services:
+  server:
+    environment:
+      PALANTARR_FOLLOWS: http://auth-proxy:8080
+      PALANTARR_FOLLOWS_TOKEN: ${E2E_TOKEN:?run.sh sets it}
+      PALANTARR_DEPLOYED_PLUGINS: ""
+    networks: { home: {} }
+  web:
+    ports: !reset []
+    # Not on the stack's: its proxy asks for a `web` too.
+    networks: { ui: {}, device: { aliases: [device, device.localhost] } }
+
+networks:
+  home: { name: "${E2E_HOME:?scenario.sh sets it}", external: true }
+  device: { name: "${E2E_HOME}-device", external: true }

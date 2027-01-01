@@ -1,0 +1,10 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-paperless-integration
+
+env: []
+  # - name: PALANTARR_PAPERLESS_INTEGRATION_URL
+  #   value: http://paperless:8000
+  # - name: PALANTARR_PAPERLESS_INTEGRATION_TOKEN
+  #   valueFrom: { secretKeyRef: { name: paperless, key: token } }
+  # - name: PALANTARR_PAPERLESS_INTEGRATION_PUBLIC_URL
+  #   value: https://paperless.example

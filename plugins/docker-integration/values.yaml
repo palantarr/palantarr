@@ -1,0 +1,12 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-docker-integration
+
+env: []
+  # - name: PALANTARR_DOCKER_INTEGRATION_URL
+  #   value: http://docker-socket-proxy:2375
+  # - name: PALANTARR_DOCKER_INTEGRATION_TOKEN
+  #   valueFrom: { secretKeyRef: { name: docker, key: token } }
+  # - name: PALANTARR_DOCKER_INTEGRATION_LABEL_PREFIX
+  #   value: palantarr.dashboard
+  # - name: PALANTARR_DOCKER_INTEGRATION_INCLUDE_UNLABELLED
+  #   value: "false"

@@ -1,0 +1,33 @@
+[package]
+name = "palantarr-plugin-bazarr-integration"
+description = "palantarr plugin: Bazarr subtitle status and missing subtitle widgets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+async-trait.workspace = true
+palantarr-arr-client.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+palantarr-titles.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+palantarr-sdk = { workspace = true, features = ["plugin"] }
+anyhow.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+palantarr-sdk = { workspace = true, features = ["testing"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+palantarr-sdk = { workspace = true, features = ["wasm"] }
+
+[lints]
+workspace = true

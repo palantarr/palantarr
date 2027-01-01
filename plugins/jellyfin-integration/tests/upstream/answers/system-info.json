@@ -1,0 +1,41 @@
+{
+  "request": "GET /System/Info",
+  "status": 200,
+  "answer": {
+    "CachePath": "/cache",
+    "CanLaunchWebBrowser": false,
+    "CanSelfRestart": true,
+    "CastReceiverApplications": [
+      {
+        "Id": "F007D354",
+        "Name": "Stable"
+      },
+      {
+        "Id": "6F511C87",
+        "Name": "Unstable"
+      }
+    ],
+    "CompletedInstallations": [],
+    "EncoderLocation": "System",
+    "HasPendingRestart": false,
+    "HasUpdateAvailable": false,
+    "Id": "e913da5687b445d894b039991a61d436",
+    "InternalMetadataPath": "/config/metadata",
+    "IsShuttingDown": false,
+    "ItemsByNamePath": "/config/metadata",
+    "LocalAddress": "http://172.17.0.3:8096",
+    "LogPath": "/config/log",
+    "OperatingSystem": "",
+    "OperatingSystemDisplayName": "",
+    "ProductName": "Jellyfin Server",
+    "ProgramDataPath": "/config",
+    "ServerName": "964a520629cd",
+    "StartupWizardCompleted": true,
+    "SupportsLibraryMonitor": true,
+    "SystemArchitecture": "X64",
+    "TranscodingTempPath": "/cache/transcodes",
+    "Version": "12.4.0",
+    "WebPath": "/jellyfin/jellyfin-web",
+    "WebSocketPortNumber": 8096
+  }
+}

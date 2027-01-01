@@ -1,0 +1,67 @@
+{
+  "_ignore": [
+    "query"
+  ],
+  "calls": [
+    {
+      "body": {
+        "media_type": "movie"
+      },
+      "answer": {
+        "items": [
+          {
+            "plugin": "demo-catalogue",
+            "id": "9101",
+            "media_type": "movie",
+            "title": "The Long Field",
+            "year": 2019,
+            "overview": "Three summers on a failing farm.",
+            "external_ids": {
+              "demo": "9101"
+            }
+          },
+          {
+            "plugin": "demo-catalogue",
+            "id": "9102",
+            "media_type": "movie",
+            "title": "Paper Cranes",
+            "year": 2022,
+            "overview": "A girl folds her way across a city.",
+            "external_ids": {
+              "demo": "9102"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "body": {
+        "media_type": "series"
+      },
+      "answer": {
+        "items": [],
+        "reason": "no catalogue searches series"
+      }
+    },
+    {
+      "body": {
+        "media_type": "comic"
+      },
+      "answer": {
+        "items": [
+          {
+            "plugin": "demo-catalogue",
+            "id": "301",
+            "media_type": "comic",
+            "title": "Harbour Lights",
+            "year": 2012,
+            "overview": "A lighthouse keeper's last season, in twelve issues.",
+            "external_ids": {
+              "demo": "301"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

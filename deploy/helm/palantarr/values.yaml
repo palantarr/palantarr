@@ -1,0 +1,397 @@
+global:
+  # How plugins run alongside the server:
+  # - distributed (default on Kubernetes): lean palantarr-server image; plugins
+  #   run in their own pods via the palantarr-plugin chart.
+  # - in-process: palantarr-server-wasm image with the WebAssembly plugin host
+  #   enabled (one-click installs from the Plugins page or declarative via
+  #   server.plugins). See docs/administering/deployment-modes.md.
+  pluginMode: distributed
+
+image:
+  registry: ghcr.io/palantarr/images
+  # Defaults to the chart's appVersion.
+  tag: ""
+  # Each image's digest by name (palantarr-web, ...): a release's chart
+  # holds its images' and names them by digest while tag is unset.
+  digests: {}
+  pullPolicy: IfNotPresent
+  # Secrets for a private registry, by name: on every pod the chart runs.
+  pullSecrets: []
+  # The build the server and web app say they are (PALANTARR_VERSION,
+  # PALANTARR_COMMIT), over the images' own: a local build's stamp, given
+  # here so the images themselves stay the same when their code does.
+  version: ""
+  commit: ""
+
+server:
+  # Refuse the UI's API without a signed-in user. On whenever a login is wired
+  # (auth.enabled or auth.external); set it yourself for any other (see auth).
+  requireAuth: false
+  # The admins' ids (their emails). Required behind a login (requireAuth,
+  # auth.enabled or auth.external): the chart won't render without one.
+  admins: []
+  # Names the UI is reached by besides the Ingress host (a load balancer's,
+  # say). Without login it answers only by these, the Ingress host, an IP
+  # address or localhost, against DNS rebinding.
+  publishedOn: []
+  # Hosts plugins may register from (`.suffix` matches a domain). Empty:
+  # this release's namespace only (`.<namespace>.svc`, how the chart's
+  # plugins are reached).
+  pluginAllowedHosts: []
+  # Signers ("<issuer> <identity> [<source-repository> [<source-ref>]]", the
+  # identity and ref may use *) whose signed plugins run in-app by default,
+  # besides palantarr's own registry's.
+  trustedSigners: []
+  # Plugin signature checks: auto (empty), strict or false.
+  verifySignatures: ""
+  # Plugin ids whose screens run in-app though unsigned, for local development.
+  inAppPlugins: []
+  # Where the Doctor looks for the latest release (a URL), or off. Empty:
+  # palantarr's releases.
+  updateCheck: ""
+  # The most the plugins' libraries take in memory, in megabytes. Blank: 96.
+  # Raised, raise resources.limits.memory by as much.
+  libraryCacheMb: ""
+  # What users' data leaves free of the data volume, in megabytes: past it,
+  # a file or document of theirs is refused, and says why. Blank: 200; 0: none.
+  dataReserveMb: ""
+  # The app's name and logo (a URL), over what admins set in Settings.
+  appName: ""
+  appLogo: ""
+  # The server's log filter (RUST_LOG). Empty: info.
+  logLevel: ""
+  # The key sealing plugins' secrets in the store (32 characters, 64 hex
+  # digits, or base64 of 32 bytes), kept apart from /data: the chart makes it
+  # in <release>-server on install (under Argo CD, secretBootstrap makes it),
+  # or existingSecret names your own.
+  secretKey:
+    existingSecret: ""
+    key: secret-key
+  # The registries the default plugins are found in, comma-separated: URLs,
+  # or files in the server image (`file:///usr/share/palantarr/registry/index.yaml`
+  # is the official registry as of the image's build). Blank: palantarr's
+  # own registry, falling back to the image's copy when it can't be read.
+  # The store lists its own (plugins.env, or its settings).
+  pluginIndexes: ""
+  # Plugins installed on first start from the plugin store, each once:
+  # signed, updatable from Plugins, and removable (a removed one isn't
+  # installed again). Installed by the in-process plugin host, or the
+  # Kubernetes installer; with neither (distributed, the installer off), the
+  # chart runs each as a pod of its own, at the chart's version. Entries:
+  # "<id>" or "<id>@<version>".
+  defaultPlugins: [library, calendar, search]
+  # Declarative in-process plugins (used when global.pluginMode is "in-process").
+  # Entries may be "<id>", "<id>@<version>", or "<id>=<oci-or-url-ref>".
+  plugins: []
+  # Optional read-only directory of pre-mounted .wasm plugins (PALANTARR_PLUGINS_DIR).
+  pluginsDir: ""
+  # Opt-in in-cluster Kubernetes plugin installer (distributed mode only).
+  # Off by default so GitOps clusters never grant the server pod write access
+  # to Kubernetes workloads. When enabled, the chart creates a namespace-scoped
+  # ServiceAccount + Role allowing the server to create, update, and delete
+  # palantarr-plugin-* Deployments and Services in this release's namespace.
+  kubernetesInstaller:
+    enabled: false
+    # The registries its plugin pods' images may come from (prefixes, as the
+    # image names them: `ghcr.io/palantarr/images`), each by digest. Empty:
+    # image.registry.
+    trustedRegistries: []
+  # The database (everyone's settings and requests), at /data. Off, it's an
+  # emptyDir: lost whenever the pod goes.
+  persistence:
+    enabled: true
+    size: 1Gi
+    # Blank: the cluster's default StorageClass.
+    storageClass: ""
+    # A PersistentVolumeClaim of your own, instead of the chart's.
+    existingClaim: ""
+    # On the chart's claim: a GitOps tool's or a backup's, say.
+    annotations: {}
+    labels: {}
+  # What a large library takes: docs/administering/configuration.md.
+  resources:
+    requests: { cpu: 10m, memory: 64Mi }
+    limits: { memory: 512Mi }
+
+# The plugin pods the chart runs (these, and the defaults it runs itself).
+# Each reads its own token, derived for its id (see pluginTokenKey), and
+# starts on for every service it offers.
+plugins:
+  # Run in every release: the plugin store.
+  run: [registry]
+  # Plugins deployed by charts of their own (palantarr-plugin), by id: each
+  # gets its token in the <fullname>-plugin-tokens Secret under its id (the
+  # plugin chart's pluginToken.existingSecret and .key; the Secret is
+  # palantarr-plugin-tokens for a release named palantarr), and starts on.
+  # Any other plugin needs a token derived for it, and starts off.
+  external: []
+  # Their log filter (RUST_LOG). Empty: info.
+  logLevel: ""
+  # Environment by plugin id, a setting's above all:
+  # { <id>: { PALANTARR_<ID>_<SETTING>: value } }.
+  env: {}
+  # What a plugin's pod needs besides the others', by id: the `runs` and
+  # `resources` of the palantarr-plugin chart, over what palantarr's own
+  # plugins ask for. For the pods the chart runs, and those the Kubernetes
+  # installer makes, which gives a plugin nothing not said here or there:
+  # { <id>: { runs: { writable: [{ path: /tmp, sizeLimit: 1Gi }] } } }.
+  pods: {}
+  # The shared media volume (docs/administering/storage.md), in the plugins
+  # named here: the ones that work on files there (their values.yaml says
+  # so), and in the server when it hosts them (`pluginMode: in-process`).
+  # It's a claim in this release's namespace.
+  media:
+    plugins: []
+    existingClaim: ""
+    mountPath: /media
+    readOnly: false
+    # The user and group their files are written as (the server's too, when
+    # it hosts them): the other apps' on the volume, so each reads what the
+    # other writes. Blank: the image's.
+    runAsUser: null
+    runAsGroup: null
+  resources:
+    requests: { cpu: 5m, memory: 16Mi }
+    limits: { memory: 64Mi }
+
+web:
+  # Stateless, so it scales: above 1, a PodDisruptionBudget keeps one up.
+  replicas: 1
+  # The app files people get at /get/ (docs/administering/desktop.md): a
+  # claim in this release's namespace holding them, and the folder in it.
+  # Read-only here. Blank: none are offered.
+  apps:
+    existingClaim: ""
+    subPath: ""
+  resources:
+    requests: { cpu: 5m, memory: 16Mi }
+    limits: { memory: 64Mi }
+
+# The key each plugin's token is derived from with its id: a token registers
+# its own id alone, and no plugin is given the key. The bootstrap Job (a
+# pre-install and pre-upgrade hook) makes it once, unless an existing Secret
+# holds it, and derives the tokens of the plugins the release runs
+# (plugins.run, the defaults it runs itself and plugins.external) into
+# <fullname>-plugin-tokens. Another plugin's:
+#   kubectl exec deploy/<fullname>-server -- palantarr-server plugin-token <id>
+pluginTokenKey:
+  existingSecret: ""
+  key: plugin-token-key
+
+ingress:
+  enabled: false
+  className: ""
+  # The controller the login is wired for: nginx (its auth annotations),
+  # traefik (Middlewares, so Traefik's CRDs must be installed), or gateway
+  # (Gateway API HTTPRoutes in place of Ingresses; className and tls unused).
+  # For another, leave the chart's login off and put your own forward-auth in
+  # front (auth).
+  controller: nginx
+  # With controller=gateway. The chart's login is the HTTPRoute ExternalAuth
+  # filter: the experimental channel's CRDs and an implementation that
+  # supports it. No auth.basicAuth.paths.
+  gateway:
+    # The Gateway (and listener) the HTTPRoute attaches to, e.g.
+    #   - { name: public, namespace: gateway-system, sectionName: https }
+    parentRefs: []
+    # Each rule's timeouts, as HTTPRoute takes them: e.g. { request: 300s }.
+    timeouts: {}
+    # True: the login is a policy of the Gateway's own, attached to the
+    # rule named `app` (sectionName), not a filter. That rule then has no
+    # login filter and no header removal (a route filter runs after such a
+    # policy, and would remove the login's user): the Gateway must remove
+    # the user's headers before its policy asks.
+    loginPolicy: false
+  host: palantarr.example
+  # The address people reach palantarr at, when it isn't http(s)://<host>:
+  # another port, or a path in front. The login's redirects are built from it.
+  publicUrl: ""
+  annotations: {}
+  tls: []
+  # Opt-in unauthenticated public frontend routes (`/p` and `/api/v1/public`).
+  # Off by default. When enabled, creates a separate Ingress without oauth2-proxy
+  # auth annotations (Traefik strips incoming `X-Auth-Request-*` headers; the
+  # server ignores them on those paths either way).
+  publicRoutes:
+    enabled: false
+
+# Login. palantarr doesn't do it itself: oauth2-proxy signs people in against
+# an OIDC provider, and the server takes the user from the headers the proxy
+# adds (X-Auth-Request-Email, -Preferred-Username, -Picture). The chart runs one
+# (enabled), or uses the cluster's own (external). Either way, the login's
+# answer replaces those headers from clients (Traefik clears them first), and
+# the server refuses requests without them. Behind nginx, the login is an
+# auth-url: with nothing to set the user, the chart won't render. Another
+# ingress (Istio ext-authz, say): leave both off with ingress.enabled=false,
+# have it pass the headers, and set server.requireAuth.
+auth:
+  enabled: false
+  # A login the cluster already runs, in place of the chart's.
+  external:
+    # Traefik Middlewares that sign people in (forward-auth), as Ingresses
+    # name them: <namespace>-<name>@kubernetescrd.
+    traefikMiddlewares: []
+    # nginx: the login's auth-url and its sign-in page.
+    nginxAuthUrl: ""
+    nginxSigninUrl: ""
+    # Gateway: HTTPRoute filters that sign people in (an ExternalAuth, or an
+    # implementation's ExtensionRef), run after the user's headers are removed.
+    gatewayFilters: []
+  # Session cookies over HTTPS only. False only for plain-HTTP local stacks.
+  cookieSecure: true
+  # Signs the session cookie. Blank: generated once and kept across upgrades.
+  cookieSecret: ""
+  # Or bring the whole Secret: keys cookie-secret, and (with the bundled Dex)
+  # client-id and client-secret. Needed under `helm template` and Argo CD,
+  # where the chart can't look up what it generated last time and would
+  # generate new values on every sync (signing everyone out).
+  existingSecret: ""
+
+  # Paths for clients that can't follow the browser login (an e-reader's
+  # catalog, say; each plugin's guide names its own). On these a browser
+  # signed in as usual, or a username and password from an htpasswd list, is
+  # let in, the name passed on as the user: so each name is that user's email.
+  #   htpasswd -nbB alice@example.com 'a-password'
+  basicAuth:
+    paths: []
+    # The list's lines, each password bcrypt (htpasswd -B; any other is
+    # refused). Or bring a Secret holding them under `htpasswd`.
+    htpasswd: ""
+    existingSecret: ""
+
+  # Who may sign in, by their email's domain (the provider's or Dex's): ["*"]
+  # for anyone the provider accepts.
+  emailDomains: ["*"]
+
+  # The provider, when not the bundled Dex: any OIDC issuer.
+  oidc:
+    issuerUrl: ""          # e.g. https://dex.example/dex, https://accounts.google.com
+    clientId: ""
+    clientSecret: ""
+    # Or both from a Secret with keys client-id and client-secret.
+    existingSecret: ""
+
+  oauth2Proxy:
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6@sha256:c3415e8660af553f5e18f5d90db050614c02493c0ac6260ac59442f6d9b12048
+    # Over its provider, in its alpha config's Provider fields
+    # (https://oauth2-proxy.github.io/oauth2-proxy/configuration/alpha-config):
+    # e.g. GitHub, not OIDC: { provider: github, githubConfig: { org: my-org } },
+    # with auth.oidc.issuerUrl unused.
+    provider: {}
+    # Who it takes X-Forwarded-* from (its --trusted-proxy-ip), as CIDRs: the
+    # addresses the ingress controller, or the gateway's proxies, connect
+    # from (their pods' range). Required: the chart can't know them, and
+    # anything else connecting could claim any client address or URL.
+    trustedProxies: []
+    # Appended to its arguments (not the provider's: those are `provider`).
+    extraArgs: []
+    resources:
+      requests: { cpu: 10m, memory: 32Mi }
+      limits: { memory: 128Mi }
+
+  # A Dex in the release, at /dex on the same host, with local logins. For
+  # trying palantarr out; a real deployment points oidc at its own provider.
+  # OIDC JWT bearer tokens (oauth2-proxy's --skip-jwt-bearer-tokens): the
+  # command line's own login (`palantarr login`, the device flow), the app's
+  # when it keeps a copy of this server, and scripts calling /api/media/v1. A token issued to the login's own client, or to one
+  # of `audiences` (its OIDC extraAudiences), is taken. Register each at your
+  # provider as a public client allowed the device grant (the app's, several
+  # refresh tokens for one user too: one a device); the bundled Dex
+  # registers them itself, the app's as a client for each sign-in. The CLI's client is `palantarr-cli` unless its
+  # --client-id says otherwise.
+  bearerTokens:
+    enabled: false
+    audiences: [palantarr-cli, palantarr-app]
+    # The app's client, one of `audiences` (else the app can't sign in): the
+    # web app tells it, with the issuer, at /app-login, open to anyone.
+    appClientId: palantarr-app
+  dex:
+    enabled: false
+    image: ghcr.io/dexidp/dex:v2.41.1@sha256:bc7cfce7c17f52864e2bb2a4dc1d2f86a41e3019f6d42e81d92a301fad0c8a1d
+    # Plain-text passwords, hashed by the chart. Local stacks only.
+    staticPasswords: []
+      # - { email: admin@example.com, username: admin, password: password }
+    # Dex connectors (GitHub, LDAP, another OIDC provider...), as in Dex's
+    # own config: https://dexidp.io/docs/connectors/
+    connectors: []
+    resources:
+      requests: { cpu: 10m, memory: 32Mi }
+      limits: { memory: 128Mi }
+
+# Who may reach what. Everything of this release is refused both ways
+# unless a component's policy allows it. The server believes the user
+# headers it's given, so nothing but the web app and plugins may reach it;
+# the web app and the login, only the ingress controller. The server and
+# plugins reach each other, DNS and the public internet (not the cluster or
+# the LAN), and `upstreams`. Ignored where the network plugin doesn't
+# enforce NetworkPolicy (it's then on you to keep the server unexposed).
+networkPolicy:
+  enabled: true
+  # The ingress controller's namespace (or a Gateway's proxies'). ingress-nginx
+  # by default; Traefik on k3s runs in kube-system.
+  ingressNamespaceSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: ingress-nginx
+  # The controller's pods in that namespace (whatever else runs there, as
+  # kube-system does, is kept out). Traefik's: app.kubernetes.io/name: traefik.
+  ingressPodSelector:
+    matchLabels:
+      app.kubernetes.io/name: ingress-nginx
+      app.kubernetes.io/component: controller
+  # Plugins in other namespaces: a selector for those namespaces. Empty: only
+  # plugins in this release's namespace.
+  pluginNamespaceSelector: {}
+  # NetworkPolicy peers the server and plugins may also reach: an upstream on
+  # the LAN or in the cluster, the telemetry collector. e.g.
+  #   - ipBlock: { cidr: 192.168.1.20/32 }
+  #   - podSelector: { matchLabels: { app.kubernetes.io/component: observability } }
+  upstreams: []
+  # The cluster's DNS, as NetworkPolicy peers: the only place port 53 goes.
+  # kube-dns's pods by default (CoreDNS keeps the label); a node-local cache
+  # by its address, e.g. - ipBlock: { cidr: 169.254.20.10/32 }. Empty: anywhere.
+  dns:
+    - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } }
+      podSelector: { matchLabels: { k8s-app: kube-dns } }
+  # The Kubernetes API, for the installer and the secret bootstrap, as
+  # NetworkPolicy peers. Empty: the addresses the cluster gives for it at
+  # install.
+  kubernetesApi: []
+
+# Optional cluster admission policy: every pod in this release's namespace
+# runs only images a trusted signer covers, signed by them (cosign keyless).
+# Off by default because it requires Kyverno or Sigstore policy-controller
+# CRDs in the cluster.
+admissionPolicy:
+  enabled: false
+  # kyverno (Policy verifyImages) or sigstore (ClusterImagePolicy; the
+  # namespace opted in, where an image no policy covers is refused: an install
+  # into a namespace without policy.sigstore.dev/include=true is refused).
+  engine: kyverno
+  # Each signer and the images it signs; add one for a third party's plugins.
+  # `repository` (optional): the `owner/name` the certificate says it built
+  # (Fulcio's 1.3.6.1.4.1.57264.1.5). The subject names the workflow that
+  # signed, which any repository can call: this names whose build it was.
+  trusted:
+    - images: "ghcr.io/palantarr/images/*"
+      issuer: "https://token.actions.githubusercontent.com"
+      # main, or a release's tag: vX.Y.Z, and nothing past it.
+      subjectRegExp: "^https://github\\.com/palantarr/palantarr/\\.github/workflows/images\\.yml@refs/(heads/main|tags/v[0-9]+\\.[0-9]+\\.[0-9]+)$"
+      repository: "palantarr/palantarr"
+
+# The pre-install / Argo CD PreSync hook Job that makes the plugin token key
+# once and derives the plugins' tokens (always), and with `enabled`, the
+# sealing key and oauth2-proxy cookie-secret Secrets too (never overwriting
+# existing Secrets), avoiding Helm lookup() churn under Argo CD. Its image is
+# kubectl's; the tokens are derived with the server's.
+secretBootstrap:
+  enabled: false
+  image: registry.k8s.io/kubectl:v1.32.2@sha256:b48ea9c7a5306ad509987009af385561476e4a4c4c75de99bd4b4efbe4d66332
+
+# OpenTelemetry traces, metrics, and logs over OTLP/HTTP. Leave `otlpEndpoint`
+# blank to disable export (stdout logging stays unchanged). Real deployments
+# point this at their own collector; the chart ships no LGTM stack of its own.
+observability:
+  # e.g. http://otel-collector.monitoring.svc:4318
+  otlpEndpoint: ""
+  # "json" for structured JSON stdout logs; blank for human-readable text.
+  logFormat: ""

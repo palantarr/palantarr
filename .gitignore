@@ -1,0 +1,18 @@
+/target
+# Local Docker Compose settings and secrets (copied from .env.example).
+/.env
+# A server run natively from the checkout, as the docs do: its data and keys.
+/data
+/keys
+# Copied from docs/ by every build that bundles the web app.
+/web/assets/docs
+# What the static demo opens, built with it (.github/scripts/demo-media.mjs).
+/web/assets/demo/media/
+/desktop/gen
+# The app files served at /get/ (palantarr.sh apps gathers them).
+/apps
+/.sweeping
+# What a coding agent keeps of its own here.
+/.claude
+__pycache__/
+/tests/e2e/results

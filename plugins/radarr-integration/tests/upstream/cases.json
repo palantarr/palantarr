@@ -1,0 +1,164 @@
+[
+  {
+    "case": "reachable",
+    "call": "check.upstream",
+    "expect": { "ok": true }
+  },
+  {
+    "case": "a fresh Radarr reports itself unhealthy (no indexer or download client)",
+    "call": "check.health",
+    "expect": { "ok": false }
+  },
+  {
+    "case": "its library: both films, wanted, with their ids, ages and fields, their genres, studio and collection tags",
+    "call": "library",
+    "input": {},
+    "expect": [
+      {
+        "id": "603", "media_type": "movie", "title": "The Matrix", "subtitle": "1999",
+        "image": "plugin-image:1/poster", "link": "https://radarr.example/movie/603", "available": false,
+        "content_rating": { "label": "R", "min_age": 17 },
+        "external_ids": { "imdb": "tt0133093", "tmdb": "603" },
+        "fields": {
+          "year": 1999, "runtime": 136, "certification": "R", "release_status": "released",
+          "genre": ["Action", "Science Fiction"], "studio": ["Village Roadshow Pictures"], "collection": ["The Matrix Collection"]
+        }
+      },
+      {
+        "id": "10331", "media_type": "movie", "title": "Night of the Living Dead", "subtitle": "1968",
+        "image": "plugin-image:2/poster", "link": "https://radarr.example/movie/10331", "available": false,
+        "content_rating": { "label": "NR", "min_age": null },
+        "external_ids": { "imdb": "tt0063350", "tmdb": "10331" },
+        "fields": {
+          "year": 1968, "runtime": 96, "certification": "NR",
+          "genre": ["Horror", "Science Fiction"], "studio": ["Image Ten"], "collection": ["Living Dead Collection"]
+        }
+      }
+    ]
+  },
+  {
+    "case": "a year's calendar: each release date in range is an entry",
+    "call": "calendar",
+    "input": { "start": "1999-01-01", "end": "1999-12-31" },
+    "expect": [
+      { "id": "1:cinema", "media_type": "movie", "title": "The Matrix", "label": "In cinemas", "at": "1999-03-31T00:00:00Z", "all_day": true, "available": false, "link": "https://radarr.example/movie/603" },
+      { "id": "1:physical", "media_type": "movie", "title": "The Matrix", "label": "Physical release", "at": "1999-11-25T00:00:00Z", "all_day": true }
+    ]
+  },
+  {
+    "case": "search: a film it has is in the library, one it hasn't isn't and has no link or cover",
+    "call": "search",
+    "input": { "q": "Night of the Living Dead", "media_type": "movie" },
+    "expect": [
+      { "id": "10331", "title": "Night of the Living Dead", "in_library": true, "image": "plugin-image:2/poster", "link": "https://radarr.example/movie/10331" },
+      { "id": "1645603", "in_library": false, "link": null, "image": null },
+      "..."
+    ]
+  },
+  {
+    "case": "a film it has, as its library has it: Radarr's lookup doesn't say it has it",
+    "call": "item",
+    "input": { "media_type": "movie", "item_id": "603" },
+    "expect": {
+      "id": "603", "title": "The Matrix", "subtitle": "1999", "content_rating": { "label": "R" },
+      "external_ids": { "imdb": "tt0133093", "tmdb": "603" },
+      "image": "plugin-image:1/poster", "link": "https://radarr.example/movie/603"
+    }
+  },
+  {
+    "case": "a film it hasn't, from Radarr's lookup",
+    "call": "item",
+    "input": { "media_type": "movie", "item_id": "550" },
+    "expect": {
+      "id": "550", "title": "Fight Club", "subtitle": "1999",
+      "external_ids": { "imdb": "tt0137523", "tmdb": "550" }, "link": null
+    }
+  },
+  {
+    "case": "requesting a film it has, but not on disk",
+    "call": "request",
+    "input": { "media_type": "movie", "item_id": "10331" },
+    "expect": { "status": "approved", "message": "Already wanted in Radarr" }
+  },
+  {
+    "case": "request status: films it has are approved, one it hasn't is left out",
+    "call": "request_status",
+    "input": [
+      { "media_type": "movie", "item_id": "603" },
+      { "media_type": "movie", "item_id": "10331" },
+      { "media_type": "movie", "item_id": "550" }
+    ],
+    "expect": [
+      { "media_type": "movie", "item_id": "603", "status": "approved" },
+      { "media_type": "movie", "item_id": "10331", "status": "approved" }
+    ]
+  },
+  {
+    "case": "the movies dataset",
+    "call": "dataset",
+    "input": "movies",
+    "expect": {
+      "rows": [
+        { "title": "The Matrix", "year": 1999, "available": "no", "size_bytes": 0, "runtime": 136, "certification": "R", "rating": 8.3, "status": "released", "studio": "Village Roadshow Pictures" },
+        { "title": "Night of the Living Dead", "year": 1968, "available": "no", "size_bytes": 0, "runtime": 96, "certification": "NR", "rating": 7.6, "status": "released", "studio": "Image Ten" }
+      ]
+    }
+  },
+  {
+    "case": "artwork by TMDB or IMDb id; none for a film it hasn't",
+    "call": "artwork_resolve",
+    "input": {
+      "items": [
+        { "media_type": "movie", "external_ids": { "tmdb": "603" } },
+        { "media_type": "movie", "external_ids": { "imdb": "tt0063350" } },
+        { "media_type": "movie", "external_ids": { "tmdb": "550" } }
+      ]
+    },
+    "expect": [
+      { "roles": { "cover": "1/poster", "backdrop": "1/fanart" } },
+      { "roles": { "cover": "2/poster", "backdrop": "2/fanart" } },
+      { "roles": null }
+    ]
+  },
+  {
+    "case": "an empty queue",
+    "call": "queue",
+    "input": {},
+    "expect": { "items": [] }
+  },
+  {
+    "case": "an empty history",
+    "call": "history",
+    "input": {},
+    "expect": { "items": [] }
+  },
+  {
+    "case": "its films exported with their profile, tags and latest release",
+    "call": "catalogue.export",
+    "input": {},
+    "expect": {
+      "titles": [
+        { "title": "The Matrix", "year": 1999, "monitored": true, "profile": "Any", "rating": 8.263, "released": "2001-03-19", "external_ids": { "imdb": "tt0133093", "tmdb": "603" }, "tags": null },
+        { "title": "Night of the Living Dead", "year": 1968, "monitored": true, "profile": "Any", "released": "2008-02-19", "external_ids": { "imdb": "tt0063350", "tmdb": "10331" }, "tags": ["classics"] }
+      ]
+    }
+  },
+  {
+    "case": "a problem with a title it has: it searches for it again",
+    "call": "problem.report",
+    "input": { "media_type": "movie", "item_id": "603", "message": "no sound" },
+    "expect": { "handled": true, "action": "search_triggered" }
+  },
+  {
+    "case": "a problem with a title it hasn't: not handled",
+    "call": "problem.report",
+    "input": { "media_type": "movie", "item_id": "550", "message": "no sound" },
+    "expect": { "handled": false, "message": "Item not in library" }
+  },
+  {
+    "case": "a removal not asking for the files keeps them (last: it takes the title out)",
+    "call": "media.remove",
+    "input": { "media_type": "movie", "item_id": "603" },
+    "expect": { "item_id": "603", "title": "The Matrix", "deleted_files": false }
+  }
+]

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>An invite to palantarr</title>
+  <link rel="stylesheet" href="/invite/invite.css" />
+</head>
+<body>
+  <!-- An invite's page (/invite/<frontend>): what to do with the link. Open
+       without signing in, so everything it needs is in this folder and it
+       says nothing the link doesn't. -->
+  <main>
+    <h1>You're invited to palantarr</h1>
+    <p>This link is for the server at</p>
+    <p class="address" id="server"></p>
+    <a class="button primary" id="here" href="/">Open it in this browser</a>
+    <h2>In the palantarr app</h2>
+    <p>The app also works without a connection. If this device doesn't have it, <a href="/get/">get the app from this server</a>. Then choose <b>Connect to a server</b> in it, and either:</p>
+    <ul>
+      <li>paste this link: <button class="button" id="copy" type="button">Copy the link</button> <span id="copied" role="status"></span></li>
+      <li>or, with this page on another screen, choose <b>Scan a code</b> and point the camera here:</li>
+    </ul>
+    <div id="code"></div>
+    <p class="muted">The link lets nobody in by itself: you sign in with your own account. If the server doesn't know you, ask whoever sent you this.</p>
+    <noscript><p>Copy this page's address and paste it into the app.</p></noscript>
+  </main>
+  <script type="module" src="/invite/invite.js"></script>
+</body>
+</html>

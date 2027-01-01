@@ -1,0 +1,1264 @@
+{
+  "registries": [
+    {
+      "allow_unsigned": false,
+      "plugins": 78,
+      "signer": {
+        "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+        "issuer": "https://token.actions.githubusercontent.com",
+        "source_ref": "refs/{heads/main,tags/v*}",
+        "source_repository": "https://github.com/palantarr/palantarr"
+      },
+      "url": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml"
+    }
+  ],
+  "listings": [
+    {
+      "contract": "v1",
+      "description": "What's coming out, on a calendar and on Home.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/calendar/docs/README.md",
+      "group": "views",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E",
+      "id": "calendar",
+      "kind": "native",
+      "license": "MIT OR Apache-2.0",
+      "name": "Calendar",
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "requires": [
+        "devices"
+      ],
+      "screenshots": [
+        {
+          "caption": "Calendar view",
+          "kind": "view",
+          "src": "assets/registry/screenshots/calendar-view.png"
+        },
+        {
+          "caption": "Coming up",
+          "kind": "widget",
+          "src": "assets/registry/screenshots/calendar-coming-up-widget.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/calendar",
+      "state": "running",
+      "status": "tested-deployed",
+      "uses": [
+        "views"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-calendar:main",
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/calendar/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-calendar-wasm:main"
+        }
+      ],
+      "installed": {
+        "provides": [
+          {
+            "kind": "views",
+            "label": "view",
+            "details": [
+              "Calendar"
+            ]
+          },
+          {
+            "kind": "widgets",
+            "label": "widget",
+            "details": [
+              "Coming up"
+            ]
+          }
+        ],
+        "version": "0.1.0",
+        "last_seen_secs": 2,
+        "trust": {
+          "signed": true,
+          "issuer": "https://token.actions.githubusercontent.com",
+          "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+          "ui_mode": "default",
+          "effective_in_app": true,
+          "trusted_signer": true
+        }
+      }
+    },
+    {
+      "contract": "v1",
+      "description": "Sample books, for trying palantarr out.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/demo-books/docs/README.md",
+      "group": "manager",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z'/%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/%3E%3C/svg%3E",
+      "id": "demo-books",
+      "kind": "demo",
+      "license": "MIT OR Apache-2.0",
+      "media_types": [
+        "book"
+      ],
+      "name": "Demo books",
+      "offers": [
+        "calendar",
+        "library",
+        "search",
+        "request",
+        "lookup"
+      ],
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "screenshots": [
+        {
+          "caption": "Book notes (demo)",
+          "kind": "view",
+          "src": "assets/registry/screenshots/demo-books-view.png"
+        },
+        {
+          "caption": "Books wanted (demo)",
+          "kind": "widget",
+          "src": "assets/registry/screenshots/demo-books-wanted-widget.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/demo-books",
+      "state": "running",
+      "status": "tested-deployed",
+      "uses": [
+        "manager"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-demo-books:main",
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/demo-books/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-demo-books-wasm:main"
+        }
+      ],
+      "installed": {
+        "install": {
+          "kind": "helm",
+          "name": "palantarr-plugin-demo-books",
+          "namespace": "palantarr"
+        },
+        "provides": [
+          {
+            "kind": "media type",
+            "label": "Books",
+            "details": [],
+            "media_type": "book"
+          },
+          {
+            "kind": "capabilities",
+            "label": "capabilities ×4",
+            "details": [
+              "calendar",
+              "library",
+              "search",
+              "request"
+            ]
+          },
+          {
+            "kind": "views",
+            "label": "view",
+            "details": [
+              "Book notes (demo)"
+            ]
+          },
+          {
+            "kind": "widgets",
+            "label": "widgets ×2",
+            "details": [
+              "Books wanted (demo)",
+              "By the same author (demo)"
+            ]
+          }
+        ],
+        "version": "0.1.0",
+        "last_seen_secs": 4,
+        "trust": {
+          "signed": true,
+          "issuer": "https://token.actions.githubusercontent.com",
+          "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+          "ui_mode": "default",
+          "effective_in_app": true,
+          "trusted_signer": true
+        }
+      }
+    },
+    {
+      "contract": "v1",
+      "description": "Sample comics and manga, for trying palantarr out.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/demo-manga-comics/docs/README.md",
+      "group": "manager",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v12H9l-5 4z'/%3E%3Cpath d='M8 9h8M8 12h5'/%3E%3C/svg%3E",
+      "id": "demo-manga-comics",
+      "kind": "demo",
+      "license": "MIT OR Apache-2.0",
+      "media_types": [
+        "comic",
+        "manga"
+      ],
+      "name": "Demo manga & comics",
+      "offers": [
+        "calendar",
+        "library",
+        "search",
+        "request",
+        "lookup"
+      ],
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "screenshots": [
+        {
+          "caption": "Its comics in the library",
+          "kind": "view",
+          "src": "assets/registry/screenshots/demo-manga-comics-view.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/demo-manga-comics",
+      "state": "running",
+      "status": "tested-deployed",
+      "uses": [
+        "manager"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-demo-manga-comics:main",
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/demo-manga-comics/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-demo-manga-comics-wasm:main"
+        }
+      ],
+      "installed": {
+        "install": {
+          "kind": "helm",
+          "name": "palantarr-plugin-demo-manga-comics",
+          "namespace": "palantarr"
+        },
+        "provides": [
+          {
+            "kind": "media type",
+            "label": "Comics",
+            "details": [],
+            "media_type": "comic"
+          },
+          {
+            "kind": "media type",
+            "label": "Manga",
+            "details": [],
+            "media_type": "manga"
+          },
+          {
+            "kind": "capabilities",
+            "label": "capabilities ×4",
+            "details": [
+              "calendar",
+              "library",
+              "search",
+              "request"
+            ]
+          }
+        ],
+        "version": "0.1.0",
+        "last_seen_secs": 11,
+        "trust": {
+          "signed": true,
+          "issuer": "https://token.actions.githubusercontent.com",
+          "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+          "ui_mode": "default",
+          "effective_in_app": true,
+          "trusted_signer": true
+        }
+      }
+    },
+    {
+      "contract": "v1",
+      "description": "Every title from every plugin in one place, to filter, sort and group.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/library/docs/README.md",
+      "group": "views",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h4v16H4zM10 4h4v16h-4z'/%3E%3Cpath d='m16 5 3.5-1 3 15.5-3.5 1z'/%3E%3C/svg%3E",
+      "id": "library",
+      "kind": "native",
+      "license": "MIT OR Apache-2.0",
+      "name": "Library",
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "requires": [
+        "devices"
+      ],
+      "screenshots": [
+        {
+          "caption": "Library view",
+          "kind": "view",
+          "src": "assets/registry/screenshots/library-view.png"
+        },
+        {
+          "caption": "Library sizes",
+          "kind": "widget",
+          "src": "assets/registry/screenshots/library-sizes-widget.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/library",
+      "state": "running",
+      "status": "tested-deployed",
+      "uses": [
+        "views"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-library:main",
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/library/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-library-wasm:main"
+        }
+      ],
+      "installed": {
+        "provides": [
+          {
+            "kind": "views",
+            "label": "view",
+            "details": [
+              "Library"
+            ]
+          },
+          {
+            "kind": "widgets",
+            "label": "widget",
+            "details": [
+              "Library sizes"
+            ]
+          }
+        ],
+        "version": "0.1.0",
+        "last_seen_secs": 9,
+        "trust": {
+          "signed": true,
+          "issuer": "https://token.actions.githubusercontent.com",
+          "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+          "ui_mode": "default",
+          "effective_in_app": true,
+          "trusted_signer": true
+        }
+      }
+    },
+    {
+      "contract": "v1",
+      "description": "This store: finds, installs and updates plugins from registries.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/registry/docs/README.md",
+      "group": "tools",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9 5 4h14l2 5'/%3E%3Cpath d='M3 9h18v11H3z'/%3E%3Cpath d='M9 13h6'/%3E%3C/svg%3E",
+      "id": "registry",
+      "kind": "native",
+      "license": "MIT OR Apache-2.0",
+      "name": "Plugin store",
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "screenshots": [
+        {
+          "caption": "Plugin store",
+          "kind": "view",
+          "src": "assets/registry/screenshots/registry-view.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/registry",
+      "state": "running",
+      "status": "tested-deployed",
+      "uses": [
+        "tools"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-registry:main",
+          "permissions": [
+            "acts-with.manage_plugins"
+          ],
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/registry/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-registry-wasm:main"
+        }
+      ],
+      "installed": {
+        "provides": [
+          {
+            "kind": "views",
+            "label": "view",
+            "details": [
+              "Plugins"
+            ]
+          }
+        ],
+        "version": "0.1.0",
+        "last_seen_secs": 2,
+        "trust": {
+          "signed": true,
+          "issuer": "https://token.actions.githubusercontent.com",
+          "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+          "ui_mode": "default",
+          "effective_in_app": true,
+          "trusted_signer": true
+        }
+      }
+    },
+    {
+      "contract": "v1",
+      "description": "Your Radarr's films, as the movie media type.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/radarr-integration/docs/README.md",
+      "group": "manager",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4'/%3E%3C/svg%3E",
+      "id": "radarr-integration",
+      "kind": "integration",
+      "license": "MIT OR Apache-2.0",
+      "media_types": [
+        "movie"
+      ],
+      "name": "Radarr",
+      "offers": [
+        "calendar",
+        "library",
+        "search",
+        "request",
+        "lookup",
+        "queue",
+        "history",
+        "media.remove",
+        "problem.report",
+        "artwork",
+        "catalogue.export"
+      ],
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "screenshots": [
+        {
+          "caption": "A film it holds: Big Buck Bunny, by the Blender Foundation (CC BY 3.0)",
+          "kind": "view",
+          "src": "assets/registry/screenshots/radarr-integration-film.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/radarr-integration",
+      "state": "running",
+      "status": "tested-upstream",
+      "upstream": "local",
+      "uses": [
+        "manager"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-radarr-integration:main",
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/radarr-integration/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-radarr-integration-wasm:main"
+        }
+      ],
+      "installed": {
+        "install": {
+          "kind": "helm",
+          "name": "palantarr-plugin-radarr-integration",
+          "namespace": "palantarr"
+        },
+        "provides": [
+          {
+            "kind": "media type",
+            "label": "Movies",
+            "details": [],
+            "media_type": "movie"
+          },
+          {
+            "kind": "capabilities",
+            "label": "capabilities ×4",
+            "details": [
+              "calendar",
+              "library",
+              "search",
+              "request"
+            ]
+          }
+        ],
+        "version": "0.1.0",
+        "last_seen_secs": 12,
+        "trust": {
+          "signed": true,
+          "issuer": "https://token.actions.githubusercontent.com",
+          "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+          "ui_mode": "default",
+          "effective_in_app": true,
+          "trusted_signer": true
+        }
+      }
+    },
+    {
+      "contract": "v1",
+      "description": "Tables and charts over your library and calendar.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/reports/docs/README.md",
+      "group": "views",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V10M10 20V4M16 20v-7M22 20H2'/%3E%3C/svg%3E",
+      "id": "reports",
+      "kind": "native",
+      "license": "MIT OR Apache-2.0",
+      "name": "Reports",
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "screenshots": [
+        {
+          "caption": "Reports view",
+          "kind": "view",
+          "src": "assets/registry/screenshots/reports-view.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/reports",
+      "state": "running",
+      "status": "tested-upstream",
+      "uses": [
+        "views"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-reports:main",
+          "permissions": [
+            "acts-with.manage_plugins",
+            "llm"
+          ],
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/reports/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-reports-wasm:main"
+        }
+      ],
+      "installed": {
+        "provides": [
+          {
+            "kind": "views",
+            "label": "view",
+            "details": [
+              "Reports"
+            ]
+          }
+        ],
+        "version": "0.1.0",
+        "last_seen_secs": 22,
+        "trust": {
+          "signed": true,
+          "issuer": "https://token.actions.githubusercontent.com",
+          "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+          "ui_mode": "default",
+          "effective_in_app": true,
+          "trusted_signer": true
+        }
+      }
+    },
+    {
+      "contract": "v1",
+      "description": "Lets people ask for titles, and admins approve them.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-requests/docs/README.md",
+      "group": "requests",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3C/svg%3E",
+      "id": "palantarr-requests",
+      "kind": "native",
+      "license": "MIT OR Apache-2.0",
+      "name": "Palantarr Requests",
+      "offers": [
+        "calendar",
+        "discover",
+        "requested"
+      ],
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "screenshots": [
+        {
+          "caption": "Requests view",
+          "kind": "view",
+          "src": "assets/registry/screenshots/palantarr-requests-view.png"
+        },
+        {
+          "caption": "Request media view",
+          "kind": "view",
+          "src": "assets/registry/screenshots/palantarr-requests-request-view.png"
+        },
+        {
+          "caption": "Open requests",
+          "kind": "widget",
+          "src": "assets/registry/screenshots/palantarr-requests-open-widget.png"
+        },
+        {
+          "caption": "Latest requests",
+          "kind": "widget",
+          "src": "assets/registry/screenshots/palantarr-requests-latest-widget.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-requests",
+      "state": "running",
+      "status": "tested-upstream",
+      "uses": [
+        "requests"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-palantarr-requests:main",
+          "permissions": [
+            "acts-with.manage_users",
+            "artwork",
+            "catalogue.tagged",
+            "media.remove",
+            "problem.report",
+            "request",
+            "request.parts",
+            "request.status"
+          ],
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-requests/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-palantarr-requests-wasm:main"
+        }
+      ],
+      "installed": {
+        "provides": [
+          {
+            "kind": "views",
+            "label": "view",
+            "details": [
+              "Requests"
+            ]
+          },
+          {
+            "kind": "widgets",
+            "label": "widgets ×5",
+            "details": [
+              "Open requests",
+              "Waiting for approval",
+              "Your latest requests",
+              "Request",
+              "Request"
+            ]
+          }
+        ],
+        "version": "0.1.0",
+        "last_seen_secs": 3,
+        "trust": {
+          "signed": true,
+          "issuer": "https://token.actions.githubusercontent.com",
+          "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+          "ui_mode": "default",
+          "effective_in_app": true,
+          "trusted_signer": true
+        }
+      }
+    },
+    {
+      "contract": "v1",
+      "description": "Searches every plugin at once.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/search/docs/README.md",
+      "group": "views",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E",
+      "id": "search",
+      "kind": "native",
+      "license": "MIT OR Apache-2.0",
+      "name": "Search",
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "requires": [
+        "devices"
+      ],
+      "screenshots": [
+        {
+          "caption": "Search view",
+          "kind": "view",
+          "src": "assets/registry/screenshots/search-view.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/search",
+      "state": "running",
+      "status": "tested-deployed",
+      "uses": [
+        "views"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-search:main",
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/search/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-search-wasm:main"
+        }
+      ],
+      "installed": {
+        "provides": [
+          {
+            "kind": "views",
+            "label": "view",
+            "details": [
+              "Search"
+            ]
+          }
+        ],
+        "version": "0.1.0",
+        "last_seen_secs": 29,
+        "trust": {
+          "signed": true,
+          "issuer": "https://token.actions.githubusercontent.com",
+          "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+          "ui_mode": "default",
+          "effective_in_app": true,
+          "trusted_signer": true
+        }
+      }
+    },
+    {
+      "contract": "v1",
+      "description": "Age limits per group or user, applied to everything they see.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/age-restriction/docs/README.md",
+      "group": "access",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z'/%3E%3Cpath d='M9 12h6'/%3E%3C/svg%3E",
+      "id": "age-restriction",
+      "kind": "native",
+      "license": "MIT OR Apache-2.0",
+      "name": "Age restriction",
+      "offers": [
+        "policy"
+      ],
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "screenshots": [
+        {
+          "caption": "Limits by group and by user",
+          "kind": "view",
+          "src": "assets/registry/screenshots/age-restriction-limits.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/age-restriction",
+      "state": "running",
+      "status": "tested-deployed",
+      "uses": [
+        "access"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-age-restriction:main",
+          "permissions": [
+            "acts-with.manage_users"
+          ],
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/age-restriction/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-age-restriction-wasm:main"
+        }
+      ],
+      "installed": {
+        "provides": [],
+        "trust": {
+          "signed": true,
+          "issuer": "https://token.actions.githubusercontent.com",
+          "identity": "https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}",
+          "ui_mode": "default",
+          "effective_in_app": true,
+          "trusted_signer": true
+        }
+      }
+    },
+    {
+      "contract": "v1",
+      "description": "Your Readarr's books, as the book or audiobook media type: one an instance, or both on a Chaptarr (flavour chaptarr).",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/readarr-integration/docs/README.md",
+      "group": "manager",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z'/%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/%3E%3C/svg%3E",
+      "id": "readarr-integration",
+      "kind": "integration",
+      "license": "MIT OR Apache-2.0",
+      "media_types": [
+        "book",
+        "audiobook"
+      ],
+      "name": "Readarr",
+      "offers": [
+        "calendar",
+        "library",
+        "search",
+        "request",
+        "lookup",
+        "queue",
+        "history",
+        "media.remove",
+        "problem.report"
+      ],
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "screenshots": [
+        {
+          "caption": "A book Readarr follows, with what's known of it",
+          "kind": "view",
+          "src": "assets/registry/screenshots/readarr-integration-title.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/readarr-integration",
+      "state": "not_installed",
+      "status": "tested-upstream",
+      "upstream": "local",
+      "uses": [
+        "manager"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-readarr-integration:main",
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/readarr-integration/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-readarr-integration-wasm:main"
+        }
+      ]
+    },
+    {
+      "contract": "v1",
+      "description": "Your Comicarr's comics and manga, as the comic and manga media types.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/comicarr-integration/docs/README.md",
+      "group": "manager",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v12H9l-5 4z'/%3E%3Cpath d='M8 9h8M8 12h5'/%3E%3C/svg%3E",
+      "id": "comicarr-integration",
+      "kind": "integration",
+      "license": "MIT OR Apache-2.0",
+      "media_types": [
+        "comic",
+        "manga"
+      ],
+      "name": "Comicarr",
+      "offers": [
+        "calendar",
+        "library",
+        "search",
+        "request",
+        "lookup"
+      ],
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "screenshots": [
+        {
+          "caption": "The comics Comicarr follows, in the library beside everything else",
+          "kind": "view",
+          "src": "assets/registry/screenshots/comicarr-integration-library.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/comicarr-integration",
+      "state": "not_installed",
+      "status": "tested-upstream",
+      "upstream": "local",
+      "uses": [
+        "manager"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-comicarr-integration:main",
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/comicarr-integration/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-comicarr-integration-wasm:main"
+        }
+      ]
+    },
+    {
+      "contract": "v1",
+      "description": "A page of links to your services, per group: tiles you add, or from Homepage, Docker and Kubernetes.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/dashboard/docs/README.md",
+      "group": "views",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='8' height='8' rx='1'/%3E%3Crect x='13' y='3' width='8' height='5' rx='1'/%3E%3Crect x='13' y='10' width='8' height='11' rx='1'/%3E%3Crect x='3' y='13' width='8' height='8' rx='1'/%3E%3C/svg%3E",
+      "id": "dashboard",
+      "kind": "native",
+      "license": "MIT OR Apache-2.0",
+      "name": "Services",
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "screenshots": [
+        {
+          "caption": "Services, with tiles added by hand",
+          "kind": "view",
+          "src": "assets/registry/screenshots/dashboard-services.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/dashboard",
+      "state": "not_installed",
+      "status": "prototype",
+      "uses": [
+        "views"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-dashboard:main",
+          "permissions": [
+            "dashboard.tiles"
+          ],
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/dashboard/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-dashboard-wasm:main"
+        }
+      ]
+    },
+    {
+      "contract": "v1",
+      "description": "Public-domain films, books and audiobooks from archive.org, searchable with zero setup; an indexer for those, comics and games.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/archive-org-integration/docs/README.md",
+      "group": "indexer",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4'/%3E%3C/svg%3E",
+      "id": "archive-org-integration",
+      "kind": "integration",
+      "license": "MIT OR Apache-2.0",
+      "media_types": [
+        "movie",
+        "book",
+        "audiobook",
+        "comic",
+        "game"
+      ],
+      "name": "Internet Archive",
+      "offers": [
+        "library",
+        "search",
+        "lookup",
+        "request",
+        "indexer.search",
+        "artwork"
+      ],
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "screenshots": [
+        {
+          "caption": "The Internet Archive's free films, books and recordings, found by the same search as everything else",
+          "kind": "view",
+          "src": "assets/registry/screenshots/archive-org-integration-search.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/archive-org-integration",
+      "state": "not_installed",
+      "status": "tested-upstream",
+      "uses": [
+        "source",
+        "indexer"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-archive-org-integration:main",
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/archive-org-integration/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-archive-org-integration-wasm:main"
+        }
+      ]
+    },
+    {
+      "contract": "v1",
+      "description": "Movies, series, artwork and direct Watch links from Jellyfin.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/jellyfin-integration/docs/README.md",
+      "group": "media_server",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m10 8 6 4-6 4z'/%3E%3C/svg%3E",
+      "id": "jellyfin-integration",
+      "kind": "integration",
+      "license": "MIT OR Apache-2.0",
+      "media_types": [
+        "movie",
+        "series"
+      ],
+      "name": "Jellyfin",
+      "offers": [
+        "library",
+        "lookup",
+        "calendar",
+        "search",
+        "artwork",
+        "assets",
+        "discover",
+        "progress",
+        "discover.personal"
+      ],
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "requires": [
+        "personal"
+      ],
+      "screenshots": [
+        {
+          "caption": "A film it holds: Sintel, by the Blender Foundation (CC BY 3.0)",
+          "kind": "view",
+          "src": "assets/registry/screenshots/jellyfin-integration-film.png"
+        },
+        {
+          "caption": "Sintel playing, from it",
+          "kind": "view",
+          "src": "assets/registry/screenshots/jellyfin-integration-playing.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/jellyfin-integration",
+      "state": "not_installed",
+      "status": "tested-upstream",
+      "upstream": "local",
+      "uses": [
+        "media_server"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-jellyfin-integration:main",
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/jellyfin-integration/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-jellyfin-integration-wasm:main"
+        }
+      ]
+    },
+    {
+      "contract": "v1",
+      "description": "Cluster and node status from Kubernetes, on Home, in Doctor and as reports.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/kubernetes-integration/docs/README.md",
+      "group": "views",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 2 9 5v10l-9 5-9-5V7z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E",
+      "id": "kubernetes-integration",
+      "kind": "integration",
+      "license": "MIT OR Apache-2.0",
+      "name": "Kubernetes",
+      "offers": [
+        "dashboard.tiles"
+      ],
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "screenshots": [
+        {
+          "caption": "What your cluster's ingresses serve, as tiles to open them by",
+          "kind": "view",
+          "src": "assets/registry/screenshots/kubernetes-integration-services.png"
+        },
+        {
+          "caption": "Each node and how busy it is, on Home",
+          "kind": "widget",
+          "src": "assets/registry/screenshots/kubernetes-integration-nodes-widget.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/kubernetes-integration",
+      "state": "not_installed",
+      "status": "tested-upstream",
+      "upstream": "local",
+      "uses": [
+        "views"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-kubernetes-integration:main",
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/kubernetes-integration/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-kubernetes-integration-wasm:main"
+        }
+      ]
+    },
+    {
+      "contract": "v1",
+      "description": "Movies, series and direct Watch links from Plex.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/plex-integration/docs/README.md",
+      "group": "media_server",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m10 8 6 4-6 4z'/%3E%3C/svg%3E",
+      "id": "plex-integration",
+      "kind": "integration",
+      "license": "MIT OR Apache-2.0",
+      "media_types": [
+        "movie",
+        "series"
+      ],
+      "name": "Plex",
+      "offers": [
+        "library",
+        "lookup",
+        "calendar",
+        "search",
+        "artwork",
+        "assets",
+        "discover",
+        "progress",
+        "discover.personal"
+      ],
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "requires": [
+        "personal"
+      ],
+      "screenshots": [
+        {
+          "caption": "What's on your Plex server, in the library beside everything else",
+          "kind": "view",
+          "src": "assets/registry/screenshots/plex-integration-library.png"
+        },
+        {
+          "caption": "The newest on your Plex server, on Home",
+          "kind": "widget",
+          "src": "assets/registry/screenshots/plex-integration-recent-widget.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/plex-integration",
+      "state": "not_installed",
+      "status": "prototype",
+      "upstream": "local",
+      "uses": [
+        "media_server"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-plex-integration:main",
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/plex-integration/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-plex-integration-wasm:main"
+        }
+      ]
+    },
+    {
+      "contract": "v1",
+      "description": "Public-domain books from Project Gutenberg, searchable and saveable with zero setup.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/gutenberg-integration/docs/README.md",
+      "group": "source",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z'/%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/%3E%3C/svg%3E",
+      "id": "gutenberg-integration",
+      "kind": "integration",
+      "license": "MIT OR Apache-2.0",
+      "media_types": [
+        "book"
+      ],
+      "name": "Project Gutenberg",
+      "offers": [
+        "library",
+        "search",
+        "lookup",
+        "request",
+        "assets"
+      ],
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "screenshots": [
+        {
+          "caption": "Project Gutenberg's free books, found by the same search as everything else",
+          "kind": "view",
+          "src": "assets/registry/screenshots/gutenberg-integration-search.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/gutenberg-integration",
+      "state": "not_installed",
+      "status": "tested-upstream",
+      "uses": [
+        "source"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-gutenberg-integration:main",
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/gutenberg-integration/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-gutenberg-integration-wasm:main"
+        }
+      ]
+    },
+    {
+      "contract": "v1",
+      "description": "Your Sonarr's series, as the series media type.",
+      "docs": "https://github.com/palantarr/palantarr/blob/main/plugins/sonarr-integration/docs/README.md",
+      "group": "manager",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='18' height='13' rx='2'/%3E%3Cpath d='m8 2 4 4 4-4'/%3E%3C/svg%3E",
+      "id": "sonarr-integration",
+      "kind": "integration",
+      "license": "MIT OR Apache-2.0",
+      "media_types": [
+        "series"
+      ],
+      "name": "Sonarr",
+      "offers": [
+        "calendar",
+        "library",
+        "search",
+        "request",
+        "lookup",
+        "queue",
+        "history",
+        "media.remove",
+        "problem.report",
+        "artwork",
+        "catalogue.export"
+      ],
+      "registry": "https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml",
+      "screenshots": [
+        {
+          "caption": "A series it holds: Pioneer One (CC BY-NC-SA)",
+          "kind": "view",
+          "src": "assets/registry/screenshots/sonarr-integration-series.png"
+        }
+      ],
+      "source": "https://github.com/palantarr/palantarr/tree/main/plugins/sonarr-integration",
+      "state": "not_installed",
+      "status": "tested-upstream",
+      "upstream": "local",
+      "uses": [
+        "manager"
+      ],
+      "versions": [
+        {
+          "image": "ghcr.io/palantarr/images/palantarr-plugin-sonarr-integration:main",
+          "values": "https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/sonarr-integration/values.yaml",
+          "version": "main",
+          "wasm": "ghcr.io/palantarr/images/palantarr-plugin-sonarr-integration-wasm:main"
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "describe": "Finds, fetches and organises a kind of media",
+      "id": "manager",
+      "label": "Library manager"
+    },
+    {
+      "describe": "Downloads what managers and requests send it",
+      "id": "downloader",
+      "label": "Downloader"
+    },
+    {
+      "describe": "Searches for releases to download",
+      "id": "indexer",
+      "label": "Indexer"
+    },
+    {
+      "describe": "Plays, reads or serves what you have",
+      "id": "media_server",
+      "label": "Media server"
+    },
+    {
+      "describe": "A catalogue of media to add from",
+      "id": "source",
+      "label": "Source"
+    },
+    {
+      "describe": "Details, artwork and subtitles for titles",
+      "id": "metadata",
+      "label": "Metadata"
+    },
+    {
+      "describe": "Lets people ask for titles",
+      "id": "requests",
+      "label": "Requests"
+    },
+    {
+      "describe": "Tells people when things happen",
+      "id": "notifications",
+      "label": "Notifications"
+    },
+    {
+      "describe": "Decides who sees what",
+      "id": "access",
+      "label": "Access control"
+    },
+    {
+      "describe": "Pages and dashboards across plugins",
+      "id": "views",
+      "label": "Views"
+    },
+    {
+      "describe": "Administration and extras",
+      "id": "tools",
+      "label": "Tools"
+    }
+  ],
+  "capabilities": {
+    "artwork": "artwork",
+    "assets": "files to download",
+    "calendar": "calendar",
+    "catalogue.export": "hands its library over",
+    "catalogue.lookup": "catalogue lookup",
+    "catalogue.search": "catalogue search",
+    "catalogue.tagged": "titles by tag",
+    "dashboard.tiles": "dashboard tiles",
+    "discover": "discover lists",
+    "discover.personal": "discover lists from one account's history",
+    "download.import": "imports downloads",
+    "download.remove": "removes downloads",
+    "download.review": "reviews doubtful imports",
+    "download.submit": "takes downloads",
+    "file.tags": "says what kind of file each is",
+    "history": "activity history",
+    "identify": "identifies files",
+    "identify.hints": "knows what files are",
+    "indexer.search": "searches indexers",
+    "library": "library",
+    "library.import": "imports a library",
+    "llm": "answers with a model",
+    "lookup": "looks titles up",
+    "media.remove": "removes titles",
+    "own-storage": "own-storage",
+    "policy": "decides who sees what",
+    "problem.report": "takes problem reports",
+    "progress": "how far people got",
+    "queue": "what's being fetched",
+    "release.score": "judges releases' quality",
+    "request": "takes requests",
+    "request.parts": "takes requests for part of a title",
+    "request.status": "request.status",
+    "requested": "knows what people asked for",
+    "search": "search",
+    "sidecar.write": "writes files beside titles"
+  },
+  "sources_locked": false
+}

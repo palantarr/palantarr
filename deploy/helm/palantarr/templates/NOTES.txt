@@ -1,0 +1,33 @@
+palantarr is installed.
+
+{{- if .Values.ingress.enabled }}
+
+Open {{ include "palantarr.baseUrl" . }}
+{{- if and .Values.auth.enabled .Values.auth.dex.enabled .Values.auth.dex.staticPasswords }}
+Log in with the bundled Dex: {{ (first .Values.auth.dex.staticPasswords).email }} (password from your values).
+{{- end }}
+{{- else }}
+
+No Ingress (ingress.enabled is off). To look at it:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "palantarr.fullname" . }}-web 8080:8080
+then open http://localhost:8080
+{{- end }}
+
+Plugins register themselves on the server's plugin port:
+  http://{{ include "palantarr.fullname" . }}-server.{{ .Release.Namespace }}.svc:8081
+each presenting its own token, derived for its id. One the release deploys
+(plugins.run, plugins.external) has it in Secret {{ include "palantarr.tokensSecret" . }}
+under its id; for another:
+  kubectl -n {{ .Release.Namespace }} exec deploy/{{ include "palantarr.fullname" . }}-server -- palantarr-server plugin-token <id>
+Install one with deploy/helm/palantarr-plugin and the plugin's values file.
+A plugin the release doesn't deploy starts off: Plugins says so, and where an admin turns it on.
+{{- if not (include "palantarr.requireAuth" .) }}
+
+NOTE: no login (auth.enabled, auth.external and server.requireAuth are all off): everyone
+who reaches palantarr is the same user.
+{{- end }}
+{{- if not .Values.networkPolicy.enabled }}
+
+WARNING: networkPolicy is off. The server believes the user headers it's
+given: keep anything but the web app and plugins from reaching it.
+{{- end }}

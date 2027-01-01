@@ -1,0 +1,19 @@
+# Values for deploy/helm/palantarr-plugin, installing the Kapowarr plugin:
+#
+#   helm install palantarr-plugin-kapowarr-integration deploy/helm/palantarr-plugin \
+#     -f plugins/kapowarr-integration/values.yaml --set serverUrl=http://palantarr-server:8081
+#
+# Its settings are set here (and then locked in the app) or by an admin in
+# palantarr's Settings. See plugins/kapowarr-integration/docs/README.md.
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-kapowarr-integration
+
+env: []
+  # - name: PALANTARR_KAPOWARR_INTEGRATION_URL
+  #   value: http://kapowarr:5656
+  # - name: PALANTARR_KAPOWARR_INTEGRATION_API_KEY
+  #   valueFrom: { secretKeyRef: { name: kapowarr, key: api-key } }
+  # - name: PALANTARR_KAPOWARR_INTEGRATION_PUBLIC_URL
+  #   value: https://kapowarr.example
+  # - name: PALANTARR_KAPOWARR_INTEGRATION_ROOT_FOLDER
+  #   value: ""

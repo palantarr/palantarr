@@ -1,0 +1,1855 @@
+{
+  "request": "POST /release_dates fields id,date,human,game.id,game.name,game.summary,game.first_release_date,game.rating,game.url,game.cover.image_id,game.platforms.name,game.genres.name; where date >= 1796083200 & date <= 1796687999 & game != null; sort date asc; limit 50;",
+  "status": 200,
+  "answer": [
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 422535,
+          "image_id": "co9213"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 322514,
+        "name": "Former Dawn",
+        "platforms": [
+          {
+            "id": 99,
+            "name": "Family Computer"
+          },
+          {
+            "id": 18,
+            "name": "Nintendo Entertainment System"
+          }
+        ],
+        "summary": "After a failed terraforming mission on an exoplanet light years from Earth, humanity dies out but leaves behind a child species(called the “Formers”) that forgets its own origin. You play a common hunter who rediscovers the truth and struggles against the faceless Organization which will stop at nothing to defeat you. Along the way, you recruit a motley crew of brave Formers who are willing to risk everything for Justice.\n\nFormer Dawn is, in a nutshell, a story of discovery, resistance to evil, and exploration of the human condition. The world is rich, the plot complex, and the characters dynamic and multi-dimensional.",
+        "url": "https://www.igdb.com/games/former-dawn"
+      },
+      "human": "Dec 2026",
+      "id": 667751
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 422535,
+          "image_id": "co9213"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 322514,
+        "name": "Former Dawn",
+        "platforms": [
+          {
+            "id": 99,
+            "name": "Family Computer"
+          },
+          {
+            "id": 18,
+            "name": "Nintendo Entertainment System"
+          }
+        ],
+        "summary": "After a failed terraforming mission on an exoplanet light years from Earth, humanity dies out but leaves behind a child species(called the “Formers”) that forgets its own origin. You play a common hunter who rediscovers the truth and struggles against the faceless Organization which will stop at nothing to defeat you. Along the way, you recruit a motley crew of brave Formers who are willing to risk everything for Justice.\n\nFormer Dawn is, in a nutshell, a story of discovery, resistance to evil, and exploration of the human condition. The world is rich, the plot complex, and the characters dynamic and multi-dimensional.",
+        "url": "https://www.igdb.com/games/former-dawn"
+      },
+      "human": "Dec 2026",
+      "id": 667752
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 422536,
+          "image_id": "co9214"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 322515,
+        "name": "Former Dawn",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "An upcoming port of Former Dawn for the PC",
+        "url": "https://www.igdb.com/games/former-dawn--1"
+      },
+      "human": "Dec 2026",
+      "id": 667753
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 339077,
+          "image_id": "co79mt"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 11,
+            "name": "Real Time Strategy (RTS)"
+          },
+          {
+            "id": 15,
+            "name": "Strategy"
+          }
+        ],
+        "id": 23163,
+        "name": "Knights Province",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "Become medieval lord. Build and defend your town. Train your army. Conquer the enemies.\n\nKnights Province is intended to be an old-school RTS game. Unlike many modern RTS games, which are fast-paced and often are more about tactics, KP planned to emphasize on “strategy” component. Slower-paced gameplay, base-building, resources collection and processing, in-depth strategic choices, variety of resources and units, attention to details.",
+        "url": "https://www.igdb.com/games/knights-province"
+      },
+      "human": "Dec 2026",
+      "id": 700884
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 459746,
+          "image_id": "co9uqq"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 345213,
+        "name": "Rise of Fati",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "Step into the mythical world of \"Rise of Fati,\" an epic adventure game where ancient African folklore and legends come to life. Embark on a journey with Fati, a young and brave warrior destined to restore peace and harmony to her homeland. Explore rich landscapes, solve intricate puzzles, and battle formidable foes as you uncover the secrets of your heritage.",
+        "url": "https://www.igdb.com/games/rise-of-fati"
+      },
+      "human": "Dec 2026",
+      "id": 745933
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 472286,
+          "image_id": "coa4f2"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 32,
+            "name": "Indie"
+          },
+          {
+            "id": 34,
+            "name": "Visual Novel"
+          }
+        ],
+        "id": 354760,
+        "name": "SweetCanvas",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "An untimely transfer. An unexpected encounter. A chance meeting between two students sets in motion a chain of events that will fundamentally change both of their lives... Or, perhaps, just their love life!",
+        "url": "https://www.igdb.com/games/sweetcanvas"
+      },
+      "human": "Dec 2026",
+      "id": 770564
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 563019,
+          "image_id": "coc2ff"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 5,
+            "name": "Shooter"
+          },
+          {
+            "id": 33,
+            "name": "Arcade"
+          }
+        ],
+        "id": 370203,
+        "name": "Chronal Chain",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "\"TIME CONTROL\" bullet hell action. Overcome impossible odds by slowing, stopping and rewinding time!",
+        "url": "https://www.igdb.com/games/chronal-chain"
+      },
+      "human": "Dec 2026",
+      "id": 810788
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 509920,
+          "image_id": "coaxgg"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 15,
+            "name": "Strategy"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 371091,
+        "name": "Legal Beagll: Justice is Argued",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "Legal Beagll: Justice is Argued is a courtroom simulation RPG where every trial is a battle of wits. You’ll take on the role of Harold Beagll, a golden retriever attorney navigating a legal system filled with sharp-tongued rivals, eccentric clients, and unpredictable witnesses.",
+        "url": "https://www.igdb.com/games/legal-beagll-justice-is-argued"
+      },
+      "human": "Dec 2026",
+      "id": 841160
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 545048,
+          "image_id": "cobok8"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 32,
+            "name": "Indie"
+          },
+          {
+            "id": 34,
+            "name": "Visual Novel"
+          }
+        ],
+        "id": 393334,
+        "name": "Liminal Cage: Gin no Youkakutei",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "url": "https://www.igdb.com/games/liminal-cage-gin-no-youkakutei"
+      },
+      "human": "Dec 2026",
+      "id": 884763
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 558201,
+          "image_id": "cobypl"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 399170,
+        "name": "Oogies Chicken Quest",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "A short, quirky 3D action adventure where Oogie sets out to find his legendary chicken, Cluck Cluck, who lays diamond eggs. Explore small open worlds , solve puzzles, battle odd enemies, and uncover hidden secrets in vibrant levels!",
+        "url": "https://www.igdb.com/games/oogies-chicken-quest"
+      },
+      "human": "Dec 2026",
+      "id": 902750
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 564688,
+          "image_id": "coc3ps"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 10,
+            "name": "Racing"
+          },
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 14,
+            "name": "Sport"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 402674,
+        "name": "Moto Trial Turbo",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "Moto Trial Turbo is a physics-based 2D arcade motorcycle trial game. Players can look forward to exciting tracks, devious traps, secrets, and even player-created levels! Complete challenging tracks against the clock and compete with players from around the world on the leaderboards.",
+        "url": "https://www.igdb.com/games/moto-trial-turbo"
+      },
+      "human": "Dec 2026",
+      "id": 916481
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 592300,
+          "image_id": "cocp0s"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 8,
+            "name": "Platform"
+          },
+          {
+            "id": 10,
+            "name": "Racing"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 403309,
+        "name": "Salmon",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "SALMON is a speedrunning platformer game with ridiculously satisfying movement that really shouldn’t be possible for a salmon.",
+        "url": "https://www.igdb.com/games/salmon"
+      },
+      "human": "Dec 2026",
+      "id": 919093
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 544686,
+          "image_id": "coboa6"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 5,
+            "name": "Shooter"
+          },
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 392135,
+        "name": "They Are Rising",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "They Are Rising is an RTS strategy game set against the backdrop of the apocalypse. Combine skills, build a massive army, establish shelters, and fight against large numbers of enemies. How long can you survive?",
+        "url": "https://www.igdb.com/games/they-are-rising"
+      },
+      "human": "Dec 01, 2026",
+      "id": 921441
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 568770,
+          "image_id": "coc6v6"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 404895,
+        "name": "Pistol Cat",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 14,
+            "name": "Mac"
+          }
+        ],
+        "summary": "A cat. A gun. Recoil-powered movement, leg kicks, and a fart thruster. Shoot your way through a living open world town, smash everything in sight, and survive the Blood Moon: all as a small, physics-driven cat with a big pistol.",
+        "url": "https://www.igdb.com/games/pistol-cat"
+      },
+      "human": "Dec 01, 2026",
+      "id": 923487
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 568770,
+          "image_id": "coc6v6"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 404895,
+        "name": "Pistol Cat",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 14,
+            "name": "Mac"
+          }
+        ],
+        "summary": "A cat. A gun. Recoil-powered movement, leg kicks, and a fart thruster. Shoot your way through a living open world town, smash everything in sight, and survive the Blood Moon: all as a small, physics-driven cat with a big pistol.",
+        "url": "https://www.igdb.com/games/pistol-cat"
+      },
+      "human": "Dec 01, 2026",
+      "id": 923488
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 536327,
+          "image_id": "cobhtz"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 15,
+            "name": "Strategy"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 389264,
+        "name": "Atlanta TD",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 14,
+            "name": "Mac"
+          }
+        ],
+        "summary": "Atlanta TD is a roguelite tower defense game where the armies of the underworld descend onto the Four Spectacular Realms in waves as it falls unto the remaining Gods to protect the city of Atlanta!",
+        "url": "https://www.igdb.com/games/atlanta-td"
+      },
+      "human": "Dec 2026",
+      "id": 923675
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 536327,
+          "image_id": "cobhtz"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 15,
+            "name": "Strategy"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 389264,
+        "name": "Atlanta TD",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 14,
+            "name": "Mac"
+          }
+        ],
+        "summary": "Atlanta TD is a roguelite tower defense game where the armies of the underworld descend onto the Four Spectacular Realms in waves as it falls unto the remaining Gods to protect the city of Atlanta!",
+        "url": "https://www.igdb.com/games/atlanta-td"
+      },
+      "human": "Dec 2026",
+      "id": 923676
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 572107,
+          "image_id": "coc9fv"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 8,
+            "name": "Platform"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          }
+        ],
+        "id": 406098,
+        "name": "Skate Mates",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "A chaotic multiplayer skating game where each player controls one skate! Only epic teamwork and swift communication will get you through the brutal obstacle course! Dodge the blades, jump the canyons, and avoid the lava, because one mistake sends you all the way back.",
+        "url": "https://www.igdb.com/games/skate-mates"
+      },
+      "human": "Dec 2026",
+      "id": 927542
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 570877,
+          "image_id": "coc8hp"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 15,
+            "name": "Strategy"
+          },
+          {
+            "id": 35,
+            "name": "Card & Board Game"
+          }
+        ],
+        "id": 388500,
+        "name": "Hag's Hand",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "A tower defense game that blends Brazilian folklore myths with card management. Protect the forest by summoning the creatures that dwell within the wilds. As invaders push deeper into the untamed woods, the witch Cuca merely watches their movement, waiting for the perfect moment to strike.",
+        "url": "https://www.igdb.com/games/hags-hand"
+      },
+      "human": "Dec 2026",
+      "id": 927883
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 331269,
+          "image_id": "co73lx"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 267281,
+        "name": "Shadow Mate",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 14,
+            "name": "Mac"
+          }
+        ],
+        "summary": "A horror action adventure game in which you work with Belial, a life form that has possessed the body of a young girl named Cynthia, to escape from a mysterious laboratory.",
+        "url": "https://www.igdb.com/games/shadow-mate"
+      },
+      "human": "Dec 2026",
+      "id": 928383
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 331269,
+          "image_id": "co73lx"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 267281,
+        "name": "Shadow Mate",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 14,
+            "name": "Mac"
+          }
+        ],
+        "summary": "A horror action adventure game in which you work with Belial, a life form that has possessed the body of a young girl named Cynthia, to escape from a mysterious laboratory.",
+        "url": "https://www.igdb.com/games/shadow-mate"
+      },
+      "human": "Dec 2026",
+      "id": 928384
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 606222,
+          "image_id": "coczri"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 8,
+            "name": "Platform"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 396969,
+        "name": "You Will Fall",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "A brutal vertical parkour game where every fall costs real progress. No checkpoints. And now the water is rising. Master momentum, learn the map, find faster routes, and climb before everything below you disappears.",
+        "url": "https://www.igdb.com/games/you-will-fall--1"
+      },
+      "human": "Dec 2026",
+      "id": 930210
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 577973,
+          "image_id": "cocdyt"
+        },
+        "genres": [
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 408039,
+        "name": "Skye",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "Skye is a hack-and-slash action game blending roguelite elements with arcade-style time limits. Fight efficiently against the clock, carry over your abilities after death, and grow stronger with each run to overcome the inevitable end.",
+        "url": "https://www.igdb.com/games/skye--3"
+      },
+      "human": "Dec 2026",
+      "id": 933634
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 576287,
+          "image_id": "coccnz"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 408915,
+        "name": "Anhedonia: Sanctuary of Ash",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "Dive into a world consumed by the biblical apocalypse. As a fallen priest seeking redemption, battle demonic horrors, cleanse the tormented, and gather what remains to rebuild the Sanctuary of Ash - the faint light in a dying world.",
+        "url": "https://www.igdb.com/games/anhedonia-sanctuary-of-ash"
+      },
+      "human": "Dec 2026",
+      "id": 938212
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 588291,
+          "image_id": "coclxf"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 9,
+            "name": "Puzzle"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 412065,
+        "name": "Wizalign",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "A match-3 adventure RPG where every action happens on the puzzle board. Battle monsters, collect keys, discover powerful dungeon items, manage health and shields, and defeat bosses as you explore overworlds and dungeons inspired by classic adventure games.",
+        "url": "https://www.igdb.com/games/wizalign"
+      },
+      "human": "Dec 01, 2026",
+      "id": 949068
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 476025,
+          "image_id": "coa7ax"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 358369,
+        "name": "Silicone Heart",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "Survive on a junkyard planet filled with broken robots, machinery, and resources in this adventure sandbox game. Recycle resources, repair robots, invent items, create new plant species, grow them, and uncover the mysteries of this planet.",
+        "url": "https://www.igdb.com/games/silicone-heart"
+      },
+      "human": "Dec 01, 2026",
+      "id": 949571
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 450997,
+          "image_id": "co9nzp"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 253566,
+        "name": "Neverending Check-in: The Hotel Stories",
+        "platforms": [
+          {
+            "id": 3,
+            "name": "Linux"
+          },
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 14,
+            "name": "Mac"
+          }
+        ],
+        "summary": "Immerse yourself in The Neverending Check-In: The Hotel Stories, a pixel RPG filled with mystery, quests, cats, humor and life universe. Rebuild a once-glorious hotel and uncover its secret past in this captivating journey of deep plots, lively characters, and abundant quests.",
+        "url": "https://www.igdb.com/games/neverending-check-in-the-hotel-stories"
+      },
+      "human": "Dec 2026",
+      "id": 950364
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 450997,
+          "image_id": "co9nzp"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 253566,
+        "name": "Neverending Check-in: The Hotel Stories",
+        "platforms": [
+          {
+            "id": 3,
+            "name": "Linux"
+          },
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 14,
+            "name": "Mac"
+          }
+        ],
+        "summary": "Immerse yourself in The Neverending Check-In: The Hotel Stories, a pixel RPG filled with mystery, quests, cats, humor and life universe. Rebuild a once-glorious hotel and uncover its secret past in this captivating journey of deep plots, lively characters, and abundant quests.",
+        "url": "https://www.igdb.com/games/neverending-check-in-the-hotel-stories"
+      },
+      "human": "Dec 2026",
+      "id": 950365
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 450997,
+          "image_id": "co9nzp"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 253566,
+        "name": "Neverending Check-in: The Hotel Stories",
+        "platforms": [
+          {
+            "id": 3,
+            "name": "Linux"
+          },
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 14,
+            "name": "Mac"
+          }
+        ],
+        "summary": "Immerse yourself in The Neverending Check-In: The Hotel Stories, a pixel RPG filled with mystery, quests, cats, humor and life universe. Rebuild a once-glorious hotel and uncover its secret past in this captivating journey of deep plots, lively characters, and abundant quests.",
+        "url": "https://www.igdb.com/games/neverending-check-in-the-hotel-stories"
+      },
+      "human": "Dec 2026",
+      "id": 950366
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 589606,
+          "image_id": "cocmxy"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 15,
+            "name": "Strategy"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 412415,
+        "name": "Hacking Into Erebus",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "Hacking Into Erebus is a hacking game centered on taking control of a spacecraft named USS Erebus.\n\nThe ship is stranded on a remote alien planet. The crew is in cryogenic sleep. The player physically navigates inside the ship using robots while simultaneously gaining access to its network systems. The ship's central operating system, ARIA, protects the system but operates aggressively against the player.\n\nThe player must manage robots and interact with panels and terminals to successfully take control of the ship's systems.",
+        "url": "https://www.igdb.com/games/hacking-into-erebus"
+      },
+      "human": "Dec 2026",
+      "id": 950776
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 595804,
+          "image_id": "cocrq4"
+        },
+        "first_release_date": 1796083200,
+        "id": 415147,
+        "name": "DNA Nemesis",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "Survive in the wildest Battle Royale! Choose from 10 animal species, each with its own unique ability based on its natural attack and defence mechanisms. Master an extreme experience and become the ultimate species. In DNA NEMESIS there are no heroes; only predators and prey.",
+        "url": "https://www.igdb.com/games/dna-nemesis"
+      },
+      "human": "Dec 2026",
+      "id": 957637
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 597451,
+          "image_id": "cocszv"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 15,
+            "name": "Strategy"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 366246,
+        "name": "Patricide",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "Patricide is an adventure RPG about girls who killed their father. It features a story of love and hate, hybrid action and turn-based combat, and cute anime-style heroines. Master the \"emotion system\" to weaken enemies through empathy, and survive a ruthless, suffocating modern society.",
+        "url": "https://www.igdb.com/games/patricide"
+      },
+      "human": "Dec 2026",
+      "id": 960016
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 600157,
+          "image_id": "cocv31"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 2,
+            "name": "Point-and-click"
+          },
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          }
+        ],
+        "id": 417009,
+        "name": "Graven",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "A Frankenstein-inspired Gothic RPG. You’re an eccentric physician’s apprentice whose unique skills (and shortcomings) shape every conversation. Explore the city, follow leads, and find your missing mentor and the man you helped raise from the dead. Save them, condemn them, or alter death itself.",
+        "url": "https://www.igdb.com/games/graven--1"
+      },
+      "human": "Dec 2026",
+      "id": 962949
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 604435,
+          "image_id": "cocydv"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 417074,
+        "name": "Tinker's Nook",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "Own and run a workshop in a steampunk fantasy world! Craft, fix and sell items to make a living while meeting countless townsfolk and listen to their stories.",
+        "url": "https://www.igdb.com/games/tinkers-nook"
+      },
+      "human": "Dec 2026",
+      "id": 962952
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 600301,
+          "image_id": "cocv71"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 15,
+            "name": "Strategy"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 364322,
+        "name": "One More Tower",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "One More Tower is a horde survival TD set in a medieval fantasy world. Pioneer an unexplored forest, build your town and defenses, and hold out against the onslaught of enemies. How long can you survive?",
+        "url": "https://www.igdb.com/games/one-more-tower--1"
+      },
+      "human": "Dec 01, 2026",
+      "id": 963080
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 610586,
+          "image_id": "cod34q"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 9,
+            "name": "Puzzle"
+          },
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 314449,
+        "name": "Hela: Of Mice & Magic",
+        "platforms": [
+          {
+            "id": 169,
+            "name": "Xbox Series X|S"
+          },
+          {
+            "id": 508,
+            "name": "Nintendo Switch 2"
+          },
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 167,
+            "name": "PlayStation 5"
+          }
+        ],
+        "summary": "See the world through the eyes of a brave little mouse in this enchanting 3D co-op adventure. Explore breathtaking landscapes inspired by Northern Sweden, solve puzzles, and be a force for good in a land where heartwarming storytelling and the beauty of nature intertwine.",
+        "url": "https://www.igdb.com/games/hela-of-mice-and-magic"
+      },
+      "human": "Dec 01, 2026",
+      "id": 963237
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 610586,
+          "image_id": "cod34q"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 9,
+            "name": "Puzzle"
+          },
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 314449,
+        "name": "Hela: Of Mice & Magic",
+        "platforms": [
+          {
+            "id": 169,
+            "name": "Xbox Series X|S"
+          },
+          {
+            "id": 508,
+            "name": "Nintendo Switch 2"
+          },
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 167,
+            "name": "PlayStation 5"
+          }
+        ],
+        "summary": "See the world through the eyes of a brave little mouse in this enchanting 3D co-op adventure. Explore breathtaking landscapes inspired by Northern Sweden, solve puzzles, and be a force for good in a land where heartwarming storytelling and the beauty of nature intertwine.",
+        "url": "https://www.igdb.com/games/hela-of-mice-and-magic"
+      },
+      "human": "Dec 01, 2026",
+      "id": 963238
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 610586,
+          "image_id": "cod34q"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 9,
+            "name": "Puzzle"
+          },
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 314449,
+        "name": "Hela: Of Mice & Magic",
+        "platforms": [
+          {
+            "id": 169,
+            "name": "Xbox Series X|S"
+          },
+          {
+            "id": 508,
+            "name": "Nintendo Switch 2"
+          },
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 167,
+            "name": "PlayStation 5"
+          }
+        ],
+        "summary": "See the world through the eyes of a brave little mouse in this enchanting 3D co-op adventure. Explore breathtaking landscapes inspired by Northern Sweden, solve puzzles, and be a force for good in a land where heartwarming storytelling and the beauty of nature intertwine.",
+        "url": "https://www.igdb.com/games/hela-of-mice-and-magic"
+      },
+      "human": "Dec 01, 2026",
+      "id": 963239
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 610586,
+          "image_id": "cod34q"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 9,
+            "name": "Puzzle"
+          },
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 314449,
+        "name": "Hela: Of Mice & Magic",
+        "platforms": [
+          {
+            "id": 169,
+            "name": "Xbox Series X|S"
+          },
+          {
+            "id": 508,
+            "name": "Nintendo Switch 2"
+          },
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 167,
+            "name": "PlayStation 5"
+          }
+        ],
+        "summary": "See the world through the eyes of a brave little mouse in this enchanting 3D co-op adventure. Explore breathtaking landscapes inspired by Northern Sweden, solve puzzles, and be a force for good in a land where heartwarming storytelling and the beauty of nature intertwine.",
+        "url": "https://www.igdb.com/games/hela-of-mice-and-magic"
+      },
+      "human": "Dec 01, 2026",
+      "id": 963240
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 600485,
+          "image_id": "cocvc5"
+        },
+        "first_release_date": 1796083200,
+        "id": 417184,
+        "name": "The Ascent: Ultimate Edition",
+        "platforms": [
+          {
+            "id": 508,
+            "name": "Nintendo Switch 2"
+          }
+        ],
+        "summary": "The Ascent: Ultimate Edition includes the base game and all DLC.\n\nSet in a densely populated cyberpunk world, The Ascent is an action-shooter RPG that can be played solo or in co-op with up to four players.",
+        "url": "https://www.igdb.com/games/the-ascent-ultimate-edition"
+      },
+      "human": "Dec 2026",
+      "id": 963393
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 562394,
+          "image_id": "coc1y2"
+        },
+        "first_release_date": 1702512000,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 13,
+            "name": "Simulator"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 151467,
+        "name": "Palia",
+        "platforms": [
+          {
+            "id": 169,
+            "name": "Xbox Series X|S"
+          },
+          {
+            "id": 508,
+            "name": "Nintendo Switch 2"
+          },
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 167,
+            "name": "PlayStation 5"
+          },
+          {
+            "id": 130,
+            "name": "Nintendo Switch"
+          }
+        ],
+        "rating": 60.80182380356084,
+        "summary": "Palia is a free-to-play life simulation MMO where players take on the role of humans who have mysteriously appeared in a world primarily inhabited by a species called the Majiri. Gameplay centers on village life activities including fishing, foraging, hunting, mining, insect catching, cooking, furniture making, gardening, and ranching. Players work to become members of Kilima Village by gathering and crafting materials, with the adjacent Bahari Bay area offering higher-level resources and server-wide events.",
+        "url": "https://www.igdb.com/games/palia"
+      },
+      "human": "Dec 2026",
+      "id": 963395
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 555330,
+          "image_id": "cobwhu"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 5,
+            "name": "Shooter"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 397821,
+        "name": "Bold: Networked Newt Action",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "Bold: Networked Newt Action redefines multiplayer stealth action for the modern day, with a return to classic Spies vs Mercs style 2v2 asymmetrical gameplay in a dark Sci-Fi world with anthropomorphic animals. 3rd person stealth is pitted against 1st person action in maps set across exotic locales!",
+        "url": "https://www.igdb.com/games/bold-networked-newt-action"
+      },
+      "human": "Dec 2026",
+      "id": 964447
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 601362,
+          "image_id": "cocw0i"
+        },
+        "genres": [
+          {
+            "id": 5,
+            "name": "Shooter"
+          },
+          {
+            "id": 24,
+            "name": "Tactical"
+          }
+        ],
+        "id": 417575,
+        "name": "Trenchblocks",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "Dig, build, and destroy in a cute yet violent voxel shooter! Battle in Capture the Flag where you construct forts, dig trenches, or tunnel under enemy bases with full voxel destruction.",
+        "url": "https://www.igdb.com/games/trenchblocks"
+      },
+      "human": "Dec 2026",
+      "id": 965071
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 603161,
+          "image_id": "cocxeh"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 12,
+            "name": "Role-playing (RPG)"
+          },
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 418547,
+        "name": "The Sky Project: Land of Noris",
+        "platforms": [
+          {
+            "id": 508,
+            "name": "Nintendo Switch 2"
+          },
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 130,
+            "name": "Nintendo Switch"
+          }
+        ],
+        "summary": "Hand-drawn monster collector where every creature lost might be gone forever. Explore four unique planes and train 200+ mana creatures.",
+        "url": "https://www.igdb.com/games/the-sky-project-land-of-noris"
+      },
+      "human": "Dec 2026",
+      "id": 966301
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 604092,
+          "image_id": "cocy4c"
+        },
+        "first_release_date": 1796083200,
+        "genres": [
+          {
+            "id": 31,
+            "name": "Adventure"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 417076,
+        "name": "Last Train to Yotsuya",
+        "platforms": [
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          }
+        ],
+        "summary": "Last Train to Yotsuya is a short first-person narrative experience. Explore different locations, observe your surroundings, and interact with the objects around you to gradually uncover a personal story through the details and events of the journey.",
+        "url": "https://www.igdb.com/games/last-train-to-yotsuya"
+      },
+      "human": "Dec 2026",
+      "id": 967410
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "first_release_date": 1796083200,
+        "id": 418330,
+        "name": "Dragon Quest Monsters: The Withered World - Digital Deluxe Edition",
+        "platforms": [
+          {
+            "id": 169,
+            "name": "Xbox Series X|S"
+          },
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 167,
+            "name": "PlayStation 5"
+          },
+          {
+            "id": 130,
+            "name": "Nintendo Switch"
+          }
+        ],
+        "url": "https://www.igdb.com/games/dragon-quest-monsters-the-withered-world-digital-deluxe-edition"
+      },
+      "human": "Dec 01, 2026",
+      "id": 968794
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "first_release_date": 1796083200,
+        "id": 418330,
+        "name": "Dragon Quest Monsters: The Withered World - Digital Deluxe Edition",
+        "platforms": [
+          {
+            "id": 169,
+            "name": "Xbox Series X|S"
+          },
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 167,
+            "name": "PlayStation 5"
+          },
+          {
+            "id": 130,
+            "name": "Nintendo Switch"
+          }
+        ],
+        "url": "https://www.igdb.com/games/dragon-quest-monsters-the-withered-world-digital-deluxe-edition"
+      },
+      "human": "Dec 01, 2026",
+      "id": 968795
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "first_release_date": 1796083200,
+        "id": 418330,
+        "name": "Dragon Quest Monsters: The Withered World - Digital Deluxe Edition",
+        "platforms": [
+          {
+            "id": 169,
+            "name": "Xbox Series X|S"
+          },
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 167,
+            "name": "PlayStation 5"
+          },
+          {
+            "id": 130,
+            "name": "Nintendo Switch"
+          }
+        ],
+        "url": "https://www.igdb.com/games/dragon-quest-monsters-the-withered-world-digital-deluxe-edition"
+      },
+      "human": "Dec 01, 2026",
+      "id": 968796
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "first_release_date": 1796083200,
+        "id": 418330,
+        "name": "Dragon Quest Monsters: The Withered World - Digital Deluxe Edition",
+        "platforms": [
+          {
+            "id": 169,
+            "name": "Xbox Series X|S"
+          },
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 167,
+            "name": "PlayStation 5"
+          },
+          {
+            "id": 130,
+            "name": "Nintendo Switch"
+          }
+        ],
+        "url": "https://www.igdb.com/games/dragon-quest-monsters-the-withered-world-digital-deluxe-edition"
+      },
+      "human": "Dec 01, 2026",
+      "id": 968797
+    },
+    {
+      "date": 1796083200,
+      "game": {
+        "cover": {
+          "id": 604804,
+          "image_id": "cocyo4"
+        },
+        "genres": [
+          {
+            "id": 15,
+            "name": "Strategy"
+          },
+          {
+            "id": 32,
+            "name": "Indie"
+          }
+        ],
+        "id": 418843,
+        "name": "Genius Simulator",
+        "platforms": [
+          {
+            "id": 3,
+            "name": "Linux"
+          },
+          {
+            "id": 6,
+            "name": "PC (Microsoft Windows)"
+          },
+          {
+            "id": 14,
+            "name": "Mac"
+          }
+        ],
+        "summary": "Play a god-tier genius whose subtle glance is misread as the world's salvation formula! In this deck-building Roguelike, turn fanatical overthinking into strategy: observe your opponent's mental flaws, shatter their logic chain, or strike their blind spots for an instant kill!",
+        "url": "https://www.igdb.com/games/genius-simulator"
+      },
+      "human": "Dec 2026",
+      "id": 968878
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "request": "POST /api/Plugin/authenticate?apiKey=recorded&pluginName=palantarr",
+  "status": 200,
+  "answer": {
+    "ageRestriction": null,
+    "apiKey": "<api-key>",
+    "authKeys": null,
+    "coverImage": null,
+    "created": "0001-01-01T00:00:00",
+    "createdUtc": "0001-01-01T00:00:00",
+    "email": null,
+    "id": 0,
+    "identityProvider": 0,
+    "kavitaVersion": "0.9.1.4",
+    "oidcId": null,
+    "preferences": null,
+    "primaryColor": null,
+    "refreshToken": "<hidden>",
+    "roles": [],
+    "secondaryColor": null,
+    "token": "<hidden>",
+    "username": "admin"
+  }
+}

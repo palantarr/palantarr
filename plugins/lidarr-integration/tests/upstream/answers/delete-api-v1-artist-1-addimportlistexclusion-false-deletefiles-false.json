@@ -1,0 +1,5 @@
+{
+  "request": "DELETE /api/v1/artist/1?addImportListExclusion=false&deleteFiles=false",
+  "status": 200,
+  "answer": ""
+}

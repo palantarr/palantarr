@@ -1,0 +1,51 @@
+[
+  {
+    "case": "identify.hints: a scene file's own name, listed with its IMDb id",
+    "call": "identify.hints",
+    "input": {
+      "items": [{ "key": "file", "name": "night.of.the.living.dead.1968.1080p.bluray.x264-hv.mkv" }]
+    },
+    "expect": {
+      "items": [
+        {
+          "key": "file",
+          "external_ids": { "imdb": "tt0063350" },
+          "detail": "listed as Night.Of.The.Living.Dead.1968.1080p.Bluray.x264-hV"
+        }
+      ]
+    }
+  },
+  {
+    "case": "identify.hints: a file named by its group, found by its folder's name",
+    "call": "identify.hints",
+    "input": {
+      "items": [
+        {
+          "key": "folder",
+          "name": "hv-notld-720p.mkv",
+          "path": "/media/downloads/Night.Of.The.Living.Dead.1968.720p.Bluray.x264-hV/hv-notld-720p.mkv"
+        }
+      ]
+    },
+    "expect": {
+      "items": [
+        {
+          "key": "folder",
+          "external_ids": { "imdb": "tt0063350" },
+          "detail": "listed as Night.Of.The.Living.Dead.1968.720p.Bluray.x264-hV"
+        }
+      ]
+    }
+  },
+  {
+    "case": "identify.hints: a name that isn't a release's asks nothing; one srrDB doesn't list, nothing",
+    "call": "identify.hints",
+    "input": {
+      "items": [
+        { "key": "archive", "name": "The Great Train Robbery (1903).mp4" },
+        { "key": "unlisted", "name": "Not.A.Real.Film.2026.1080p.WEB-DL.x264-NOGRP.mkv" }
+      ]
+    },
+    "expect": { "items": [] }
+  }
+]

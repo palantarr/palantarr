@@ -1,0 +1,1530 @@
+{
+  "request": "GET /api/v3/movie/lookup?term=Night%20of%20the%20Living%20Dead",
+  "status": 200,
+  "answer": [
+    {
+      "added": "2026-12-04T08:07:48Z",
+      "alternateTitles": [
+        {
+          "id": 9,
+          "movieMetadataId": 2,
+          "sourceType": "tmdb",
+          "title": "Elävien kuolleiden yö"
+        },
+        {
+          "id": 10,
+          "movieMetadataId": 2,
+          "sourceType": "tmdb",
+          "title": "Night of Anubis"
+        },
+        {
+          "id": 11,
+          "movieMetadataId": 2,
+          "sourceType": "tmdb",
+          "title": "ナイト・オブ・ザ・リビングデッド"
+        },
+        {
+          "id": 12,
+          "movieMetadataId": 2,
+          "sourceType": "tmdb",
+          "title": "ナイト・オブ・ザ・リビングデッド／ゾンビの誕生"
+        },
+        {
+          "id": 13,
+          "movieMetadataId": 2,
+          "sourceType": "tmdb",
+          "title": "生ける屍の夜"
+        },
+        {
+          "id": 14,
+          "movieMetadataId": 2,
+          "sourceType": "tmdb",
+          "title": "Noc žijících mrtvých"
+        },
+        {
+          "id": 15,
+          "movieMetadataId": 2,
+          "sourceType": "tmdb",
+          "title": "Monster Flick"
+        },
+        {
+          "id": 16,
+          "movieMetadataId": 2,
+          "sourceType": "tmdb",
+          "title": "Night of the Flesh Eaters"
+        },
+        {
+          "id": 17,
+          "movieMetadataId": 2,
+          "sourceType": "tmdb",
+          "title": "Yaşayan Ölülərin Gecəsi"
+        },
+        {
+          "id": 18,
+          "movieMetadataId": 2,
+          "sourceType": "tmdb",
+          "title": "Night of the Living Dead: 30th Anniversary Edition"
+        }
+      ],
+      "certification": "NR",
+      "cleanTitle": "nightlivingdead",
+      "collection": {
+        "title": "Living Dead Collection",
+        "tmdbId": 261590
+      },
+      "digitalRelease": "2008-02-19T00:00:00Z",
+      "folder": "Night of the Living Dead (1968)",
+      "folderName": "/movies/Night of the Living Dead (1968)",
+      "genres": [
+        "Horror",
+        "Science Fiction"
+      ],
+      "id": 2,
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/rb2NWyb008u1EcKCOyXs2Nmj0ra.jpg",
+          "url": "/MediaCover/2/poster.jpg?h=9ad711db55c0f1f6ef73"
+        },
+        {
+          "coverType": "fanart",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/5KtmBSqFtHY3I9t8lgH27Mc0bqY.jpg",
+          "url": "/MediaCover/2/fanart.jpg?h=c829e23111f5706c70ab"
+        }
+      ],
+      "imdbId": "tt0063350",
+      "inCinemas": "1968-10-04T00:00:00Z",
+      "isAvailable": true,
+      "keywords": [
+        "barricade",
+        "bitten",
+        "black and white",
+        "cellar",
+        "cemetery",
+        "farm house",
+        "gas station",
+        "gun",
+        "halloween",
+        "house",
+        "intense",
+        "loss of loved one",
+        "pennsylvania, usa",
+        "sibling relationship",
+        "suspenseful",
+        "trapped",
+        "zombie"
+      ],
+      "minimumAvailability": "tba",
+      "monitored": true,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Night of the Living Dead",
+      "overview": "A ragtag group barricade themselves in an old Pennsylvania farmhouse to remain safe from a horde of flesh-eating ghouls ravaging the Northeast.",
+      "path": "/movies/Night of the Living Dead (1968)",
+      "physicalRelease": "1978-10-24T00:00:00Z",
+      "popularity": 11.1234,
+      "qualityProfileId": 1,
+      "ratings": {
+        "imdb": {
+          "type": "user",
+          "value": 7.8,
+          "votes": 153670
+        },
+        "metacritic": {
+          "type": "user",
+          "value": 89,
+          "votes": 0
+        },
+        "rottenTomatoes": {
+          "type": "user",
+          "value": 95,
+          "votes": 0
+        },
+        "tmdb": {
+          "type": "user",
+          "value": 7.601,
+          "votes": 2884
+        },
+        "trakt": {
+          "type": "user",
+          "value": 7.58069,
+          "votes": 3904
+        }
+      },
+      "releaseDate": "1968-10-04T00:00:00Z",
+      "remotePoster": "https://image.tmdb.org/t/p/original/rb2NWyb008u1EcKCOyXs2Nmj0ra.jpg",
+      "runtime": 96,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "night of the living dead",
+      "status": "released",
+      "studio": "Image Ten",
+      "tags": [
+        1
+      ],
+      "title": "Night of the Living Dead",
+      "titleSlug": "10331",
+      "tmdbId": 10331,
+      "website": "",
+      "year": 1968,
+      "youTubeTrailerId": "DIuI6T48Sj0"
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "Based on the Original Night of the Living Dead"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "Night of the Rising Dead"
+        }
+      ],
+      "cleanTitle": "nightlivingdead",
+      "collection": {
+        "title": "Night of the Living Dead 3D - Collection",
+        "tmdbId": 724328
+      },
+      "digitalRelease": "2026-07-03T00:00:00Z",
+      "folder": "Night of the Living Dead (2026)",
+      "folderName": "",
+      "genres": [
+        "Horror"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/5l0klDtj2v4FMFOGGCEH23AQb30.jpg",
+          "url": "/MediaCoverProxy/1db9b1d6ecf90083d67a2d1d9009d53b34ef4986afcb0c3b39c738b474bd8bd7/5l0klDtj2v4FMFOGGCEH23AQb30.jpg"
+        },
+        {
+          "coverType": "fanart",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/h1x4YiBtQEGY2dMx7k0fvlErlSn.jpg",
+          "url": "/MediaCoverProxy/a0626326ea1df9e90c0385e62c1f1e4a632c6b1153291d09386a53b94991e792/h1x4YiBtQEGY2dMx7k0fvlErlSn.jpg"
+        }
+      ],
+      "imdbId": "tt33296064",
+      "isAvailable": true,
+      "keywords": [
+        "farm house",
+        "halloween",
+        "remake",
+        "zombie"
+      ],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Night of the Living Dead",
+      "overview": "A ragtag group barricade themselves in an old Pennsylvania farmhouse to remain safe from a horde of flesh-eating ghouls ravaging the Northeast.",
+      "physicalRelease": "2026-08-06T00:00:00Z",
+      "popularity": 3.5339,
+      "qualityProfileId": 0,
+      "ratings": {
+        "imdb": {
+          "type": "user",
+          "value": 3.1,
+          "votes": 404
+        },
+        "tmdb": {
+          "type": "user",
+          "value": 4.9,
+          "votes": 77
+        },
+        "trakt": {
+          "type": "user",
+          "value": 4.54545,
+          "votes": 77
+        }
+      },
+      "releaseDate": "2026-07-03T00:00:00Z",
+      "remotePoster": "https://image.tmdb.org/t/p/original/5l0klDtj2v4FMFOGGCEH23AQb30.jpg",
+      "runtime": 87,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "night of the living dead",
+      "status": "released",
+      "studio": "Tiki Terrors",
+      "tags": [],
+      "title": "Night of the Living Dead",
+      "titleSlug": "1645603",
+      "tmdbId": 1645603,
+      "website": "",
+      "year": 2026,
+      "youTubeTrailerId": "3ZfsKIKtYaA"
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "La Nuit des Morts-vivants"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "Night of the Living Dead '90"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "ナイト・オブ・ザ・リビングデッド／死霊創世紀"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "George A. Romero's Night of Living Dead"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "George A. Romero's Night of the Living Dead: The Remake"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "Die Rückkehr der Untoten"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "Yaşayan Ölülərin Gecəsi"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "A Noite dos Mortos Vivos"
+        }
+      ],
+      "certification": "R",
+      "cleanTitle": "nightlivingdead",
+      "digitalRelease": "2008-08-11T00:00:00Z",
+      "folder": "Night of the Living Dead (1990)",
+      "folderName": "",
+      "genres": [
+        "Horror"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/7WkSCClUvcAq8JNEp4pM4A9hiDU.jpg",
+          "url": "/MediaCoverProxy/08d16b231c2f09d0664983d2c6309e6e6fd9533e04cf061cd72be169f3570165/7WkSCClUvcAq8JNEp4pM4A9hiDU.jpg"
+        },
+        {
+          "coverType": "fanart",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/4CYo6O6p0bANfXLIwQZJpXPxmPc.jpg",
+          "url": "/MediaCoverProxy/5d113550951677801d1c19ffb86aa0d552b3d51b5fe09cac8e688c6ed748c697/4CYo6O6p0bANfXLIwQZJpXPxmPc.jpg"
+        }
+      ],
+      "imdbId": "tt0100258",
+      "inCinemas": "1990-10-19T00:00:00Z",
+      "isAvailable": true,
+      "keywords": [
+        "attack",
+        "halloween",
+        "remake",
+        "zombie"
+      ],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Night of the Living Dead",
+      "overview": "A ragtag group barricade themselves in an old Pennsylvania farmhouse to remain safe from a horde of flesh-eating ghouls ravaging the Northeast.",
+      "physicalRelease": "2001-11-21T00:00:00Z",
+      "popularity": 4.1558,
+      "qualityProfileId": 0,
+      "ratings": {
+        "imdb": {
+          "type": "user",
+          "value": 6.8,
+          "votes": 50189
+        },
+        "metacritic": {
+          "type": "user",
+          "value": 54,
+          "votes": 0
+        },
+        "tmdb": {
+          "type": "user",
+          "value": 6.882,
+          "votes": 1051
+        },
+        "trakt": {
+          "type": "user",
+          "value": 7.01454,
+          "votes": 1307
+        }
+      },
+      "releaseDate": "1990-10-19T00:00:00Z",
+      "remotePoster": "https://image.tmdb.org/t/p/original/7WkSCClUvcAq8JNEp4pM4A9hiDU.jpg",
+      "runtime": 88,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "night of the living dead",
+      "status": "released",
+      "studio": "21st Century Film Corporation",
+      "tags": [],
+      "title": "Night of the Living Dead",
+      "titleSlug": "19185",
+      "tmdbId": 19185,
+      "website": "",
+      "year": 1990,
+      "youTubeTrailerId": "21bYsumzkeg"
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "cleanTitle": "nightlivingdeadreanimation",
+      "collection": {
+        "title": "Night of the Living Dead 3D - Collection",
+        "tmdbId": 724328
+      },
+      "folder": "Night of the Living Dead - Re-Animation (2012)",
+      "folderName": "",
+      "genres": [
+        "Horror",
+        "Action",
+        "Comedy"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/oZwmgcATMp0CqiaMIWkIGXaFAnf.jpg",
+          "url": "/MediaCoverProxy/9f0b6afa2a36b256667df7a648f7081fd7a1564883a083caa44ff555fc182e25/oZwmgcATMp0CqiaMIWkIGXaFAnf.jpg"
+        },
+        {
+          "coverType": "fanart",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/uCn0Pqa4D5RjXcbBzTneiUO2Sik.jpg",
+          "url": "/MediaCoverProxy/f2c61a92779ceb741b15a8473e4114c08233b8f71cbd3146a4919714dcd25d2f/uCn0Pqa4D5RjXcbBzTneiUO2Sik.jpg"
+        }
+      ],
+      "imdbId": "tt1879012",
+      "inCinemas": "2012-10-16T00:00:00Z",
+      "isAvailable": true,
+      "keywords": [
+        "halloween",
+        "prequel"
+      ],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Night of the Living Dead: Re-Animation",
+      "overview": "After inheriting the family mortuary, a pyrophobic mortician accidentally exposes hundreds of un-cremated bodies to toxic medical waste. As the corpses re-animate, the mortician's inheritance-seeking younger brother unexpectantly shows up, stumbling upon a full zombie outbreak!",
+      "popularity": 1.0898,
+      "qualityProfileId": 0,
+      "ratings": {
+        "imdb": {
+          "type": "user",
+          "value": 3.1,
+          "votes": 2249
+        },
+        "tmdb": {
+          "type": "user",
+          "value": 6.1,
+          "votes": 116
+        },
+        "trakt": {
+          "type": "user",
+          "value": 4.1375,
+          "votes": 80
+        }
+      },
+      "releaseDate": "2012-10-16T00:00:00Z",
+      "remotePoster": "https://image.tmdb.org/t/p/original/oZwmgcATMp0CqiaMIWkIGXaFAnf.jpg",
+      "runtime": 88,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "night of the living dead reanimation",
+      "status": "released",
+      "studio": "",
+      "tags": [],
+      "title": "Night of the Living Dead: Re-Animation",
+      "titleSlug": "95667",
+      "tmdbId": 95667,
+      "website": "",
+      "year": 2012,
+      "youTubeTrailerId": "-TmIUIL5K-Q"
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "La nuit des morts vivants en 3D"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "La Nuit des morts-vivants 3D"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "Ночь живых мертвецов 3D"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "A Noite dos Mortos Vivos 3D"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "Night of the Living Dead 2007"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "ゾンビ３Ｄ"
+        }
+      ],
+      "certification": "R",
+      "cleanTitle": "nightlivingdead3d",
+      "collection": {
+        "title": "Night of the Living Dead 3D - Collection",
+        "tmdbId": 724328
+      },
+      "digitalRelease": "2021-10-21T00:00:00Z",
+      "folder": "Night of the Living Dead 3D (2006)",
+      "folderName": "",
+      "genres": [
+        "Horror"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/7tt8cyI6FnPoneb9cZLN6uJifMS.jpg",
+          "url": "/MediaCoverProxy/b530ed6db53168869471301446e9c40803ca44a6295f905540dbd4ed2b801d42/7tt8cyI6FnPoneb9cZLN6uJifMS.jpg"
+        },
+        {
+          "coverType": "fanart",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/uqMxVuoIIG34O6uMPzSmWkG1eow.jpg",
+          "url": "/MediaCoverProxy/3bf52887f179e2868ac045da145ef12737b5224fd6097defe2f585057ea38860/uqMxVuoIIG34O6uMPzSmWkG1eow.jpg"
+        }
+      ],
+      "imdbId": "tt0489244",
+      "inCinemas": "2008-10-23T00:00:00Z",
+      "isAvailable": true,
+      "keywords": [
+        "halloween",
+        "isolated farmhouse",
+        "re-imagining",
+        "remake",
+        "zombie"
+      ],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Night of the Living Dead 3D",
+      "overview": "Barricaded in a farmhouse, a woman and a collegian must contend with flesh-eating zombies and a malevolent mortician.",
+      "physicalRelease": "2013-09-02T00:00:00Z",
+      "popularity": 1.1598,
+      "qualityProfileId": 0,
+      "ratings": {
+        "imdb": {
+          "type": "user",
+          "value": 3.2,
+          "votes": 4175
+        },
+        "metacritic": {
+          "type": "user",
+          "value": 32,
+          "votes": 0
+        },
+        "rottenTomatoes": {
+          "type": "user",
+          "value": 40,
+          "votes": 0
+        },
+        "tmdb": {
+          "type": "user",
+          "value": 4,
+          "votes": 73
+        },
+        "trakt": {
+          "type": "user",
+          "value": 3.66667,
+          "votes": 72
+        }
+      },
+      "releaseDate": "2008-10-23T00:00:00Z",
+      "remotePoster": "https://image.tmdb.org/t/p/original/7tt8cyI6FnPoneb9cZLN6uJifMS.jpg",
+      "runtime": 80,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "night of the living dead 3d",
+      "status": "released",
+      "studio": "Lux Digital Pictures",
+      "tags": [],
+      "title": "Night of the Living Dead 3D",
+      "titleSlug": "24927",
+      "tmdbId": 24927,
+      "website": "",
+      "year": 2006,
+      "youTubeTrailerId": "_ZvCxFkJayg"
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "cleanTitle": "frightnightlivingdead",
+      "folder": "Fright Night of the Living Dead (1986)",
+      "folderName": "",
+      "genres": [
+        "Horror"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/25i7sbUz3tLM6ohTNTgiQhM4W54.jpg",
+          "url": "/MediaCoverProxy/ccd634df8a31a87dde27770becb0375686cb7dee1503227f537d67c306472712/25i7sbUz3tLM6ohTNTgiQhM4W54.jpg"
+        },
+        {
+          "coverType": "fanart",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/u6q2PaSS4SRin1c59t6JOUlDTwV.jpg",
+          "url": "/MediaCoverProxy/c65ceccd6522005aba455f6708738a76c637e25ffcdaf84cfacdf22783fac063/u6q2PaSS4SRin1c59t6JOUlDTwV.jpg"
+        }
+      ],
+      "isAvailable": true,
+      "keywords": [
+        "basement",
+        "cannibal",
+        "dismemberment",
+        "house",
+        "kitten",
+        "shot on video",
+        "vampire",
+        "zombie"
+      ],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Fright Night of the Living Dead",
+      "overview": "Three roommates transform into undead after one of them was attacked in the basement.",
+      "popularity": 0.3873,
+      "qualityProfileId": 0,
+      "ratings": {
+        "tmdb": {
+          "type": "user",
+          "value": 0,
+          "votes": 0
+        }
+      },
+      "remotePoster": "https://image.tmdb.org/t/p/original/25i7sbUz3tLM6ohTNTgiQhM4W54.jpg",
+      "runtime": 46,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "fright night of the living dead",
+      "status": "announced",
+      "studio": "629 Castro",
+      "tags": [],
+      "title": "Fright Night of the Living Dead",
+      "titleSlug": "766069",
+      "tmdbId": 766069,
+      "website": "",
+      "year": 1986,
+      "youTubeTrailerId": ""
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "cleanTitle": "nightlivingdeadresurrection",
+      "digitalRelease": "2013-05-13T00:00:00Z",
+      "folder": "Night of the Living Dead - Resurrection (2012)",
+      "folderName": "",
+      "genres": [
+        "Horror"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/phjGLWZBsOgyp5CtcQ8X0A01TAb.jpg",
+          "url": "/MediaCoverProxy/2e458d9f7970cf9c014abfce282c77dd4a7f085f7915e5889530091849796fa4/phjGLWZBsOgyp5CtcQ8X0A01TAb.jpg"
+        },
+        {
+          "coverType": "fanart",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/pVc4XvRIdXxPfMVilvadqeUkkYI.jpg",
+          "url": "/MediaCoverProxy/b98a430814f7c0fc2711786a6397e85df87fd5e625f272fafbe223a787db7883/pVc4XvRIdXxPfMVilvadqeUkkYI.jpg"
+        }
+      ],
+      "imdbId": "tt2006801",
+      "inCinemas": "2012-11-28T00:00:00Z",
+      "isAvailable": true,
+      "keywords": [
+        "absurd",
+        "countryside",
+        "isolated farmhouse",
+        "lone survivor",
+        "struggle for survival",
+        "terrified family",
+        "wales",
+        "zombie"
+      ],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Night of the Living Dead: Resurrection",
+      "overview": "The dead rise with a hunger for living flesh, and cities are soon overrun. A family flees from the carnage and takes refuge in an isolated farmhouse in western Wales.",
+      "popularity": 0.7957,
+      "qualityProfileId": 0,
+      "ratings": {
+        "imdb": {
+          "type": "user",
+          "value": 2.4,
+          "votes": 1666
+        },
+        "tmdb": {
+          "type": "user",
+          "value": 2.9,
+          "votes": 42
+        },
+        "trakt": {
+          "type": "user",
+          "value": 3.60938,
+          "votes": 64
+        }
+      },
+      "releaseDate": "2012-11-28T00:00:00Z",
+      "remotePoster": "https://image.tmdb.org/t/p/original/phjGLWZBsOgyp5CtcQ8X0A01TAb.jpg",
+      "runtime": 86,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "night of the living dead resurrection",
+      "status": "released",
+      "studio": "North Bank Entertainment",
+      "tags": [],
+      "title": "Night of the Living Dead: Resurrection",
+      "titleSlug": "190829",
+      "tmdbId": 190829,
+      "website": "",
+      "year": 2012,
+      "youTubeTrailerId": "Day-T_Dl8fM"
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "Night of the Living Dead 2"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "Night of the Living Dead II"
+        },
+        {
+          "movieMetadataId": 0,
+          "sourceType": "tmdb",
+          "title": "Day of the Dead 2"
+        }
+      ],
+      "cleanTitle": "nightlivingdeadii",
+      "folder": "Night of the Living Dead II ()",
+      "folderName": "",
+      "genres": [
+        "Horror",
+        "Action",
+        "Thriller"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/pOfS8UxEJr43jZHITHDN7B14SJt.jpg",
+          "url": "/MediaCoverProxy/d30e22c89c12d73f52b50a6cd41875c556e9fcdff5130ebb4c73e96961215db4/pOfS8UxEJr43jZHITHDN7B14SJt.jpg"
+        },
+        {
+          "coverType": "fanart",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/9AhHQlazrslxrQ7PIbZUJsXavLz.jpg",
+          "url": "/MediaCoverProxy/32af184e51813a146ef5a8cbf7bf78eca24b0c9eb068283921f997163decb886/9AhHQlazrslxrQ7PIbZUJsXavLz.jpg"
+        }
+      ],
+      "isAvailable": true,
+      "keywords": [
+        "island",
+        "living dead",
+        "night of the living dead",
+        "zombie"
+      ],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Night of the Living Dead II",
+      "overview": "Desperately grasping for some semblance of normalcy in a post-apocalyptic existence, a small island of people face an unimaginable terror that threatens everything it means to be human.",
+      "popularity": 0.8343,
+      "qualityProfileId": 0,
+      "ratings": {
+        "tmdb": {
+          "type": "user",
+          "value": 0,
+          "votes": 0
+        }
+      },
+      "remotePoster": "https://image.tmdb.org/t/p/original/pOfS8UxEJr43jZHITHDN7B14SJt.jpg",
+      "runtime": 0,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "night of the living dead ii",
+      "status": "announced",
+      "studio": "Without a Net Productions",
+      "tags": [],
+      "title": "Night of the Living Dead II",
+      "titleSlug": "855190",
+      "tmdbId": 855190,
+      "website": "https://livingdead2.com/",
+      "year": 0,
+      "youTubeTrailerId": "G8c_j_1Swn0"
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "cleanTitle": "nightlivingdeaddarkestdawn",
+      "folder": "Night of the Living Dead - Darkest Dawn (2015)",
+      "folderName": "",
+      "genres": [
+        "Action",
+        "Animation",
+        "Horror"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/hIXDfQp2AFkw1pogibuJqTroHQb.jpg",
+          "url": "/MediaCoverProxy/7767574ef36bcb633dc51388fb23ba48410cfe8fd1b0ccdb3b47c51b3e1b7437/hIXDfQp2AFkw1pogibuJqTroHQb.jpg"
+        },
+        {
+          "coverType": "fanart",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/iEw0Tl8vx2zfXTr4hvo68dDQRc6.jpg",
+          "url": "/MediaCoverProxy/1d272e6e2b5ab6229121c44492b9696b317a16364f5a96a35aadb430002141fc/iEw0Tl8vx2zfXTr4hvo68dDQRc6.jpg"
+        }
+      ],
+      "imdbId": "tt1512222",
+      "inCinemas": "2015-10-05T00:00:00Z",
+      "isAvailable": true,
+      "keywords": [
+        "zombie"
+      ],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Night of the Living Dead: Darkest Dawn",
+      "overview": "A group of survivors trapped in a New York apartment fight to stay alive against legions of zombies.",
+      "popularity": 0.929,
+      "qualityProfileId": 0,
+      "ratings": {
+        "imdb": {
+          "type": "user",
+          "value": 3.8,
+          "votes": 507
+        },
+        "tmdb": {
+          "type": "user",
+          "value": 5,
+          "votes": 20
+        },
+        "trakt": {
+          "type": "user",
+          "value": 5.08571,
+          "votes": 35
+        }
+      },
+      "releaseDate": "2015-10-05T00:00:00Z",
+      "remotePoster": "https://image.tmdb.org/t/p/original/hIXDfQp2AFkw1pogibuJqTroHQb.jpg",
+      "runtime": 62,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "night of the living dead darkest dawn",
+      "status": "released",
+      "studio": "Simon West Productions",
+      "tags": [],
+      "title": "Night of the Living Dead: Darkest Dawn",
+      "titleSlug": "363890",
+      "tmdbId": 363890,
+      "website": "",
+      "year": 2015,
+      "youTubeTrailerId": "nZanxah16dk"
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "cleanTitle": "nightlivingdead",
+      "folder": "Night of the Living Dead ()",
+      "folderName": "",
+      "genres": [
+        "Horror"
+      ],
+      "images": [],
+      "isAvailable": true,
+      "keywords": [
+        "cemetery",
+        "ghouls",
+        "graveyard",
+        "living dead",
+        "night of the living dead",
+        "re-imagining",
+        "remake",
+        "zombie"
+      ],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Night of the Living Dead",
+      "overview": "A ragtag group of strangers barricade themselves in an old farmhouse to remain safe from a horde of flesh-eating ghouls. A re-imagining of the 1968 George A. Romero horror classic.",
+      "popularity": 0.7701,
+      "qualityProfileId": 0,
+      "ratings": {
+        "tmdb": {
+          "type": "user",
+          "value": 0,
+          "votes": 0
+        }
+      },
+      "runtime": 0,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "night of the living dead",
+      "status": "announced",
+      "studio": "Screaming Screening",
+      "tags": [],
+      "title": "Night of the Living Dead",
+      "titleSlug": "980179",
+      "tmdbId": 980179,
+      "website": "",
+      "year": 0,
+      "youTubeTrailerId": ""
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "certification": "NR",
+      "cleanTitle": "anightlivingdead",
+      "digitalRelease": "2017-02-17T00:00:00Z",
+      "folder": "A Night of the Living Dead (2014)",
+      "folderName": "",
+      "genres": [
+        "Horror"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/o2qc4xOBwxSnaadSc7haI8lRtXu.jpg",
+          "url": "/MediaCoverProxy/1603431bb1b281928cc1ad421f1a11325b29072c59a2ed63ed1ef95f7b06a93e/o2qc4xOBwxSnaadSc7haI8lRtXu.jpg"
+        }
+      ],
+      "imdbId": "tt3393372",
+      "isAvailable": true,
+      "keywords": [
+        "remake"
+      ],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "A Night of the Living Dead",
+      "overview": "Random strangers become trapped in an abandoned farmhouse by an army of the undead.",
+      "popularity": 0.5151,
+      "qualityProfileId": 0,
+      "ratings": {
+        "imdb": {
+          "type": "user",
+          "value": 3.3,
+          "votes": 419
+        },
+        "tmdb": {
+          "type": "user",
+          "value": 2.8,
+          "votes": 3
+        },
+        "trakt": {
+          "type": "user",
+          "value": 4.2,
+          "votes": 10
+        }
+      },
+      "releaseDate": "2017-02-17T00:00:00Z",
+      "remotePoster": "https://image.tmdb.org/t/p/original/o2qc4xOBwxSnaadSc7haI8lRtXu.jpg",
+      "runtime": 79,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "night of the living dead",
+      "status": "released",
+      "studio": "Shattered Images Films",
+      "tags": [],
+      "title": "A Night of the Living Dead",
+      "titleSlug": "295154",
+      "tmdbId": 295154,
+      "website": "",
+      "year": 2014,
+      "youTubeTrailerId": ""
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "cleanTitle": "anothernightlivingdead",
+      "folder": "Another Night of the Living Dead (2011)",
+      "folderName": "",
+      "genres": [
+        "Comedy",
+        "Horror"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/3vIZ3x4BIA1SjsGXYAxWUXu7LBC.jpg",
+          "url": "/MediaCoverProxy/bef0d836334fc063c8919fd53ca48f350f5443326fbe04a379993a366a10f4ca/3vIZ3x4BIA1SjsGXYAxWUXu7LBC.jpg"
+        }
+      ],
+      "imdbId": "tt2076794",
+      "inCinemas": "2011-01-01T00:00:00Z",
+      "isAvailable": true,
+      "keywords": [
+        "nerd",
+        "old footage",
+        "parody"
+      ],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Another Night of the Living Dead",
+      "overview": "Director Alan Smithee takes us on an irreverent (and unauthorized) romp through George A. Romero's classic Night of the Living Dead, the film that spawned the modern zombie craze and a thousand \"of the living dead\" remakes and rip-offs.",
+      "popularity": 0.4178,
+      "qualityProfileId": 0,
+      "ratings": {
+        "imdb": {
+          "type": "user",
+          "value": 3.2,
+          "votes": 106
+        },
+        "tmdb": {
+          "type": "user",
+          "value": 1,
+          "votes": 1
+        },
+        "trakt": {
+          "type": "user",
+          "value": 3.25,
+          "votes": 4
+        }
+      },
+      "releaseDate": "2011-01-01T00:00:00Z",
+      "remotePoster": "https://image.tmdb.org/t/p/original/3vIZ3x4BIA1SjsGXYAxWUXu7LBC.jpg",
+      "runtime": 85,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "another night of the living dead",
+      "status": "released",
+      "studio": "",
+      "tags": [],
+      "title": "Another Night of the Living Dead",
+      "titleSlug": "220796",
+      "tmdbId": 220796,
+      "website": "",
+      "year": 2011,
+      "youTubeTrailerId": ""
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "cleanTitle": "nightlivingdead",
+      "folder": "Night of the Living Dead ()",
+      "folderName": "",
+      "genres": [
+        "Horror"
+      ],
+      "images": [],
+      "isAvailable": true,
+      "keywords": [],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Night of the Living Dead",
+      "overview": "Sequel and franchise restarter to the original 1968 classic directed by George A. Romero",
+      "popularity": 0.1551,
+      "qualityProfileId": 0,
+      "ratings": {
+        "tmdb": {
+          "type": "user",
+          "value": 0,
+          "votes": 0
+        }
+      },
+      "runtime": 0,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "night of the living dead",
+      "status": "announced",
+      "studio": "Village Roadshow Pictures",
+      "tags": [],
+      "title": "Night of the Living Dead",
+      "titleSlug": "1040589",
+      "tmdbId": 1040589,
+      "website": "",
+      "year": 0,
+      "youTubeTrailerId": ""
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "cleanTitle": "nightlivingdeadlive",
+      "digitalRelease": "2020-10-29T00:00:00Z",
+      "folder": "Night of the Living Dead Live (2020)",
+      "folderName": "",
+      "genres": [
+        "Music",
+        "Comedy",
+        "Horror"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/a0gTo72Fnz9U4pGts242dQ5CbbX.jpg",
+          "url": "/MediaCoverProxy/c22aa7fdd535b34800d7d2ff8a99933a5dc51cd0a74afa626a46b0c685b9834e/a0gTo72Fnz9U4pGts242dQ5CbbX.jpg"
+        }
+      ],
+      "isAvailable": true,
+      "keywords": [],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Night of the Living Dead Live",
+      "overview": "Based on George A. Romero’s iconic 1968 film, a bunch of strangers are holed up in a farmhouse in rural Pennsylvania. Hordes of the undead are approaching. If only they could find some way of staying alive... Night of the Living Dead Live will entertain horror and comedy fans alike as we join a band of unlucky survivors trying to find a way to get through the night.",
+      "popularity": 0.3852,
+      "qualityProfileId": 0,
+      "ratings": {
+        "tmdb": {
+          "type": "user",
+          "value": 0,
+          "votes": 0
+        }
+      },
+      "releaseDate": "2020-10-29T00:00:00Z",
+      "remotePoster": "https://image.tmdb.org/t/p/original/a0gTo72Fnz9U4pGts242dQ5CbbX.jpg",
+      "runtime": 94,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "night of the living dead live",
+      "status": "released",
+      "studio": "",
+      "tags": [],
+      "title": "Night of the Living Dead Live",
+      "titleSlug": "1429283",
+      "tmdbId": 1429283,
+      "website": "http://www.nightofthelivingdeadlive.com/",
+      "year": 2020,
+      "youTubeTrailerId": ""
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "cleanTitle": "openingnightlivingdead",
+      "folder": "Opening Night of the Living Dead (2008)",
+      "folderName": "",
+      "genres": [
+        "Comedy",
+        "Horror"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/cpCObMh1xHi85jeZSLZJJSVBXoV.jpg",
+          "url": "/MediaCoverProxy/befb123af94ddc219cb5b3d2e9df6f90970d6450a6e7504418e8b4789e0de1d0/cpCObMh1xHi85jeZSLZJJSVBXoV.jpg"
+        }
+      ],
+      "imdbId": "tt1297294",
+      "isAvailable": true,
+      "keywords": [],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Opening Night of the Living Dead",
+      "overview": "Three zombies go see the latest zombie movie.",
+      "popularity": 0.7238,
+      "qualityProfileId": 0,
+      "ratings": {
+        "imdb": {
+          "type": "user",
+          "value": 8.3,
+          "votes": 14
+        },
+        "tmdb": {
+          "type": "user",
+          "value": 0,
+          "votes": 0
+        }
+      },
+      "remotePoster": "https://image.tmdb.org/t/p/original/cpCObMh1xHi85jeZSLZJJSVBXoV.jpg",
+      "runtime": 3,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "opening night of the living dead",
+      "status": "announced",
+      "studio": "Somewhat Deadish Productions",
+      "tags": [],
+      "title": "Opening Night of the Living Dead",
+      "titleSlug": "1691723",
+      "tmdbId": 1691723,
+      "website": "",
+      "year": 2008,
+      "youTubeTrailerId": ""
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "cleanTitle": "parisbynightlivingdead",
+      "folder": "Paris by Night of the Living Dead (2009)",
+      "folderName": "",
+      "genres": [
+        "Horror"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/dn3SnZjtGSxpBQUwqGWjw3JgakP.jpg",
+          "url": "/MediaCoverProxy/e53f6c5985f3565596c26a887f12e491dba7db4012051abb3a9e46417e2b3b17/dn3SnZjtGSxpBQUwqGWjw3JgakP.jpg"
+        },
+        {
+          "coverType": "fanart",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/ArQ9iAra01Mm8qKACn65aIOJ3dV.jpg",
+          "url": "/MediaCoverProxy/cbe64a0c4183c725206b7e0fd6ad329dd2cbe208e8f2bd47ec66f21d57094b73/ArQ9iAra01Mm8qKACn65aIOJ3dV.jpg"
+        }
+      ],
+      "imdbId": "tt1485050",
+      "inCinemas": "2009-01-20T00:00:00Z",
+      "isAvailable": true,
+      "keywords": [],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 2,
+        "name": "French"
+      },
+      "originalTitle": "Paris by Night of the Living Dead",
+      "overview": "Newlyweds will have to survive in a post-apocalyptic Paris infested with zombies. The love does triumph over death?",
+      "popularity": 0.5804,
+      "qualityProfileId": 0,
+      "ratings": {
+        "imdb": {
+          "type": "user",
+          "value": 5.3,
+          "votes": 421
+        },
+        "tmdb": {
+          "type": "user",
+          "value": 4.9,
+          "votes": 21
+        },
+        "trakt": {
+          "type": "user",
+          "value": 5.22222,
+          "votes": 18
+        }
+      },
+      "releaseDate": "2009-01-20T00:00:00Z",
+      "remotePoster": "https://image.tmdb.org/t/p/original/dn3SnZjtGSxpBQUwqGWjw3JgakP.jpg",
+      "runtime": 12,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "paris by night of the living dead",
+      "status": "released",
+      "studio": "",
+      "tags": [],
+      "title": "Paris by Night of the Living Dead",
+      "titleSlug": "68503",
+      "tmdbId": 68503,
+      "website": "",
+      "year": 2009,
+      "youTubeTrailerId": ""
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "cleanTitle": "nightlivingdeadgenesis",
+      "folder": "Night of the Living Dead - Genesis ()",
+      "folderName": "",
+      "genres": [
+        "Horror"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/smQgSR7jmgnkyBjuiqwWsi9loFc.jpg",
+          "url": "/MediaCoverProxy/ecbd286a6a441393fcb039c267173e99d0114cb235839a8e37ddddcd190c1ca7/smQgSR7jmgnkyBjuiqwWsi9loFc.jpg"
+        }
+      ],
+      "imdbId": "tt3387174",
+      "isAvailable": true,
+      "keywords": [],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Night of the Living Dead: Genesis",
+      "overview": "Chronicles of Night of the Living Dead, as told through the eyes of Barbra.",
+      "popularity": 0.3188,
+      "qualityProfileId": 0,
+      "ratings": {
+        "tmdb": {
+          "type": "user",
+          "value": 0,
+          "votes": 0
+        }
+      },
+      "remotePoster": "https://image.tmdb.org/t/p/original/smQgSR7jmgnkyBjuiqwWsi9loFc.jpg",
+      "runtime": 0,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "night of the living dead genesis",
+      "status": "announced",
+      "studio": "",
+      "tags": [],
+      "title": "Night of the Living Dead: Genesis",
+      "titleSlug": "640465",
+      "tmdbId": 640465,
+      "website": "",
+      "year": 0,
+      "youTubeTrailerId": ""
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "certification": "NR",
+      "cleanTitle": "synthwavehorrornightlivingdead",
+      "digitalRelease": "2018-01-01T00:00:00Z",
+      "folder": "Synthwave Horror - Night Of The Living Dead (2018)",
+      "folderName": "",
+      "genres": [
+        "Horror"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/yNrptqoCp269qbeOM0OpiY3JiT0.jpg",
+          "url": "/MediaCoverProxy/39388fb95c97acee7c6ec99945cc08013b58039f13bae2ba105bccc9edea3b1a/yNrptqoCp269qbeOM0OpiY3JiT0.jpg"
+        },
+        {
+          "coverType": "fanart",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/iCKEGe8Y2tOt2LQpdmyXh4YhPN5.jpg",
+          "url": "/MediaCoverProxy/be407853c157521f7cf6525664ae8d91113c6410f14100b5597702e9a769b041/iCKEGe8Y2tOt2LQpdmyXh4YhPN5.jpg"
+        }
+      ],
+      "isAvailable": true,
+      "keywords": [],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Synthwave Horror: Night Of The Living Dead",
+      "overview": "A new soundtrack and color palette give a fresh spin to George A. Romero’s horror classic about a ragtag group trying to fend off a hoard of zombies.",
+      "popularity": 0.5804,
+      "qualityProfileId": 0,
+      "ratings": {
+        "tmdb": {
+          "type": "user",
+          "value": 0,
+          "votes": 0
+        }
+      },
+      "releaseDate": "2018-01-01T00:00:00Z",
+      "remotePoster": "https://image.tmdb.org/t/p/original/yNrptqoCp269qbeOM0OpiY3JiT0.jpg",
+      "runtime": 97,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "synthwave horror night of the living dead",
+      "status": "released",
+      "studio": "Old Mill Entertainment",
+      "tags": [],
+      "title": "Synthwave Horror: Night Of The Living Dead",
+      "titleSlug": "1537732",
+      "tmdbId": 1537732,
+      "website": "",
+      "year": 2018,
+      "youTubeTrailerId": ""
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "cleanTitle": "rifftraxlivenightlivingdead",
+      "folder": "RiffTrax Live - Night of the Living Dead (2013)",
+      "folderName": "",
+      "genres": [
+        "Comedy"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/4MYgKao4M5mUCYucpHL1Sd67DVA.jpg",
+          "url": "/MediaCoverProxy/16fee9cfa626d09d9e8e252f4078137e536d8b6be038228752bf07179e18325d/4MYgKao4M5mUCYucpHL1Sd67DVA.jpg"
+        }
+      ],
+      "imdbId": "tt3157102",
+      "inCinemas": "2013-10-24T00:00:00Z",
+      "isAvailable": true,
+      "keywords": [],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "RiffTrax Live: Night of the Living Dead",
+      "overview": "This classic 1968 horror film is where it all began. No, not the cronut trend, we’re talking about the omnipresent zombie craze! 28 Weeks Later, Resident Evil: Retribution, that Zack Snyder remake of Dawn of the Dead...We wouldn’t have any of them without Night of the Living Dead! (Pause to think about whether this is a good thing.)  When she’s attacked in a cemetery by zombies, a young woman named Barbara flees to an abandoned farm house. There she’s joined by a ragtag group of survivors who band together to wait out the apocalypse, with the occasional light descent into madness. The rest of the movie plays out like The Big Chill, but instead of Glenn Close sobbing naked in the shower, they board up windows and occasionally get devoured alive. So in this respect, Night of the Living Dead is the slightly less depressing movie.",
+      "popularity": 0.3981,
+      "qualityProfileId": 0,
+      "ratings": {
+        "imdb": {
+          "type": "user",
+          "value": 7.6,
+          "votes": 317
+        },
+        "tmdb": {
+          "type": "user",
+          "value": 9.7,
+          "votes": 3
+        },
+        "trakt": {
+          "type": "user",
+          "value": 8,
+          "votes": 1
+        }
+      },
+      "releaseDate": "2013-10-24T00:00:00Z",
+      "remotePoster": "https://image.tmdb.org/t/p/original/4MYgKao4M5mUCYucpHL1Sd67DVA.jpg",
+      "runtime": 115,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "rifftrax live night of the living dead",
+      "status": "released",
+      "studio": "RiffTrax",
+      "tags": [],
+      "title": "RiffTrax Live: Night of the Living Dead",
+      "titleSlug": "691538",
+      "tmdbId": 691538,
+      "website": "",
+      "year": 2013,
+      "youTubeTrailerId": ""
+    },
+    {
+      "added": "0001-01-01T00:00:00Z",
+      "alternateTitles": [],
+      "cleanTitle": "nightlivingdeadreanimated",
+      "folder": "Night of the Living Dead - Reanimated (2009)",
+      "folderName": "",
+      "genres": [
+        "Animation",
+        "Action",
+        "Drama",
+        "Fantasy",
+        "Horror",
+        "Thriller"
+      ],
+      "images": [
+        {
+          "coverType": "poster",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/aLgBPvZLntT6GecHYUm5OmixM4O.jpg",
+          "url": "/MediaCoverProxy/3e2fc0f5a6e67b73415dc66f875234071278a9af038efda1a404598deaa92c0d/aLgBPvZLntT6GecHYUm5OmixM4O.jpg"
+        },
+        {
+          "coverType": "fanart",
+          "remoteUrl": "https://image.tmdb.org/t/p/original/cRxqq6ZflYi4PDubyUBTh8bRf53.jpg",
+          "url": "/MediaCoverProxy/46d14998ef66bde2b2263902d6728967cde9da70ffa8b163eabf4eb8864b8f12/cRxqq6ZflYi4PDubyUBTh8bRf53.jpg"
+        }
+      ],
+      "imdbId": "tt1520368",
+      "inCinemas": "2009-09-01T00:00:00Z",
+      "isAvailable": true,
+      "keywords": [],
+      "minimumAvailability": "tba",
+      "monitored": false,
+      "movieFileId": 0,
+      "originalLanguage": {
+        "id": 1,
+        "name": "English"
+      },
+      "originalTitle": "Night of the Living Dead: Reanimated",
+      "overview": "Night of the Living Dead: REANIMATED features the work of various artists, animators, and filmmakers from around the globe. The mixed media featured include puppetry, CGI, hand-drawn animation, illustration, acrylics, claymation, and even 'animated' tattoos, just to name a few. This mass-collaboration approach is less about remaking Romero's film and more about viewing the classic through an experimental lens. Instead of trying to alter Image Ten's work, NOTLD:R seeks to showcase the responses that artists from around the world have had to this landmark film.",
+      "popularity": 0.1541,
+      "qualityProfileId": 0,
+      "ratings": {
+        "imdb": {
+          "type": "user",
+          "value": 4.2,
+          "votes": 350
+        },
+        "tmdb": {
+          "type": "user",
+          "value": 5.2,
+          "votes": 10
+        },
+        "trakt": {
+          "type": "user",
+          "value": 3.25,
+          "votes": 8
+        }
+      },
+      "releaseDate": "2009-09-01T00:00:00Z",
+      "remotePoster": "https://image.tmdb.org/t/p/original/aLgBPvZLntT6GecHYUm5OmixM4O.jpg",
+      "runtime": 103,
+      "secondaryYearSourceId": 0,
+      "sortTitle": "night of the living dead reanimated",
+      "status": "released",
+      "studio": "",
+      "tags": [],
+      "title": "Night of the Living Dead: Reanimated",
+      "titleSlug": "46719",
+      "tmdbId": 46719,
+      "website": "",
+      "year": 2009,
+      "youTubeTrailerId": ""
+    }
+  ]
+}

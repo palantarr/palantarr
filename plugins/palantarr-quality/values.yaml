@@ -1,0 +1,14 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-palantarr-quality
+
+env: []
+  # - name: PALANTARR_QUALITY_PROFILES
+  #   value: ""
+  # - name: PALANTARR_QUALITY_CUSTOM_FORMATS
+  #   value: ""
+  # - name: PALANTARR_QUALITY_REJECT_WORDS
+  #   value: ""
+  # - name: PALANTARR_QUALITY_REQUIRED_WORDS
+  #   value: ""
+  # - name: PALANTARR_QUALITY_FORMAT_SCORES
+  #   value: ""

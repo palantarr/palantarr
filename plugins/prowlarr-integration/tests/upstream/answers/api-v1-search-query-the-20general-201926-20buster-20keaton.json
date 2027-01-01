@@ -1,0 +1,882 @@
+{
+  "request": "GET /api/v1/search?query=The%20General%201926%20Buster%20Keaton",
+  "status": 200,
+  "answer": [
+    {
+      "age": 2491,
+      "ageHours": 59794.80352687519,
+      "ageMinutes": 3587688.2116128467,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 112696,
+          "subCategories": []
+        },
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://upstream.invalid/1/download?apikey=<api-key>&link=ZWVWTnZxQnhwVXFIY1JmNm1TeG0rajBla29qK3VqOTJvTE0wOHNxRUhnM09HcUwvSnEwQktWUU1yRFJWdjNGTEpVaEYzbGFpUDJxbXZiRkxqNHpCODFwUXVrbXBYQlVjMXFhT2JKWWg3MlBUUDFjaEQvVmcxYWdZMzJKQUdoMlBvLzY4VEFEdFF2QmdLMFhmeDlSczkzcnVjZlJwcTJidUJPTlVEY0FFSDVLV29nZUJPYWNMM21Kd013eDAzaGh3&file=Buster+Keaton+The+General+1926",
+      "fileName": "Buster Keaton The General 1926.torrent",
+      "grabs": 175,
+      "guid": "https://archive.org/download/busterkeatonthegeneral1926_202002/busterkeatonthegeneral1926_202002_archive.torrent",
+      "imdbId": 0,
+      "indexer": "Internet Archive",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 1,
+      "infoHash": "58550fd86087f3046823e4b41067199bbceb2eee",
+      "infoUrl": "https://archive.org/details/busterkeatonthegeneral1926_202002",
+      "leechers": 1,
+      "magnetUrl": "http://upstream.invalid/1/download?apikey=<api-key>&link=NlgwZWRFNEZrbGFRR1pBZjZ3TkF1RFdyRHErbnFCbFVaQ2c0UEVwOTIwSWR4SkI5MXBRZ2s3Wkl1K3VuaEdCRDdWYnp5UEw5eVl6NFNNN3JSM3Z0aU93R09NUnhaUTAzL1QweTRTQmd0aEloVmV2QnFOVUZCL2tGTFQ1VVlQSUNIT0dFWlpnSGpYRjZOQk5rRUJBV3RESWlkSE96KzlURGVId01ZajRWN1FZWXdDMklqb0lBZWJtaFdoUHlJejBiUkE1NjFtOWhJYTNLOURENUdxV2R6TjRSdXh3aUFPazJLVGZEY3dDcENTMmxJbHVzUFNhUUJFcFAxaFlwbDhQdUEwMHNYeURSVm8xZHdJRUo0a1gxTHJkaWl5WC9IM1V2bi9QQkVyU1M4OHZqOFZGYzRaMkp6R3R6Ykl1MWxLTk9YQWJraVZyRTVoWkZrWFVVTUsxWXFLemJWV1NzUnAzb2hFZjc1YWxxWHIvWk9WTlNlMDRCOVZyZzdNLzd4WGNVa1NiNkRmcmpYTm1QOXE1dmovZC9Ka2tCZ1VlcWUxWFgxS3hmeGRiU0xoUkdFR0E1cW9WTi9yWHhjZm5MTW1OeG5oK0V2eUF1MlNyUTdMaCtGckJTNWQ5U2ZxbWZhNDFGckJMOUpNYlg3VllsWjZNaVBscDNOb2hsZkRMRFNmWnNMUlY3aVZSeDFIZHdYVVZrK2FsMFRHRUZCdmJEM0Y0WDlvc1RLOHZBM0dXd2hyc1diVlhsbTl4Q2tPSjloM1dySVphOHJaTzB1bXVKQUdDTS9ZN1RoRXcrZnBRY24xZDN4V2RUQjdkNldFN2NPbjJ0STBrSUtYQ1dZUVFYT2VnSndUMERsazV1Rjhzd1RXQzlyeGQvMlF5bWQrTzFqU09ZNVVtdldoT2F3d0IrQUxrOFYyMHlHYkw1MDV3d3VSNnZYUE51WWtnZU5DOFVLMEdremtXdjNZQ2hEZ0NBc3k0U1F4cUIzNEd0S1lSa3NNdmtOeXV2OWpNSWgvN2gzd0VnbWJjc2w0a3BRQjRIazBQT3ZRdzNmRVhPMnNiYTlhWTJBclZQOFRYRlUxc1lVOEd4YzJSc04wZVlPQkxTU3hhSjMzSFFRaFVXSGVwRE1oSmc3MHRpTWJuRFdJV2IvOWtXOFNvcW1uSjliZzhkQ3ZqaFBranpmSVRxOWgwT2lzL0lpM1VqQ3dsT3ltQy9Ua2IxOWFKZVJ2WTU3dmpoK1Vsd0xxQVJtWVRVd0tqU3BVNEtWTmpxZ1pNSW5TSHdiOWdzRG5hcnNNSmdrcWpURXp5TEdGUG10N1ArZUx0UFpnQnFORnRzMmlROXdIc2hKT3VhVlFRUUM2UmVTbi9MWWhMWEtsVGVVUFdDc2luWloxODJ4WWlaVG9SYkc4eGM2UkpVMGJocFVXYThBVVJSeFRaTWFaTSswelJxc1ZTWDZRMkJUa1F3Vnl2eGc2dEx5OWdVSVV6UFA5NHhDSXAwck9EVlVBRVFqejZZNlh5WHV1M3dXUEo0MzNQQVJrNEp6cnR6NU9pSElROXJuZHZOekZaWlZMbnNwdUV5ZlpUMXA2WXd5T3QySWd5Z1dORUdMeEpMbm5xY3AwR1gxaE5oT2J2dnVRcUZneEdEVzhGQTBoRXNKNm5zbXBWM0dYSjNTYUNjRjl0dWF4SExRZkk5bTAxYXlCYnhJcE1aOWpyVVhhZmROU2tMSVU4YXVTd1Z0MXlPQ0xjNEV2UTVyNThDUTA3QlNhM2tKRHorNloxSDFpOWFNNnhYcXA0Ym0xS2tQZjJCaFByQW5PUzd5M3hKOXVmdXF0bnZkWkRGbDN1eEtibnpGbnBsajlIYkU1cW1QMGIySHVVV1ZRbUVMa25YUGNsZklOZGtmVEw4NVBpenRjZVdsWGh4SElXY0IyMk9DaTl4RlkrL2l3eVdOMmk4OWFRUlBaOHd3SFVDQmtzcy81U2Z5WjU0dXU2TjdUQlJaRDNkblRSdms0eGlUMzVVNkxMTHM5NnVrVFBzMjdBY2VidndOR3FpT2g1bWRRcjlkK01mRDh2SEtWYnlQbStMbnJLaHVtV3Vjdz09&file=Buster+Keaton+The+General+1926",
+      "protocol": "torrent",
+      "publishDate": "2020-02-05T13:37:48Z",
+      "seeders": 1,
+      "size": 51219760,
+      "sortTitle": "buster keaton general 1926",
+      "title": "Buster Keaton The General 1926",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3155,
+      "ageHours": 75736.01658771839,
+      "ageMinutes": 4544160.995263107,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 112696,
+          "subCategories": []
+        },
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://upstream.invalid/1/download?apikey=<api-key>&link=MXIvRjRnY2JWK0hkMWxneFNPY0Y1NHhIaXQzTzlSRlVxWC9xb0hydzVjcmRuWWdmbWsrN1RTNmNaNFk0RkpYa2QzekhmSkpRaGtEV1lXS2pSWkFSVGhpcVZFak40L1plb1VwenQ2MzVTZXdrNTh0c1JYNHlLcjM4c2FzOXhHUHY0RTB0VjI5bUVNRHdXaXB5TS9QU200aUpmZjlxbVR6VDA0RXhmVmtKUU9NPQ&file=The+General+(1926)+Buster+Keaton",
+      "fileName": "The General (1926) Buster Keaton.torrent",
+      "grabs": 4928,
+      "guid": "https://archive.org/download/BusterKeatonTheGeneral1926/BusterKeatonTheGeneral1926_archive.torrent",
+      "imdbId": 0,
+      "indexer": "Internet Archive",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 1,
+      "infoHash": "f21df0406611e4cd3fb4745ef68b9971afff7bbd",
+      "infoUrl": "https://archive.org/details/BusterKeatonTheGeneral1926",
+      "leechers": 1,
+      "magnetUrl": "http://upstream.invalid/1/download?apikey=<api-key>&link=QnlMdElTZ3pJQjJidUlzeVB3dXRBSldTVk9jUXJDVERSSmppcE1qcFBNakVLUW56U2tFOURmN2psMmJ5cmhRMGVnazViNWxHcUdnMTRkeTBvMVNJUUFSaWM1Qm9kUFROTWxFSzc0ZGdoZjlCQzZrenVLQ24zL1BVRU5ScmJsMkwxVk9UUU9GMFRKUURQdXhjSUJwbWswc21yNnNlNE1LQUk4UnBkRXRBUnhYc2gwZmJtNWRONUpVN3JCNW5ueGVKUnozTGp5T3hxcGxMUStEdjc4aVQ0ZXlEQVhKRWJ5a2NPVzA1dU1hQXRaT0hjaEp3TnBxNDZ4ZTdOdXlsMjZyUTdaLzBJRG9HZ1FVMDVFbGFpWnZnNmhqcWpLUTRpSXhxRU1yWXIzcU0wRjdyNE0vMEk2RDFTbi9leDkwY3pwL29RUjFxRGJPSUI0a0I5U2ZLUTFvcWNLakNZY0ZybzVDS3Ira0FZbXFLdVR6QzY2b3FhNkl6K09mZEZKNTlqam9zL2tsZHNLT1RZZUdQbnFqK08zRTRNSDBLTmNia2VJek9KbjhpQXNzS05BM292SVJpTEhQSWdkTWZzWTVyY0RFaXdCVWRqU09BUm0vY2RZVTBBYk9Qb1F3cjZkaVFONTVKMm1XU0w4QjRqdXY5U3F1VHRWeXpTelNpajM1WGRqVzhsUUF1NFdzVVdXNkFzQi9CU1ZCRkpKNy9lTldZSE9UMXd1UGFmOTZJWmNtam52cHhaODFweWN0cC9YR2dZOWFUdW1mMVg4NFl3UW5udWJDUkFvakJacE5XaGVGZDd5NDhpMnFaQVA0eDgxUXlTdngxdmtKM0NGNUQ3NTVqazdIdVh3VGd5eXg0TG52UmNwaUVDbFYwSFBPZVU1U3MyM2lnNDgrM2JGTHlCZ3V6U05CaVNqRENtSXZQeE43WnRsUE1UMHU0emxTL1ZiZXpDUkpoYWxUb3dCYXF1R015RExIc3AxcWU0OGdpMEVhZWVOdzg1MnhkL2oyS2xTbEYxbGRFZnZxSnRLNG5HeWxUekd4UWppMHZSSitqZGtQNEI1L3d6WUoxc0R3eFRzQlZaSnZFb2lzRjNaYWNhUURBOFF5SGpnYm9UOEZoZGpLSC9WWmdCd2RBeE1ubS9NU0ZJSDZLZlphL2Y1NituYnVncU1JL0pGMHNsRk1DVmpYeVZHRThXT3J2ME90dEdMaFBzdW9KN0VWNU5lR09sVFZ0cE96ZjNqRHYxMm9KaFN0UDdKb1JTd2ZjbFIyUkFJbm4wYmIvdGtaVW02RG92U3JLN1ZOQ3BXRm1PdzFqM1NSbk9vdHpaV1RFRkpZNURldjBoVFRBMTB0eUVBMUNPSjUwSVZNb21rTXJ4RTVianFTeHJHOXdybHIvRzhPS2RTcHhlRDZhWWxwbTVlVHJqc20xN3ZKMS9XMWtrellWKzFqMjg4MzZFTjBtY1pkTnFuYWE2M2pDcWEzR3kyQUs2YVBJRnFMaUw0cjRkNG1FTDR6NytEUkVMWnJyUFYvL1NoTFNsaHZndmFJMXBHa2pkWVp5ZFA5QW04dFYwRSsxVVBnRzYzbitaLzRBRmpETGdheldCb3VEay9vc1lDOWl2L0xMU0YwWDB5aStSaEZwUkRiNENUV1o3NGpSNks3Ky9BblJLTGVXWXN1V0xLZEpwUTM5Y1kvQk1CT1JhcGE2bmxzaVRRNHo1QmRia2F1Y1lUdXZ5Wk5IakRpOFlseFVLVjh5S3p4QnNmTVpUVGM5SjRUZldlTDE3SmdmOTl0QStsMjNzUlNrTDNhVFVtRjE1OEMzSW9Ta2RDUDVQMWgvY2dOd013Y2ZORm9NeldpcWRSdTlnV2xvcjVGK3RMK2VJc244aXJuU3pPeDREOWEydllnRHJ5d2NwNWwveGJzRmQxWlFPcGFmRXZXaFF3VU5aY2JyV0tYUTNhQzF3M2QwZis3c2VrcFdCcjJPTkE0UG9zdFBnWU9LZDVXN3RDQWpmRG91MEZEYVVIT1VGb3JSa0d6dXZMQ25TdmZLeTRSQ0cvYXpJT3FRckZoYzZDQk54dXlxRXcxQ2x2eXVxbGE4ZS9SVEhDcXhQK0Rvb1Q4Yjh0Yz0&file=The+General+(1926)+Buster+Keaton",
+      "protocol": "torrent",
+      "publishDate": "2018-04-12T08:25:01Z",
+      "seeders": 1,
+      "size": 1202218668,
+      "sortTitle": "general 1926 buster keaton",
+      "title": "The General (1926) Buster Keaton",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 3642,
+      "ageHours": 87411.822698872,
+      "ageMinutes": 5244709.361932321,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 112696,
+          "subCategories": []
+        },
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://upstream.invalid/1/download?apikey=<api-key>&link=MUg0MFQ0aFN5T1ZONnRlWUVQeG4rYzFjZnlHUmVOUVdVOFpobGxiTDltdmU2eFR1dnl4cmo2eXQrZ084V1NiR3luOVhFdE5oeE51ZTBVdW53Y0JRNDFzQ1hJUjdzVGc3czluRmttc2FsZGJlaXlNQUVKQ20rT2VTL2U2VVUzMWo&file=Genera%C5%82+(The+General)+-+USA%2C+1926+-+re%C5%BC.+Buster+Keaton%2C+Clyde+Bruckman",
+      "fileName": "Generał (The General) - USA, 1926 - reż. Buster Keaton, Clyde Bruckman.torrent",
+      "grabs": 885,
+      "guid": "https://archive.org/download/General.1926/General.1926_archive.torrent",
+      "imdbId": 0,
+      "indexer": "Internet Archive",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 1,
+      "infoHash": "4dba4ffb76741c1dca52ac7d95e5aeec8007ff32",
+      "infoUrl": "https://archive.org/details/General.1926",
+      "leechers": 1,
+      "magnetUrl": "http://upstream.invalid/1/download?apikey=<api-key>&link=ckhrcXp2ejBJcHlvRElucjBsd2FjTHBSVkthcVFDSFJCOGkzQk5BVktXZDZtbEVIb0lyMWN6bWMzcmowbVJnbnFjbXoyckhxUDRXcjJKUGZwRmt2Y3VjcjZUMDJNRVVaSDN5cmRLWmExOENSelo2c3lRSE91TVVzb2I5L3ppZ3Q0bndSc3YreldzS3YrTGVmZWN6K01TVU1qbzcxNVliamVDVHhjUHBVZnJicjJVUlUyS0kxSmFnajkzTFhIQlBuY0N6MnFsbkhDdjVQUmRhYUo4aENGSnJQMStzWXh0TzI2dzQ2VlIyTE45WVQ0UnhPWlVmR2ZueS90RGxOblRxZjJSdXRoYWhKckJvT3BKUTAwTmV3SEZGYVhHTWFpZTRFNVNjaDE4U1F5YTRRNVlKa1UyVVRXR1FNbEJ3OE5HbHJrd0UvNXhpK1dFUDBMSVRTam1rTkdIc3F0TjZhcUtFczh1NzhQa3VYZGRrWFNpem01TUlxNlAvTXJyV1NpN1Joa204YnI1a1RQWHN5bStweGVlTG10Tk5UdStHaHBkTTRnblNoL1VRQnQzSGhxaG56YlNHajM4OTI1NHRROU0xYXVPb3BETTJmRmpsZVFSVTNXbHVEVGE3Vm9WYmVLRlArMVFSVXk4bkV1ZmRSMmF5ekc2cG5CbGRWVUllSnRYZ05USGNieXpZY0xsa0hQb1Q0aTh4akd0Tm1KVWxxRHpxRVMwQWxtcmxVTUZSNUpDWWVmdWR6d25mdERJdzFVOU1oV0xYaXUyOVpIVEorZ2xzOHlBQ2VWelE4WFo3MVIvaHhrNjhyZzM4ek5HYmJwWC85RXRKeDJpMDZvaGpyNG02bkxJdi9GSXZ2UFpRYVF0eGdEeTBtRHltRGxEcnk0ckVmYmxablpla1dHcFpRME45VTR2WW5RN0pPL2hxUU05NXRqbUhtbTQrNGNsbWtJR2M2bVdnT1kvT2tlMTBQdWd3MXh1Vkh2UXZtdXFUTHFrVTJqTUFOS1c3cnNXUXFDWGNFdkJUYUhQMEpDWFg1R0NhaUhsaTVYRGxIN1VuRXQ4QXpadlZ5bVZ6OUUxM1MyS3YrTHU2MlROQ1NpakFLbDQxRFRwSXA3UVVKMFJ2NmFGQ0tmSnBXMjhmMlVjdjZDTEx1WXFjNVVqZ3NLZnVvUGZDVWczeUdqNzZjUUJQRFFUM2g0cno0YkJhUEphODZUQk5vSi84akoveGdWSGRJWkhJZU0vSXptb2VUWDd4MTRQOU9RMkRMSHhwRjcvRHZPZlprS0drQ0xwZzc4YzFka25KYWUwc3R2VllvTnEyNWwvY3ZXZGxuUUYrME10amtjOUMrNThXVFdma2gzTytjOFBvYUtuaEdJOG9tTFgwbTV5Mnl0bEJiVUxmUGhEZjg1cEhWVGMxVGE1TjRqeVBYL0hraUQzeDdZYzJ0akY1M3dMUm9qVnVaM0FsaGVMYUJEelNzN1FhWE1GeUpGVUdYbGlVTlhOM3FBblVkYjNvT3IzUnh1dXRpc2g0Mmp0dWUzYkppTTg3N0RNdVM1WGtGVWRONFpPbXNXWUFhNm1BWm9TRlQ3MWVpVTBxY0xaMXdTdE5aMVhnejFEcFBqSWErcUxuNnZjOVcxSWxKSEgyRS9Qa2w4MjZCMmk5Qy9PQnZESEROVHo0bTdHdWxHVjBDU1p3ZFMyMHF2NzhaL0xjN01hN0J2V1JWdHA1anVBV3FWYklHOU5VeUZ2RHpTNFZSUno3dzd1dkRjOFpJM2U5UVRZRFIyM01YT3gyeW53dHg3WnJhbXRmSWErWktWUmtSMDFyVkVaVEN5Vk1LNUtybktxQTJRMWhQYTVIQWhtTno3RVZtKzdCdVhaODcrVFFka3J3U0ZqMitSNjgyclY4TkgvbmVZUEI3NStpb2pmRkRaR2hXc05yK3RUWVBuY1ZsU2FJcmJ2RXNmVmc1c0VheHRMd1J1cEx1VURza2l1dUlzU1dmWUIvQVRlL0NwU00rWXljbXU2d2YybHZxRFNydTA4SWc2cmM1UXlScFpYNm84RmczbzJKRU1iNjE4cExPRnVCcVpJelJJWUdHVkw0ZzlvUzdQN3FRQUM0bHJsRU1MZFBWbU05QWJDK0FsR0UxK21RQ2Q1cHpWcmxGR2MrUWJ0MUNiRFMzbmc9PQ&file=Genera%C5%82+(The+General)+-+USA%2C+1926+-+re%C5%BC.+Buster+Keaton%2C+Clyde+Bruckman",
+      "protocol": "torrent",
+      "publishDate": "2016-12-11T20:36:39Z",
+      "seeders": 1,
+      "size": 4290685142,
+      "sortTitle": "generał general usa 1926 reż buster keaton clyde bruckman",
+      "title": "Generał (The General) - USA, 1926 - reż. Buster Keaton, Clyde Bruckman",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4727,
+      "ageHours": 113468.73436589424,
+      "ageMinutes": 6808124.061953656,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 112696,
+          "subCategories": []
+        },
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://upstream.invalid/1/download?apikey=<api-key>&link=cU41RDFzUllhYlNVeFVaNUhnbU9jNTVwenZCbGFCOGQvVTBxY3hTeVdTTnRhVzQxdVdQekZCL20vMjMvakE1MElvKzY1ZitUa0dTNGJleERKM1VWOGpnUTBaVXNIdklnNjN4R2t6Rmc0QVZjMzUwajRKRzBtaHhJSTFRZXpFbk1CN283d0JoUS82dlBrdHl5YmtVem53PT0&file=%22The+General%22+(1926)+starring+Buster+Keaton",
+      "fileName": "\"The General\" (1926) starring Buster Keaton.torrent",
+      "grabs": 32821,
+      "guid": "https://archive.org/download/TheGeneral_201312/TheGeneral_201312_archive.torrent",
+      "imdbId": 0,
+      "indexer": "Internet Archive",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 1,
+      "infoHash": "8fc4e419621a878e8a276700d722fd720e4ef1b7",
+      "infoUrl": "https://archive.org/details/TheGeneral_201312",
+      "leechers": 1,
+      "magnetUrl": "http://upstream.invalid/1/download?apikey=<api-key>&link=c2kvUWtIVGV1UW9HT0FsRE5zalJpNHYrRzJIZS82eVk1ZmpCanpxeFVDaFprTGdyL0lWdytSMSs3TjJtbVZwZjV3U05RK3V4OGljYnV3UjN3TUcreFlBVWYrUnBUd01SdkJGeUE3ek5rZVpTT2pSd3lZUlUzalM4THhTUThOSTJEazc2aUhvWFRMWEdFNDZ3dElqbDNOYWdBOVJIMDg5anBNUzRVRWlRWm8vcUljYWJ5US94SE1xeUtJWWhSd200NGVuQzVjcUkrMW00VEJ2RTNHa2FjdzVtOCtzNng4SGRoK2JleXFDV0RaVkZzWE9aaW5LOFVqUVlKRDlMVU1VamxhalFUcCtjdzZXeUxRN2xhOC9NSC9Xdmo4YS9lOW5CVlR0MldhTlQ4YlEvQ1R0VTZWdnJBOWFTTUIzK2puSkttQ2krdWpxOEtDa3dQQlV5QlFIQXhiQnVRekRZcDlVRSt6S2pBMGtWb2hldjRwVG13OVRFd3k3TlltUWg0SlhiLzlkSzY2cVp0TWtCb1JWanlPU3k3eThJL3huVkR4c05MWEoxdHVEZHNlRmtlNEJkQVZiY3hPdGdhbXJnNDhFVkZEcVZqMkIzZnlJM21UME10dExGUXBqMHlxMmt3WkQ5aXQrM20zOUZjbFlvRzVwblhtbmhGOHRDL3UzOS92RGxuUzV0VXpTd0lrWEtacVRFL1ZWTGUrdWhFQnVFbHZES3haYmc1U3dKMU42bjgvdXN5OW5HemhXd3F2SlV5VWpWVUpkMktLZGtEaUNQc2NaYUt4dkI4QkpObTJXOU4wVGNTa1hRSjBOSnVpbXBQQk9oUDNmOE50RWM1ek5obXpwYjZWSk84R25WOGZRRGpvZDJEdzdaMzIxVlhWbURVY3pwOEFkTEx4dUIwTnY3YkMyclNPbnRZb29ObzhKekhpQUQzUlBxc1M2Q0pITkV2bThtZWdISitaNDRQMW5GWDIzY2VjSVJBZncxcGF0QWZ5UUJLRk1yQkxDYmJUMmhmaVpOckZWY2Zsa2g2b1BtWE5xekZETkZnNkxrMXBKS1NOalNjZDY2SWJLOExXNDNNTitYcG9YVTlCZ1hTMUgzRmhueFc1ZE9pY1UrOTJHcm1Pd3B5dWJqb25KSGR2aWpQTzEwbVVvdTJmdUZBd1o0SmpZeG5FYStQSmRiMWwvWEpvSEZmcHZFeGZSOXY0SzRUeXBabkRNN2Y5NzZYR0VmMlRaSUo5RkVhQnRBR1Q2Yk42cS85MkhaYWhWbExEZ1ZNekEvK2tKMEpTUGhEQWgxRkRGaURHaHFtZkVzTFh4NjBoZHVrRnVQb3kvcE1vTjNFdXNiMzZ6N2pVSWdBUlgvdFhocDhGUVlRRkZ5UFluMnhwUy9ONllnOS9iZzMxUmdPY0xSTW8rTmlycXB0WVdGNXVSbUsxWnZVTHowMldKSkJ3bk5RRzVEY0Y4N1dCMUxLc1BkaUlqTVNBdEhZYnBaYUlybG1tdTlIV2xJSXFOa1ViT3FNSkVwM29XamJBSDJUSHVmK2djR3pZVVdnU2wvN2wxTWZMdmc3K1J0VEVySEpzOWFmYzNodE42dGxTTkczcFZLREdXM25JcnNTSWZpcHFGSXNnWmk3bjR2eTBzUTlWYXMzRGszZU5aZDRnN2UvcE45b1U0WnlnM1pZR0t0dy9nNjFCQWJmVXJCTTVLUHlKNHcrdVUwa2VQejBaM29JekE0TThsQXZRcVVHUndqTXZPMUhLRXd2MmJORzNtZTVWeld6RTBmZ3VVM1MzVSszQlhQSjMvTTkzV0wvY01rR1p3OWJ5dnRDcEEvekc2TTBqOGJreVErWnV0bG5nSGVvWVN3NzNyaTV6MlJzb3pjV0JmRnNlR05BbEJFOXVsaWhDcUE0OVRCSDErS09MUUI0eGtod3ZnSkhaOUJpMlFPYnZySG1tUjJxM0EvWlZZbVg0QWtKSXltenVKL3VHYVpWTXp2Q0hkbnB3eWNQVGovcjkzeFFhWmUxTFhHbVF1M3NBaFdtV1FTTnljRVMxR0xmRXZDRERSZlNDVGc5M0piTDYvWUlCcXhIdHdQLzI1T0FDOW9LVWt5YkVkUThLZz0&file=%22The+General%22+(1926)+starring+Buster+Keaton",
+      "protocol": "torrent",
+      "publishDate": "2013-12-22T03:41:57Z",
+      "seeders": 1,
+      "size": 1012829129,
+      "sortTitle": "general 1926 starring buster keaton",
+      "title": "\"The General\" (1926) starring Buster Keaton",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 4794,
+      "ageHours": 115056.86131038108,
+      "ageMinutes": 6903411.678622865,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 112696,
+          "subCategories": []
+        },
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://upstream.invalid/1/download?apikey=<api-key>&link=WGFtOEsrZ3RuamNmcGlOZ0pvNk9BajQ5TGxtY0psTjBXdEljWmQ5bTc3a3dOY0RBbFdNTGs0REVJbHA3d0F4aHdUeXpqb205cXdXWDJ5NmV6clpwUVpVOWtqdy9Ebm1PeUtPdWpPdDVBb1NIWHd6ZFZ6TjZtcFN0ZEhKUUVvVnhpZy96QjIzL1pucktqYTNIYlQwbXAxcWVkdCtWd2RaSGpIUEw3bk13ZXk4PQ&file=The+General%2C+Buster+Keaton+(silent%2C+1926)",
+      "fileName": "The General, Buster Keaton (silent, 1926).torrent",
+      "grabs": 1451,
+      "guid": "https://archive.org/download/TheGeneralBusterKeaton1926/TheGeneralBusterKeaton1926_archive.torrent",
+      "imdbId": 0,
+      "indexer": "Internet Archive",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 1,
+      "infoHash": "65c3f430346820897276ffdddbaf7b59195a4630",
+      "infoUrl": "https://archive.org/details/TheGeneralBusterKeaton1926",
+      "leechers": 1,
+      "magnetUrl": "http://upstream.invalid/1/download?apikey=<api-key>&link=Z3NOLzczUGVyQ3orNnhycXFtZEEwQUUwSGorMTZackxpVy8zbWZwQndZY2ZNL3JIZklFcDVQSEh2MVJpY2FERkVXbzJOc1gwVC9mWVRVUDZCeXB1TG5MRUJON3M0V3h5djRCdUFUR1NFTU1FdDZBOGdIWUxKSmxSd1dWTFRuOWc2U2k1dTVQS0s5RkIzN1dLOHdJazB6MUdGNDVZVlZBRU5UR0tQZzNOc0hXUFVnK0NreHJLdGYxNXhzcGdYR3ZzUmdFUGVNOU84U2s3ckxQalloeWszV2U0VzFzUEFEeVNpamlRNEs3VzlqOHluRnFuK0dWcGdHQnF0TGdOSkc4MlFzMTB4Q2FINk5rYnhXZjhvSzFaVG80Z3l3T2t6WjN2OHQrRmlQRDVKWjFtRFZTVlNQSWlpTzdRMC9SR0ZrSkF5VjRPMkxKaUVDZVljUGQvajJPTTJwS2VFa2REVGRIbTdtWHZ4eHZNMEVWV2F2S2pCUExEaVRZbzZpM0I4KzZCeWt5YnlQYis4YXZXQUpIU0dOeXh5UmFNVGlSNFVWZ2pyeUQwMEt1N0lwejMyTmMyVC9CSTFnaW1oUmx5ZENyR2MzNkJmNDBQUlVuWEl1Z3hPSWhuMkV4Tm9ySDM4MTl1ckZURUlnYWxNWnFPSnF5Rzh5RDRyVTA0NklzZjUzeTNsVHU0U2liUmg0d1hJRXllWTZ2VTd2UmV3WjVpTTRRbTg3Zm5QVWk2eW0zWjJnQlBHWnYrdWFNak1pUHh0ZEtLMktJKzRKVzlNNk9VNXlyZUI5aGo5R1N2M0lLRHhLUWtlWUdLOGlkWjdYWEpwQXVHNm9id3F0YjBTODYxMVJtN0E3dTQ3ZFAvczQxbVVsaXBQam85WXpESW9LUjl6cEd2dUdjZTUzQTJZQi9EQnY4aGVCQ3dLYmlZSWdPRlhKN2FIS2JGVXd6ZmNXbEs1RnhEK0pFMW1RbWdZSFZ6TUNvZ3JHNm96bzE4UXU3MWxOOEt5dU1xTVBDaGVwaGJVYzQxbzlCbEtpTXcyOTJEbW9Ta3RJOWNXdjJndmRZUkNuTFlqU1MrY2NES0ZiRURnUmZxRklMV0tRbVRwdUJpUVZ0QmlmbnVMbElIVW96UUZQUDdXYnZJc0QrRmtqRFY3K2IvQm0wU3BhZnlxMDJJMlpjS2VUMkJ4L25ERFRnc2RneTJlR040NzdwU01CaHVSK3BibzNPdlBWZDRNSTFxZjBVTWJaN0ZTZEtzMnpLbEtZeS9sWGx1WVRDekJEK3h1SzZWb0JpNkc4Vm5pUHBweGZNaEx0VXJQUG0yVjgvRUFGTW01VkpJTFVndGVNOWpGRE1oVFFHSlJlRkFQZmpTRVQvRXh0MDdkaVVmNzJLOXoxNjhMdENqNW9Hb3g2RUdVYXhSNDlrTC9Oc1hNOHhUR3ExNkwxaUZyWXhYT2F0SVBUaFB3MndkSnRuRDFGMDlXcVh2KzBZbEVLcnFYMjN0OUhIZUZwbmNWOERaQ1pOU25xdjJibms4QVA0SGxEN0RuL1JEVFVEeFc1Ry9vazZObWdXNzRyeVJpUFBJZFAwSTNhL3d0aG9sSGd1dmZhTUFkblZPd29NZGxyUmdUWG8rZ0UvN3VoNDRwTHl5M3V4NWY0VUlNNXV2Y29kK2RuTnZ5Zi9KNUkvajltbzM2RnFtQWNkQmlIdUpQQzVmRmJNNTF3Y0krTmFrbi9oeEhJQmlUNjErQmkrM2FhZjkyWWMwU045d3pTSlZhNXdKSjZqVjg0ZlpUajJOb29vczduRTRReGlLVnpINThwUzZnMmlrOHVHZUNPalBkMkxvZXFGbzdlWVlVL01peVNNWFVGd1NiTHorUlk1eTF1eFpFekFVRlE1b3MvTTZnenZKWHZHSUVaRXM1c3UzcnZmeWgwNkU3YVo4cUNJTWxjeDhndk1EOG5HcWJKaGFOdndqVUVxUWNZUHBoU3pUNlNNZXNqZzhTZGUzbk5yQ0FDc3ZXYmR4czNDa1hVcFlicWV2SkVRTWw0Z2FINVQwTVM2VUZpd3o4NlUyL05CREUxUW40cm1iNDBlaEc0YWtYbEJIYjc0NDAyQ01NUndFaEhOUGpBUT0&file=The+General%2C+Buster+Keaton+(silent%2C+1926)",
+      "protocol": "torrent",
+      "publishDate": "2013-10-16T23:34:20Z",
+      "seeders": 1,
+      "size": 1732485649,
+      "sortTitle": "general buster keaton silent 1926",
+      "title": "The General, Buster Keaton (silent, 1926)",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    },
+    {
+      "age": 5185,
+      "ageHours": 124450.38047708115,
+      "ageMinutes": 7467022.828624873,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 112696,
+          "subCategories": []
+        },
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://upstream.invalid/1/download?apikey=<api-key>&link=bkNxaFNzdi9ZcGFleEZtNHBTczA2c3lhWDVQYUs5OFFZKzMrYWFwZHhhZVIwY0RldnpVQ09ZUWViUHIvZWp1MHA2K1JINjdiOXdpZUZpdm8wQ0dXWWszSWxEQmR0Y0RWYncrTm82bmZUTTJEM2taSkIyZis2SC9yZWc4ZGdScXAzYnduREVrLzYxd1hjUUQ4OEVKRjZsaHVia3lzQ2FGMDYvdFlLQUZRR2l6Z1JlOGhnUk0zVjRReDg5OWdDL1N3&file=The+General+(1926%2C+Buster+Keaton%2C+%26+Clyde+Bruckman%2C+USA)",
+      "fileName": "The General (1926, Buster Keaton, & Clyde Bruckman, USA).torrent",
+      "grabs": 2950,
+      "guid": "https://archive.org/download/TheGeneral1926BusterKeatonProductionUsa/TheGeneral1926BusterKeatonProductionUsa_archive.torrent",
+      "imdbId": 0,
+      "indexer": "Internet Archive",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 1,
+      "infoHash": "c862abdc9afa66539a0c2371abd4c211540d9fdd",
+      "infoUrl": "https://archive.org/details/TheGeneral1926BusterKeatonProductionUsa",
+      "leechers": 1,
+      "magnetUrl": "http://upstream.invalid/1/download?apikey=<api-key>&link=dFovQWpMN1IvVmtJUFdnbFV5ckxSL29wcWlSeWM4em5Jd0s3NDVQUitBczZnMEZiRXVoUlNxT2dOQkNTZk1ISVdYVWVudkIyL1V0WTVZLzVHUjNLTkVKRWpmdjNKQ1NuK2FaS09nSExqUmhxN1lud2cyRGVyVGx4WDRMV0hTQUlMZmgyRWhDMUg0aC9udDUveERJRmNSUE9TcjQ0TUFjWmZ4Q0x1azc5ZVN1cFpIRFcwbXM3ODBXaTA2SlBxckZQeUI3UjJqT0kvUmI4WDMxVXZuZHJLdjk0VzE1ZXEvVHRidFF3Ri9vSVo5NmN0Z3U1RURqSXlkcnBZOVJCb3BMallVYy9CY3hIeTZwczNxM3Y3cHRsM2Q0aTB1QVRhYmRpZ0l3Nk5FaEZWMi9QNWZjUS9GZHltaVdZMjVjYTRwMUJKeUZNa1N2RjFFWml5RkdFejNKZFgxSGN3anZoZm1zblk1bzNvd1YzVDVIK1VOOStMWUozSXZnNjZZTWtkbnVrcWZWQ0g0ck4vNFRudUttNnJ1NVkxZnZIOEExNFdLWWhWVTIvQmRhU2p5WGpMRysrYkJuL3JjR2hXbCtyMk8xSEUyVzZsOGx4N3V3MnQrLzNTcWZqOTlwczBuTk52d0ZQWjU4ZmszL2x6aGExWXdyOUQ0ZjVNazZhcDYvOFVuY2F2bzFsQmxINm5sdFZ1dTdpckNwSDJGakhncmRUR2J4U1N0Vi9nUkx2Z0t0VTU2cUJ1Y044eThZbGtkU0M3VW1qUXI1ckFkTGxrUlRNZE9BbGdJN2hFVnhabkgrVURibHB4aVoxVUVJZTJnTEh1Z3puV0hORXNJa1NNY3VwdDRhMHl1OHJka0xmcnp6aWJzWTB6d0g4RWowVldkajZJYk9PclRNQmhDWDFSS2NLekhldFVPRW1ZdkhWeDdSd1lsVmNGZm1kdDcwUFgxY3BMa3JQU3JGeDZIaXhQTHQybkhlU0gvaEljT21NbENsM1BYajdDZ2J3bUtBNnFqUXpsaExOS0dqbS9Ed2VyajR0T1YzcFNyTjNMQlAwdlNZMlVMVm1PN01Pclppa09YcGJxM0NFYi9HSmdFRy9xRGh6ak9UbVFXaU9BRU52VmNyQUpndXUxSnlTRzdHRFhBQ3JyWkhFYmFpTVV6VzRYNkJKa1lyYityVnNsMlFHTHFKSVpNdVQ3RWRXU3kza3g1MEtUaHZ3b3RpejAwOGFzTVMwVEw3TTVtdS9WdGlhSXZkWnhRUzcydVdTU3NFd1Q0N0dnYUpNejZ6S3JQaHVXbDBwcGtUczYvNWxTOGsyZkUrNVp2MVNhejUrTEdSYzVEV05CZzdESVdBcjZPeVFUSURuYXkySzFISDdJajR3bko2YlNkVEpDWGtiYkdVY2R2bURYL3BvZHpmYkM2U2RQeVdEbVpQUTN2Y0I1UVFlODJ1Z0p3aHY3cHBZNFBjU3FIM0pJN2MzYnMvVm5FV1pYVjl1cGRySFplWUdJK2FYY2VDREp5UUhaYXEwL0U3SHZyL3dSRkZJeUI0c1hrUnUweGs2eDZoeGNzeXpTMXNKbTEyTzQrbFJpcWN4MXBLVHg1aEJUbWhsNSt2MGNCYzFTcHdJRXlmMGMrYzlEVVJlMmtYVnpyNTFzN2wrK0M5aU53cDBCZmxaaWZpYk9pOGR0NmNnUzdCN29vVEV3b3QxcHNuUEVwS1pWWHhWTEdxQTJvQVloVDJKUm9lOEVuL1dNYkdwMk83R3hETnRNNlErV2I0Tk5sdlBPdlFSZ1ZYOHVzRjM3QVFZd0FjQmJTMXNRcE5nM3p4dzkyUjloTVhBRjFmV3R3KzRIN1RyL2NZZlhhdTRndzBweS9RM05LNzR2N2NsUUJDaFdmc2lGVTJLclZmNGtkbUtoWEJoaFRUYzMwTXAvZ0J6aFBSeGJhQnFzUEtQRk1GVHRvbDEyc3RuV0VYenlVMFFRTlFxeHJmaFNrY1I1YjEyZ2V2Qk5zQWFqY2tVMCtpaWZZbUlkelB1NzVCZkVVZU54d29NZ0Qwb0ZXM3UyWURkZWNtcytPelE3MVliZ0duZXozNndRODlYWDc0dFFPSUlXZ3JzdG1LbGdnQmUybThkSkRaS1o4c05NRE1SWUFPbzFEUFRSZ3ljM1hwalBKNm5LY004ZHc9PQ&file=The+General+(1926%2C+Buster+Keaton%2C+%26+Clyde+Bruckman%2C+USA)",
+      "protocol": "torrent",
+      "publishDate": "2012-09-20T14:03:11Z",
+      "seeders": 1,
+      "size": 1194908601,
+      "sortTitle": "general 1926 buster keaton clyde bruckman usa",
+      "title": "The General (1926, Buster Keaton, & Clyde Bruckman, USA)",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ]
+}

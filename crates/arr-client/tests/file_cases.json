@@ -1,0 +1,87 @@
+[
+  {
+    "case": "an episode's file with the release it was imported from",
+    "folders": [],
+    "file": {
+      "id": 40, "seriesId": 1, "seasonNumber": 1, "relativePath": "Season 01/Breaking.Bad.S01E01.1080p.WEB-DL-GRP.mkv",
+      "path": "/tv/Breaking Bad/Season 01/Breaking.Bad.S01E01.1080p.WEB-DL-GRP.mkv", "size": 1468006400,
+      "dateAdded": "2026-11-30T21:04:11Z", "sceneName": "Breaking.Bad.S01E01.1080p.WEB-DL.DD5.1.H.264-GRP",
+      "releaseGroup": "GRP",
+      "quality": { "quality": { "id": 3, "name": "WEBDL-1080p", "source": "web", "resolution": 1080 }, "revision": { "version": 1 } }
+    },
+    "expect": {
+      "name": "Season 01/Breaking.Bad.S01E01.1080p.WEB-DL-GRP.mkv", "size_bytes": 1468006400,
+      "release": { "name": "Breaking.Bad.S01E01.1080p.WEB-DL.DD5.1.H.264-GRP", "quality": "WEBDL-1080p", "imported_at": "2026-11-30T21:04:11Z" }
+    }
+  },
+  {
+    "case": "a file the *arr doesn't know the release of: its name and size alone",
+    "folders": [],
+    "file": {
+      "id": 41, "relativePath": "Season 01/S01E02.mkv", "size": 700, "dateAdded": "2026-11-30T21:04:11Z",
+      "quality": { "quality": { "name": "HDTV-720p" } }
+    },
+    "expect": { "name": "Season 01/S01E02.mkv", "size_bytes": 700 }
+  },
+  {
+    "case": "a blank scene name is no release",
+    "folders": [],
+    "file": { "relativePath": "Season 01/S01E03.mkv", "sceneName": " ", "size": 0 },
+    "expect": { "name": "Season 01/S01E03.mkv" }
+  },
+  {
+    "case": "a track's file has only its whole path: named within its title's folder",
+    "folders": ["/music/Daft Punk"],
+    "file": {
+      "id": 7, "artistId": 1, "albumId": 4, "path": "/music/Daft Punk/Discovery (2001)/01 - One More Time.flac",
+      "size": 31457280, "dateAdded": "2026-11-26T02:00:00Z", "sceneName": "Daft_Punk-Discovery-CD-FLAC-2001-GRP",
+      "quality": { "quality": { "id": 6, "name": "FLAC" } }
+    },
+    "expect": {
+      "name": "Discovery (2001)/01 - One More Time.flac", "size_bytes": 31457280,
+      "release": { "name": "Daft_Punk-Discovery-CD-FLAC-2001-GRP", "quality": "FLAC", "imported_at": "2026-11-26T02:00:00Z" }
+    }
+  },
+  {
+    "case": "a folder given with its trailing separator",
+    "folders": ["/books/Bram Stoker/"],
+    "file": { "id": 3, "bookId": 9, "path": "/books/Bram Stoker/Dracula (1897)/Dracula - Bram Stoker.epub", "size": 880000 },
+    "expect": { "name": "Dracula (1897)/Dracula - Bram Stoker.epub", "size_bytes": 880000 }
+  },
+  {
+    "case": "a title with a folder per format (Chaptarr's author): named within the one that holds it",
+    "folders": ["/books/audiobooks/Bram Stoker", "/books/ebooks/Bram Stoker"],
+    "file": { "id": 1, "bookId": 1, "path": "/books/ebooks/Bram Stoker/Dracula/Dracula - Bram Stoker.epub", "size": 1247 },
+    "expect": { "name": "Dracula/Dracula - Bram Stoker.epub", "size_bytes": 1247 }
+  },
+  {
+    "case": "folders within each other: named within the deepest that holds it",
+    "folders": ["/books", "/books/ebooks/Bram Stoker"],
+    "file": { "path": "/books/ebooks/Bram Stoker/Dracula.epub", "size": 1 },
+    "expect": { "name": "Dracula.epub", "size_bytes": 1 }
+  },
+  {
+    "case": "a path outside the title's folder keeps its whole path",
+    "folders": ["/music/Daft Punk"],
+    "file": { "path": "/music/Daft Punk Tribute/01.flac", "size": 10 },
+    "expect": { "name": "/music/Daft Punk Tribute/01.flac", "size_bytes": 10 }
+  },
+  {
+    "case": "a Windows *arr's separators read as forward slashes",
+    "folders": ["D:\\TV\\Breaking Bad"],
+    "file": { "relativePath": "Season 01\\S01E01.mkv", "path": "D:\\TV\\Breaking Bad\\Season 01\\S01E01.mkv", "size": 5 },
+    "expect": { "name": "Season 01/S01E01.mkv", "size_bytes": 5 }
+  },
+  {
+    "case": "Kapowarr's issue file: its filepath and size",
+    "folders": ["/comics/Saga (2012)"],
+    "file": { "id": 5, "filepath": "/comics/Saga (2012)/Saga (2012) Volume 01 Issue 001.cbz", "size": 52428800 },
+    "expect": { "name": "Saga (2012) Volume 01 Issue 001.cbz", "size_bytes": 52428800 }
+  },
+  {
+    "case": "a file with no path is no file",
+    "folders": [],
+    "file": { "id": 9, "size": 5, "sceneName": "Some.Release-GRP" },
+    "expect": null
+  }
+]

@@ -1,0 +1,18 @@
+# Values for deploy/helm/palantarr-plugin, installing the llm plugin:
+#
+#   helm install palantarr-plugin-llm deploy/helm/palantarr-plugin \
+#     -f plugins/llm/values.yaml --set serverUrl=http://palantarr-server:8081
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-llm
+
+env: []
+  # - name: PALANTARR_LLM_CONNECTIONS
+  #   value: ""
+  # - name: PALANTARR_LLM_GROUPS
+  #   value: "admin,user"
+  # - name: PALANTARR_LLM_USER_DAILY_ASKS
+  #   value: "0"
+  # - name: PALANTARR_LLM_TASKS
+  #   value: "search,recommend,doctor"
+  # - name: PALANTARR_LLM_DEVICE_MODEL
+  #   value: ""

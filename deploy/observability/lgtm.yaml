@@ -1,0 +1,133 @@
+# Local OpenTelemetry LGTM stack (Loki, Grafana, Tempo, Mimir/Prometheus, OTel
+# Collector) for `./palantarr.sh up` and `verify`. Production deployments point
+# `observability.otlpEndpoint` in Helm values at their own collector instead.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-lgtm
+  # Not part-of palantarr: `up` restarts those onto rebuilt images, and a
+  # restart here would lose what it holds and strand the exporters.
+  labels:
+    app.kubernetes.io/component: observability
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: observability
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/part-of: palantarr
+        app.kubernetes.io/component: observability
+    spec:
+      containers:
+        - name: lgtm
+          image: grafana/otel-lgtm:0.11.4@sha256:518d264f8f57afd9f0f73b9b85a4e6440afec0254ea1d78a8333330070d40175
+          imagePullPolicy: IfNotPresent
+          # Each program in it: Go frees memory harder past this. Tempo's, the
+          # largest, is bounded by its settings (tempo.yaml).
+          env:
+            - { name: GOMEMLIMIT, value: 768MiB }
+          ports:
+            - { name: grafana, containerPort: 3000 }
+            - { name: otlp-grpc, containerPort: 4317 }
+            - { name: otlp-http, containerPort: 4318 }
+            - { name: loki, containerPort: 3100 }
+            - { name: tempo, containerPort: 3200 }
+            - { name: prometheus, containerPort: 9090 }
+          volumeMounts:
+            - name: dashboard-provider
+              mountPath: /otel-lgtm/grafana/conf/provisioning/dashboards/palantarr.yaml
+              subPath: palantarr.yaml
+            - name: dashboards
+              mountPath: /otel-lgtm/palantarr-dashboards
+            - name: tempo
+              mountPath: /otel-lgtm/tempo-config.yaml
+              subPath: tempo.yaml
+          # Ready once the collector, Tempo, Loki and Prometheus are, not
+          # Grafana alone: the image marks that with this file.
+          readinessProbe:
+            exec: { command: [cat, /tmp/ready] }
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          # Were it to fill its memory, it would read its own files from disk
+          # without end: capped, that slows itself and not the stack.
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { cpu: "1", memory: 2Gi }
+      volumes:
+        - name: dashboard-provider
+          configMap:
+            name: palantarr-grafana-provisioning
+        - name: dashboards
+          configMap:
+            name: palantarr-grafana-dashboards
+        - name: tempo
+          configMap:
+            name: palantarr-tempo
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: otel-lgtm
+  labels:
+    app.kubernetes.io/part-of: palantarr
+    app.kubernetes.io/component: observability
+spec:
+  selector:
+    app.kubernetes.io/component: observability
+  ports:
+    - { name: grafana, port: 3000, targetPort: grafana }
+    - { name: otlp-grpc, port: 4317, targetPort: otlp-grpc }
+    - { name: otlp-http, port: 4318, targetPort: otlp-http }
+    - { name: loki, port: 3100, targetPort: loki }
+    - { name: tempo, port: 3200, targetPort: tempo }
+    - { name: prometheus, port: 9090, targetPort: prometheus }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: palantarr-grafana
+  labels:
+    app.kubernetes.io/part-of: palantarr
+    app.kubernetes.io/component: observability
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: grafana.palantarr.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: otel-lgtm
+                port:
+                  name: grafana
+---
+# Telemetry from palantarr's pods, and Grafana from the ingress controller,
+# beside the chart's namespace-wide refusal.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: otel-lgtm
+  labels:
+    app.kubernetes.io/part-of: palantarr
+    app.kubernetes.io/component: observability
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/component: observability
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/part-of: palantarr
+      ports:
+        - { port: 4317, protocol: TCP }
+        - { port: 4318, protocol: TCP }
+    - from:
+        - namespaceSelector: {}
+      ports:
+        - { port: 3000, protocol: TCP }

@@ -1,0 +1,128 @@
+[
+  {
+    "name": "name-silent-matroska-hevc-uhd",
+    "input": "Some Film (2021).mkv",
+    "codec": "V_MPEGH/ISO/HEVC",
+    "width": 3840,
+    "height": 2160,
+    "quality_label": "2160p",
+    "quality_codec": "HEVC"
+  },
+  {
+    "name": "name-silent-scope-crop-is-1080p",
+    "input": "Some Film (2021).mkv",
+    "codec": "V_MPEG4/ISO/AVC",
+    "width": 1920,
+    "height": 800,
+    "quality_label": "1080p",
+    "quality_codec": "H264"
+  },
+  {
+    "name": "name-says-720p-file-is-1080p",
+    "input": "Some.Film.2021.720p.WEB-DL.x264-GRP.mkv",
+    "codec": "V_MPEG4/ISO/AVC",
+    "width": 1920,
+    "height": 1080,
+    "quality_label": "WEB-DL 1080p",
+    "quality_codec": "H264"
+  },
+  {
+    "name": "name-says-x264-file-is-hevc",
+    "input": "Some.Film.2021.1080p.BluRay.x264-GRP.mkv",
+    "codec": "V_MPEGH/ISO/HEVC",
+    "width": 1920,
+    "height": 1040,
+    "quality_label": "Bluray 1080p",
+    "quality_codec": "HEVC"
+  },
+  {
+    "name": "mp4-avc1-720p",
+    "input": "some_film.mp4",
+    "codec": "avc1",
+    "width": 1280,
+    "height": 720,
+    "quality_label": "720p",
+    "quality_codec": "H264"
+  },
+  {
+    "name": "mp4-hvc1-scope-crop-uhd",
+    "input": "some_film.mp4",
+    "codec": "hvc1",
+    "width": 3840,
+    "height": 1600,
+    "quality_label": "2160p",
+    "quality_codec": "HEVC"
+  },
+  {
+    "name": "mp4-av01",
+    "input": "some_film.mp4",
+    "codec": "av01",
+    "width": 2560,
+    "height": 1440,
+    "quality_label": "1080p",
+    "quality_codec": "AV1"
+  },
+  {
+    "name": "avi-xvid-dvdrip-sd",
+    "input": "Some.Film.2001.DVDRip.avi",
+    "codec": "XVID",
+    "width": 640,
+    "height": 272,
+    "quality_label": "DVD 480p",
+    "quality_codec": "XviD"
+  },
+  {
+    "name": "avi-divx5",
+    "input": "some film.avi",
+    "codec": "DX50",
+    "width": 720,
+    "height": 400,
+    "quality_label": "480p",
+    "quality_codec": "XviD"
+  },
+  {
+    "name": "transport-stream-mpeg2-pal",
+    "input": "Some Film 2001 recording.ts",
+    "codec": "mpeg2video",
+    "width": 720,
+    "height": 576,
+    "quality_label": "480p",
+    "quality_codec": "MPEG2"
+  },
+  {
+    "name": "transport-stream-h264-hd",
+    "input": "Some Film 2001 recording.ts",
+    "codec": "h264",
+    "width": 1440,
+    "height": 1080,
+    "quality_label": "1080p",
+    "quality_codec": "H264"
+  },
+  {
+    "name": "matroska-vp9-no-codec-the-name-has",
+    "input": "Some.Film.2021.1080p.WEBRip.mkv",
+    "codec": "V_VP9",
+    "width": 1920,
+    "height": 1080,
+    "quality_label": "WEBRip 1080p",
+    "quality_codec": "VP9"
+  },
+  {
+    "name": "headers-without-a-size-keep-the-name",
+    "input": "Some.Film.2021.2160p.UHD.BluRay.x265.mkv",
+    "codec": null,
+    "width": null,
+    "height": null,
+    "quality_label": "Bluray 2160p",
+    "quality_codec": "HEVC"
+  },
+  {
+    "name": "an-unknown-codec-keeps-the-names",
+    "input": "Some.Film.2021.1080p.WEB.H264.mkv",
+    "codec": "V_SOMETHING_NEW",
+    "width": 1920,
+    "height": 1080,
+    "quality_label": "WEB-DL 1080p",
+    "quality_codec": "H264"
+  }
+]

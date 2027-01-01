@@ -1,0 +1,31 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-tmdb-integration
+
+env: []
+  # - name: PALANTARR_TMDB_INTEGRATION_API_TOKEN
+  #   valueFrom: { secretKeyRef: { name: tmdb, key: api-token } }
+  # - name: PALANTARR_TMDB_INTEGRATION_API_URL
+  #   value: https://api.themoviedb.org/3
+  # - name: PALANTARR_TMDB_INTEGRATION_IMAGE_BASE_URL
+  #   value: https://image.tmdb.org/t/p
+  # - name: PALANTARR_TMDB_INTEGRATION_LANGUAGE
+  #   value: en-US
+  # - name: PALANTARR_TMDB_INTEGRATION_REGION
+  #   value: ""
+  # - name: PALANTARR_TMDB_INTEGRATION_CACHE_TTL_HOURS
+  #   value: "24"
+# Configure your TMDB API Read Access Token (Bearer) or v3 API key via a
+# Kubernetes Secret (recommended) or under Plugins -> TMDB -> Settings:
+#
+# env:
+#   - name: PALANTARR_TMDB_INTEGRATION_API_TOKEN
+#     valueFrom:
+#       secretKeyRef:
+#         name: tmdb-credentials
+#         key: api-token
+#   - name: PALANTARR_TMDB_INTEGRATION_LANGUAGE
+#     value: "en-US"
+#   - name: PALANTARR_TMDB_INTEGRATION_REGION
+#     value: "US"
+#   - name: PALANTARR_TMDB_INTEGRATION_CACHE_TTL_HOURS
+#     value: "24"

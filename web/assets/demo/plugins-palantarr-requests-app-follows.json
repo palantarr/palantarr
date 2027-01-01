@@ -1,0 +1,54 @@
+{
+  "follows": [],
+  "tags": [
+    {
+      "key": "default|author|jane austen",
+      "prefix": "author",
+      "value": "Jane Austen",
+      "media_types": [],
+      "mode": "request",
+      "created_at": "2026-12-02T18:20:00Z",
+      "checked_at": "2026-12-14T06:00:00Z",
+      "titles": [
+        {
+          "plugin": "demo-books",
+          "media_type": "book",
+          "id": "b7",
+          "title": "Persuasion",
+          "link": "https://www.gutenberg.org/ebooks/105",
+          "requested": true
+        }
+      ]
+    },
+    {
+      "key": "default|studio|kite studio",
+      "prefix": "studio",
+      "value": "Kite Studio",
+      "media_types": [
+        "movie"
+      ],
+      "mode": "show",
+      "created_at": "2026-12-05T09:10:00Z",
+      "checked_at": "2026-12-14T06:00:00Z",
+      "titles": [
+        {
+          "plugin": "radarr-integration",
+          "media_type": "movie",
+          "id": "9105",
+          "title": "Seven Winters",
+          "requested": false
+        }
+      ]
+    },
+    {
+      "key": "default|author|h. g. wells",
+      "prefix": "author",
+      "value": "H. G. Wells",
+      "media_types": [],
+      "mode": "notify",
+      "created_at": "2026-12-13T21:40:00Z",
+      "checked_at": "2026-12-14T06:00:00Z",
+      "titles": []
+    }
+  ]
+}

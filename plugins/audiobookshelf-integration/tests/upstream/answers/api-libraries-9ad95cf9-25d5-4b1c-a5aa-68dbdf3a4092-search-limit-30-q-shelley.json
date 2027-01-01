@@ -1,0 +1,24 @@
+{
+  "request": "GET /api/libraries/9ad95cf9-25d5-4b1c-a5aa-68dbdf3a4092/search?limit=30&q=Shelley",
+  "status": 200,
+  "answer": {
+    "authors": [
+      {
+        "addedAt": 1798640231218,
+        "asin": null,
+        "description": null,
+        "id": "ac714b8f-5ea7-4090-98b2-3aa18cb0060a",
+        "imagePath": null,
+        "libraryId": "9ad95cf9-25d5-4b1c-a5aa-68dbdf3a4092",
+        "name": "Mary Shelley",
+        "numBooks": 1,
+        "updatedAt": 1798640231218
+      }
+    ],
+    "book": [],
+    "genres": [],
+    "narrators": [],
+    "series": [],
+    "tags": []
+  }
+}

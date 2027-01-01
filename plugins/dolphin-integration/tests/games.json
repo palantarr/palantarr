@@ -1,0 +1,10 @@
+[
+  {"why": "a disc, not its cover", "files": [{"name": "x/cover.png"}, {"name": "x/x.iso"}], "opens": "x/x.iso"},
+  {"why": "its extension in capitals", "files": [{"name": "X.GCM"}], "opens": "X.GCM"},
+  {"why": "a program", "files": [{"name": "readme.txt"}, {"name": "x.dol"}], "opens": "x.dol"},
+  {"why": "a disc before a program beside it", "files": [{"name": "x.dol"}, {"name": "x.wbfs"}], "opens": "x.wbfs"},
+  {"why": "the first of two discs", "files": [{"name": "x (Disc 1).rvz", "parts": ["1"]}, {"name": "x (Disc 2).rvz", "parts": ["2"]}], "opens": "x (Disc 1).rvz"},
+  {"why": "the disc asked for", "files": [{"name": "x (Disc 1).rvz", "parts": ["1"]}, {"name": "x (Disc 2).rvz", "parts": ["2"]}], "parts": ["2"], "opens": "x (Disc 2).rvz"},
+  {"why": "an update isn't the game", "files": [{"name": "update.wad", "kind": "update"}, {"name": "x.wia"}], "opens": "x.wia"},
+  {"why": "an archive isn't opened", "files": [{"name": "x.zip"}], "opens": null}
+]

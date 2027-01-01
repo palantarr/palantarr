@@ -1,0 +1,10 @@
+[
+  {"case": "a poster beside the film", "files": ["Film.mkv", "poster.jpg"], "names": ["poster"], "found": "poster.jpg"},
+  {"case": "names in their order, before extensions", "files": ["folder.jpg", "poster.png"], "names": ["poster", "folder"], "found": "poster.png"},
+  {"case": "extensions in their order", "files": ["poster.webp", "poster.jpg"], "names": ["poster"], "found": "poster.jpg"},
+  {"case": "case aside, as written", "files": ["Poster.JPG"], "names": ["poster"], "found": "Poster.JPG"},
+  {"case": "a file's own, by its name", "files": ["Film (1999)-poster.jpeg"], "names": ["Film (1999)-poster", "poster"], "found": "Film (1999)-poster.jpeg"},
+  {"case": "not an image's extension", "files": ["poster.txt", "poster.nfo"], "names": ["poster"], "found": null},
+  {"case": "another name", "files": ["fanart.jpg"], "names": ["poster"], "found": null},
+  {"case": "a folder of that name", "dirs": ["poster.jpg"], "files": [], "names": ["poster"], "found": null}
+]

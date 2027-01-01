@@ -1,0 +1,29 @@
+[package]
+name = "palantarr-android"
+description = "The palantarr app's Android side: a Tauri plugin whose Kotlin library brings the manifest's permissions and network config, the serving foreground service, and HTTPS through the system's trust store"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+# Tauri finds a plugin's Android library by its `links` name.
+links = "palantarr-android"
+
+[build-dependencies]
+# The release train of the app's tauri-build.
+tauri-plugin = { version = "~2.7", features = ["build"] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = { version = "0.22", default-features = false }
+ndk-context = "0.1"
+# The one reqwest's rustls uses: initialised here.
+rustls-platform-verifier = "0.7"
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

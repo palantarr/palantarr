@@ -1,0 +1,10 @@
+{
+  "request": "POST /companies fields id,name; where name ~ \"FromSoftware\"; limit 50;",
+  "status": 200,
+  "answer": [
+    {
+      "id": 1012,
+      "name": "FromSoftware"
+    }
+  ]
+}

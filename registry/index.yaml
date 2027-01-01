@@ -1,0 +1,1919 @@
+# palantarr's plugin registry: every official plugin, those that exist and
+# those planned. The registry plugin reads it (from this repository by
+# default) and the app shows it as the plugin store; this file is the only
+# list. Checked by `palantarr-plugin-registry check registry/index.yaml`.
+#
+# Per plugin:
+#   id, name, description   as the plugin calls itself
+#   kind                    integration | native | demo
+#   status                  how far it is proven (docs/PROJECT_STATUS.md):
+#                           in-use | tested-upstream | tested-deployed |
+#                           prototype; or planned | deprecated
+#   default                 true: installed by the deployment files by default
+#                           (written into them by .github/scripts/plugin-files.mjs)
+#   always                  true: run by every deployment, as the chart and the
+#                           desktop app say (the same script writes them)
+#   icon                    relative to this file, or a URL
+#   screenshots             optional list of { src, caption, kind? } (view | widget)
+#                           relative to this file, shown in the store before install
+#   uses, offers            what it's for and the services it offers:
+#                           generated from its manifest by
+#                           .github/scripts/registry-index.mjs
+#   upstream                local: its outside tool usually runs on the local
+#                           network or in the cluster (generated likewise)
+#   media_types             what it serves, if any
+#   contract                the plugin contract version it speaks
+#   license, source, docs   source and docs are links
+#   versions                newest first, for available plugins: version
+#                           (what its signatures bind: `main` for main's
+#                           builds, which bind main-<commit>), image (the
+#                           container image),
+#                           values (the chart's values file), and/or wasm
+#                           (the wasi:http WebAssembly component OCI artifact)
+#                           and permissions (what it asks for: acts-with.<permission>
+#                           and the capabilities it needs; shown before it's installed)
+#
+# Images are tagged `main` until releases exist; a release pins digests and
+# its version.
+version: 1
+# The signer: the workflow that signed (identity), and the repository and ref
+# it built (any repository can call the workflow).
+signer:
+  issuer: https://token.actions.githubusercontent.com
+  identity: https://github.com/palantarr/palantarr/.github/workflows/images.yml@refs/{heads/main,tags/v*}
+  source_repository: https://github.com/palantarr/palantarr
+  source_ref: refs/{heads/main,tags/v*}
+plugins:
+  - id: library
+    name: Library
+    description: Every title from every plugin in one place, to filter, sort and group.
+    kind: native
+    default: true
+    status: tested-deployed
+    icon: icons/library.svg
+    uses: [views]
+    requires: [devices]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/library
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/library/docs/README.md
+    screenshots:
+      - src: screenshots/library-view.png
+        caption: Library view
+        kind: view
+      - src: screenshots/library-sizes-widget.png
+        caption: Library sizes
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-library:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/library/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-library-wasm:main
+
+  - id: calendar
+    name: Calendar
+    description: What's coming out, on a calendar and on Home.
+    kind: native
+    default: true
+    status: tested-deployed
+    icon: icons/calendar.svg
+    uses: [views]
+    requires: [devices]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/calendar
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/calendar/docs/README.md
+    screenshots:
+      - src: screenshots/calendar-view.png
+        caption: Calendar view
+        kind: view
+      - src: screenshots/calendar-coming-up-widget.png
+        caption: Coming up
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-calendar:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/calendar/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-calendar-wasm:main
+
+  - id: search
+    name: Search
+    description: Searches every plugin at once.
+    kind: native
+    default: true
+    status: tested-deployed
+    icon: icons/search.svg
+    uses: [views]
+    requires: [devices]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/search
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/search/docs/README.md
+    screenshots:
+      - src: screenshots/search-view.png
+        caption: Search view
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-search:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/search/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-search-wasm:main
+
+  - id: palantarr-requests
+    name: Palantarr Requests
+    description: Lets people ask for titles, and admins approve them.
+    kind: native
+    status: tested-upstream
+    icon: icons/requests.svg
+    uses: [requests]
+    offers: [calendar, discover, requested]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-requests
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-requests/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-requests-view.png
+        caption: Requests view
+        kind: view
+      - src: screenshots/palantarr-requests-request-view.png
+        caption: Request media view
+        kind: view
+      - src: screenshots/palantarr-requests-open-widget.png
+        caption: Open requests
+        kind: widget
+      - src: screenshots/palantarr-requests-latest-widget.png
+        caption: Latest requests
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-requests:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-requests/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-requests-wasm:main
+        permissions: [acts-with.manage_users, artwork, catalogue.tagged, media.remove, problem.report, request, request.parts, request.status]
+
+  - id: reports
+    name: Reports
+    description: Tables and charts over your library and calendar.
+    kind: native
+    status: tested-upstream
+    icon: icons/reports.svg
+    uses: [views]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/reports
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/reports/docs/README.md
+    screenshots:
+      - src: screenshots/reports-view.png
+        caption: Reports view
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-reports:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/reports/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-reports-wasm:main
+        permissions: [acts-with.manage_plugins, llm]
+
+  - id: age-restriction
+    name: Age restriction
+    description: Age limits per group or user, applied to everything they see.
+    kind: native
+    status: tested-deployed
+    icon: icons/age.svg
+    uses: [access]
+    offers: [policy]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/age-restriction
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/age-restriction/docs/README.md
+    screenshots:
+      - src: screenshots/age-restriction-limits.png
+        caption: Limits by group and by user
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-age-restriction:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/age-restriction/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-age-restriction-wasm:main
+        permissions: [acts-with.manage_users]
+
+  - id: notifications
+    name: Notifications
+    description: Tells people when things happen, by webhook, Discord, Slack, Ntfy, Gotify, Telegram or Apprise, with digests and quiet hours.
+    kind: native
+    status: prototype
+    icon: icons/notifications.svg
+    uses: [notifications]
+    requires: [user-collections]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/notifications
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/notifications/docs/README.md
+    screenshots:
+      - src: screenshots/notifications-view.png
+        caption: Your channels, and what was sent to each
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-notifications:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/notifications/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-notifications-wasm:main
+        permissions: [llm]
+
+  - id: llm
+    name: Assistant
+    description: "Ask for something in your own words: a language model you connect (OpenAI-compatible, such as Ollama, or Anthropic) suggests titles from palantarr's search."
+    kind: native
+    status: prototype
+    icon: icons/assistant.svg
+    uses: [tools]
+    offers: [llm]
+    requires: [user-collections]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/llm
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/llm/docs/README.md
+    screenshots:
+      - src: screenshots/llm-ask.png
+        caption: Ask for something in your own words, and see which of the answers are here
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-llm:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/llm/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-llm-wasm:main
+
+  - id: activity
+    name: Activity & Discovery
+    description: Downloads in progress and what happened, across plugins, with retention rules.
+    kind: native
+    status: prototype
+    icon: icons/activity.svg
+    uses: [views]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/activity
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/activity/docs/README.md
+    screenshots:
+      - src: screenshots/activity-downloads.png
+        caption: Films being fetched
+        kind: view
+      - src: screenshots/activity-history.png
+        caption: What was fetched and filed
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-activity:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/activity/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-activity-wasm:main
+        permissions: [discover, discover.personal, download.remove, history, media.remove, progress, queue]
+
+  - id: custom-css
+    name: Custom CSS
+    description: Your own styling for palantarr, for everyone or per user.
+    kind: native
+    status: prototype
+    icon: icons/custom-css.svg
+    uses: [tools]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/custom-css
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/custom-css/docs/README.md
+    screenshots:
+      - src: screenshots/custom-css-settings.png
+        caption: The editor, in Your settings
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-custom-css:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/custom-css/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-custom-css-wasm:main
+
+  - id: palantarr-player
+    name: Player
+    description: Direct-play video and audio viewer with Range streaming, SRT subtitles, progress sync, and docked audio.
+    kind: native
+    status: prototype
+    icon: icons/palantarr-player.svg
+    requires: [devices]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-player
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-player/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-player-film.png
+        caption: A film playing
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-player:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-player/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-player-wasm:main
+
+  - id: palantarr-reader
+    name: Reader
+    description: Range-based CBZ comic reader, EPUB chapter reader, and PDF viewer with progress sync.
+    kind: native
+    status: prototype
+    icon: icons/palantarr-reader.svg
+    requires: [devices]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-reader
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-reader/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-reader-book.png
+        caption: A book open
+        kind: view
+      - src: screenshots/palantarr-reader-comic.png
+        caption: "Two pages of a comic: Pepper&Carrot, by David Revoy (CC BY 4.0)"
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-reader:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-reader/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-reader-wasm:main
+
+  - id: emulatorjs-integration
+    name: EmulatorJS
+    description: In-browser retro game emulator (Game Boy / GBC) with per-user save states.
+    kind: integration
+    status: prototype
+    icon: icons/emulatorjs-integration.svg
+    requires: [devices, file-sets, user-collections]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/emulatorjs-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/emulatorjs-integration/docs/README.md
+    screenshots:
+      - src: screenshots/emulatorjs-game.png
+        caption: "A game running: µCity, by Antonio Niño Díaz (GPL 3.0, artwork CC BY-SA 4.0)"
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-emulatorjs-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/emulatorjs-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-emulatorjs-integration-wasm:main
+
+  - id: registry
+    name: Plugin store
+    description: "This store: finds, installs and updates plugins from registries."
+    kind: native
+    always: true
+    status: tested-deployed
+    icon: icons/registry.svg
+    uses: [tools]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/registry
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/registry/docs/README.md
+    screenshots:
+      - src: screenshots/registry-view.png
+        caption: Plugin store
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-registry:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/registry/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-registry-wasm:main
+        permissions: [acts-with.manage_plugins]
+
+  - id: radarr-integration
+    name: Radarr
+    description: Your Radarr's films, as the movie media type.
+    kind: integration
+    status: tested-upstream
+    icon: icons/movie.svg
+    uses: [manager]
+    offers: [calendar, library, search, request, lookup, queue, history, media.remove, problem.report, artwork, catalogue.export]
+    upstream: local
+    media_types: [movie]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/radarr-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/radarr-integration/docs/README.md
+    screenshots:
+      - src: screenshots/radarr-integration-film.png
+        caption: "A film it holds: Big Buck Bunny, by the Blender Foundation (CC BY 3.0)"
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-radarr-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/radarr-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-radarr-integration-wasm:main
+
+  - id: sonarr-integration
+    name: Sonarr
+    description: Your Sonarr's series, as the series media type.
+    kind: integration
+    status: tested-upstream
+    icon: icons/series.svg
+    uses: [manager]
+    offers: [calendar, library, search, request, lookup, queue, history, media.remove, problem.report, artwork, catalogue.export]
+    upstream: local
+    media_types: [series]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/sonarr-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/sonarr-integration/docs/README.md
+    screenshots:
+      - src: screenshots/sonarr-integration-series.png
+        caption: "A series it holds: Pioneer One (CC BY-NC-SA)"
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-sonarr-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/sonarr-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-sonarr-integration-wasm:main
+
+  - id: readarr-integration
+    name: Readarr
+    description: "Your Readarr's books, as the book or audiobook media type: one an instance, or both on a Chaptarr (flavour chaptarr)."
+    kind: integration
+    status: tested-upstream
+    icon: icons/book.svg
+    uses: [manager]
+    offers: [calendar, library, search, request, lookup, queue, history, media.remove, problem.report]
+    upstream: local
+    media_types: [book, audiobook]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/readarr-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/readarr-integration/docs/README.md
+    screenshots:
+      - src: screenshots/readarr-integration-title.png
+        caption: A book Readarr follows, with what's known of it
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-readarr-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/readarr-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-readarr-integration-wasm:main
+
+  - id: mylar3-integration
+    name: Mylar3
+    description: Your Mylar3's comic series, as the comic media type.
+    kind: integration
+    status: prototype
+    icon: icons/comic.svg
+    uses: [manager]
+    offers: [calendar, library, search, request, lookup, history, media.remove, problem.report]
+    upstream: local
+    media_types: [comic]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/mylar3-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/mylar3-integration/docs/README.md
+    screenshots:
+      - src: screenshots/mylar3-integration-title.png
+        caption: A comic Mylar3 follows, with the issues you have and those still missing
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-mylar3-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/mylar3-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-mylar3-integration-wasm:main
+
+  - id: kapowarr-integration
+    name: Kapowarr
+    description: Your Kapowarr's comic volumes, as the comic media type.
+    kind: integration
+    status: prototype
+    icon: icons/comic.svg
+    uses: [manager]
+    offers: [calendar, library, search, request, lookup, queue, history, media.remove, problem.report]
+    upstream: local
+    media_types: [comic]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/kapowarr-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/kapowarr-integration/docs/README.md
+    screenshots:
+      - src: screenshots/kapowarr-integration-title.png
+        caption: A comic Kapowarr follows, with how many issues you have and how many are missing
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-kapowarr-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/kapowarr-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-kapowarr-integration-wasm:main
+
+  - id: comicarr-integration
+    name: Comicarr
+    description: Your Comicarr's comics and manga, as the comic and manga media types.
+    kind: integration
+    status: tested-upstream
+    icon: icons/comic.svg
+    uses: [manager]
+    offers: [calendar, library, search, request, lookup]
+    upstream: local
+    media_types: [comic, manga]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/comicarr-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/comicarr-integration/docs/README.md
+    screenshots:
+      - src: screenshots/comicarr-integration-library.png
+        caption: The comics Comicarr follows, in the library beside everything else
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-comicarr-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/comicarr-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-comicarr-integration-wasm:main
+
+  - id: demo-books
+    name: Demo books
+    description: Sample books, for trying palantarr out.
+    kind: demo
+    status: tested-deployed
+    icon: icons/book.svg
+    uses: [manager]
+    offers: [calendar, library, search, request, lookup]
+    media_types: [book]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/demo-books
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/demo-books/docs/README.md
+    screenshots:
+      - src: screenshots/demo-books-view.png
+        caption: Book notes (demo)
+        kind: view
+      - src: screenshots/demo-books-wanted-widget.png
+        caption: Books wanted (demo)
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-demo-books:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/demo-books/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-demo-books-wasm:main
+
+  - id: demo-manga-comics
+    name: Demo manga & comics
+    description: Sample comics and manga, for trying palantarr out.
+    kind: demo
+    status: tested-deployed
+    icon: icons/comic.svg
+    uses: [manager]
+    offers: [calendar, library, search, request, lookup]
+    media_types: [comic, manga]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/demo-manga-comics
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/demo-manga-comics/docs/README.md
+    screenshots:
+      - src: screenshots/demo-manga-comics-view.png
+        caption: Its comics in the library
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-demo-manga-comics:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/demo-manga-comics/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-demo-manga-comics-wasm:main
+
+  - id: demo-games
+    name: Demo games
+    description: Sample games, for trying palantarr out.
+    kind: demo
+    status: prototype
+    icon: icons/game.svg
+    uses: [manager]
+    offers: [calendar, library, search, request, lookup]
+    media_types: [game]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/demo-games
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/demo-games/docs/README.md
+    screenshots:
+      - src: screenshots/demo-games-consoles-view.png
+        caption: Consoles (demo)
+        kind: view
+      - src: screenshots/demo-games-play-log-view.png
+        caption: Play log (demo)
+        kind: view
+      - src: screenshots/demo-games-recently-played-widget.png
+        caption: Recently played (demo)
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-demo-games:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/demo-games/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-demo-games-wasm:main
+
+  - id: demo-sessions
+    name: Demo sessions
+    description: Two screens that run on the server, for trying the player.
+    kind: demo
+    status: prototype
+    icon: icons/player.svg
+    uses: [manager]
+    offers: [library, search, lookup, assets]
+    requires: [session-viewers]
+    media_types: [demo-screen]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/demo-sessions
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/demo-sessions/docs/README.md
+    screenshots:
+      - src: screenshots/demo-sessions-view.png
+        caption: Its screens in the library
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-demo-sessions:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/demo-sessions/values.yaml
+
+  - id: demo-films-music
+    name: Demo films & music
+    description: Sample public-domain films and a recording, for trying palantarr out.
+    kind: demo
+    status: prototype
+    icon: icons/movie.svg
+    uses: [manager]
+    offers: [calendar, library, search, request, lookup]
+    media_types: [movie, music]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/demo-films-music
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/demo-films-music/docs/README.md
+    screenshots:
+      - src: screenshots/demo-films-music-view.png
+        caption: Its films in the library
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-demo-films-music:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/demo-films-music/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-demo-films-music-wasm:main
+
+  - id: emby-integration
+    name: Emby
+    description: Movies, series, artwork and direct Watch links from Emby.
+    kind: integration
+    status: tested-upstream
+    icon: icons/player.svg
+    uses: [media_server]
+    offers: [library, lookup, calendar, search, artwork, assets, discover, progress, discover.personal]
+    upstream: local
+    requires: [personal]
+    media_types: [movie, series]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/emby-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/emby-integration/docs/README.md
+    screenshots:
+      - src: screenshots/emby-integration-library.png
+        caption: What's on your Emby server, in the library beside everything else
+        kind: view
+      - src: screenshots/emby-integration-recent-widget.png
+        caption: The newest on your Emby server, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-emby-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/emby-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-emby-integration-wasm:main
+
+  - id: jellyfin-integration
+    name: Jellyfin
+    description: Movies, series, artwork and direct Watch links from Jellyfin.
+    kind: integration
+    status: tested-upstream
+    icon: icons/player.svg
+    uses: [media_server]
+    offers: [library, lookup, calendar, search, artwork, assets, discover, progress, discover.personal]
+    upstream: local
+    requires: [personal]
+    media_types: [movie, series]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/jellyfin-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/jellyfin-integration/docs/README.md
+    screenshots:
+      - src: screenshots/jellyfin-integration-film.png
+        caption: "A film it holds: Sintel, by the Blender Foundation (CC BY 3.0)"
+        kind: view
+      - src: screenshots/jellyfin-integration-playing.png
+        caption: "Sintel playing, from it"
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-jellyfin-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/jellyfin-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-jellyfin-integration-wasm:main
+
+  - id: plex-integration
+    name: Plex
+    description: Movies, series and direct Watch links from Plex.
+    kind: integration
+    status: prototype
+    icon: icons/player.svg
+    uses: [media_server]
+    offers: [library, lookup, calendar, search, artwork, assets, discover, progress, discover.personal]
+    upstream: local
+    requires: [personal]
+    media_types: [movie, series]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/plex-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/plex-integration/docs/README.md
+    screenshots:
+      - src: screenshots/plex-integration-library.png
+        caption: What's on your Plex server, in the library beside everything else
+        kind: view
+      - src: screenshots/plex-integration-recent-widget.png
+        caption: The newest on your Plex server, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-plex-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/plex-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-plex-integration-wasm:main
+
+  - id: grimmory-integration
+    name: Grimmory
+    description: Books, audiobooks, comics and manga from Grimmory, with Read links and covers.
+    kind: integration
+    status: tested-upstream
+    icon: icons/book.svg
+    uses: [media_server]
+    offers: [library, calendar, search]
+    upstream: local
+    requires: [personal]
+    media_types: [book, audiobook, comic, manga]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/grimmory-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/grimmory-integration/docs/README.md
+    screenshots:
+      - src: screenshots/grimmory-integration-library.png
+        caption: Your Grimmory books, in the library beside everything else
+        kind: view
+      - src: screenshots/grimmory-integration-recent-widget.png
+        caption: The newest books on Grimmory, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-grimmory-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/grimmory-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-grimmory-integration-wasm:main
+
+  - id: bazarr-integration
+    name: Bazarr
+    description: Subtitle status, missing subtitle widgets and per-movie subtitle details from Bazarr.
+    kind: integration
+    status: tested-upstream
+    icon: icons/subtitles.svg
+    uses: [metadata]
+    upstream: local
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/bazarr-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/bazarr-integration/docs/README.md
+    screenshots:
+      - src: screenshots/bazarr-integration-wanted-widget.png
+        caption: The films and episodes still without subtitles, on Home
+        kind: widget
+      - src: screenshots/bazarr-integration-missing-widget.png
+        caption: How many subtitles are missing, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-bazarr-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/bazarr-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-bazarr-integration-wasm:main
+
+  - id: qbittorrent-integration
+    name: qBittorrent
+    description: Downloads torrents with qBittorrent, for the managers and requests; live speeds, pause and resume.
+    kind: integration
+    status: tested-upstream
+    icon: icons/download.svg
+    uses: [downloader]
+    offers: [download.submit, download.remove, queue]
+    upstream: local
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/qbittorrent-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/qbittorrent-integration/docs/README.md
+    screenshots:
+      - src: screenshots/qbittorrent-integration-downloads.png
+        caption: Films being fetched
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-qbittorrent-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/qbittorrent-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-qbittorrent-integration-wasm:main
+
+  - id: sabnzbd-integration
+    name: SABnzbd
+    description: Downloads from Usenet with SABnzbd, for the managers and requests; queue, history and health.
+    kind: integration
+    status: tested-upstream
+    icon: icons/sabnzbd.svg
+    uses: [downloader]
+    offers: [download.submit, download.remove, queue, history]
+    upstream: local
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/sabnzbd-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/sabnzbd-integration/docs/README.md
+    screenshots:
+      - src: screenshots/sabnzbd-integration-downloads.png
+        caption: What SABnzbd is downloading, with how far along it is
+        kind: view
+      - src: screenshots/sabnzbd-integration-speed-widget.png
+        caption: SABnzbd at a glance, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-sabnzbd-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/sabnzbd-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-sabnzbd-integration-wasm:main
+
+  - id: prowlarr-integration
+    name: Prowlarr
+    description: Searches your Prowlarr indexers for releases, with their health in Doctor.
+    kind: integration
+    status: tested-upstream
+    icon: icons/indexer.svg
+    uses: [indexer]
+    offers: [search, indexer.search]
+    upstream: local
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/prowlarr-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/prowlarr-integration/docs/README.md
+    screenshots:
+      - src: screenshots/prowlarr-integration-search.png
+        caption: One search across every indexer Prowlarr has
+        kind: view
+      - src: screenshots/prowlarr-integration-indexers-widget.png
+        caption: How many indexers are answering, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-prowlarr-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/prowlarr-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-prowlarr-integration-wasm:main
+
+  - id: seerr-integration
+    name: Seerr
+    description: Movie and TV search, request forwarding and status widgets from Seerr.
+    kind: integration
+    status: tested-upstream
+    icon: icons/requests.svg
+    uses: [requests]
+    offers: [search, request, lookup, discover]
+    upstream: local
+    media_types: [movie, series]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/seerr-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/seerr-integration/docs/README.md
+    screenshots:
+      - src: screenshots/seerr-integration-discover.png
+        caption: What's popular and coming up, from Seerr, to browse and request
+        kind: view
+      - src: screenshots/seerr-integration-requests-widget.png
+        caption: The requests waiting for a decision, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-seerr-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/seerr-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-seerr-integration-wasm:main
+
+  - id: metube-integration
+    name: MeTube
+    description: A screen to download video and audio from YouTube and other sites with MeTube.
+    kind: integration
+    status: tested-upstream
+    icon: icons/player.svg
+    uses: [tools, downloader]
+    offers: [download.submit]
+    upstream: local
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/metube-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/metube-integration/docs/README.md
+    screenshots:
+      - src: screenshots/metube-integration-view.png
+        caption: Paste a video's address to download it, and see what's under way
+        kind: view
+      - src: screenshots/metube-integration-queue-widget.png
+        caption: What MeTube is downloading, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-metube-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/metube-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-metube-integration-wasm:main
+
+  - id: dashboard
+    name: Services
+    description: "A page of links to your services, per group: tiles you add, or from Homepage, Docker and Kubernetes."
+    kind: native
+    status: prototype
+    icon: icons/dashboard.svg
+    uses: [views]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/dashboard
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/dashboard/docs/README.md
+    screenshots:
+      - src: screenshots/dashboard-services.png
+        caption: Services, with tiles added by hand
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-dashboard:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/dashboard/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-dashboard-wasm:main
+        permissions: [dashboard.tiles]
+
+  - id: homepage-integration
+    name: Homepage
+    description: Your Homepage services as tiles for Services.
+    kind: integration
+    status: prototype
+    icon: icons/dashboard.svg
+    uses: [views]
+    offers: [dashboard.tiles]
+    upstream: local
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/homepage-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/homepage-integration/docs/README.md
+    screenshots:
+      - src: screenshots/homepage-integration-services.png
+        caption: The services in your Homepage file, as tiles to open them by
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-homepage-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/homepage-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-homepage-integration-wasm:main
+
+  - id: docker-integration
+    name: Docker
+    description: Container status from Docker, as tiles for Services and datasets.
+    kind: integration
+    status: prototype
+    icon: icons/cluster.svg
+    uses: [views]
+    offers: [dashboard.tiles]
+    upstream: local
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/docker-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/docker-integration/docs/README.md
+    screenshots:
+      - src: screenshots/docker-integration-services.png
+        caption: Your labelled containers, as tiles to open them by
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-docker-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/docker-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-docker-integration-wasm:main
+
+  - id: kubernetes-integration
+    name: Kubernetes
+    description: Cluster and node status from Kubernetes, on Home, in Doctor and as reports.
+    kind: integration
+    status: tested-upstream
+    icon: icons/cluster.svg
+    uses: [views]
+    offers: [dashboard.tiles]
+    upstream: local
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/kubernetes-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/kubernetes-integration/docs/README.md
+    screenshots:
+      - src: screenshots/kubernetes-integration-services.png
+        caption: What your cluster's ingresses serve, as tiles to open them by
+        kind: view
+      - src: screenshots/kubernetes-integration-nodes-widget.png
+        caption: Each node and how busy it is, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-kubernetes-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/kubernetes-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-kubernetes-integration-wasm:main
+
+  - id: suwayomi-integration
+    name: Suwayomi
+    description: Manga library, recent chapters, extension search and add-to-library requests from Suwayomi.
+    kind: integration
+    status: tested-upstream
+    icon: icons/comic.svg
+    uses: [manager]
+    offers: [library, calendar, search, lookup, request]
+    upstream: local
+    requires: [personal]
+    media_types: [manga]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/suwayomi-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/suwayomi-integration/docs/README.md
+    screenshots:
+      - src: screenshots/suwayomi-integration-library.png
+        caption: Your Suwayomi manga, in the library beside everything else
+        kind: view
+      - src: screenshots/suwayomi-integration-recent-widget.png
+        caption: The latest chapters of what you follow, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-suwayomi-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/suwayomi-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-suwayomi-integration-wasm:main
+
+  - id: komga-integration
+    name: Komga
+    description: Comics, manga and books from Komga, with covers, search and direct Read links.
+    kind: integration
+    status: tested-upstream
+    icon: icons/comic.svg
+    uses: [media_server]
+    offers: [library, lookup, calendar, search, assets, discover, progress]
+    upstream: local
+    requires: [personal]
+    media_types: [comic, manga, book]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/komga-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/komga-integration/docs/README.md
+    screenshots:
+      - src: screenshots/komga-integration-book.png
+        caption: A book it holds
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-komga-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/komga-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-komga-integration-wasm:main
+
+  - id: audiobookshelf-integration
+    name: Audiobookshelf
+    description: Audiobooks, ebooks and podcasts from Audiobookshelf, with covers, search and Listen links.
+    kind: integration
+    status: tested-upstream
+    icon: icons/podcast.svg
+    uses: [media_server]
+    offers: [library, lookup, calendar, search, assets, discover, progress]
+    upstream: local
+    media_types: [audiobook, book, podcast]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/audiobookshelf-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/audiobookshelf-integration/docs/README.md
+    screenshots:
+      - src: screenshots/audiobookshelf-integration-library.png
+        caption: Your Audiobookshelf audiobooks, in the library beside everything else
+        kind: view
+      - src: screenshots/audiobookshelf-integration-recent-widget.png
+        caption: The newest on Audiobookshelf, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-audiobookshelf-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/audiobookshelf-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-audiobookshelf-integration-wasm:main
+
+  - id: lidarr-integration
+    name: Lidarr
+    description: Your Lidarr music artists, album release calendar, search and requests.
+    kind: integration
+    status: tested-upstream
+    icon: icons/music.svg
+    uses: [manager]
+    offers: [calendar, library, search, request, lookup, queue, history, media.remove, problem.report]
+    upstream: local
+    media_types: [music]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/lidarr-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/lidarr-integration/docs/README.md
+    screenshots:
+      - src: screenshots/lidarr-integration-library.png
+        caption: The artists Lidarr follows, in the library beside everything else
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-lidarr-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/lidarr-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-lidarr-integration-wasm:main
+
+  - id: navidrome-integration
+    name: Navidrome
+    description: Music albums, search and direct Listen links from Navidrome and OpenSubsonic servers.
+    kind: integration
+    status: tested-upstream
+    icon: icons/music.svg
+    uses: [media_server]
+    offers: [library, calendar, search]
+    upstream: local
+    requires: [personal]
+    media_types: [music]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/navidrome-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/navidrome-integration/docs/README.md
+    screenshots:
+      - src: screenshots/navidrome-integration-library.png
+        caption: Your Navidrome albums, in the library beside everything else
+        kind: view
+      - src: screenshots/navidrome-integration-recent-widget.png
+        caption: The newest albums on Navidrome, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-navidrome-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/navidrome-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-navidrome-integration-wasm:main
+
+  - id: romm-integration
+    name: RomM
+    description: Game library across platforms, search and direct Play links from RomM.
+    kind: integration
+    status: tested-upstream
+    icon: icons/game.svg
+    uses: [media_server]
+    offers: [library, calendar, search]
+    upstream: local
+    media_types: [game]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/romm-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/romm-integration/docs/README.md
+    screenshots:
+      - src: screenshots/romm-integration-library.png
+        caption: Your RomM games, in the library by title and system
+        kind: view
+      - src: screenshots/romm-integration-recent-widget.png
+        caption: The newest games on RomM, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-romm-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/romm-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-romm-integration-wasm:main
+
+  - id: paperless-integration
+    name: Paperless-ngx
+    description: Documents with correspondents, document types, tags and full-text search from Paperless-ngx.
+    kind: integration
+    status: tested-upstream
+    icon: icons/document.svg
+    uses: [media_server]
+    offers: [library, calendar, search]
+    upstream: local
+    media_types: [document]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/paperless-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/paperless-integration/docs/README.md
+    screenshots:
+      - src: screenshots/paperless-integration-library.png
+        caption: Your Paperless-ngx documents, filtered by correspondent, type or tag
+        kind: view
+      - src: screenshots/paperless-integration-recent-widget.png
+        caption: The latest documents scanned in, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-paperless-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/paperless-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-paperless-integration-wasm:main
+
+  - id: gutenberg-integration
+    name: Project Gutenberg
+    description: Public-domain books from Project Gutenberg, searchable and saveable with zero setup.
+    kind: integration
+    status: tested-upstream
+    icon: icons/book.svg
+    uses: [source]
+    offers: [library, search, lookup, request, assets]
+    media_types: [book]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/gutenberg-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/gutenberg-integration/docs/README.md
+    screenshots:
+      - src: screenshots/gutenberg-integration-search.png
+        caption: Project Gutenberg's free books, found by the same search as everything else
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-gutenberg-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/gutenberg-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-gutenberg-integration-wasm:main
+
+  - id: archive-org-integration
+    name: Internet Archive
+    description: Public-domain films, books and audiobooks from archive.org, searchable with zero setup; an indexer for those, comics and games.
+    kind: integration
+    status: tested-upstream
+    icon: icons/movie.svg
+    uses: [source, indexer]
+    offers: [library, search, lookup, request, indexer.search, artwork]
+    media_types: [movie, book, audiobook, comic, game]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/archive-org-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/archive-org-integration/docs/README.md
+    screenshots:
+      - src: screenshots/archive-org-integration-search.png
+        caption: The Internet Archive's free films, books and recordings, found by the same search as everything else
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-archive-org-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/archive-org-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-archive-org-integration-wasm:main
+
+  - id: github-integration
+    name: GitHub
+    description: The files of chosen GitHub projects' releases, for managers of any media type to fetch.
+    kind: integration
+    status: prototype
+    icon: icons/indexer.svg
+    uses: [indexer]
+    offers: [indexer.search, artwork]
+    media_types: [game]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/github-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/github-integration/docs/README.md
+    screenshots:
+      - src: screenshots/github-integration-settings.png
+        caption: Its settings
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-github-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/github-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-github-integration-wasm:main
+
+  - id: librivox-integration
+    name: LibriVox
+    description: Public-domain audiobooks from LibriVox, to find and download. No setup.
+    kind: integration
+    status: tested-upstream
+    icon: icons/podcast.svg
+    uses: [source]
+    offers: [library, search, lookup, request, assets, discover]
+    media_types: [audiobook]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/librivox-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/librivox-integration/docs/README.md
+    screenshots:
+      - src: screenshots/librivox-integration-library.png
+        caption: LibriVox's free audiobooks, to browse and add
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-librivox-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/librivox-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-librivox-integration-wasm:main
+
+  - id: palantarr-http-download
+    name: Palantarr HTTP download
+    description: Downloads files over HTTP and HTTPS, for the managers and requests.
+    kind: native
+    status: tested-upstream
+    icon: icons/download.svg
+    uses: [downloader]
+    offers: [download.submit, download.remove, queue]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-http-download
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-http-download/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-http-download-settings.png
+        caption: Its settings
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-http-download:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-http-download/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-http-download-wasm:main
+
+  - id: palantarr-http-directory
+    name: Palantarr HTTP directory
+    description: Browse and search open web directory listings (Apache, nginx, Caddy), and download from them.
+    kind: native
+    status: tested-upstream
+    icon: icons/document.svg
+    uses: [source, indexer]
+    offers: [library, search, lookup, request, assets, indexer.search, artwork]
+    media_types: [file]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-http-directory
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-http-directory/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-http-directory-library.png
+        caption: The files on a web server's own pages, in the library
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-http-directory:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-http-directory/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-http-directory-wasm:main
+
+  - id: newznab-integration
+    name: Newznab / Torznab
+    description: Searches Newznab and Torznab indexers, Usenet and torrent, for releases.
+    kind: integration
+    status: prototype
+    icon: icons/indexer.svg
+    uses: [indexer]
+    offers: [search, indexer.search]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/newznab-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/newznab-integration/docs/README.md
+    screenshots:
+      - src: screenshots/newznab-integration-search.png
+        caption: One search across all your indexers
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-newznab-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/newznab-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-newznab-integration-wasm:main
+
+  - id: palantarr-opds
+    name: Palantarr OPDS
+    description: Your books, comics and manga as an OPDS catalogue for e-readers (KOReader, Thorium, Moon+ Reader, Panels).
+    kind: native
+    status: prototype
+    icon: icons/book.svg
+    uses: [media_server]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-opds
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-opds/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-opds-catalog-widget.png
+        caption: The catalogue your reading app opens, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-opds:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-opds/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-opds-wasm:main
+
+  - id: youtube-integration
+    name: YouTube
+    description: YouTube channels you follow, on the calendar, with new videos sent to a downloader. No API key.
+    kind: integration
+    status: prototype
+    icon: icons/player.svg
+    uses: [source]
+    offers: [library, calendar, search, lookup, request, discover, artwork]
+    media_types: [video]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/youtube-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/youtube-integration/docs/README.md
+    screenshots:
+      - src: screenshots/youtube-integration-settings.png
+        caption: Its settings
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-youtube-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/youtube-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-youtube-integration-wasm:main
+        permissions: [download.submit]
+
+  - id: dolphin-integration
+    name: Dolphin integration
+    description: Plays the GameCube and Wii games in your library, run here and streamed, with each user's saves kept.
+    kind: integration
+    status: prototype
+    icon: icons/game.svg
+    uses: [views]
+    requires: [session-viewers, file-sets, user-collections]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/dolphin-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/dolphin-integration/docs/README.md
+    screenshots:
+      - src: screenshots/dolphin-game.png
+        caption: A GameCube game, at its menu
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-dolphin-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/dolphin-integration/values.yaml
+
+  - id: vlc-integration
+    name: VLC integration
+    description: Plays a decrypted Blu-ray or DVD in your library with its menus, an image or a folder.
+    kind: integration
+    status: prototype
+    icon: icons/player.svg
+    uses: [views]
+    offers: [artwork]
+    requires: [session-viewers]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/vlc-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/vlc-integration/docs/README.md
+    screenshots:
+      - src: screenshots/vlc-disc-menu.png
+        caption: The disc's menu
+        kind: view
+      - src: screenshots/vlc-popup-menu.png
+        caption: Its popup menu over the film
+        kind: view
+      - src: screenshots/vlc-film.png
+        caption: The film
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-vlc-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/vlc-integration/values.yaml
+
+  - id: yt-dlp-integration
+    name: yt-dlp
+    description: Downloads video and audio from sites yt-dlp supports, for the managers and requests to send links to.
+    kind: integration
+    status: prototype
+    icon: icons/download.svg
+    uses: [downloader]
+    offers: [download.submit, download.remove, queue, search]
+    requires: [programs]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/yt-dlp-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/yt-dlp-integration/docs/README.md
+    screenshots:
+      - src: screenshots/yt-dlp-integration-settings.png
+        caption: Its settings
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-yt-dlp-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/yt-dlp-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-yt-dlp-integration-wasm:main
+
+  - id: palantarr-fingerprinter
+    name: Palantarr Fingerprinter
+    description: Says what kind of file each one is, by what's in it.
+    kind: native
+    status: prototype
+    icon: icons/search.svg
+    uses: [tools]
+    offers: [file.tags]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-fingerprinter
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-fingerprinter/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-fingerprinter-settings.png
+        caption: Its settings
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-fingerprinter:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-fingerprinter/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-fingerprinter-wasm:main
+
+  - id: palantarr-nfo
+    name: Palantarr NFO
+    description: Writes .nfo files and artwork beside your media, for Kodi, Jellyfin and Plex.
+    kind: native
+    status: prototype
+    icon: icons/document.svg
+    uses: [metadata]
+    offers: [sidecar.write]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-nfo
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-nfo/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-nfo-settings.png
+        caption: Its settings
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-nfo:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-nfo/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-nfo-wasm:main
+
+  - id: palantarr-quality
+    name: Palantarr Quality
+    description: Quality profiles, and which releases they take, for every manager.
+    kind: native
+    status: tested-upstream
+    icon: icons/reports.svg
+    uses: [tools]
+    offers: [release.score]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-quality
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-quality/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-quality-settings.png
+        caption: Its settings
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-quality:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-quality/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-quality-wasm:main
+
+  - id: kavita-integration
+    name: Kavita
+    description: Ebooks, comics and manga from Kavita with covers, Read links, discovery, watched state and client downloads.
+    kind: integration
+    status: prototype
+    icon: icons/book.svg
+    uses: [media_server]
+    offers: [library, search, lookup, assets, discover, progress, discover.personal]
+    upstream: local
+    requires: [personal]
+    media_types: [book, comic, manga]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/kavita-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/kavita-integration/docs/README.md
+    screenshots:
+      - src: screenshots/kavita-integration-library.png
+        caption: Your Kavita comics, in the library beside everything else
+        kind: view
+      - src: screenshots/kavita-integration-library-widget.png
+        caption: How many series Kavita holds, on Home
+        kind: widget
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-kavita-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/kavita-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-kavita-integration-wasm:main
+
+  - id: palantarr-games
+    name: Palantarr Games
+    description: "Manages a game library: scans platform folders, identifies games against DAT files, tracks what's wanted and imports downloads."
+    kind: native
+    status: tested-upstream
+    icon: icons/game.svg
+    uses: [manager]
+    offers: [library, search, lookup, request, calendar, media.remove, history, problem.report, queue, library.import, download.import, identify, assets]
+    media_types: [game]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-games
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-games/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-games-game.png
+        caption: A game on its shelf with its file and what can be done with it
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-games:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-games/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-games-wasm:main
+        permissions: [artwork, catalogue.export, catalogue.lookup, catalogue.search, download.remove, download.review, download.submit, file.tags, identify.hints, indexer.search, queue, release.score]
+
+  - id: palantarr-comics
+    name: Palantarr Comics
+    description: "Manages a comic library: identifies each comic book file from what it holds and what it's called, tracks what's wanted and imports downloads."
+    kind: native
+    status: tested-upstream
+    icon: icons/comic.svg
+    uses: [manager]
+    offers: [library, search, lookup, request, calendar, media.remove, history, problem.report, queue, library.import, download.import, identify, assets]
+    media_types: [comic]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-comics
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-comics/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-comics-comic.png
+        caption: A comic it holds
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-comics:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-comics/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-comics-wasm:main
+        permissions: [catalogue.export, catalogue.lookup, catalogue.search, download.remove, download.review, download.submit, file.tags, identify.hints, indexer.search, llm, queue, release.score]
+
+  - id: inbox
+    name: Inbox
+    description: "Files of no known type identified across every manager, and imported where they belong once settled or picked."
+    kind: native
+    status: prototype
+    icon: icons/inbox.svg
+    uses: [tools]
+    offers: [download.review]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/inbox
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/inbox/docs/README.md
+    screenshots:
+      - src: screenshots/inbox-view.png
+        caption: Inbox view
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-inbox:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/inbox/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-inbox-wasm:main
+        permissions: [download.import, file.tags, identify]
+
+  - id: device-sync
+    name: Device folders
+    description: "On a device that keeps titles offline: copies them into its own folders, for the programs on it."
+    kind: native
+    status: prototype
+    icon: icons/download.svg
+    uses: [tools]
+    requires: [devices, user-collections]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/device-sync
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/device-sync/docs/README.md
+    screenshots:
+      - src: screenshots/device-sync-folders.png
+        caption: Games kept offline placed in a folder of the device
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-device-sync:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/device-sync/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-device-sync-wasm:main
+        permissions: [kept.files]
+
+  - id: palantarr-wanted
+    name: Palantarr Wanted
+    description: "Wishes and subscriptions for any media type, grabbed from the indexers' latest releases."
+    kind: native
+    status: prototype
+    icon: icons/requests.svg
+    uses: [manager]
+    offers: [library, search, request, lookup, calendar, media.remove]
+    media_types: [file]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-wanted
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-wanted/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-wanted-library.png
+        caption: What you're waiting for, kept until a release has it
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-wanted:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-wanted/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-wanted-wasm:main
+        permissions: [download.submit, indexer.search]
+
+  - id: palantarr-movies
+    name: Palantarr Movies
+    description: "Manages a film library: parses releases, picks by quality profile, imports and renames downloads; imports from Radarr."
+    kind: native
+    status: tested-upstream
+    icon: icons/movie.svg
+    uses: [manager]
+    offers: [library, search, lookup, request, calendar, media.remove, history, problem.report, queue, library.import, download.import, identify, assets]
+    media_types: [movie]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-movies
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-movies/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-movies-film.png
+        caption: A film it holds
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-movies:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-movies/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-movies-wasm:main
+        permissions: [artwork, catalogue.export, catalogue.lookup, catalogue.search, download.remove, download.review, download.submit, file.tags, identify.hints, indexer.search, llm, queue, release.score]
+
+  - id: palantarr-tv
+    name: Palantarr TV
+    description: "Manages a series library: parses episodes and season packs, picks by quality profile, imports downloads; imports from Sonarr."
+    kind: native
+    status: tested-upstream
+    icon: icons/series.svg
+    uses: [manager]
+    offers: [library, search, lookup, request, calendar, media.remove, history, problem.report, queue, library.import, download.import, request.parts, identify, assets]
+    media_types: [series]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-tv
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-tv/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-tv-series.png
+        caption: A series it holds
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-tv:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-tv/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-tv-wasm:main
+        permissions: [artwork, catalogue.export, catalogue.lookup, catalogue.search, download.remove, download.review, download.submit, file.tags, identify.hints, indexer.search, llm, queue, release.score]
+
+  - id: palantarr-videos
+    name: Palantarr Videos
+    description: "Manages a video library of local clips, web videos and home movies: scans and probes files, takes requests by URL, imports downloads."
+    kind: native
+    status: tested-upstream
+    icon: icons/movie.svg
+    uses: [manager]
+    offers: [library, search, lookup, request, request.status, assets]
+    media_types: [video]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/palantarr-videos
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/palantarr-videos/docs/README.md
+    screenshots:
+      - src: screenshots/palantarr-videos-settings.png
+        caption: Its settings
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-videos:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/palantarr-videos/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-palantarr-videos-wasm:main
+        permissions: [artwork, download.submit, lookup, queue]
+
+  - id: tmdb-integration
+    name: TMDB
+    description: Film and series details, release dates and artwork from The Movie Database, cached against outages.
+    kind: integration
+    status: tested-upstream
+    icon: icons/movie.svg
+    uses: [metadata]
+    offers: [search, lookup, calendar, artwork, catalogue.search, catalogue.lookup, discover, catalogue.tagged]
+    media_types: [movie, series]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/tmdb-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/tmdb-integration/docs/README.md
+    screenshots:
+      - src: screenshots/tmdb-integration-discover.png
+        caption: What's trending, popular and coming up in film and TV
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-tmdb-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/tmdb-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-tmdb-integration-wasm:main
+
+  - id: igdb-integration
+    name: IGDB
+    description: Game details, release dates and artwork from IGDB, cached against outages.
+    kind: integration
+    status: tested-upstream
+    icon: icons/game.svg
+    uses: [metadata]
+    offers: [search, lookup, calendar, artwork, catalogue.search, catalogue.lookup, discover, catalogue.tagged]
+    media_types: [game]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/igdb-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/igdb-integration/docs/README.md
+    screenshots:
+      - src: screenshots/igdb-integration-discover.png
+        caption: Popular games and those coming out soon
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-igdb-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/igdb-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-igdb-integration-wasm:main
+
+  - id: opensubtitles-integration
+    name: OpenSubtitles
+    description: Files' IMDb and TMDB ids by their hash, from OpenSubtitles.com, weighed when files are identified. Needs an API key.
+    kind: integration
+    status: prototype
+    icon: icons/subtitles.svg
+    uses: [metadata]
+    offers: [identify.hints]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/opensubtitles-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/opensubtitles-integration/docs/README.md
+    screenshots:
+      - src: screenshots/opensubtitles-integration-settings.png
+        caption: Its settings
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-opensubtitles-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/opensubtitles-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-opensubtitles-integration-wasm:main
+
+  - id: rclone-integration
+    name: rclone
+    description: Lets each user keep copies of their own data in storage of theirs, such as WebDAV, SFTP, S3, SMB or Dropbox.
+    kind: integration
+    status: prototype
+    icon: icons/document.svg
+    uses: [tools]
+    offers: [own-storage]
+    requires: [file-sets]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/rclone-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/rclone-integration/docs/README.md
+    screenshots:
+      - src: screenshots/rclone-integration-link.png
+        caption: Storage of one's own being linked in Your settings
+      - src: screenshots/rclone-integration-settings.png
+        caption: Its settings
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-rclone-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/rclone-integration/values.yaml
+
+  - id: srrdb-integration
+    name: srrDB
+    description: Scene releases' IMDb ids from srrDB, weighed when files are identified. No key.
+    kind: integration
+    status: prototype
+    icon: icons/search.svg
+    uses: [metadata]
+    offers: [identify.hints]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/srrdb-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/srrdb-integration/docs/README.md
+    screenshots:
+      - src: screenshots/srrdb-integration-settings.png
+        caption: Its settings
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-srrdb-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/srrdb-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-srrdb-integration-wasm:main
+
+  - id: mangadex-integration
+    name: MangaDex
+    description: Manga details, chapters and covers from MangaDex, as a catalogue for comics. No key.
+    kind: integration
+    status: prototype
+    icon: icons/comic.svg
+    uses: [metadata]
+    offers: [search, lookup, catalogue.search, catalogue.lookup]
+    media_types: [comic]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/mangadex-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/mangadex-integration/docs/README.md
+    screenshots:
+      - src: screenshots/mangadex-integration-search.png
+        caption: Its answer to a search, a made-up comic
+        kind: view
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-mangadex-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/mangadex-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-mangadex-integration-wasm:main
+
+  - id: openlibrary-integration
+    name: Open Library
+    description: Books' and audiobooks' covers by ISBN from Open Library. No key.
+    kind: integration
+    status: prototype
+    icon: icons/book.svg
+    uses: [metadata]
+    offers: [artwork]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/openlibrary-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/openlibrary-integration/docs/README.md
+    screenshots:
+      - src: screenshots/openlibrary-integration-settings.png
+        caption: Its settings
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-openlibrary-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/openlibrary-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-openlibrary-integration-wasm:main
+
+  - id: coverartarchive-integration
+    name: Cover Art Archive
+    description: Music's covers by MusicBrainz release from the Cover Art Archive. No key.
+    kind: integration
+    status: prototype
+    icon: icons/music.svg
+    uses: [metadata]
+    offers: [artwork]
+    contract: v1
+    license: MIT OR Apache-2.0
+    source: https://github.com/palantarr/palantarr/tree/main/plugins/coverartarchive-integration
+    docs: https://github.com/palantarr/palantarr/blob/main/plugins/coverartarchive-integration/docs/README.md
+    screenshots:
+      - src: screenshots/coverartarchive-integration-settings.png
+        caption: Its settings
+    versions:
+      - version: main
+        image: ghcr.io/palantarr/images/palantarr-plugin-coverartarchive-integration:main
+        values: https://raw.githubusercontent.com/palantarr/palantarr/main/plugins/coverartarchive-integration/values.yaml
+        wasm: ghcr.io/palantarr/images/palantarr-plugin-coverartarchive-integration-wasm:main

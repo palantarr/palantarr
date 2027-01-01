@@ -1,0 +1,27 @@
+[package]
+name = "palantarr-probe"
+description = "What a media file holds, from its headers: its duration, streams, own title and tags (Matroska, MP4, AVI, MPEG-TS and -PS, audio), an archive's entries and ComicInfo (zip, RAR, 7z), whether a disc's video can be read, and its file hash (size and first and last 64 KiB)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+# Zips built byte by byte, for tests.
+testing = []
+
+[dependencies]
+palantarr-xml.workspace = true
+compcol.workspace = true
+crc32fast.workspace = true
+lofty.workspace = true
+miniz_oxide.workspace = true
+serde.workspace = true
+sevenz-rust2.workspace = true
+
+[dev-dependencies]
+palantarr-probe = { path = ".", features = ["testing"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,169 @@
+{
+  "request": "GET /discover/tv?api_key=recorded&first_air_date.gte=2026-06-01&language=en-US&sort_by=first_air_date.desc&with_genres=37",
+  "status": 200,
+  "answer": {
+    "page": 1,
+    "results": [
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "first_air_date": "2027-12-16",
+        "genre_ids": [
+          37
+        ],
+        "id": 339913,
+        "name": "1944",
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "1944",
+        "overview": "",
+        "popularity": 0.4499,
+        "poster_path": null,
+        "softcore": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/jPqmiN08EN1PR0ptPZHDDhvoyvK.jpg",
+        "first_air_date": "2027-05-31",
+        "genre_ids": [
+          10759,
+          37,
+          10765
+        ],
+        "id": 330367,
+        "name": "Dinosaurs of the Wild West",
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "Dinosaurs of the Wild West",
+        "overview": "Dinosaurs of the Wild West is an alternate-history adventure media franchise and cinematic universe project blending American frontier mythology with a world where humans and dinosaurs have coexisted and shaped civilization together for generations.",
+        "popularity": 1.3403,
+        "poster_path": "/5rtIL0BVYgWNej9bhs8UkIeW8Ak.jpg",
+        "softcore": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/8JqZCu6Of69cJ8S7nKUdaMHXSTV.jpg",
+        "first_air_date": "2027-02-13",
+        "genre_ids": [
+          37
+        ],
+        "id": 340005,
+        "name": "Killing Bunny",
+        "origin_country": [
+          "AU"
+        ],
+        "original_language": "en",
+        "original_name": "Killing Bunny",
+        "overview": "Seduced into stealing the Opal Pineapple for Lucy's love, a mariachi drifter named Bunny is hunted across the Australian outback by the man he double-crossed, risen from the grave to settle the score.",
+        "popularity": 1.8107,
+        "poster_path": "/6GTLtRy6D2cmip4gTqdeZeSDXtY.jpg",
+        "softcore": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/ygjcwHWhhCaNPaPP965Du7eR2gO.jpg",
+        "first_air_date": "2026-11-03",
+        "genre_ids": [
+          16,
+          37,
+          10765
+        ],
+        "id": 314271,
+        "name": "Bass X Machina",
+        "origin_country": [
+          "KR",
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "Bass X Machina",
+        "overview": "In a steampunk West overrun by outlaws, machines and supernatural forces, a father is forced to become judge, jury and executioner to protect his family.",
+        "popularity": 7.4201,
+        "poster_path": "/q7eWmFOfdHqm15YrKiYmR8XEVRx.jpg",
+        "softcore": false,
+        "vote_average": 7.944,
+        "vote_count": 27
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/hWm9iactK8VF9aX1x6kbVlb0mvv.jpg",
+        "first_air_date": "2026-10-11",
+        "genre_ids": [
+          10759,
+          37
+        ],
+        "id": 336700,
+        "name": "Splitz",
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "Splitz",
+        "overview": "A world leader assigns ten scrappers to steal the tooth of a giant sandworm.",
+        "popularity": 0.1072,
+        "poster_path": "/dBOwkTTVbuPI05USnptCUbqphNR.jpg",
+        "softcore": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/fBieUo3SdItUrXZE16YxbpjwXIe.jpg",
+        "first_air_date": "2026-07-09",
+        "genre_ids": [
+          18,
+          37,
+          10751
+        ],
+        "id": 283304,
+        "name": "Little House on the Prairie",
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "Little House on the Prairie",
+        "overview": "The close-knit Ingalls family builds a new life on the Western frontier, where the joys of nature and the struggle for survival are deeply intertwined.",
+        "popularity": 12.4722,
+        "poster_path": "/oWUGSadxC9vQPOCeHDDVfDezmQC.jpg",
+        "softcore": false,
+        "vote_average": 6.744,
+        "vote_count": 119
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "first_air_date": "2026-06-27",
+        "genre_ids": [
+          16,
+          35,
+          37,
+          18
+        ],
+        "id": 328556,
+        "name": "Meowment",
+        "origin_country": [
+          "VN"
+        ],
+        "original_language": "vi",
+        "original_name": "Meowment",
+        "overview": "",
+        "popularity": 0.9819,
+        "poster_path": "/sSzPvIBvcFx48CGErOG0BdH7krp.jpg",
+        "softcore": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 7
+  }
+}

@@ -1,0 +1,172 @@
+[
+  {
+    "case": "indexer.search: an item's video files as direct links (their scheme the protocol), then its torrent",
+    "call": "indexer.search",
+    "input": {
+      "query": "The Great Train Robbery",
+      "media_type": "movie",
+      "limit": 4
+    },
+    "expect": {
+      "results": [
+        {
+          "title": "TheGreatTrainRobbery.mp4",
+          "indexer": "Internet Archive",
+          "protocol": "",
+          "size_bytes": 240631332,
+          "video_height": 480,
+          "publish_date": "2010-11-11T06:14:19Z"
+        },
+        {
+          "title": "TheGreatTrainRobbery.ogv",
+          "indexer": "Internet Archive",
+          "protocol": "",
+          "size_bytes": 56995170,
+          "video_height": 304,
+          "publish_date": "2010-11-11T06:14:19Z"
+        },
+        {
+          "title": "TheGreatTrainRobbery_512kb.mp4",
+          "indexer": "Internet Archive",
+          "protocol": "",
+          "size_bytes": 51961362,
+          "video_height": 240,
+          "publish_date": "2010-11-11T06:14:19Z"
+        },
+        {
+          "title": "The Great Train Robbery",
+          "indexer": "Internet Archive",
+          "protocol": "torrent",
+          "size_bytes": 358746359,
+          "publish_date": "2010-11-11T06:14:19Z"
+        }
+      ]
+    }
+  },
+  {
+    "case": "indexer.search: with no Creative Commons licence, a scan the Archive found not in copyright, and one stated public domain, are offered",
+    "call": "indexer.search",
+    "input": {
+      "query": "Pride and Prejudice",
+      "media_type": "book"
+    },
+    "expect": {
+      "results": [
+        {
+          "title": "prideandprejudi06austgoog.epub",
+          "protocol": ""
+        },
+        {
+          "title": "prideandprejudi06austgoog.pdf",
+          "protocol": ""
+        },
+        {
+          "title": "Pride and prejudice",
+          "protocol": "torrent"
+        },
+        {
+          "title": "pg37431-images.epub",
+          "protocol": ""
+        },
+        {
+          "title": "pg37431-images.mobi",
+          "protocol": ""
+        },
+        {
+          "title": "pg37431.epub",
+          "protocol": ""
+        },
+        {
+          "title": "pg37431.mobi",
+          "protocol": ""
+        },
+        {
+          "title": "Pride and Prejudice, a play founded on Jane Austen's novel",
+          "protocol": "torrent"
+        },
+        {
+          "title": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1).epub",
+          "protocol": ""
+        },
+        {
+          "title": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1).pdf",
+          "protocol": ""
+        },
+        {
+          "title": "Pride and prejudice : a novel : in three volumes",
+          "protocol": "torrent"
+        }
+      ]
+    }
+  },
+  {
+    "case": "indexer.search: ids alone match nothing",
+    "call": "indexer.search",
+    "input": {
+      "external_ids": {
+        "tmdb": "5698"
+      },
+      "media_type": "movie"
+    },
+    "expect": {
+      "results": []
+    }
+  },
+  {
+    "case": "indexer.search: a comic's own archives, from the Archive's comics, then its torrent; not the PDF the Archive made of it",
+    "call": "indexer.search",
+    "input": {
+      "query": "Pirates Comics 002",
+      "media_type": "comic"
+    },
+    "expect": {
+      "results": [
+        {
+          "title": "Pirates_Comics_002.cbr",
+          "indexer": "Internet Archive",
+          "protocol": "",
+          "size_bytes": 18210289
+        },
+        {
+          "title": "Pirates Comics 002",
+          "indexer": "Internet Archive",
+          "protocol": "torrent"
+        }
+      ]
+    }
+  },
+  {
+    "case": "indexer.search: a game's files from the Archive's software, then its torrent; an item with no licence stated isn't offered",
+    "call": "indexer.search",
+    "input": {
+      "query": "Anarch",
+      "media_type": "game"
+    },
+    "expect": {
+      "results": [
+        {
+          "title": "anarch-master.zip",
+          "indexer": "Internet Archive",
+          "protocol": "",
+          "size_bytes": 12550378
+        },
+        {
+          "title": "anarch",
+          "indexer": "Internet Archive",
+          "protocol": "torrent"
+        }
+      ]
+    }
+  },
+  {
+    "case": "indexer.search: a type the Archive doesn't hold asks it nothing",
+    "call": "indexer.search",
+    "input": {
+      "query": "The Great Train Robbery",
+      "media_type": "podcast"
+    },
+    "expect": {
+      "results": []
+    }
+  }
+]

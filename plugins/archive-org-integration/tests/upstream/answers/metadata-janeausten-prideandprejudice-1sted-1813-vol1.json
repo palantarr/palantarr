@@ -1,0 +1,365 @@
+{
+  "request": "GET /metadata/JaneAusten-PrideandPrejudice-1sted-1813-vol1",
+  "status": 200,
+  "answer": {
+    "alternate_locations": {
+      "servers": [
+        {
+          "dir": "/0/items/JaneAusten-PrideandPrejudice-1sted-1813-vol1",
+          "server": "dn760000.eu.upstream.invalid"
+        }
+      ],
+      "workable": [
+        {
+          "dir": "/0/items/JaneAusten-PrideandPrejudice-1sted-1813-vol1",
+          "server": "dn760000.eu.upstream.invalid"
+        }
+      ]
+    },
+    "created": 1798492327,
+    "d1": "ia601403.us.upstream.invalid",
+    "d2": "ia801403.us.upstream.invalid",
+    "dir": "/7/items/JaneAusten-PrideandPrejudice-1sted-1813-vol1",
+    "files": [
+      {
+        "crc32": "c1bc8b53",
+        "format": "EPUB",
+        "md5": "b0f980320945959e627c7deb43bab78c",
+        "mtime": "1711942829",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1).epub",
+        "original": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_abbyy.gz",
+        "sha1": "be6541fae9d0d7dee9f500955e28378123130707",
+        "size": "187515267",
+        "source": "derivative"
+      },
+      {
+        "crc32": "21ee40b4",
+        "format": "Animated GIF",
+        "md5": "304e6d3e28ee374cb86b41bce03f55b9",
+        "mtime": "1485366220",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1).gif",
+        "original": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_jp2.zip",
+        "sha1": "aa2a8f646c3e36b4e783241abcf1bba80d9a9f4c",
+        "size": "142340",
+        "source": "derivative"
+      },
+      {
+        "crc32": "3a626824",
+        "format": "Text PDF",
+        "md5": "94f18e8e0e343e908b06998250261290",
+        "mtime": "1485365260",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1).pdf",
+        "sha1": "52025d75b1a2550c9231b0ff384e7b514ab7944d",
+        "size": "10967764",
+        "source": "original"
+      },
+      {
+        "crc32": "f81c60e6",
+        "format": "Abbyy GZ",
+        "md5": "eb1848779b691f9228a73f766c6ab3e2",
+        "mtime": "1485371686",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_abbyy.gz",
+        "original": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_jp2.zip",
+        "sha1": "ad85f9e50ffeb0ecc8d8c41d9153405c83f572ae",
+        "size": "4325605",
+        "source": "derivative"
+      },
+      {
+        "crc32": "bbb0d36f",
+        "format": "chOCR",
+        "md5": "63682b43e09a001375288f758733868a",
+        "mtime": "1754410618",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_chocr.html.gz",
+        "ocr_converted": "abbyy-to-hocr 1.1.37",
+        "ocr_module_version": "0.0.21",
+        "original": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_abbyy.gz",
+        "sha1": "cb6bab3050d00630ffe294e957e171d91ff4c25c",
+        "size": "3519443",
+        "source": "derivative"
+      },
+      {
+        "crc32": "8007bcc2",
+        "format": "Cloth Cover Detection Log",
+        "md5": "93e621b55bbb30c598e19ace0e1bafb3",
+        "mtime": "1754410933",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_cloth_detection.log",
+        "original": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_scandata.xml",
+        "sha1": "ab3c8aab6c1cc78efca2be4d2f0b41dbce0948b4",
+        "size": "681",
+        "source": "derivative"
+      },
+      {
+        "crc32": "0f13c473",
+        "filecount": "9",
+        "format": "Daisy",
+        "hocr_epub_hocr_version": "1.1.66",
+        "hocr_epub_module_version": "0.0.1",
+        "md5": "d70e155652b440f207cd27b3dd5da947",
+        "mtime": "1754410686",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_daisy.zip",
+        "original": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_hocr.html",
+        "sha1": "e37858e821f1dcd5125f475467fe5d550332d786",
+        "size": "186130",
+        "source": "derivative"
+      },
+      {
+        "crc32": "cf4473bc",
+        "format": "DjVuTXT",
+        "md5": "d3585aeeb848bb0d6a6fbaa2771e3da7",
+        "mtime": "1754410699",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_djvu.txt",
+        "original": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_djvu.xml",
+        "sha1": "ca6d35706c6cddfcd152034eb832aed0a0b56ac6",
+        "size": "294627",
+        "source": "derivative"
+      },
+      {
+        "crc32": "fd010ae7",
+        "format": "Djvu XML",
+        "md5": "507a24d0a4e58eb062b9bb2c25d487fd",
+        "mtime": "1754410656",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_djvu.xml",
+        "original": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_hocr.html",
+        "sha1": "0d74c016e1bc33ef9db18b4941f6ead13d8f8ecb",
+        "size": "3759012",
+        "source": "derivative"
+      },
+      {
+        "crc32": "8d231192",
+        "format": "hOCR",
+        "hocr_char_to_word_hocr_version": "1.1.56",
+        "hocr_char_to_word_module_version": "1.3.0",
+        "md5": "745c3b8d98ab9a8090c8c7cac3c56417",
+        "mtime": "1754410645",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_hocr.html",
+        "ocr_converted": "abbyy-to-hocr 1.1.37",
+        "ocr_module_version": "0.0.21",
+        "original": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_chocr.html.gz",
+        "sha1": "3e287f01b80005cf13d6da9fbd12a6d085c8e7c7",
+        "size": "7558981",
+        "source": "derivative"
+      },
+      {
+        "crc32": "7913b1f1",
+        "format": "OCR Page Index",
+        "hocr_pageindex_hocr_version": "1.1.56",
+        "hocr_pageindex_module_version": "1.1.0",
+        "md5": "6d26481781ca90585b57998db3c2c3e9",
+        "mtime": "1754410662",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_hocr_pageindex.json.gz",
+        "original": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_hocr.html",
+        "sha1": "38953d3fa43a8f2faa5322a304dc557d9fee383d",
+        "size": "3712",
+        "source": "derivative"
+      },
+      {
+        "crc32": "dcc9e3e7",
+        "format": "OCR Search Text",
+        "hocr_fts_text_hocr_version": "1.1.56",
+        "hocr_fts_text_module_version": "1.2.0",
+        "md5": "016409b1966cd580ab3768a1737de75f",
+        "mtime": "1754410673",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_hocr_searchtext.txt.gz",
+        "original": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_hocr.html",
+        "sha1": "2ab6c057618883c1be9cce11cf12942c19fc6548",
+        "size": "122364",
+        "source": "derivative",
+        "word_conf_0_10": "20363",
+        "word_conf_11_20": "9628",
+        "word_conf_21_30": "6162",
+        "word_conf_31_40": "3755",
+        "word_conf_41_50": "1986",
+        "word_conf_51_60": "1248",
+        "word_conf_61_70": "571",
+        "word_conf_71_80": "259",
+        "word_conf_81_90": "152",
+        "word_conf_91_100": "3999"
+      },
+      {
+        "crc32": "a19fa7ab",
+        "filecount": "320",
+        "format": "Single Page Processed JP2 ZIP",
+        "md5": "0734a63aef8b0baaf3ca07b256df38d7",
+        "mtime": "1485366187",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_jp2.zip",
+        "original": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1).pdf",
+        "sha1": "91b7fe482539762300f8f7bb5ffbd3416d012930",
+        "size": "169988617",
+        "source": "derivative"
+      },
+      {
+        "crc32": "481b1b58",
+        "format": "Page Numbers JSON",
+        "hocr_pagenumber_confidence": "0",
+        "hocr_pagenumber_hocr_version": "1.1.54",
+        "hocr_pagenumber_module_version": "1.0.5",
+        "md5": "560fc02dea5dc8804ec87f094cd5bb42",
+        "mtime": "1754410921",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_page_numbers.json",
+        "original": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_hocr.html",
+        "sha1": "6cef18c9bd7d13f19367cb1cea2b458b19878bc5",
+        "size": "54471",
+        "source": "derivative"
+      },
+      {
+        "crc32": "d6680880",
+        "format": "Scandata",
+        "md5": "b40cbda5c587b9c33720038ae6f3cd9f",
+        "mtime": "1754410921",
+        "name": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_scandata.xml",
+        "original": "Jane Austen, Pride and Prejudice (1st ed, 1813, vol 1)_djvu.xml",
+        "sha1": "a6cbb6b3d08c6242988ba382952c45934f12b90b",
+        "size": "96187",
+        "source": "derivative"
+      },
+      {
+        "btih": "7aef48d1aa9bd974c03dbe2a0efbd523c9ae3611",
+        "crc32": "247723c2",
+        "format": "Archive BitTorrent",
+        "md5": "99a3f28a22169d53f3282b755a8659a4",
+        "mtime": "1767523289",
+        "name": "JaneAusten-PrideandPrejudice-1sted-1813-vol1_archive.torrent",
+        "sha1": "9c0c1d5f7c7ff2adadb0f12238b2abe5dd57bf18",
+        "size": "20690",
+        "source": "metadata"
+      },
+      {
+        "crc32": "3f0b386a",
+        "format": "Dublin Core",
+        "md5": "d550eeafa4df4bc5871a91aa87318abe",
+        "mtime": "1754410599",
+        "name": "JaneAusten-PrideandPrejudice-1sted-1813-vol1_dc.xml",
+        "sha1": "1f367946e646f3f5ee8b80b173428f6569da6e56",
+        "size": "2210",
+        "source": "original"
+      },
+      {
+        "format": "Metadata",
+        "md5": "3c20362ca6c48f27c3a08862856d63f6",
+        "name": "JaneAusten-PrideandPrejudice-1sted-1813-vol1_files.xml",
+        "source": "original",
+        "summation": "md5"
+      },
+      {
+        "crc32": "df426204",
+        "format": "MARC",
+        "md5": "e6c92753d1016336e2fd1dedbac1cfe2",
+        "mtime": "1754410598",
+        "name": "JaneAusten-PrideandPrejudice-1sted-1813-vol1_marc.xml",
+        "sha1": "9d9ce28054f17c4f5327925b6f076381bd77e815",
+        "size": "9780",
+        "source": "original"
+      },
+      {
+        "crc32": "ab871806",
+        "format": "MARC Binary",
+        "md5": "c28ca312463f07c6d01beefedc14c974",
+        "mtime": "1754410598",
+        "name": "JaneAusten-PrideandPrejudice-1sted-1813-vol1_meta.mrc",
+        "sha1": "9486337d9523a885f067a44f9d76eeee453c578a",
+        "size": "3176",
+        "source": "original"
+      },
+      {
+        "crc32": "c4f96a18",
+        "format": "Metadata",
+        "md5": "2e9b6ecca903396b5391d8689703f38a",
+        "mtime": "1485365277",
+        "name": "JaneAusten-PrideandPrejudice-1sted-1813-vol1_meta.sqlite",
+        "sha1": "437cbcf456c8cd62d2f896022c45da8d306e5e15",
+        "size": "12288",
+        "source": "original"
+      },
+      {
+        "crc32": "b72a8d39",
+        "format": "Metadata",
+        "md5": "688b64af1331b112b87530529efd2ca4",
+        "mtime": "1767523284",
+        "name": "JaneAusten-PrideandPrejudice-1sted-1813-vol1_meta.xml",
+        "sha1": "1e46d0128c012be3d8ad0987455fc6e545bf41a3",
+        "size": "3269",
+        "source": "original"
+      },
+      {
+        "crc32": "8ee924a3",
+        "format": "Item Tile",
+        "md5": "f36a722eb6ec91f4fd62b08a8eea89e3",
+        "mtime": "1690639725",
+        "name": "__ia_thumb.jpg",
+        "rotation": "0",
+        "sha1": "8be1d4ecea0f5205c6b652be780f1099aa2e9d3c",
+        "size": "385",
+        "source": "original"
+      }
+    ],
+    "files_count": 23,
+    "item_last_updated": 1767523289,
+    "item_size": 388586999,
+    "metadata": {
+      "addeddate": "2017-01-25 17:27:41",
+      "associated-names": "Egerton, Thomas (Bookseller), bookseller; Roworth, Charles, active 1799-1869, printer; Sidney, George, active 1805-1825, printer; Riviere & Son, binder",
+      "backup_location": "ia906305_31",
+      "collection": [
+        "folkscanomy_fiction",
+        "folkscanomy"
+      ],
+      "collection_added": [
+        "folkscanomy",
+        "additional_collections"
+      ],
+      "creator": "<hidden>",
+      "curation": "[curator]validator@upstream.invalid[/curator][date]20170125173337[/date][comment]checked for malware[/comment]",
+      "date": "1813",
+      "description": [
+        "<div>Jane Austen, <i>Pride and Prejudic</i><i>e</i><i>: A Novel</i> (1st edition) (London: Printed [by George Sidney] for T[homas] Egerton, Military Library, Whitehall, 1813; OCLC <a href=\"https://www.worldcat.org/title/38659585\" rel=\"ugc nofollow\">38659585</a>).</div><div><br /></div><div>Volume I of III.</div><br />This copy was digitized by the Digital Library of India from the Uttarpara Jaykrishna Public Library, Hooghly (now Chinsurah), West Bengal, India.",
+        "3 v. ([4], 307, [1]; [4], 239, [1]; [4], 323, [1] p.) ; 19 cm",
+        "Jane Austen is the author of Sense and sensibility",
+        "Vol. 2-3 have printer's statement: Strand [London] : G. Sidney",
+        "Gift; Mr. & Mrs. Alfred C. & Madeleine Berol",
+        "Gift of Alene Bricken, April 4, 2001"
+      ],
+      "identifier": "JaneAusten-PrideandPrejudice-1sted-1813-vol1",
+      "identifier-access": "http://upstream.invalid/details/JaneAusten-PrideandPrejudice-1sted-1813-vol1",
+      "identifier-ark": "ark:/13960/t10p6557x",
+      "language": "eng",
+      "lccn": "00007087",
+      "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "mediatype": "texts",
+      "oclc-id": [
+        "38659585",
+        "3176369"
+      ],
+      "ocr_converted": "abbyy-to-hocr 1.1.37",
+      "ocr_module_version": "0.0.21",
+      "openlibrary": "OL43321615M",
+      "page_number_confidence": "0",
+      "page_number_module_version": "1.0.5",
+      "ppi": "600",
+      "publicdate": "2017-01-25 17:27:41",
+      "publisher": "London : Printed for T. Egerton, Military Library, Whitehall",
+      "references": "Keynes, G. Jane Austen, 3",
+      "repub_state": "4",
+      "scanner": "Internet Archive HTML5 Uploader 1.6.3",
+      "subject": [
+        "Novels",
+        "Young women -- England -- Fiction",
+        "Courtship -- England -- Fiction",
+        "Courtship",
+        "Manners and customs",
+        "Young women",
+        "England -- Social life and customs -- 19th century -- Fiction",
+        "England"
+      ],
+      "title": "Pride and prejudice : a novel : in three volumes",
+      "uploader": "<hidden>",
+      "volume": "1",
+      "year": "1813"
+    },
+    "server": "ia601403.us.upstream.invalid",
+    "uniq": 971232163,
+    "workable_servers": [
+      "ia601403.us.upstream.invalid",
+      "ia801403.us.upstream.invalid"
+    ]
+  }
+}

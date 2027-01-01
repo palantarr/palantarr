@@ -1,0 +1,34 @@
+[package]
+name = "palantarr-plugin-dolphin-integration"
+description = "palantarr plugin: plays GameCube and Wii games with Dolphin, streamed to the browser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+# Its default features: what zip compresses with.
+flate2.workspace = true
+hex.workspace = true
+palantarr-sdk = { workspace = true, features = ["plugin"] }
+palantarr-session-program.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio = { workspace = true, features = ["fs", "io-util", "process"] }
+tracing.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+palantarr-sdk = { workspace = true, features = ["testing"] }
+palantarr-session-program = { workspace = true, features = ["testing"] }
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true
+
+# `zip`'s backend, named by nothing here.
+[package.metadata.cargo-machete]
+ignored = ["flate2"]

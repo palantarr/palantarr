@@ -1,0 +1,14 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-jellyfin-integration
+
+env: []
+  # - name: PALANTARR_JELLYFIN_INTEGRATION_URL
+  #   value: http://jellyfin:8096
+  # - name: PALANTARR_JELLYFIN_INTEGRATION_API_KEY
+  #   valueFrom: { secretKeyRef: { name: jellyfin, key: api-key } }
+  # - name: PALANTARR_JELLYFIN_INTEGRATION_PUBLIC_URL
+  #   value: https://jellyfin.example
+  # - name: PALANTARR_JELLYFIN_INTEGRATION_USER_ID
+  #   value: ""
+  # - name: PALANTARR_JELLYFIN_INTEGRATION_MEDIA_ROOT
+  #   value: /media

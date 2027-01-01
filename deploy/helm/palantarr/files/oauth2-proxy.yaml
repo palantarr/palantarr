@@ -1,0 +1,40 @@
+# oauth2-proxy's alpha config
+# (https://oauth2-proxy.github.io/oauth2-proxy/configuration/alpha-config),
+# the one Compose and the chart both run. Compose mounts it as it is, its
+# $VARIABLES filled in from oauth2-proxy's environment as it's read; the
+# chart puts a provider of its own, from values, in place of this one's.
+server:
+  bindAddress: 0.0.0.0:4180
+# Its own answer (200) to the auth checks: it never carries app traffic.
+upstreamConfig:
+  upstreams:
+    - { id: static, path: /, static: true, staticCode: 200 }
+# The user, as headers on that answer, which the proxy in front copies onto
+# the request it forwards. The picture is the provider's `picture` claim
+# (the bundled Dex has none).
+injectResponseHeaders:
+  - { name: X-Auth-Request-User, values: [{ claimSource: { claim: user } }] }
+  - { name: X-Auth-Request-Email, values: [{ claimSource: { claim: email } }] }
+  - { name: X-Auth-Request-Preferred-Username, values: [{ claimSource: { claim: preferred_username } }] }
+  - { name: X-Auth-Request-Groups, values: [{ claimSource: { claim: groups } }] }
+  - { name: X-Auth-Request-Picture, values: [{ claimSource: { claim: picture } }] }
+# Compose's, from compose.auth.yaml's PALANTARR_OIDC_* (their defaults the
+# bundled Dex). The chart keeps its id, clientID and additionalClaims.
+providers:
+  - id: palantarr
+    clientID: ${PALANTARR_OIDC_CLIENT_ID}
+    additionalClaims: [picture]
+    provider: ${PALANTARR_OIDC_PROVIDER}
+    # A block: any character in it is taken as it is.
+    clientSecret: |-
+      ${PALANTARR_OIDC_CLIENT_SECRET}
+    loginURL: ${PALANTARR_OIDC_LOGIN_URL}
+    redeemURL: ${PALANTARR_OIDC_REDEEM_URL}
+    oidcConfig:
+      issuerURL: ${PALANTARR_OIDC_ISSUER_URL}
+      skipDiscovery: ${PALANTARR_OIDC_SKIP_DISCOVERY}
+      jwksURL: ${PALANTARR_OIDC_JWKS_URL}
+      insecureAllowUnverifiedEmail: ${PALANTARR_OIDC_ALLOW_UNVERIFIED_EMAIL}
+      # Comma-separated, a list once filled in ($NAME: braces would be a
+      # YAML mapping here).
+      extraAudiences: [$PALANTARR_OIDC_EXTRA_AUDIENCES]

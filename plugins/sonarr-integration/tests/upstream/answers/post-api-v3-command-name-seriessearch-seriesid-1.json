@@ -1,0 +1,27 @@
+{
+  "request": "POST /api/v3/command {\"name\":\"SeriesSearch\",\"seriesId\":1}",
+  "status": 201,
+  "answer": {
+    "body": {
+      "isExclusive": false,
+      "isLongRunning": false,
+      "name": "SeriesSearch",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "seriesId": 1,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Series Search",
+    "id": 4,
+    "name": "SeriesSearch",
+    "priority": "normal",
+    "queued": "2026-12-07T20:43:58Z",
+    "result": "unknown",
+    "sendUpdatesToClient": true,
+    "status": "queued",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  }
+}

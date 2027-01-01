@@ -1,0 +1,255 @@
+[
+  {
+    "case": "a titled project's files are that title, each named apart by its version and file",
+    "call": "indexer.search",
+    "input": {
+      "projects": [
+        {
+          "repository": "joyrider3774/waternet_embedded",
+          "media_type": "game",
+          "title": "Waternet",
+          "include": "GBA_*.gba, N64_Waternet.z64, NDS_*.nds, PSP_*.PBP"
+        }
+      ],
+      "search": {
+        "query": "Waternet",
+        "media_type": "game"
+      }
+    },
+    "expect": {
+      "results": [
+        {
+          "title": "Waternet (v1.1) [GBA_Waternet].gba",
+          "indexer": "GitHub",
+          "size_bytes": 321528,
+          "download_url": "https://github.com/joyrider3774/waternet_embedded/releases/download/v1.1/GBA_Waternet.gba",
+          "info_url": "https://github.com/joyrider3774/waternet_embedded/releases/tag/v1.1",
+          "publish_date": "2026-12-11T17:28:53Z"
+        },
+        {
+          "title": "Waternet (v1.1) [N64_Waternet].z64",
+          "indexer": "GitHub",
+          "size_bytes": 278528,
+          "download_url": "https://github.com/joyrider3774/waternet_embedded/releases/download/v1.1/N64_Waternet.z64",
+          "info_url": "https://github.com/joyrider3774/waternet_embedded/releases/tag/v1.1",
+          "publish_date": "2026-12-11T17:28:53Z"
+        },
+        {
+          "title": "Waternet (v1.1) [NDS_Waternet].nds",
+          "indexer": "GitHub",
+          "size_bytes": 510976,
+          "download_url": "https://github.com/joyrider3774/waternet_embedded/releases/download/v1.1/NDS_Waternet.nds",
+          "info_url": "https://github.com/joyrider3774/waternet_embedded/releases/tag/v1.1",
+          "publish_date": "2026-12-11T17:28:53Z"
+        },
+        {
+          "title": "Waternet (v1.1) [PSP_Waternet].PBP",
+          "indexer": "GitHub",
+          "size_bytes": 1253540,
+          "download_url": "https://github.com/joyrider3774/waternet_embedded/releases/download/v1.1/PSP_Waternet.PBP",
+          "info_url": "https://github.com/joyrider3774/waternet_embedded/releases/tag/v1.1",
+          "publish_date": "2026-12-11T17:28:53Z"
+        },
+        {
+          "title": "Waternet (v1.0) [GBA_Waternet].gba",
+          "indexer": "GitHub",
+          "size_bytes": 321152,
+          "download_url": "https://github.com/joyrider3774/waternet_embedded/releases/download/v1.0/GBA_Waternet.gba",
+          "info_url": "https://github.com/joyrider3774/waternet_embedded/releases/tag/v1.0",
+          "publish_date": "2026-11-29T14:27:45Z"
+        },
+        {
+          "title": "Waternet (v1.0) [N64_Waternet].z64",
+          "indexer": "GitHub",
+          "size_bytes": 278528,
+          "download_url": "https://github.com/joyrider3774/waternet_embedded/releases/download/v1.0/N64_Waternet.z64",
+          "info_url": "https://github.com/joyrider3774/waternet_embedded/releases/tag/v1.0",
+          "publish_date": "2026-11-29T14:27:45Z"
+        },
+        {
+          "title": "Waternet (v1.0) [NDS_Waternet].nds",
+          "indexer": "GitHub",
+          "size_bytes": 510976,
+          "download_url": "https://github.com/joyrider3774/waternet_embedded/releases/download/v1.0/NDS_Waternet.nds",
+          "info_url": "https://github.com/joyrider3774/waternet_embedded/releases/tag/v1.0",
+          "publish_date": "2026-11-29T14:27:45Z"
+        },
+        {
+          "title": "Waternet (v1.0) [PSP_Waternet].PBP",
+          "indexer": "GitHub",
+          "size_bytes": 1253340,
+          "download_url": "https://github.com/joyrider3774/waternet_embedded/releases/download/v1.0/PSP_Waternet.PBP",
+          "info_url": "https://github.com/joyrider3774/waternet_embedded/releases/tag/v1.0",
+          "publish_date": "2026-11-29T14:27:45Z"
+        }
+      ]
+    }
+  },
+  {
+    "case": "with no title each file goes by its own name",
+    "call": "indexer.search",
+    "input": {
+      "projects": [
+        {
+          "repository": "joyrider3774/retrotime_embedded",
+          "media_type": "game",
+          "include": "PSP_*"
+        }
+      ],
+      "search": {
+        "query": "RetroTime",
+        "media_type": "game"
+      }
+    },
+    "expect": {
+      "results": [
+        {
+          "title": "PSP_RetroTime.PBP",
+          "indexer": "GitHub",
+          "size_bytes": 1030656,
+          "download_url": "https://github.com/joyrider3774/retrotime_embedded/releases/download/v1.0/PSP_RetroTime.PBP",
+          "info_url": "https://github.com/joyrider3774/retrotime_embedded/releases/tag/v1.0",
+          "publish_date": "2026-12-28T04:51:24Z"
+        }
+      ]
+    }
+  },
+  {
+    "case": "every word asked must be in the release or repository name, whatever its case",
+    "call": "indexer.search",
+    "input": {
+      "projects": [
+        {
+          "repository": "joyrider3774/waternet_embedded",
+          "media_type": "game",
+          "title": "Waternet",
+          "include": "GBA_*.gba, N64_Waternet.z64, NDS_*.nds, PSP_*.PBP"
+        }
+      ],
+      "search": {
+        "query": "waternet psp",
+        "media_type": "game"
+      }
+    },
+    "expect": {
+      "results": [
+        {
+          "title": "Waternet (v1.1) [PSP_Waternet].PBP",
+          "indexer": "GitHub",
+          "size_bytes": 1253540,
+          "download_url": "https://github.com/joyrider3774/waternet_embedded/releases/download/v1.1/PSP_Waternet.PBP",
+          "info_url": "https://github.com/joyrider3774/waternet_embedded/releases/tag/v1.1",
+          "publish_date": "2026-12-11T17:28:53Z"
+        },
+        {
+          "title": "Waternet (v1.0) [PSP_Waternet].PBP",
+          "indexer": "GitHub",
+          "size_bytes": 1253340,
+          "download_url": "https://github.com/joyrider3774/waternet_embedded/releases/download/v1.0/PSP_Waternet.PBP",
+          "info_url": "https://github.com/joyrider3774/waternet_embedded/releases/tag/v1.0",
+          "publish_date": "2026-11-29T14:27:45Z"
+        }
+      ]
+    }
+  },
+  {
+    "case": "another title finds nothing",
+    "call": "indexer.search",
+    "input": {
+      "projects": [
+        {
+          "repository": "joyrider3774/waternet_embedded",
+          "media_type": "game",
+          "title": "Waternet",
+          "include": "GBA_*.gba, N64_Waternet.z64, NDS_*.nds, PSP_*.PBP"
+        }
+      ],
+      "search": {
+        "query": "Beacon",
+        "media_type": "game"
+      }
+    },
+    "expect": {
+      "results": []
+    }
+  },
+  {
+    "case": "another media type asks no project",
+    "call": "indexer.search",
+    "input": {
+      "projects": [
+        {
+          "repository": "joyrider3774/waternet_embedded",
+          "media_type": "game",
+          "title": "Waternet",
+          "include": "GBA_*.gba, N64_Waternet.z64, NDS_*.nds, PSP_*.PBP"
+        }
+      ],
+      "search": {
+        "query": "Waternet",
+        "media_type": "book"
+      }
+    },
+    "expect": {
+      "results": []
+    }
+  },
+  {
+    "case": "with no query, every project's files, newest first",
+    "call": "indexer.search",
+    "input": {
+      "projects": [
+        {
+          "repository": "joyrider3774/worm_embedded",
+          "media_type": "game",
+          "title": "Worm",
+          "include": "GBA_*"
+        },
+        {
+          "repository": "joyrider3774/retrotime_embedded",
+          "media_type": "game",
+          "title": "RetroTime",
+          "include": "GBA_*"
+        },
+        {
+          "repository": "joyrider3774/waternet_embedded",
+          "media_type": "game",
+          "title": "Waternet",
+          "include": "GBA_*"
+        }
+      ],
+      "search": {
+        "media_type": "game",
+        "limit": 3
+      }
+    },
+    "expect": {
+      "results": [
+        {
+          "title": "RetroTime (v1.0) [GBA_RetroTime].gba",
+          "indexer": "GitHub",
+          "size_bytes": 107064,
+          "download_url": "https://github.com/joyrider3774/retrotime_embedded/releases/download/v1.0/GBA_RetroTime.gba",
+          "info_url": "https://github.com/joyrider3774/retrotime_embedded/releases/tag/v1.0",
+          "publish_date": "2026-12-28T04:51:24Z"
+        },
+        {
+          "title": "Worm (v1.0.0) [GBA_Worm].gba",
+          "indexer": "GitHub",
+          "size_bytes": 66220,
+          "download_url": "https://github.com/joyrider3774/worm_embedded/releases/download/v1.0.0/GBA_Worm.gba",
+          "info_url": "https://github.com/joyrider3774/worm_embedded/releases/tag/v1.0.0",
+          "publish_date": "2026-12-27T03:55:17Z"
+        },
+        {
+          "title": "Waternet (v1.1) [GBA_Waternet].gba",
+          "indexer": "GitHub",
+          "size_bytes": 321528,
+          "download_url": "https://github.com/joyrider3774/waternet_embedded/releases/download/v1.1/GBA_Waternet.gba",
+          "info_url": "https://github.com/joyrider3774/waternet_embedded/releases/tag/v1.1",
+          "publish_date": "2026-12-11T17:28:53Z"
+        }
+      ]
+    }
+  }
+]

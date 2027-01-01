@@ -1,0 +1,5 @@
+{
+  "request": "GET /ping",
+  "status": 200,
+  "answer": "pong"
+}

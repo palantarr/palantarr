@@ -1,0 +1,32 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-vlc-integration
+
+env: []
+  # - name: PALANTARR_VLC_INTEGRATION_MEDIA_ROOT
+  #   value: /media/library
+  # - name: PALANTARR_VLC_INTEGRATION_MAX_SESSIONS
+  #   value: "2"
+
+# Each disc playing is a process of its own, of about 350 MB at 1080p and
+# more if its Java uses all it may. This is for two: raise it with maxSessions.
+resources:
+  requests: { cpu: 5m, memory: 32Mi }
+  limits: { memory: 1280Mi }
+
+# What a player keeps while its disc plays, and the disc's programs save.
+runs:
+  writable:
+    - { path: /tmp, sizeLimit: 256Mi }
+
+# The shared media volume (docs/administering/storage.md), the same claim
+# as every plugin working on it. Discs are only read.
+mediaStorage:
+  readOnly: true
+#   enabled: true
+#   existingClaim: palantarr-media
+
+# The shared media volume (docs/administering/storage.md), the same claim
+# as every plugin working on it:
+# mediaStorage:
+#   enabled: true
+#   existingClaim: palantarr-media

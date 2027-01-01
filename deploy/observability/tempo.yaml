@@ -1,0 +1,70 @@
+# Tempo's settings in the local LGTM stack, in place of the image's own
+# (/otel-lgtm/tempo-config.yaml): those keep every trace for two weeks,
+# merged into ever larger blocks, and a merge takes memory as its blocks do.
+# Here, a day of them in small blocks, and no second copy for TraceQL's
+# metrics (Grafana's come from Prometheus).
+server:
+  http_listen_port: 3200
+  grpc_listen_port: 9096
+
+distributor:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: "127.0.0.1:4417"
+        http:
+          endpoint: "127.0.0.1:4418"
+
+ingester:
+  trace_idle_period: 1s
+  # Small blocks: one is built in memory.
+  max_block_duration: 5s
+  max_block_bytes: 4194304
+  flush_check_period: 1s
+  complete_block_timeout: 1m
+  lifecycler:
+    address: 127.0.0.1
+    ring:
+      kvstore:
+        store: inmemory
+      replication_factor: 1
+    min_ready_duration: 1s
+
+compactor:
+  compaction:
+    block_retention: 24h
+    compacted_block_retention: 10m
+    max_block_bytes: 33554432
+
+querier:
+  frontend_worker:
+    frontend_address: 127.0.0.1:9096
+
+storage:
+  trace:
+    backend: local
+    wal:
+      path: /data/tempo/wal
+    local:
+      path: /data/tempo/blocks
+    block:
+      parquet_row_group_size_bytes: 8388608
+
+metrics_generator:
+  processor:
+    span_metrics:
+      dimensions:
+        - service_name
+        - operation
+        - status_code
+  traces_storage:
+    path: /data/tempo/generator/traces
+  storage:
+    path: /data/tempo/generator/wal
+    remote_write:
+      - url: http://127.0.0.1:9090/api/v1/write
+        send_exemplars: true
+
+overrides:
+  metrics_generator_processors: [service-graphs, span-metrics]

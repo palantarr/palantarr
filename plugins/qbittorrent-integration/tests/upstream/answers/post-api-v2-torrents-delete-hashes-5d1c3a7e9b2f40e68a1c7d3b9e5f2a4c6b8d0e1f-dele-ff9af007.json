@@ -1,0 +1,5 @@
+{
+  "request": "POST /api/v2/torrents/delete hashes=5d1c3a7e9b2f40e68a1c7d3b9e5f2a4c6b8d0e1f&deleteFiles=false",
+  "status": 200,
+  "answer": ""
+}

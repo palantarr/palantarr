@@ -1,0 +1,84 @@
+{
+  "request": "POST /api/v1/books/list?size=100 {\"condition\":{\"anyOf\":[{\"seriesId\":{\"operator\":\"is\",\"value\":\"0SPGN0GT3PR8N\"}}]}}",
+  "status": 200,
+  "answer": {
+    "content": [
+      {
+        "created": "2026-12-30T11:34:31Z",
+        "deleted": false,
+        "fileHash": "f02e9ff98d9b0f3b0bbb80ab77b80271",
+        "fileLastModified": "2026-12-30T11:34:22Z",
+        "id": "0SPGN0GTBPP9J",
+        "lastModified": "2026-12-30T11:34:33Z",
+        "libraryId": "0SPGN0FVQPJET",
+        "media": {
+          "comment": "",
+          "epubDivinaCompatible": false,
+          "epubIsKepub": false,
+          "mediaProfile": "DIVINA",
+          "mediaType": "application/zip",
+          "pagesCount": 1,
+          "status": "READY"
+        },
+        "metadata": {
+          "authors": [],
+          "authorsLock": false,
+          "created": "2026-12-30T11:34:31Z",
+          "isbn": "",
+          "isbnLock": false,
+          "lastModified": "2026-12-30T11:34:32Z",
+          "links": [],
+          "linksLock": false,
+          "notableEntities": [],
+          "notableEntitiesLock": false,
+          "number": "1",
+          "numberLock": false,
+          "numberSort": 1.0,
+          "numberSortLock": false,
+          "releaseDate": "1931-01-01",
+          "releaseDateLock": false,
+          "summary": "",
+          "summaryLock": false,
+          "tags": [],
+          "tagsLock": false,
+          "title": "Norakuro v01",
+          "titleLock": false
+        },
+        "name": "Norakuro v01",
+        "number": 1,
+        "oneshot": false,
+        "readProgress": null,
+        "seriesId": "0SPGN0GT3PR8N",
+        "seriesTitle": "Norakuro",
+        "size": "448 B",
+        "sizeBytes": 448,
+        "url": "/data/manga/Norakuro/Norakuro v01.cbz"
+      }
+    ],
+    "empty": false,
+    "first": true,
+    "last": true,
+    "number": 0,
+    "numberOfElements": 1,
+    "pageable": {
+      "offset": 0,
+      "pageNumber": 0,
+      "pageSize": 100,
+      "paged": true,
+      "sort": {
+        "empty": true,
+        "sorted": false,
+        "unsorted": true
+      },
+      "unpaged": false
+    },
+    "size": 100,
+    "sort": {
+      "empty": true,
+      "sorted": false,
+      "unsorted": true
+    },
+    "totalElements": 1,
+    "totalPages": 1
+  }
+}

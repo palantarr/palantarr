@@ -1,0 +1,11 @@
+apiVersion: v2
+name: palantarr-plugin
+description: >-
+  Any palantarr plugin: a Deployment and Service that registers with the
+  palantarr server. Each plugin ships a values file naming its image and its
+  own settings (plugins/<name>/values.yaml).
+type: application
+version: 0.1.0
+# The image a source install runs: main's. A release packages its own
+# version here.
+appVersion: "main"

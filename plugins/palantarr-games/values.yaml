@@ -1,0 +1,37 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-palantarr-games
+
+# A manager holds its whole library while it scans and answers for it, past
+# the chart's 64Mi: docs/administering/configuration.md.
+resources:
+  limits: { memory: 256Mi }
+
+env: []
+  # - name: PALANTARR_GAMES_PLATFORMS
+  #   value: ""
+  # - name: PALANTARR_GAMES_LIBRARY_ROOT
+  #   value: /media/library/games
+  # - name: PALANTARR_GAMES_DOWNLOADS_ROOT
+  #   value: /media/downloads/games
+  # - name: PALANTARR_GAMES_RECYCLE_DIR
+  #   value: /media/recycle/games
+  # - name: PALANTARR_GAMES_REMOTE_PATH_MAPPINGS
+  #   value: "[{\"client\":\"a-client\",\"remote\":\"/downloads\",\"local\":\"/media/downloads\"}]"
+  # - name: PALANTARR_GAMES_SEED_RATIO
+  #   value: "1"
+  # - name: PALANTARR_GAMES_SEED_MINUTES
+  #   value: "4320"
+  # - name: PALANTARR_GAMES_VARIANT
+  #   value: ""
+  # - name: PALANTARR_GAMES_DAT_DIR
+  #   value: /media/dats
+  # - name: PALANTARR_GAMES_WHOLE_FILES
+  #   value: "true"
+  # - name: PALANTARR_GAMES_RENAME_TEMPLATE
+  #   value: "{platform}/{title} ({year})/{title}.{ext}"
+
+# The shared media volume (docs/administering/storage.md), the same claim
+# as every plugin working on it:
+# mediaStorage:
+#   enabled: true
+#   existingClaim: palantarr-media

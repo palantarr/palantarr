@@ -1,0 +1,12 @@
+{
+  "request": "GET /api/v1/queue?includeAlbum=true&includeArtist=true&page=1&pageSize=100",
+  "status": 200,
+  "answer": {
+    "page": 1,
+    "pageSize": 100,
+    "records": [],
+    "sortDirection": "descending",
+    "sortKey": "timeleft",
+    "totalRecords": 0
+  }
+}

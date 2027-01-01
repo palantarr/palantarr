@@ -1,0 +1,26 @@
+# Over minikube-values.yaml: the chart behind a Gateway API implementation
+# rather than an Ingress controller. HTTPRoutes attach to a Gateway the
+# cluster runs (here `public` in gateway-system); the login is the
+# ExternalAuth filter, which needs the experimental channel's CRDs.
+ingress:
+  controller: gateway
+  gateway:
+    parentRefs:
+      - { name: public, namespace: gateway-system }
+
+# The Gateway's proxy pods, not ingress-nginx's (its labels, the default's,
+# cleared: values merge).
+networkPolicy:
+  ingressNamespaceSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: gateway-system
+  ingressPodSelector:
+    matchLabels:
+      app.kubernetes.io/name: null
+      app.kubernetes.io/component: null
+      gateway.networking.k8s.io/gateway-name: public
+
+# Gateway API can't clear the password once the check has passed it.
+auth:
+  basicAuth:
+    paths: []

@@ -1,0 +1,34 @@
+[
+  {
+    "case": "check.upstream: a release group's covers, listed as its release's",
+    "call": "check.upstream",
+    "expect": {
+      "ok": true,
+      "message": "Cover Art Archive answered (1 of 1 images a front cover, for https://musicbrainz.org/release/c771f7fc-9e62-4349-a2e3-ceaf7122bf5b)"
+    }
+  },
+  {
+    "case": "artwork_resolve: a release's cover, else its group's, asking nothing",
+    "call": "artwork_resolve",
+    "input": {
+      "items": [
+        {
+          "media_type": "music",
+          "external_ids": { "musicbrainz_release": "c771f7fc-9e62-4349-a2e3-ceaf7122bf5b" },
+          "roles": ["cover"]
+        },
+        {
+          "media_type": "music",
+          "external_ids": { "musicbrainz_release_group": "1b022e01-4da6-387b-8658-8678046e4cef" },
+          "roles": []
+        },
+        { "media_type": "music", "external_ids": { "musicbrainz": "5b11f4ce-a62d-471e-81fc-a69a8278c7da" }, "roles": [] }
+      ]
+    },
+    "expect": [
+      { "roles": { "cover": "plugin-image:cover:release:c771f7fc-9e62-4349-a2e3-ceaf7122bf5b" } },
+      { "roles": { "cover": "plugin-image:cover:release-group:1b022e01-4da6-387b-8658-8678046e4cef" } },
+      {}
+    ]
+  }
+]

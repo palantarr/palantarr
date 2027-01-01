@@ -1,0 +1,5 @@
+{
+  "request": "POST /api/v1/libraries/0SPGN0FVQPJET/scan",
+  "status": 202,
+  "answer": ""
+}

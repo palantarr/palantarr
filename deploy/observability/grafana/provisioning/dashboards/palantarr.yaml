@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: palantarr
+    orgId: 1
+    folder: palantarr
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /otel-lgtm/palantarr-dashboards

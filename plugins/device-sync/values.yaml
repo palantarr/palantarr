@@ -1,0 +1,8 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-device-sync
+
+env: []
+  # - name: PALANTARR_DEVICE_SYNC_FOLDERS
+  #   value: ""
+  # - name: PALANTARR_DEVICE_SYNC_SHARED
+  #   value: ""

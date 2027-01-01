@@ -1,0 +1,32 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-igdb-integration
+
+env: []
+  # - name: PALANTARR_IGDB_INTEGRATION_CLIENT_ID
+  #   value: ""
+  # - name: PALANTARR_IGDB_INTEGRATION_CLIENT_SECRET
+  #   valueFrom: { secretKeyRef: { name: igdb, key: client-secret } }
+  # - name: PALANTARR_IGDB_INTEGRATION_AUTH_URL
+  #   value: https://id.twitch.tv/oauth2/token
+  # - name: PALANTARR_IGDB_INTEGRATION_API_URL
+  #   value: https://api.igdb.com/v4
+  # - name: PALANTARR_IGDB_INTEGRATION_IMAGE_BASE_URL
+  #   value: https://images.igdb.com/igdb/image/upload
+  # - name: PALANTARR_IGDB_INTEGRATION_CACHE_TTL_HOURS
+  #   value: "24"
+# Configure Twitch OAuth2 credentials via Kubernetes Secret (recommended) or
+# in the palantarr UI under Plugins -> IGDB -> Settings:
+#
+# env:
+#   - name: PALANTARR_IGDB_INTEGRATION_CLIENT_ID
+#     valueFrom:
+#       secretKeyRef:
+#         name: igdb-credentials
+#         key: client-id
+#   - name: PALANTARR_IGDB_INTEGRATION_CLIENT_SECRET
+#     valueFrom:
+#       secretKeyRef:
+#         name: igdb-credentials
+#         key: client-secret
+#   - name: PALANTARR_IGDB_INTEGRATION_CACHE_TTL_HOURS
+#     value: "24"

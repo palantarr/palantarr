@@ -1,0 +1,194 @@
+name: images
+
+# The images and Wasm components, built for every run and pushed and signed
+# on main and version tags. Called by ci.yml, whose calling job grants the
+# rights: none to write for a pull request, so its build can't push or sign.
+on:
+  workflow_call:
+    inputs:
+      components:
+        description: The image components, as a JSON list.
+        type: string
+        required: true
+      wasm:
+        description: Whether to build the Wasm components too.
+        type: boolean
+        default: true
+      pin-index:
+        description: >-
+          Whether the images carry the registry index as this release's:
+          its images and Wasm by the digests their version tag has.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  # One image per component, each from its own folder's Dockerfile on the
+  # shared bases (docker-bake.hcl), copying its binary from the workspace
+  # build. Pushed and signed with cosign keyless OIDC on main and version
+  # tags; pull requests only build.
+  images:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        component: ${{ fromJSON(inputs.components) }}
+    steps:
+      # The certificate names this workflow whoever calls it: only
+      # palantarr's own build signs as palantarr.
+      - name: Refuse to sign another repository's build
+        if: github.event_name != 'pull_request' && github.repository != 'palantarr/palantarr'
+        run: |
+          echo "::error::images.yml signs only palantarr/palantarr's builds, not ${GITHUB_REPOSITORY}'s"
+          exit 1
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      # What it would sign, checked before anything is pushed: main, or a
+      # release tag on a commit main has (signed-version.sh).
+      - name: Refuse to push what it wouldn't sign
+        if: github.event_name != 'pull_request'
+        run: bash .github/scripts/signed-version.sh >/dev/null
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - uses: sigstore/cosign-installer@7e8b541eb2e61bf99390e1afd4be13a184e9ebc5 # v3.10.1
+        if: github.event_name != 'pull_request'
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        if: github.event_name != 'pull_request'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/images/palantarr-${{ matrix.component }}
+          tags: |
+            type=sha
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+      # The Rust image is rust-toolchain.toml's, the one pin.
+      - run: echo "RUST_IMAGE=$(sed -n 's/^# image = //p' rust-toolchain.toml)" >> "$GITHUB_ENV"
+      # A release's images install its own plugins: the index they carry
+      # names each by the digest its version tag has (the other images and
+      # the Wasm components are pushed before these are built).
+      - name: Pin the registry index to the release's artifacts
+        if: inputs.pin-index
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          bash .github/scripts/install-oras.sh
+          echo "$GH_TOKEN" | oras login ghcr.io -u "$ACTOR" --password-stdin
+          # Those that carry it aren't pushed yet: by their version.
+          later="$(bash .github/scripts/plugins.sh matrix-indexed | tr -d '[]"' | tr , ' ')"
+          # shellcheck disable=SC2086
+          node .github/scripts/pin-digests.mjs --index registry/index.yaml "${GITHUB_REF_NAME#v}" $later > index.pinned
+          mv index.pinned registry/index.yaml
+      # Its binary from the workspace job's cache (docker-bake.hcl's
+      # binary-<image>), and nothing else of the workspace build.
+      - id: bake
+        uses: docker/bake-action@5be5f02ff8819ecd3092ea6b2e6261c31774f2b4 # v6.10.0
+        env:
+          PALANTARR_VERSION: ${{ steps.meta.outputs.version }}
+          PALANTARR_COMMIT: ${{ github.sha }}
+          TAGS: ${{ steps.meta.outputs.tags }}
+          CACHE_FROM: gha
+        with:
+          source: .
+          files: |
+            ./docker-bake.hcl
+            cwd://${{ steps.meta.outputs.bake-file }}
+          targets: ${{ matrix.component }}
+          push: ${{ github.event_name != 'pull_request' }}
+          # What's in each image, and how it was built, pushed beside it.
+          sbom: true
+          provenance: mode=max
+      - name: Sign container image with cosign (keyless OIDC)
+        if: github.event_name != 'pull_request'
+        env:
+          BAKE_METADATA: ${{ steps.bake.outputs.metadata }}
+          TARGET: ${{ matrix.component }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER}/images/palantarr-${TARGET}"
+          digest="$(printf '%s' "$BAKE_METADATA" | jq -r '.[env.TARGET]["containerimage.digest"] // (to_entries[] | select(.value | type == "object") | .value["containerimage.digest"] // empty)' | head -n 1)"
+          if [ -z "$digest" ]; then
+            echo "No containerimage.digest found in bake metadata" >&2
+            exit 1
+          fi
+          echo "Signing ${image}@${digest}"
+          # It binds its version, which an install must state: main's is main-<commit>.
+          version="$(bash .github/scripts/signed-version.sh)"
+          cosign sign --yes -a "org.opencontainers.image.version=${version}" "${image}@${digest}"
+
+  # WebAssembly plugin components (.wasm), built with no right to sign: what
+  # compiles (any dependency's build script) never holds the signing token.
+  wasm-build:
+    if: inputs.wasm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - run: rustup toolchain install
+      - run: rustup target add wasm32-wasip2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Fetch the files a component carries
+        run: |
+          RUST_IMAGE="$(sed -n 's/^# image = //p' rust-toolchain.toml)" \
+            docker buildx bake -f docker-bake.hcl module-files --set 'module-files.output=type=local,dest=target/module-files'
+      - name: Build release WASI 0.2 plugin components
+        env:
+          PALANTARR_MODULE_FILES: ${{ github.workspace }}/target/module-files
+        run: |
+          cargo build --release --locked --target wasm32-wasip2 --lib \
+            $(bash .github/scripts/plugins.sh wasm | sed 's/^/-p palantarr-plugin-/')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: github.event_name != 'pull_request'
+        with:
+          name: wasm-plugins
+          path: target/wasm32-wasip2/release/palantarr_plugin_*.wasm
+          if-no-files-found: error
+          retention-days: 1
+
+  # Pushed as OCI artifacts to GHCR and signed with cosign keyless OIDC on
+  # main and version tags, by a job that compiles nothing.
+  wasm-plugins:
+    if: inputs.wasm && github.event_name != 'pull_request'
+    needs: [wasm-build]
+    runs-on: ubuntu-latest
+    steps:
+      # The certificate names this workflow whoever calls it: only
+      # palantarr's own build signs as palantarr.
+      - name: Refuse to sign another repository's build
+        if: github.repository != 'palantarr/palantarr'
+        run: |
+          echo "::error::images.yml signs only palantarr/palantarr's builds, not ${GITHUB_REPOSITORY}'s"
+          exit 1
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: sigstore/cosign-installer@7e8b541eb2e61bf99390e1afd4be13a184e9ebc5 # v3.10.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: wasm-plugins
+          path: target/wasm32-wasip2/release
+      - name: Push and sign Wasm OCI artifacts in GHCR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash .github/scripts/install-oras.sh
+          echo "$GH_TOKEN" | oras login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          tag="main"
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            tag="${GITHUB_REF_NAME#v}"
+          fi
+          version="$(bash .github/scripts/signed-version.sh)"
+          for id in $(bash .github/scripts/plugins.sh wasm); do
+            file="target/wasm32-wasip2/release/palantarr_plugin_${id//-/_}.wasm"
+            repo="ghcr.io/${GITHUB_REPOSITORY_OWNER}/images/palantarr-plugin-${id}-wasm"
+            oras push "${repo}:${tag}" \
+              --artifact-type application/vnd.palantarr.plugin.wasm.v1 \
+              "${file}:application/wasm"
+            digest="$(oras resolve "${repo}:${tag}")"
+            echo "Signing ${repo}@${digest}"
+            cosign sign --yes -a "org.opencontainers.image.version=${version}" "${repo}@${digest}"
+          done

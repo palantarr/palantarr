@@ -1,0 +1,425 @@
+{
+  "request": "GET /api/v1/discover/trending?page=1",
+  "status": 200,
+  "answer": {
+    "page": 1,
+    "results": [
+      {
+        "adult": false,
+        "backdropPath": "/7SGz2lSS2JC2vIsoyfjX9ubYntD.jpg",
+        "genreIds": [
+          10751,
+          35,
+          28,
+          14
+        ],
+        "id": 1137888,
+        "mediaType": "movie",
+        "originalLanguage": "en",
+        "originalTitle": "The Man with the Bag",
+        "overview": "After Santa's magic bag is stolen, he turns to his naughty list to find Vance, a thief, to help him get it back. Along with his daughter, Santa, and a group of misfits, Vance will have to pull off the greatest heist of his life to save Christmas.",
+        "popularity": 16.6294,
+        "posterPath": "/s5nq2q5tB9N0nUYsZE9LR1BuQw6.jpg",
+        "releaseDate": "2026-12-02",
+        "title": "The Man with the Bag",
+        "video": false,
+        "voteAverage": 6.1,
+        "voteCount": 12
+      },
+      {
+        "backdropPath": "/mlOTB1YfrXxDBxlZLwJWF5CG1GM.jpg",
+        "firstAirDate": "2026-12-01",
+        "genreIds": [
+          10768,
+          18,
+          80
+        ],
+        "id": 294607,
+        "mediaType": "tv",
+        "name": "Trinity",
+        "originCountry": [
+          "GB",
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "Trinity",
+        "overview": "A heroic naval officer's newfound connection to the secretary of defense leads her to uncover a trail of secrets that may tie him to a global threat.",
+        "popularity": 78.1829,
+        "posterPath": "/d5n8wccPZ9UVr4Qx8SpYvXCER4R.jpg",
+        "voteAverage": 5.5,
+        "voteCount": 21
+      },
+      {
+        "adult": false,
+        "backdropPath": "/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg",
+        "genreIds": [
+          878,
+          28,
+          12
+        ],
+        "id": 1003596,
+        "mediaType": "movie",
+        "originalLanguage": "en",
+        "originalTitle": "Avengers: Doomsday",
+        "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+        "popularity": 260.3613,
+        "posterPath": "/1zqWkLwC1zLBBBtIWzmkmWeMWnT.jpg",
+        "releaseDate": "2026-12-16",
+        "title": "Avengers: Doomsday",
+        "video": false,
+        "voteAverage": 0,
+        "voteCount": 0
+      },
+      {
+        "adult": false,
+        "backdropPath": "/uCA9Uz9Iq7PxCc21S5cRrjyEn2x.jpg",
+        "genreIds": [
+          53
+        ],
+        "id": 1255833,
+        "mediaType": "movie",
+        "originalLanguage": "en",
+        "originalTitle": "Whalefall",
+        "overview": "Following the death of his father, Jay Gardiner goes diving off the central Coast of California in search of his remains, but is swallowed by a massive sperm whale. While trapped inside its belly with only one hour of oxygen left, Jay comes to realize that the hard-earned lessons his father imparted may be the key to his escape.",
+        "popularity": 134.4671,
+        "posterPath": "/vjTYUTgh9nO88i6HZ4YPRhiFL05.jpg",
+        "releaseDate": "2026-10-14",
+        "title": "Whalefall",
+        "video": false,
+        "voteAverage": 7,
+        "voteCount": 237
+      },
+      {
+        "adult": false,
+        "backdropPath": "/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg",
+        "genreIds": [
+          878,
+          12
+        ],
+        "id": 1170608,
+        "mediaType": "movie",
+        "originalLanguage": "en",
+        "originalTitle": "Dune: Part Three",
+        "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+        "popularity": 72.5836,
+        "posterPath": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+        "releaseDate": "2026-12-15",
+        "title": "Dune: Part Three",
+        "video": false,
+        "voteAverage": 0,
+        "voteCount": 0
+      },
+      {
+        "adult": false,
+        "backdropPath": "/bhypmjA9rx1diuvMPDpeISpYOZJ.jpg",
+        "genreIds": [
+          10749,
+          35
+        ],
+        "id": 1588626,
+        "mediaType": "movie",
+        "originalLanguage": "en",
+        "originalTitle": "In a Holidaze",
+        "overview": "After making a romantic mistake of epic proportions, an aimless twentysomething finds herself trapped in a holiday time-loop, forced to relive the same Christmas at her family’s cabin until she discovers what truly makes her happy.",
+        "popularity": 4.0256,
+        "posterPath": "/7B4pJ0sZNJgIdFn4q5SiRnOIflZ.jpg",
+        "releaseDate": "2026-12-02",
+        "title": "In a Holidaze",
+        "video": false,
+        "voteAverage": 7.667,
+        "voteCount": 3
+      },
+      {
+        "backdropPath": "/bJWp7qjkzXEicqZl09N4BdFQhNt.jpg",
+        "firstAirDate": "2024-08-13",
+        "genreIds": [
+          35,
+          80
+        ],
+        "id": 130853,
+        "mediaType": "tv",
+        "name": "Bad Monkey",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "Bad Monkey",
+        "overview": "A detective turned restaurant inspector in Southern Florida is pulled into a world of greed and corruption after a tourist finds a severed arm while fishing. And yes, there's a monkey.",
+        "popularity": 24.3023,
+        "posterPath": "/6M74FnsJEB2cl6w5tUMKgxvmUSm.jpg",
+        "voteAverage": 7.2,
+        "voteCount": 246
+      },
+      {
+        "adult": false,
+        "backdropPath": "/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+        "genreIds": [
+          878,
+          28,
+          12
+        ],
+        "id": 969681,
+        "mediaType": "movie",
+        "originalLanguage": "en",
+        "originalTitle": "Spider-Man: Brand New Day",
+        "overview": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
+        "popularity": 238.2789,
+        "posterPath": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+        "releaseDate": "2026-07-29",
+        "title": "Spider-Man: Brand New Day",
+        "video": false,
+        "voteAverage": 8.4,
+        "voteCount": 7277
+      },
+      {
+        "adult": false,
+        "backdropPath": "/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg",
+        "genreIds": [
+          27,
+          53,
+          878
+        ],
+        "id": 1400940,
+        "mediaType": "movie",
+        "originalLanguage": "en",
+        "originalTitle": "Clayface",
+        "overview": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
+        "popularity": 109.4001,
+        "posterPath": "/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
+        "releaseDate": "2026-10-19",
+        "title": "Clayface",
+        "video": false,
+        "voteAverage": 7.421,
+        "voteCount": 531
+      },
+      {
+        "adult": false,
+        "backdropPath": "/oRsu3HqtGOQlPZIIT0XLYGf0Z60.jpg",
+        "genreIds": [
+          878,
+          28,
+          12
+        ],
+        "id": 1300968,
+        "mediaType": "movie",
+        "originalLanguage": "en",
+        "originalTitle": "The Hunger Games: Sunrise on the Reaping",
+        "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
+        "popularity": 276.993,
+        "posterPath": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+        "releaseDate": "2026-11-18",
+        "title": "The Hunger Games: Sunrise on the Reaping",
+        "video": false,
+        "voteAverage": 7.7,
+        "voteCount": 527
+      },
+      {
+        "backdropPath": "/rACaCUxa8WAxkqdpZl0vGqBmIJg.jpg",
+        "firstAirDate": "2026-11-24",
+        "genreIds": [
+          10765,
+          18
+        ],
+        "id": 171802,
+        "mediaType": "tv",
+        "name": "Blade Runner 2099",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "Blade Runner 2099",
+        "overview": "Fifty years after the events of Blade Runner 2049, Los Angeles has been reborn, just not by humanity. Cora, a fugitive in a final bid to stop running, takes on one last identity: a Blade Runner. Forced to partner with Olwen, a Replicant days from dying, she hunts down a runaway hiding a truth that could collapse their fragile city.",
+        "popularity": 195.8445,
+        "posterPath": "/d8IKBDXQvj3d6clsjqydT4xcw14.jpg",
+        "voteAverage": 6.2,
+        "voteCount": 125
+      },
+      {
+        "adult": false,
+        "backdropPath": "/4ZQoQ5OeTHI2gsKMwRhb6UStG6y.jpg",
+        "genreIds": [
+          28,
+          14
+        ],
+        "id": 1153576,
+        "mediaType": "movie",
+        "originalLanguage": "en",
+        "originalTitle": "Street Fighter",
+        "overview": "In 1993, estranged Street Fighters Ryu and Ken Masters are thrown back into combat when the mysterious Chun-Li recruits them for the next World Warrior Tournament: a brutal clash of fists, fate, and fury. But behind this battle royale lies a deadly conspiracy that forces them to face off against each other and the demons of their past. And if they don't, it's GAME OVER!",
+        "popularity": 221.3698,
+        "posterPath": "/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+        "releaseDate": "2026-10-13",
+        "title": "Street Fighter",
+        "video": false,
+        "voteAverage": 6.401,
+        "voteCount": 478
+      },
+      {
+        "adult": false,
+        "backdropPath": "/uaxJlZLq5ghEimDhYNrU1w5YA1i.jpg",
+        "genreIds": [
+          28,
+          35
+        ],
+        "id": 1078446,
+        "mediaType": "movie",
+        "originalLanguage": "en",
+        "originalTitle": "Violent Night 2",
+        "overview": "When Santa forgets the true meaning of Christmas, he finds himself in the heart of a lively mall community in desperate need of his help. Sapped of his magic, he’ll need another way to take on the goons threatening the mall, and time is running out. Santa has to rediscover his faith in goodness and call in some last-minute reinforcements from the one person no baddie wants to tangle with: Mrs. Claus.",
+        "popularity": 33.9678,
+        "posterPath": "/3yG1gcbTUFueYZh5NE0ReLRAe6U.jpg",
+        "releaseDate": "2026-12-02",
+        "title": "Violent Night 2",
+        "video": false,
+        "voteAverage": 6.6,
+        "voteCount": 8
+      },
+      {
+        "adult": false,
+        "backdropPath": "/c7btGYblBnfAaw713WvFM0Kimc7.jpg",
+        "genreIds": [
+          12,
+          28,
+          14
+        ],
+        "id": 1368337,
+        "mediaType": "movie",
+        "originalLanguage": "en",
+        "originalTitle": "The Odyssey",
+        "overview": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
+        "popularity": 211.9341,
+        "posterPath": "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+        "releaseDate": "2026-07-15",
+        "title": "The Odyssey",
+        "video": false,
+        "voteAverage": 8.032,
+        "voteCount": 5737
+      },
+      {
+        "adult": false,
+        "backdropPath": "/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+        "genreIds": [
+          99
+        ],
+        "id": 1765072,
+        "mediaType": "movie",
+        "originalLanguage": "en",
+        "originalTitle": "You Can See Everything",
+        "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+        "popularity": 117.7122,
+        "posterPath": "/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+        "releaseDate": "2026-10-16",
+        "title": "You Can See Everything",
+        "video": false,
+        "voteAverage": 8.4,
+        "voteCount": 338
+      },
+      {
+        "adult": false,
+        "backdropPath": "/cKlniV5CSZ5K25PSbyL6RStYGzH.jpg",
+        "genreIds": [
+          28,
+          53,
+          27
+        ],
+        "id": 1547905,
+        "mediaType": "movie",
+        "originalLanguage": "en",
+        "originalTitle": "The Night Driver",
+        "overview": "Traveling salesman is desperate to return home after surviving a run-in with a psychotic killer, only to be stalked relentlessly by him across the country and framed for several murders along the way. Kirk plays Max, a struggling single Mom bartender with a dark past who has a brief encounter with the salesman which changes her life forever.",
+        "popularity": 10.0492,
+        "posterPath": "/56zHwAljfyon2gQk2q1Ha3p8LsT.jpg",
+        "releaseDate": "2026-10-06",
+        "title": "The Night Driver",
+        "video": false,
+        "voteAverage": 7.786,
+        "voteCount": 7
+      },
+      {
+        "backdropPath": "/eVRhqeZmZwcauTfCKjjISp2ziKw.jpg",
+        "firstAirDate": "2026-12-02",
+        "genreIds": [
+          99,
+          10768
+        ],
+        "id": 343798,
+        "mediaType": "tv",
+        "name": "World War II: Behind Enemy Lines",
+        "originCountry": [
+          "GB"
+        ],
+        "originalLanguage": "en",
+        "originalName": "World War II: Behind Enemy Lines",
+        "overview": "Follows the 101st Airborne's daring missions inside Nazi-occupied Europe, from D-Day to VE-Day, using colorized and previously unseen archival footage.",
+        "popularity": 1.82,
+        "posterPath": "/yOH3ZlaOSEGRlO0rLNR6TXuspNb.jpg",
+        "voteAverage": 7.5,
+        "voteCount": 6
+      },
+      {
+        "adult": false,
+        "backdropPath": "/oVjiUAsIQ4WZ9W6p7ElnXneoho3.jpg",
+        "genreIds": [
+          878,
+          12,
+          28
+        ],
+        "id": 1417668,
+        "mediaType": "movie",
+        "originalLanguage": "en",
+        "originalTitle": "Star Wars: Starfighter",
+        "overview": "When cynical rogue Kade Auberon is confronted by his mysterious past, he is hurled into a dangerous adventure across the galaxy that puts him on a crash course with destiny.",
+        "popularity": 38.0483,
+        "posterPath": "/2LJy4MIFK658ix4mWHYwBAS6aKv.jpg",
+        "releaseDate": "2027-05-26",
+        "title": "Star Wars: Starfighter",
+        "video": false,
+        "voteAverage": 0,
+        "voteCount": 0
+      },
+      {
+        "backdropPath": "/uVOcz7JBOuZxsx9IYpx6Ah174LX.jpg",
+        "firstAirDate": "2022-09-01",
+        "genreIds": [
+          10759,
+          10765
+        ],
+        "id": 84773,
+        "mediaType": "tv",
+        "name": "The Lord of the Rings: The Rings of Power",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "The Lord of the Rings: The Rings of Power",
+        "overview": "Beginning in a time of relative peace, we follow an ensemble cast of characters as they confront the re-emergence of evil to Middle-earth. From the darkest depths of the Misty Mountains, to the majestic forests of Lindon, to the breathtaking island kingdom of Númenor, to the furthest reaches of the map, these kingdoms and characters will carve out legacies that live on long after they are gone.",
+        "popularity": 621.7348,
+        "posterPath": "/bMXWXKM9ydUmMTNvDnYo9QtCBRt.jpg",
+        "voteAverage": 7.2,
+        "voteCount": 4182
+      },
+      {
+        "adult": false,
+        "backdropPath": "/wM4LLukeBIfhjn7LcVP6VIced4p.jpg",
+        "genreIds": [
+          18,
+          10752
+        ],
+        "id": 1422041,
+        "mediaType": "movie",
+        "originalLanguage": "es",
+        "originalTitle": "La bola negra",
+        "overview": "The intertwined lives of three men in three different eras, three lives intimately linked by sexuality and desire, pain, and legacy.",
+        "popularity": 33.1117,
+        "posterPath": "/7HwFQTMghL6HOvzEnXYUvyuZXeh.jpg",
+        "releaseDate": "2026-09-25",
+        "title": "LA BOLA NEGRA",
+        "video": false,
+        "voteAverage": 7.9,
+        "voteCount": 280
+      }
+    ],
+    "totalPages": 500,
+    "totalResults": 10000
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "request": "POST /api/items/batch/get {\"libraryItemIds\":[\"recorded-item\"]}",
+  "status": 200,
+  "answer": {
+    "libraryItems": [
+      {
+        "addedAt": 1798640231187,
+        "birthtimeMs": 1798640230389,
+        "ctimeMs": 1798640230545,
+        "folderId": "2d12cebc-0d60-48d4-b94b-0762c81b50ba",
+        "id": "recorded-item",
+        "ino": "1990799",
+        "isFile": false,
+        "isInvalid": false,
+        "isMissing": false,
+        "lastScan": 1798640231186,
+        "libraryFiles": [
+          {
+            "addedAt": 1798640231145,
+            "fileType": "audio",
+            "ino": "1990800",
+            "isSupplementary": null,
+            "metadata": {
+              "birthtimeMs": 1798640230545,
+              "ctimeMs": 1798640230549,
+              "ext": ".mp3",
+              "filename": "Frankenstein.mp3",
+              "mtimeMs": 1798640230549,
+              "path": "/audiobooks/Mary Shelley/Frankenstein/Frankenstein.mp3",
+              "relPath": "Frankenstein.mp3",
+              "size": 8546
+            },
+            "updatedAt": 1798640231145
+          }
+        ],
+        "libraryId": "9ad95cf9-25d5-4b1c-a5aa-68dbdf3a4092",
+        "media": {
+          "audioFiles": [
+            {
+              "addedAt": 1798640231184,
+              "bitRate": 32000,
+              "channelLayout": "mono",
+              "channels": 1,
+              "chapters": [],
+              "codec": "mp3",
+              "discNumFromFilename": null,
+              "discNumFromMeta": null,
+              "duration": 2,
+              "embeddedCoverArt": null,
+              "error": null,
+              "exclude": false,
+              "format": "MP2/3 (MPEG audio layer 2/3)",
+              "index": 1,
+              "ino": "1990800",
+              "language": null,
+              "manuallyVerified": false,
+              "metaTags": {
+                "tagArtist": "Mary Shelley",
+                "tagDate": "1818",
+                "tagEncoder": "Lavf62.12.103",
+                "tagTitle": "Frankenstein"
+              },
+              "metadata": {
+                "birthtimeMs": 1798640230545,
+                "ctimeMs": 1798640230549,
+                "ext": ".mp3",
+                "filename": "Frankenstein.mp3",
+                "mtimeMs": 1798640230549,
+                "path": "/audiobooks/Mary Shelley/Frankenstein/Frankenstein.mp3",
+                "relPath": "Frankenstein.mp3",
+                "size": 8546
+              },
+              "mimeType": "audio/mpeg",
+              "timeBase": "1/14112000",
+              "trackNumFromFilename": null,
+              "trackNumFromMeta": null,
+              "updatedAt": 1798640231184
+            }
+          ],
+          "chapters": [],
+          "coverPath": null,
+          "duration": 2,
+          "ebookFile": null,
+          "id": "7dcec07f-0dcf-4dce-9e61-5d11ac386ea4",
+          "libraryItemId": "recorded-item",
+          "metadata": {
+            "abridged": false,
+            "asin": null,
+            "authorName": "Mary Shelley",
+            "authorNameLF": "Shelley, Mary",
+            "authors": [
+              {
+                "id": "ac714b8f-5ea7-4090-98b2-3aa18cb0060a",
+                "name": "Mary Shelley"
+              }
+            ],
+            "description": null,
+            "descriptionPlain": null,
+            "explicit": false,
+            "genres": [],
+            "isbn": null,
+            "language": null,
+            "narratorName": "",
+            "narrators": [],
+            "publishedDate": null,
+            "publishedYear": "1818",
+            "publisher": null,
+            "series": [],
+            "seriesName": "",
+            "subtitle": null,
+            "title": "Frankenstein",
+            "titleIgnorePrefix": "Frankenstein"
+          },
+          "numAudioFiles": 1,
+          "numChapters": 0,
+          "numTracks": 1,
+          "size": 8546,
+          "tags": [],
+          "tracks": [
+            {
+              "addedAt": 1798640231184,
+              "bitRate": 32000,
+              "channelLayout": "mono",
+              "channels": 1,
+              "chapters": [],
+              "codec": "mp3",
+              "contentUrl": "/api/items/recorded-item/file/1990800",
+              "discNumFromFilename": null,
+              "discNumFromMeta": null,
+              "duration": 2,
+              "embeddedCoverArt": null,
+              "error": null,
+              "exclude": false,
+              "format": "MP2/3 (MPEG audio layer 2/3)",
+              "index": 1,
+              "ino": "1990800",
+              "language": null,
+              "manuallyVerified": false,
+              "metaTags": {
+                "tagArtist": "Mary Shelley",
+                "tagDate": "1818",
+                "tagEncoder": "Lavf62.12.103",
+                "tagTitle": "Frankenstein"
+              },
+              "metadata": {
+                "birthtimeMs": 1798640230545,
+                "ctimeMs": 1798640230549,
+                "ext": ".mp3",
+                "filename": "Frankenstein.mp3",
+                "mtimeMs": 1798640230549,
+                "path": "/audiobooks/Mary Shelley/Frankenstein/Frankenstein.mp3",
+                "relPath": "Frankenstein.mp3",
+                "size": 8546
+              },
+              "mimeType": "audio/mpeg",
+              "startOffset": 0,
+              "timeBase": "1/14112000",
+              "title": "Frankenstein.mp3",
+              "trackNumFromFilename": null,
+              "trackNumFromMeta": null,
+              "updatedAt": 1798640231184
+            }
+          ]
+        },
+        "mediaType": "book",
+        "mtimeMs": 1798640230545,
+        "numFiles": 1,
+        "oldLibraryItemId": null,
+        "path": "/audiobooks/Mary Shelley/Frankenstein",
+        "relPath": "Mary Shelley/Frankenstein",
+        "scanVersion": "2.38.0",
+        "size": 8546,
+        "updatedAt": 1798640231187
+      }
+    ]
+  }
+}

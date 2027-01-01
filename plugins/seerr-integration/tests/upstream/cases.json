@@ -1,0 +1,55 @@
+[
+  {
+    "case": "a running Seerr reaches its check",
+    "call": "check.upstream",
+    "expect": { "ok": true }
+  },
+  {
+    "case": "discover: trending, popular (films and series in turn) and upcoming, each to the limit; a title's poster is TMDB's to give, by its id",
+    "call": "discover",
+    "input": { "limit": 3 },
+    "expect": {
+      "lists": [
+        {
+          "id": "trending",
+          "label": "Trending",
+          "items": [
+            {
+              "id": "1137888",
+              "title": "The Man with the Bag",
+              "media_type": "movie",
+              "in_library": false,
+              "external_ids": { "tmdb": "1137888" },
+              "link": "https://seerr.example/movie/1137888",
+              "image": null
+            },
+            { "title": "Trinity", "media_type": "series" },
+            { "title": "Avengers: Doomsday" }
+          ]
+        },
+        {
+          "id": "popular",
+          "items": [
+            { "media_type": "movie" },
+            { "title": "Watch What Happens Live with Andy Cohen", "media_type": "series", "link": "https://seerr.example/tv/22980" },
+            { "media_type": "movie" }
+          ]
+        },
+        { "id": "upcoming", "items": [{ "title": "Avengers: Doomsday", "year": 2026 }, {}, {}] }
+      ]
+    }
+  },
+  {
+    "case": "discover: popular series only",
+    "call": "discover",
+    "input": { "media_type": "series", "list": "popular", "limit": 3 },
+    "expect": {
+      "lists": [
+        {
+          "id": "popular",
+          "items": [{ "media_type": "series" }, { "media_type": "series" }, { "title": "The Rookie", "year": 2018 }]
+        }
+      ]
+    }
+  }
+]

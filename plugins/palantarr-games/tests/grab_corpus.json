@@ -1,0 +1,86 @@
+[
+  {
+    "name": "scene-release-of-the-game",
+    "wanted": { "title": "Elden Ring", "year": 2022 },
+    "release": "ELDEN.RING-CODEX",
+    "grabbed": true
+  },
+  {
+    "name": "its-expansion",
+    "wanted": { "title": "Elden Ring", "year": 2022 },
+    "release": "ELDEN.RING.Shadow.of.the.Erdtree-RUNE",
+    "grabbed": false
+  },
+  {
+    "name": "version-and-store-tags",
+    "wanted": { "title": "Hades II", "year": 2024 },
+    "release": "Hades.II.v0.92131-GOG",
+    "grabbed": true
+  },
+  {
+    "name": "the-sequel",
+    "wanted": { "title": "Hades", "year": 2020 },
+    "release": "Hades.II.v0.92131-GOG",
+    "grabbed": false
+  },
+  {
+    "name": "apostrophe-and-language-tag",
+    "wanted": { "title": "Baldur's Gate 3", "year": 2023 },
+    "release": "Baldurs.Gate.3.MULTi13-ElAmigos",
+    "grabbed": true
+  },
+  {
+    "name": "another-game-sharing-the-first-word",
+    "wanted": { "title": "Doom", "year": 1993 },
+    "release": "DOOM.Eternal-CODEX",
+    "grabbed": false
+  },
+  {
+    "name": "year-in-the-release",
+    "wanted": { "title": "Prey", "year": 2017 },
+    "release": "Prey.2017-CODEX",
+    "grabbed": true
+  },
+  {
+    "name": "same-title-another-year",
+    "wanted": { "title": "Prey", "year": 2017 },
+    "release": "Prey.2006-GROUP",
+    "grabbed": false
+  },
+  {
+    "name": "rom-with-region",
+    "wanted": { "title": "Super Mario World", "year": 1990 },
+    "release": "Super Mario World (USA).sfc",
+    "grabbed": true
+  },
+  {
+    "name": "rom-of-the-sequel",
+    "wanted": { "title": "Super Mario World", "year": 1990 },
+    "release": "Super Mario World 2 - Yoshi's Island (USA).sfc",
+    "grabbed": false
+  },
+  {
+    "name": "rom-with-the-article-moved",
+    "wanted": { "title": "The Legend of Zelda: A Link to the Past", "year": 1991 },
+    "release": "Legend of Zelda, The - A Link to the Past (USA).sfc",
+    "grabbed": true
+  },
+  {
+    "name": "rom-with-accents-dropped",
+    "wanted": { "title": "Pokémon Emerald Version", "year": 2004 },
+    "release": "Pokemon - Emerald Version (USA, Europe).gba",
+    "grabbed": true
+  },
+  {
+    "name": "rom-named-by-another-of-its-names",
+    "wanted": { "title": "Star Hopper", "year": 2017, "aliases": ["Hoshi Tobi"] },
+    "release": "Hoshi Tobi (World).gb",
+    "grabbed": true
+  },
+  {
+    "name": "rom-named-by-another-of-its-names-another-year",
+    "wanted": { "title": "Star Hopper", "year": 2017, "aliases": ["Hoshi Tobi"] },
+    "release": "Hoshi.Tobi.2009-GRP",
+    "grabbed": false
+  }
+]

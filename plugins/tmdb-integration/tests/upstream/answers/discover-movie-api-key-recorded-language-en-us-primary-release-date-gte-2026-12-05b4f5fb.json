@@ -1,0 +1,419 @@
+{
+  "request": "GET /discover/movie?api_key=recorded&language=en-US&primary_release_date.gte=2026-12-01&primary_release_date.lte=2026-12-07&sort_by=popularity.desc",
+  "status": 200,
+  "answer": {
+    "page": 1,
+    "results": [
+      {
+        "adult": false,
+        "backdrop_path": "/7SGz2lSS2JC2vIsoyfjX9ubYntD.jpg",
+        "genre_ids": [
+          10751,
+          35,
+          28,
+          14
+        ],
+        "id": 1137888,
+        "original_language": "en",
+        "original_title": "The Man with the Bag",
+        "overview": "When Santa's iconic red bag is stolen by a rogue elf with a grudge, Christmas is suddenly at risk. With his biggest night of the year fast-approaching, Santa recruits a thief from his 'Naughty List' who quickly assembles a crew of criminally skilled misfits - with a little help from elves and reindeer - to pull off the most unexpected heist of their lives.",
+        "popularity": 111.6445,
+        "poster_path": "/s5nq2q5tB9N0nUYsZE9LR1BuQw6.jpg",
+        "release_date": "2026-12-02",
+        "softcore": false,
+        "title": "The Man with the Bag",
+        "video": false,
+        "vote_average": 5.891,
+        "vote_count": 69
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/1YOXsFT9UUZxs1R5j6RGjueI3G6.jpg",
+        "genre_ids": [
+          28,
+          35
+        ],
+        "id": 1078446,
+        "original_language": "en",
+        "original_title": "Violent Night 2",
+        "overview": "When Santa forgets the true meaning of Christmas, he finds himself in the heart of a lively mall community in desperate need of his help. Sapped of his magic, he’ll need another way to take on the goons threatening the mall, and time is running out. Santa has to rediscover his faith in goodness and call in some last-minute reinforcements from the one person no baddie wants to tangle with: Mrs. Claus.",
+        "popularity": 39.8371,
+        "poster_path": "/t0zYMWVgI04TaPfKRmsDWzHkwJ2.jpg",
+        "release_date": "2026-12-02",
+        "softcore": false,
+        "title": "Violent Night 2",
+        "video": false,
+        "vote_average": 6.708,
+        "vote_count": 12
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/bhypmjA9rx1diuvMPDpeISpYOZJ.jpg",
+        "genre_ids": [
+          10749,
+          35,
+          14
+        ],
+        "id": 1588626,
+        "original_language": "en",
+        "original_title": "In a Holidaze",
+        "overview": "After making a romantic mistake of epic proportions, an aimless twentysomething finds herself trapped in a holiday time-loop, forced to relive the same Christmas at her family’s cabin until she discovers what truly makes her happy.",
+        "popularity": 36.2944,
+        "poster_path": "/xJDXz51NMvxZMnLuw8Li6Z1Obhz.jpg",
+        "release_date": "2026-12-02",
+        "softcore": false,
+        "title": "In a Holidaze",
+        "video": false,
+        "vote_average": 7.0,
+        "vote_count": 24
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/gYuPvxBneOTDpGaani5mVNMwcPt.jpg",
+        "genre_ids": [
+          35
+        ],
+        "id": 1301248,
+        "original_language": "tr",
+        "original_title": "2 Aile Arasında",
+        "overview": "Two families who first crossed paths amid the chaos of a wedding years ago find themselves caught up in chaos once again.",
+        "popularity": 29.7808,
+        "poster_path": "/yxN4HqPSZxXcThktZNHd7zdInuM.jpg",
+        "release_date": "2026-12-03",
+        "softcore": false,
+        "title": "In the Two Family",
+        "video": false,
+        "vote_average": 7.0,
+        "vote_count": 2
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/b3YTMlknqSqJVV7I45kIQNVzErs.jpg",
+        "genre_ids": [
+          10402,
+          18
+        ],
+        "id": 1452168,
+        "original_language": "en",
+        "original_title": "Behemoth!",
+        "overview": "Gifted cellist Alex Serian returns home to Los Angeles after 20 years on the road. Music, which has been the constant, all-consuming river of his life, begins to carry Alex on an adventure that will change him forever.",
+        "popularity": 15.0834,
+        "poster_path": "/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
+        "release_date": "2026-12-02",
+        "softcore": false,
+        "title": "Behemoth!",
+        "video": false,
+        "vote_average": 6.4,
+        "vote_count": 9
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/un5fEbM3dDqe4V5i0z7VjKX6kmA.jpg",
+        "genre_ids": [
+          16,
+          878,
+          80,
+          9648
+        ],
+        "id": 940009,
+        "original_language": "en",
+        "original_title": "Ray Gunn",
+        "overview": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
+        "popularity": 14.4186,
+        "poster_path": "/rpP29aOKpHy1FhX8OZQdUICEs2j.jpg",
+        "release_date": "2026-12-02",
+        "softcore": false,
+        "title": "Ray Gunn",
+        "video": false,
+        "vote_average": 9.1,
+        "vote_count": 4
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/3dVJvgOkeyyNrqQBCZGIzSvLtTE.jpg",
+        "genre_ids": [
+          18,
+          53
+        ],
+        "id": 1408207,
+        "original_language": "en",
+        "original_title": "Zero A.D.: The Birth of Christ",
+        "overview": "A star rises over Bethlehem as Christ is born. But when Herod orders the slaughter of the innocents, Mary and Joseph must protect the child promised to save the world.",
+        "popularity": 8.6943,
+        "poster_path": "/dUeEofJFpp04OjRr2hatZGCFrlR.jpg",
+        "release_date": "2026-12-03",
+        "softcore": false,
+        "title": "Zero A.D.: The Birth of Christ",
+        "video": false,
+        "vote_average": 10.0,
+        "vote_count": 2
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/u4CvavtqC4kDAcnyZ1TBJ6Ne2Cm.jpg",
+        "genre_ids": [
+          35,
+          18
+        ],
+        "id": 1379537,
+        "original_language": "en",
+        "original_title": "The Gallerist",
+        "overview": "Desperate to save her career, an opportunistic gallerist passes off a corpse as art at Art Basel Miami, drawing the attention of influencers and police.",
+        "popularity": 5.1054,
+        "poster_path": "/i6UlG5u8BTsbsSnjFvcoqy68gDH.jpg",
+        "release_date": "2026-12-04",
+        "softcore": false,
+        "title": "The Gallerist",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/n32q6TVuhIBacyCOGwfGULOKG95.jpg",
+        "genre_ids": [
+          27,
+          35
+        ],
+        "id": 1629109,
+        "original_language": "en",
+        "original_title": "Unholy Night",
+        "overview": "The film centers on Gino, whose traditional Italian family Christmas Eve celebration descends into chaos when his deceased grandmother returns from the dead and embarks on a killing spree.  As more dead relatives begin appearing throughout the neighborhood, Gino must find a way to eliminate the holiday revenants and make it through the family gathering alive.",
+        "popularity": 5.094,
+        "poster_path": "/wEWBAW30FvUsVhbbAyXQwAy3nwP.jpg",
+        "release_date": "2026-12-03",
+        "softcore": false,
+        "title": "Unholy Night",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/11duoXZ23yJPBSUdfyhK7FtZKlD.jpg",
+        "genre_ids": [
+          16,
+          35,
+          10751
+        ],
+        "id": 1519780,
+        "original_language": "en",
+        "original_title": "Diary of a Wimpy Kid Christmas: The Getaway",
+        "overview": "With the stress of the holidays fast approaching, the Heffley family—to Greg's dismay—makes a last-minute decision to escape to an all-inclusive island resort for some much-needed rest and relaxation. As hilarious hijinks ensue, the Heffleys soon discover that paradise may not be everything it's cracked up to be.",
+        "popularity": 4.4392,
+        "poster_path": "/aHHIMSaXLnHZlWW15cZx9bBc0kq.jpg",
+        "release_date": "2026-12-04",
+        "softcore": false,
+        "title": "Diary of a Wimpy Kid Christmas: The Getaway",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/iQyfEtvOlBYH4jGVDsdkVdTK8sN.jpg",
+        "genre_ids": [
+          28,
+          53,
+          878
+        ],
+        "id": 1198746,
+        "original_language": "en",
+        "original_title": "Above the Below",
+        "overview": "Three astronauts survive a violently destructive re-entry, only to discover their landing capsule is sinking into the uncharted depths of the ocean. Completely cut off from the world, they must battle both the sea and their isolation to survive.",
+        "popularity": 4.2638,
+        "poster_path": "/ytUoQYt0m7vbpnNqMrDJ7Prp0Aj.jpg",
+        "release_date": "2026-12-03",
+        "softcore": false,
+        "title": "Above the Below",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/lC2rOfqGGFhPHSQ4xrsGd14CajZ.jpg",
+        "genre_ids": [
+          28,
+          18,
+          36
+        ],
+        "id": 1475768,
+        "original_language": "hi",
+        "original_title": "मातृभूमि",
+        "overview": "Based on the events that took place between the Indian and Chinese troops at the Galwan region on 15 June 2020 when 200 Indian soldiers bravely defended their territory against a force of 1200 Chinese Liberation Army soldiers",
+        "popularity": 3.5764,
+        "poster_path": "/si4RdbdCGZSy39N2EzN8dabszim.jpg",
+        "release_date": "2026-12-04",
+        "softcore": false,
+        "title": "Maatrubhumi:  May War Rest in Peace",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/5Hi7bdFmHpUzBoE652Eq1URs7ht.jpg",
+        "genre_ids": [
+          12,
+          18,
+          10749
+        ],
+        "id": 1732866,
+        "original_language": "id",
+        "original_title": "3726 MDPL",
+        "overview": "For four years, Rangga only dared to greet Andini through a phone screen. Mount Rinjani and its 3,726-meter peak become witnesses to his courage as he finally confesses the sincerity of his feelings. Andini welcomes his love, but behind her smile, doubt lingers. Bintang, the ex-boyfriend who once caused her deepest heartbreak, returns with regret, a changed attitude, and a declaration of love that is just as sincere. Along a climbing trail that tests both body and mind, Andini faces the biggest question of her life: move forward with someone new, or turn back to resolve the unfinished memories of the past?",
+        "popularity": 3.3447,
+        "poster_path": "/pYmcnFIcUpRTupl3iznoVDFBSYV.jpg",
+        "release_date": "2026-12-03",
+        "softcore": false,
+        "title": "3726 MDPL",
+        "video": false,
+        "vote_average": 8.0,
+        "vote_count": 3
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/fUoV7p1nzoajpGFsEMRfAPD4T8.jpg",
+        "genre_ids": [
+          28,
+          53,
+          18
+        ],
+        "id": 1213227,
+        "original_language": "ta",
+        "original_title": "ட்ரெயின்",
+        "overview": "A routine train journey takes a terrifying turn when unexpected events plunge passengers into a dangerous situation.",
+        "popularity": 3.0015,
+        "poster_path": "/kdR0jx7i8AmRn3UijWLb9j7osi2.jpg",
+        "release_date": "2026-12-04",
+        "softcore": false,
+        "title": "Train",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/2DFlJCi9QtRQSVcNdnPvOvLcH0A.jpg",
+        "genre_ids": [
+          18,
+          36
+        ],
+        "id": 1096831,
+        "original_language": "en",
+        "original_title": "Maserati: The Brothers",
+        "overview": "Chronicles the Maserati family's journey, from its founding in 1914 to becoming a renowned Italian luxury car manufacturer, alongside rivals Ferrari and Lamborghini.",
+        "popularity": 2.8869,
+        "poster_path": "/uMqSH5wp4BaKBPKPv87BTgcg0cQ.jpg",
+        "release_date": "2026-12-03",
+        "softcore": false,
+        "title": "Maserati: The Brothers",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/q5GrH7opo6RBVGsJTiIwmFrMxRb.jpg",
+        "genre_ids": [
+          9648,
+          53,
+          12
+        ],
+        "id": 1395627,
+        "original_language": "te",
+        "original_title": "వృషకర్మ",
+        "overview": "In a desperate quest to decode ancient cave carvings, a treasure hunter hungry for untold riches, an obsessed archaeologist, and a devoted history student race against time to unravel a prophecy tied to royal lineage and the impending apocalypse, confronting the forces of destiny and evil along the way.",
+        "popularity": 2.6693,
+        "poster_path": "/amNYQ0qy5NNn29ZRXdy9RdwIp1G.jpg",
+        "release_date": "2026-12-03",
+        "softcore": false,
+        "title": "Vrushakarma",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/1v5YyPDfLpAhcyaU7pWsOcM2MGY.jpg",
+        "genre_ids": [
+          10749,
+          14
+        ],
+        "id": 1125822,
+        "original_language": "en",
+        "original_title": "Eternal Return",
+        "overview": "In this timeless romance, Cass (Naomi Scott) is resigned to a life without love until she meets Virgil (Kit Harington), a mapmaker who charts courses to imaginary places. Their fantastical adventure through London compels Cass to choose between the past she left behind and a future she never saw coming",
+        "popularity": 2.5764,
+        "poster_path": "/2uifxB5QsZoxgy1keRHTXJh1rwt.jpg",
+        "release_date": "2026-12-04",
+        "softcore": false,
+        "title": "Eternal Return",
+        "video": false,
+        "vote_average": 7.0,
+        "vote_count": 1
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/hpeJZsjwcySRYOxveHZlETVBwE3.jpg",
+        "genre_ids": [
+          18
+        ],
+        "id": 1455247,
+        "original_language": "en",
+        "original_title": "I See Buildings Fall like Lightning",
+        "overview": "Childhood friends Patrick, Shiv, Rian, Oli, and Conor played together, skipped school together, and dreamt of the lives they would have one day. Now they’re thirty, and the future they imagined is slipping quietly out of reach.",
+        "popularity": 2.4648,
+        "poster_path": "/qoHvMUCuSwdtSZZQpLrZebjVXHg.jpg",
+        "release_date": "2026-12-04",
+        "softcore": false,
+        "title": "I See Buildings Fall like Lightning",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/zM8b3Zq2dAswk4kpGYvG9Y2A0Bb.jpg",
+        "genre_ids": [
+          10749,
+          18
+        ],
+        "id": 1713050,
+        "original_language": "te",
+        "original_title": "అలియాస్ రుక్మిణీ",
+        "overview": "Krishna writes edgy and raunchy books under his wife Rukmini's name as a pseudonym, concealing his identity as the true author behind the provocative novels.",
+        "popularity": 2.4524,
+        "poster_path": "/uPjaz6v4Ti8GZQQFihK1rjrFH3A.jpg",
+        "release_date": "2026-12-03",
+        "softcore": false,
+        "title": "Alias Rukmini",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/oXPQa5s46wjo5kDRt2rQ5Pjev68.jpg",
+        "genre_ids": [
+          18
+        ],
+        "id": 1489396,
+        "original_language": "hi",
+        "original_title": "ईथा",
+        "overview": "Vithabai Narayangaonkar, a renowned Marathi Tamasha and Lavani performer rises from humble beginnings to become one of Maharashtra's most celebrated folk theatre artists.",
+        "popularity": 2.392,
+        "poster_path": "/fWyiD2s9bxwbpEv18FRDNNwStp4.jpg",
+        "release_date": "2026-12-04",
+        "softcore": false,
+        "title": "Eetha",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      }
+    ],
+    "total_pages": 30,
+    "total_results": 593
+  }
+}

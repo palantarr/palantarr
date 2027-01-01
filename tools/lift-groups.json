@@ -1,0 +1,63 @@
+{
+  "groups": {
+    "integrations": {
+      "plugins": [
+        "*-integration"
+      ],
+      "crates": [
+        "arr-client",
+        "catalogue",
+        "comic-series",
+        "corpus",
+        "emby-client",
+        "identify-hints",
+        "media-server"
+      ],
+      "tests": [
+        "integrations",
+        "integrations-live"
+      ]
+    },
+    "managers": {
+      "plugins": [
+        "inbox",
+        "palantarr-comics",
+        "palantarr-fingerprinter",
+        "palantarr-games",
+        "palantarr-http-directory",
+        "palantarr-http-download",
+        "palantarr-movies",
+        "palantarr-nfo",
+        "palantarr-quality",
+        "palantarr-tv",
+        "palantarr-videos",
+        "palantarr-wanted",
+        "yt-dlp-integration"
+      ],
+      "crates": [
+        "downloader",
+        "manager"
+      ],
+      "tests": [
+        "managers",
+        "managers-live"
+      ]
+    },
+    "players": {
+      "plugins": [
+        "dolphin-integration",
+        "emulatorjs-integration",
+        "palantarr-player",
+        "palantarr-reader",
+        "vlc-integration"
+      ],
+      "crates": [
+        "session-program",
+        "zip-js"
+      ],
+      "tests": [
+        "players"
+      ]
+    }
+  }
+}

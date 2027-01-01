@@ -1,0 +1,11 @@
+{
+  "name": "@palantarr/manager-e2e",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The browser tests every manager's screens share (crates/manager/ui)",
+  "exports": "./releases.mjs",
+  "peerDependencies": {
+    "@palantarr/e2e": "0.1.0",
+    "@playwright/test": "1.65.2"
+  }
+}

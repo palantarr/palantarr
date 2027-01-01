@@ -1,0 +1,16 @@
+{
+  "types": [
+    {
+      "id": "comic",
+      "name": "Comics"
+    },
+    {
+      "id": "movie",
+      "name": "Movies"
+    },
+    {
+      "id": "series",
+      "name": "Series"
+    }
+  ]
+}

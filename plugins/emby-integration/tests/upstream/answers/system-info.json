@@ -1,0 +1,39 @@
+{
+  "request": "GET /System/Info",
+  "status": 200,
+  "answer": {
+    "CanLaunchWebBrowser": false,
+    "CanSelfRestart": true,
+    "CanSelfUpdate": false,
+    "CompletedInstallations": [],
+    "HardwareAccelerationRequiresPremiere": true,
+    "HasImageEnhancers": false,
+    "HasPendingRestart": true,
+    "HasUpdateAvailable": false,
+    "HttpServerPortNumber": 8096,
+    "HttpsPortNumber": 8920,
+    "Id": "8e24ba25ce374075a115c40168cb17bd",
+    "IsInMaintenanceMode": false,
+    "IsShuttingDown": false,
+    "LocalAddresses": [],
+    "OperatingSystem": "Linux",
+    "OperatingSystemDisplayName": "Unix",
+    "RemoteAddresses": [],
+    "ServerName": "20dcc156dbcd",
+    "SupportsAutoRunAtStartup": false,
+    "SupportsHttps": false,
+    "SupportsLibraryMonitor": true,
+    "SupportsLocalPortConfiguration": true,
+    "SupportsWakeServer": false,
+    "SystemUpdateLevel": "Release",
+    "Version": "4.10.3.0",
+    "WakeOnLanInfo": [
+      {
+        "BroadcastAddress": "172.17.255.255",
+        "MacAddress": "269B54284872",
+        "Port": 9
+      }
+    ],
+    "WebSocketPortNumber": 8096
+  }
+}

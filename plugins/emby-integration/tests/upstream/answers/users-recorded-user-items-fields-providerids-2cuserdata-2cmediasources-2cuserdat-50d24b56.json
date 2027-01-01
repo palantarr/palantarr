@@ -1,0 +1,101 @@
+{
+  "request": "GET /Users/recorded-user/Items?Fields=ProviderIds%2CUserData%2CMediaSources%2CUserDataPlayCount%2CUserDataLastPlayedDate&Filters=IsPlayed&IncludeItemTypes=Movie&Recursive=true",
+  "status": 200,
+  "answer": {
+    "Items": [
+      {
+        "BackdropImageTags": [],
+        "Bitrate": 9928,
+        "Container": "mkv",
+        "Id": "10",
+        "ImageTags": {
+          "Primary": "7f0ae60648f4771bb7f21d07a920e17f_639343387831103533"
+        },
+        "IsFolder": false,
+        "MediaSources": [
+          {
+            "AddApiKeyToDirectStreamUrl": false,
+            "Bitrate": 9928,
+            "Chapters": [],
+            "Container": "mkv",
+            "Formats": [],
+            "HasMixedProtocols": false,
+            "Id": "mediasource_10",
+            "IsInfiniteStream": false,
+            "IsRemote": false,
+            "ItemId": "10",
+            "MediaStreams": [
+              {
+                "AspectRatio": "4:3",
+                "AttachmentSize": 0,
+                "AverageFrameRate": 25,
+                "BitDepth": 8,
+                "BitRate": 9928,
+                "Codec": "h264",
+                "DisplayTitle": "SD H264",
+                "ExtendedVideoSubType": "None",
+                "ExtendedVideoSubTypeDescription": "None",
+                "ExtendedVideoType": "None",
+                "Height": 240,
+                "Index": 0,
+                "IsAnamorphic": false,
+                "IsDefault": false,
+                "IsExternal": false,
+                "IsForced": false,
+                "IsHearingImpaired": false,
+                "IsInterlaced": false,
+                "IsTextSubtitleStream": false,
+                "Level": 13,
+                "NalLengthSize": "4",
+                "PixelFormat": "yuv420p",
+                "Profile": "High",
+                "Protocol": "File",
+                "RealFrameRate": 25,
+                "RefFrames": 1,
+                "SupportsExternalStream": false,
+                "TimeBase": "1/1000",
+                "Type": "Video",
+                "VideoRange": "SDR",
+                "Width": 320
+              }
+            ],
+            "MimeType": "video/x-matroska",
+            "Name": "The General (1926)",
+            "Path": "/media/movies/The General (1926)/The General (1926).mkv",
+            "Protocol": "File",
+            "ReadAtNativeFramerate": false,
+            "RequiredHttpHeaders": {},
+            "RequiresClosing": false,
+            "RequiresLooping": false,
+            "RequiresOpening": false,
+            "RunTimeTicks": 20000000,
+            "Size": 2482,
+            "SupportsDirectPlay": true,
+            "SupportsDirectStream": true,
+            "SupportsProbing": true,
+            "SupportsTranscoding": true,
+            "Type": "Default"
+          }
+        ],
+        "MediaType": "Video",
+        "Name": "The General",
+        "ProviderIds": {
+          "Imdb": "tt0017925",
+          "Tmdb": "961"
+        },
+        "RunTimeTicks": 20000000,
+        "ServerId": "8e24ba25ce374075a115c40168cb17bd",
+        "Size": 2482,
+        "Type": "Movie",
+        "UserData": {
+          "IsFavorite": false,
+          "LastPlayedDate": "2026-12-31T18:33:06.0000000Z",
+          "PlayCount": 1,
+          "PlaybackPositionTicks": 0,
+          "Played": true
+        }
+      }
+    ],
+    "TotalRecordCount": 1
+  }
+}

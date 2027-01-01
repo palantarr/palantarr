@@ -1,0 +1,136 @@
+{
+  "request": "GET /metadata/anarch",
+  "status": 200,
+  "answer": {
+    "alternate_locations": {
+      "servers": [
+        {
+          "dir": "/0/items/anarch",
+          "server": "dn721804.ca.upstream.invalid"
+        }
+      ],
+      "workable": [
+        {
+          "dir": "/0/items/anarch",
+          "server": "dn721804.ca.upstream.invalid"
+        }
+      ]
+    },
+    "created": 1798496408,
+    "d1": "ia600109.us.upstream.invalid",
+    "d2": "ia800109.us.upstream.invalid",
+    "dir": "/21/items/anarch",
+    "files": [
+      {
+        "crc32": "e033f028",
+        "format": "Item Tile",
+        "md5": "7d41aa2ea3d68e285964b3728d6f8e03",
+        "mtime": "1612329908",
+        "name": "__ia_thumb.jpg",
+        "rotation": "0",
+        "sha1": "60e1d3e111c6343ea5b00f88b2ccf6136a103ec2",
+        "size": "16885",
+        "source": "original"
+      },
+      {
+        "crc32": "e9e5f31c",
+        "filecount": "231",
+        "format": "ZIP",
+        "md5": "6349ccb2a2a6d038878d59cc71817c2f",
+        "mtime": "1612329862",
+        "name": "anarch-master.zip",
+        "sha1": "ba37dc7c8b7fa79d5c96aae3d907eae0f93949ef",
+        "size": "12550378",
+        "source": "original"
+      },
+      {
+        "btih": "ed076219a6f4dfdba2cea70b6f7e5754d3b8bfb6",
+        "crc32": "8ca785f8",
+        "format": "Archive BitTorrent",
+        "md5": "9d91df8de2a0382e608e00eda93ad233",
+        "mtime": "1613200008",
+        "name": "anarch_archive.torrent",
+        "sha1": "b6dc37ecdb4b973c1bf94b7b9f67845548eb3c75",
+        "size": "2542",
+        "source": "metadata"
+      },
+      {
+        "format": "Metadata",
+        "md5": "a345e1827e129d013d5e9c65969457fe",
+        "name": "anarch_files.xml",
+        "source": "original",
+        "summation": "md5"
+      },
+      {
+        "crc32": "813858f8",
+        "format": "Metadata",
+        "md5": "42d1e3d589a1af72597b83d8e183ceba",
+        "mtime": "1612329903",
+        "name": "anarch_meta.sqlite",
+        "sha1": "3565abdd1c4c8818184ae4436730f777d83edaef",
+        "size": "18432",
+        "source": "original"
+      },
+      {
+        "crc32": "5500101e",
+        "format": "Metadata",
+        "md5": "7e58a8b7febbf15550f7a8d8b1b2e024",
+        "mtime": "1774721080",
+        "name": "anarch_meta.xml",
+        "sha1": "e5ee0bdfb8a967acfa6f3f6537110afd2e7a2151",
+        "size": "1799",
+        "source": "original"
+      },
+      {
+        "crc32": "88365650",
+        "format": "PNG",
+        "md5": "031f6186ccbdfeb4bb54ed8e6b9c0a9a",
+        "mtime": "1612329888",
+        "name": "hd.png",
+        "sha1": "1af7f702910b68323a5852c7eacc879b8d57538d",
+        "size": "475761",
+        "source": "original"
+      },
+      {
+        "crc32": "8338aa36",
+        "format": "JPEG Thumb",
+        "md5": "a757f98eb962bff539b25e155390c39f",
+        "mtime": "1612329984",
+        "name": "hd_thumb.jpg",
+        "original": "hd.png",
+        "sha1": "234b3278d3aea50dc0b343a56b3defa92d8e89b7",
+        "size": "6484",
+        "source": "derivative"
+      }
+    ],
+    "files_count": 8,
+    "item_last_updated": 1774721080,
+    "item_size": 13072281,
+    "metadata": {
+      "addeddate": "2021-02-03 05:24:49",
+      "collection": [
+        "open_source_software",
+        "community"
+      ],
+      "creator": "<hidden>",
+      "curation": "[curator]validator@upstream.invalid[/curator][date]20210203052601[/date][comment]checked for malware[/comment]",
+      "description": "<p class=\"description\">\n      This isn't a 90s style retro shooter, this <b>is</b> a 90s shooter.\n    </p>\n\n    <p class=\"description\">\n      This game runs everywhere and adheres to great <a href=\"https://suckless.org\" rel=\"ugc nofollow\">simplicity</a>.\n      It is much more efficient and portable than Doom and has completely\n      <b>no dependencies</b>. Not even floating point is used, in case your\n      computer doesn't have the HW unit. The game can fit into <b>200 KB</b>\n      (including assets!) and can run with just <b>32 KB RAM</b>. No build system,\n      library, internet connection or package manager is inherently required for\n      compilation as the whole game is written in pure C language.\n    </p>\n\n    <p class=\"description\">\n      This is an experiment and art that categorically rejects capitalist\n      technology.\n    </p>",
+      "git": "https://gitlab.com/drummyfish/anarch",
+      "identifier": "anarch",
+      "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "mediatype": "software",
+      "publicdate": "2021-02-03 05:24:49",
+      "scanner": "Internet Archive HTML5 Uploader 1.6.4",
+      "subject": "first person shooter",
+      "title": "anarch",
+      "uploader": "<hidden>",
+      "website": "https://drummyfish.gitlab.io/anarch/"
+    },
+    "server": "ia800109.us.upstream.invalid",
+    "uniq": 341933010,
+    "workable_servers": [
+      "ia800109.us.upstream.invalid",
+      "ia600109.us.upstream.invalid"
+    ]
+  }
+}

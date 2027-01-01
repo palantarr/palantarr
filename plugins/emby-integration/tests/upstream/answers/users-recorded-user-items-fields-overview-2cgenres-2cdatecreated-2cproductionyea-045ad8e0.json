@@ -1,0 +1,44 @@
+{
+  "request": "GET /Users/recorded-user/Items?Fields=Overview%2CGenres%2CDateCreated%2CProductionYear%2CCommunityRating%2COfficialRating%2CStudios%2CRunTimeTicks%2CProviderIds&IncludeItemTypes=Series&Limit=20&Recursive=true&SortBy=DateCreated&SortOrder=Descending",
+  "status": 200,
+  "answer": {
+    "Items": [
+      {
+        "AirDays": [],
+        "BackdropImageTags": [],
+        "DateCreated": "2026-11-03T12:00:00.0000000Z",
+        "GenreItems": [
+          {
+            "Id": 11,
+            "Name": "Classics"
+          }
+        ],
+        "Genres": [
+          "Classics"
+        ],
+        "Id": "13",
+        "ImageTags": {
+          "Primary": "a0bc19ece148e2db68b0307036729a8b_639343387832088770"
+        },
+        "IsFolder": true,
+        "Name": "The Twilight Zone",
+        "ProductionYear": 1959,
+        "ProviderIds": {
+          "Tmdb": "6357",
+          "Tvdb": "73587"
+        },
+        "ServerId": "8e24ba25ce374075a115c40168cb17bd",
+        "Studios": [],
+        "Type": "Series",
+        "UserData": {
+          "IsFavorite": false,
+          "PlayCount": 0,
+          "PlaybackPositionTicks": 0,
+          "Played": false,
+          "UnplayedItemCount": 1
+        }
+      }
+    ],
+    "TotalRecordCount": 1
+  }
+}

@@ -1,0 +1,140 @@
+{{- $name := printf "%s-web" (include "palantarr.fullname" .) -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+    app.kubernetes.io/component: web
+spec:
+  # Stateless: any number serve alike.
+  replicas: {{ .Values.web.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: web
+  template:
+    metadata:
+      labels:
+        {{- include "palantarr.labels" . | nindent 8 }}
+        app.kubernetes.io/component: web
+    spec:
+      {{- include "palantarr.pullSecrets" $ | nindent 6 }}
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: web
+          image: {{ include "palantarr.image" (dict "root" . "name" "palantarr-web") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            {{- with include "palantarr.buildEnv" . | trim }}{{ . | nindent 12 }}{{- end }}
+            # nginx passes /api through to the server: one origin.
+            - name: PALANTARR_SERVER_URL
+              value: "http://{{ include "palantarr.fullname" . }}-server:8080"
+            {{- include "palantarr.loginSecretEnv" . | nindent 12 }}
+            {{- if include "palantarr.appLogin" . }}
+            # Where the app signs in, told at /app-login.
+            - { name: PALANTARR_APP_LOGIN, value: "true" }
+            - { name: PALANTARR_APP_LOGIN_ISSUER, value: {{ include "palantarr.issuerUrl" . | quote }} }
+            - { name: PALANTARR_APP_LOGIN_CLIENT_ID, value: {{ .Values.auth.bearerTokens.appClientId | quote }} }
+            {{- if .Values.auth.dex.enabled }}
+            # The bundled Dex's: each sign-in as a client of its own, the
+            # token still for the one above.
+            - { name: PALANTARR_APP_LOGIN_PER_DEVICE, value: "true" }
+            - { name: PALANTARR_APP_LOGIN_SCOPE, value: {{ printf "audience:server:client_id:%s" .Values.auth.bearerTokens.appClientId | quote }} }
+            {{- end }}
+            {{- end }}
+          ports:
+            - { name: http, containerPort: 8080 }
+            {{- if include "palantarr.basicAuth" . }}
+            # Password checks for the ingress (basic-auth.yaml).
+            - { name: basic-auth, containerPort: 8081 }
+            {{- end }}
+          startupProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            # Lenient: a slow pod on a busy node is not a dead one.
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 6
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          resources:
+            {{- toYaml .Values.web.resources | nindent 12 }}
+          # nginx's only writes: its config, rendered from the template on
+          # start, and its pid and temp files.
+          volumeMounts:
+            - { name: conf, mountPath: /etc/nginx/conf.d }
+            - { name: tmp, mountPath: /tmp }
+            {{- with .Values.web.apps }}
+            {{- if .existingClaim }}
+            # The app files people get at /get/.
+            - name: apps
+              mountPath: /srv/palantarr/apps
+              readOnly: true
+              {{- with .subPath }}
+              subPath: {{ . | quote }}
+              {{- end }}
+            {{- end }}
+            {{- end }}
+            {{- if include "palantarr.basicAuth" . }}
+            - { name: basic-auth-conf, mountPath: /etc/nginx/templates/basic-auth.conf.template, subPath: basic-auth.conf.template }
+            - { name: basic-auth-users, mountPath: /etc/palantarr/htpasswd, subPath: htpasswd }
+            {{- end }}
+      volumes:
+        - { name: conf, emptyDir: {} }
+        - { name: tmp, emptyDir: {} }
+        {{- with .Values.web.apps.existingClaim }}
+        - name: apps
+          persistentVolumeClaim: { claimName: {{ . | quote }}, readOnly: true }
+        {{- end }}
+        {{- if include "palantarr.basicAuth" . }}
+        - name: basic-auth-conf
+          configMap: { name: {{ include "palantarr.fullname" . }}-basic-auth }
+        - name: basic-auth-users
+          secret: { secretName: {{ include "palantarr.basicAuthSecret" . }} }
+        {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+    app.kubernetes.io/component: web
+spec:
+  selector:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: web
+  ports:
+    - { name: http, port: 8080, targetPort: http }
+    {{- if include "palantarr.basicAuth" . }}
+    - { name: basic-auth, port: 8081, targetPort: basic-auth }
+    {{- end }}
+{{- if gt (int .Values.web.replicas) 1 }}
+---
+# Keeps one serving through a drain or a node upgrade.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+    app.kubernetes.io/component: web
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: web
+{{- end }}

@@ -1,0 +1,10 @@
+{
+  "request": "GET /api?apikey=recorded&del_files=0&mode=queue&name=delete&output=json&value=recorded-job",
+  "status": 200,
+  "answer": {
+    "nzo_ids": [
+      "recorded-job"
+    ],
+    "status": true
+  }
+}

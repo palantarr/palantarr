@@ -1,0 +1,25 @@
+# On top of compose.yaml, for the listings' pictures (run.sh): the web app
+# serves this checkout's plugin index too, to the store, which isn't on its
+# network otherwise.
+services:
+  # Used from its own machine alone, as an install with no login is: the
+  # browser is there with it.
+  server:
+    environment: { PALANTARR_PUBLISHED_ON: 127.0.0.1 }
+  web:
+    volumes: ["./registry:/usr/share/nginx/html/registry:ro"]
+    networks: { index: {}, plugins: { aliases: [upstream.example] } }
+  plugin-registry:
+    networks: [index]
+  # Where the captures answer as each plugin's upstream, and write.
+  browser:
+    networks: !reset null
+    network_mode: service:web
+    environment:
+      E2E_UPSTREAM_HOST: upstream.example
+      E2E_PROVIDERS: /w/tests/e2e/listings/providers.mjs
+      E2E_DEMO: /w/web/assets/demo
+      E2E_SHOTS: /w/registry/screenshots
+
+networks:
+  index: {}

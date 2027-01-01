@@ -1,0 +1,6 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-dashboard
+
+env: []
+  # - name: PALANTARR_DASHBOARD_TITLE
+  #   value: "Homelab Services"

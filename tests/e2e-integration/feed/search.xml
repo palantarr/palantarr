@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:torznab="http://torznab.com/schemas/2015/feed">
+  <channel>
+    <title>Public Domain Films</title>
+    <item>
+      <title>The General (1926) 1080p</title>
+      <guid>http://feed.invalid/the-general-1926</guid>
+      <link>http://feed.invalid/the-general-1926.torrent</link>
+      <comments>http://feed.invalid/the-general-1926</comments>
+      <pubDate>Sat, 29 Aug 2026 18:29:41 +0000</pubDate>
+      <size>1181116006</size>
+      <enclosure url="http://feed.invalid/the-general-1926.torrent" length="1181116006" type="application/x-bittorrent"/>
+      <torznab:attr name="category" value="2000"/>
+      <torznab:attr name="seeders" value="12"/>
+      <torznab:attr name="peers" value="15"/>
+    </item>
+    <item>
+      <title>Night of the Living Dead (1968) 35mm scan</title>
+      <guid>http://feed.invalid/night-of-the-living-dead-1968</guid>
+      <link>http://feed.invalid/night-of-the-living-dead-1968.torrent</link>
+      <comments>http://feed.invalid/night-of-the-living-dead-1968</comments>
+      <pubDate>Sat, 29 Aug 2026 18:29:41 +0000</pubDate>
+      <size>5903237518</size>
+      <enclosure url="http://feed.invalid/night-of-the-living-dead-1968.torrent" length="5903237518" type="application/x-bittorrent"/>
+      <torznab:attr name="category" value="2000"/>
+      <torznab:attr name="seeders" value="4"/>
+      <torznab:attr name="peers" value="5"/>
+    </item>
+  </channel>
+</rss>

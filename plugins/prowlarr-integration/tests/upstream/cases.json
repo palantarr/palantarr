@@ -1,0 +1,67 @@
+[
+  {
+    "case": "reachable",
+    "call": "check.upstream",
+    "expect": { "ok": true }
+  },
+  {
+    "case": "its one indexer, enabled and healthy",
+    "call": "check.indexers",
+    "expect": { "ok": true, "message": "1 enabled indexers healthy" }
+  },
+  {
+    "case": "search: releases, typed by their categories, sized and seeded",
+    "call": "search",
+    "input": { "q": "The General 1926 Buster Keaton" },
+    "expect": [
+      {
+        "id": "https://archive.org/download/busterkeatonthegeneral1926_202002/busterkeatonthegeneral1926_202002_archive.torrent",
+        "media_type": "movie", "title": "Buster Keaton The General 1926", "in_library": false, "available": false,
+        "subtitle": "Internet Archive · 48.8 MiB · 1 seeders",
+        "link": "https://archive.org/details/busterkeatonthegeneral1926_202002",
+        "fields": { "indexer": "Internet Archive" }
+      },
+      { "title": "The General (1926) Buster Keaton", "subtitle": "Internet Archive · 1.1 GiB · 1 seeders" },
+      { "title": "Generał (The General) - USA, 1926 - reż. Buster Keaton, Clyde Bruckman", "subtitle": "Internet Archive · 4.0 GiB · 1 seeders" },
+      { "title": "\"The General\" (1926) starring Buster Keaton" },
+      { "title": "The General, Buster Keaton (silent, 1926)" },
+      { "title": "The General (1926, Buster Keaton, & Clyde Bruckman, USA)" }
+    ]
+  },
+  {
+    "case": "indexer.search: a release with its protocol, size, peers and links",
+    "call": "indexer.search",
+    "input": { "query": "Night of the Living Dead 1968 35mm scan", "media_type": "movie" },
+    "expect": {
+      "results": [
+        {
+          "title": "Night Of The Living Dead (1968) 35mm scan", "indexer": "Internet Archive", "indexer_id": 1,
+          "protocol": "torrent", "size_bytes": 5903237518, "seeders": 1, "leechers": 1, "grabs": 240,
+          "categories": [2000, 112696, 5000], "publish_date": "2026-08-29T18:29:41Z",
+          "guid": "https://archive.org/download/night-of-the-living-dead-1968-35mm-scan/night-of-the-living-dead-1968-35mm-scan_archive.torrent",
+          "info_url": "https://archive.org/details/night-of-the-living-dead-1968-35mm-scan"
+        }
+      ]
+    }
+  },
+  {
+    "case": "the indexers stat",
+    "call": "fill",
+    "input": "indexers",
+    "expect": { "kind": "stat", "value": "1", "caption": "All healthy", "tone": "ok", "link": "https://prowlarr.example" }
+  },
+  {
+    "case": "the indexers dataset",
+    "call": "dataset",
+    "input": "indexers",
+    "expect": {
+      "rows": [{ "indexer": "Internet Archive", "enabled": "yes", "protocol": "torrent", "priority": 25, "status": "healthy" }]
+    }
+  },
+  {
+    "case": "indexer.search: many real names for one film (the movies parser corpus reads them)",
+    "call": "indexer.search",
+    "input": { "query": "Nosferatu 1922", "media_type": "movie" },
+    "expect": { "results": [{ "title": "Nosferatu (1922)", "indexer": "Internet Archive", "protocol": "torrent" }, "..."] }
+  }
+]

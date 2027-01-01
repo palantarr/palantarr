@@ -1,0 +1,313 @@
+{
+  "request": "GET /Users/recorded-user/Items?Fields=ProviderIds%2CUserData%2CMediaSources&IncludeItemTypes=Movie%2CSeries&Recursive=true",
+  "status": 200,
+  "answer": {
+    "Items": [
+      {
+        "BackdropImageTags": [
+          "b0e07618e5e07a81b664c672e6e2fb6b"
+        ],
+        "ChannelId": null,
+        "CommunityRating": 7.912,
+        "Container": "mkv",
+        "CriticRating": 92,
+        "Id": "96d6507d0dbb52a389569efa2e5ec383",
+        "ImageBlurHashes": {
+          "Backdrop": {
+            "b0e07618e5e07a81b664c672e6e2fb6b": "WTGSDhRjt7-;%Mj[~qxu-;of%Mxu%Mt7xuof?bxu%Mt7xuxu-;j["
+          },
+          "Logo": {
+            "7b4e1791aaab3bf8ee9062e482764ad6": "HoQuvqW:tloztRaKayn%tl?^aeROt8V@kCRPj[ae"
+          },
+          "Primary": {
+            "9eb440531fc91d201f6f38aaead33ea2": "dVLX[3s9Rj.S_NW.WUtR-pozNGM{%MIoIVV@T0IoRjxt"
+          },
+          "Thumb": {
+            "a5fdd1c0f5f0a3902e002d6611f39d33": "WdNmQX^kkX%M-=xu~pM{ofxuRkt6*0tlVsV@Rjs:^,niWUofjrfl"
+          }
+        },
+        "ImageTags": {
+          "Logo": "7b4e1791aaab3bf8ee9062e482764ad6",
+          "Primary": "9eb440531fc91d201f6f38aaead33ea2",
+          "Thumb": "a5fdd1c0f5f0a3902e002d6611f39d33"
+        },
+        "IsFolder": false,
+        "LocationType": "FileSystem",
+        "MediaSources": [
+          {
+            "Bitrate": 10012,
+            "Container": "mkv",
+            "ETag": "2b161b7d9d4fb473185de34435247bfa",
+            "Formats": [],
+            "GenPtsInput": false,
+            "HasSegments": false,
+            "Id": "96d6507d0dbb52a389569efa2e5ec383",
+            "IgnoreDts": false,
+            "IgnoreIndex": false,
+            "IsInfiniteStream": false,
+            "IsRemote": false,
+            "MediaAttachments": [],
+            "MediaStreams": [
+              {
+                "AspectRatio": "4:3",
+                "AudioSpatialFormat": "None",
+                "AverageFrameRate": 25,
+                "BitDepth": 8,
+                "BitRate": 10012,
+                "Codec": "h264",
+                "DisplayTitle": "240p H264 SDR",
+                "Height": 240,
+                "Index": 0,
+                "IsAVC": true,
+                "IsAnamorphic": false,
+                "IsDefault": false,
+                "IsExternal": false,
+                "IsForced": false,
+                "IsHearingImpaired": false,
+                "IsInterlaced": false,
+                "IsOriginal": false,
+                "IsTextSubtitleStream": false,
+                "Level": 13,
+                "NalLengthSize": "4",
+                "PixelFormat": "yuv420p",
+                "Profile": "High",
+                "RealFrameRate": 25,
+                "RefFrames": 1,
+                "ReferenceFrameRate": 25,
+                "SupportsExternalStream": false,
+                "TimeBase": "1/1000",
+                "Type": "Video",
+                "VideoRange": "SDR",
+                "VideoRangeType": "SDR",
+                "Width": 320
+              }
+            ],
+            "Name": "The General (1926)",
+            "Path": "/media/movies/The General (1926)/The General (1926).mkv",
+            "Protocol": "File",
+            "ReadAtNativeFramerate": false,
+            "RequiredHttpHeaders": {},
+            "RequiresClosing": false,
+            "RequiresLooping": false,
+            "RequiresOpening": false,
+            "RunTimeTicks": 20000000,
+            "Size": 2503,
+            "SupportsDirectPlay": true,
+            "SupportsDirectStream": true,
+            "SupportsProbing": true,
+            "SupportsTranscoding": true,
+            "TranscodingSubProtocol": "http",
+            "Type": "Default",
+            "UseMostCompatibleTranscodingProfile": false,
+            "VideoType": "VideoFile"
+          }
+        ],
+        "MediaType": "Video",
+        "Name": "The General",
+        "OfficialRating": "NR",
+        "OriginalLanguage": "en",
+        "PremiereDate": "1926-12-25T00:00:00.0000000Z",
+        "ProductionYear": 1926,
+        "ProviderIds": {
+          "Imdb": "tt0017925",
+          "Tmdb": "961"
+        },
+        "RunTimeTicks": 20000000,
+        "ServerId": "e913da5687b445d894b039991a61d436",
+        "Type": "Movie",
+        "UserData": {
+          "IsFavorite": false,
+          "ItemId": "96d6507d0dbb52a389569efa2e5ec383",
+          "Key": "96d6507d-0dbb-52a3-8956-9efa2e5ec383",
+          "LastPlayedDate": "2026-12-30T11:35:31.2753778Z",
+          "PlayCount": 1,
+          "PlaybackPositionTicks": 0,
+          "Played": true
+        },
+        "VideoType": "VideoFile"
+      },
+      {
+        "BackdropImageTags": [
+          "09e8e2dd8962fd0f672f67c1523e7876"
+        ],
+        "ChannelId": null,
+        "CommunityRating": 7.6,
+        "Container": "mkv",
+        "CriticRating": 95,
+        "Id": "b1eefaa05b41a9b583ea980d5a60b8d7",
+        "ImageBlurHashes": {
+          "Backdrop": {
+            "09e8e2dd8962fd0f672f67c1523e7876": "WTDStK?^nQ9FD*WC^8Wra1NFbaxaHs9FoIx]x[t5R5I:xZs:V@Rj"
+          },
+          "Logo": {
+            "dc6afc65c2429a53cd929066fcf8fe6f": "VGJxLjo12Ewx2Ea|wxa|sUsU,Y$5N]a|Jl|cWp,YWp,Y"
+          },
+          "Primary": {
+            "8594a20b786081f5a7c165ac77e99cf5": "dB97hVWB00ayayfQofWA4nof%MM{xuoffkWBRjRjWB%M"
+          },
+          "Thumb": {
+            "debc1938a8e238f6b4ca4357ba5038e3": "WB7nRR-;4nD%Rj9Fayj[ofWBRjof00IU?bxuof-;WBRjWBt7xuWB"
+          }
+        },
+        "ImageTags": {
+          "Logo": "dc6afc65c2429a53cd929066fcf8fe6f",
+          "Primary": "8594a20b786081f5a7c165ac77e99cf5",
+          "Thumb": "debc1938a8e238f6b4ca4357ba5038e3"
+        },
+        "IsFolder": false,
+        "LocationType": "FileSystem",
+        "MediaSources": [
+          {
+            "Bitrate": 10012,
+            "Container": "mkv",
+            "ETag": "8ed0a99fec0ee14e244e3d3f87547781",
+            "Formats": [],
+            "GenPtsInput": false,
+            "HasSegments": false,
+            "Id": "b1eefaa05b41a9b583ea980d5a60b8d7",
+            "IgnoreDts": false,
+            "IgnoreIndex": false,
+            "IsInfiniteStream": false,
+            "IsRemote": false,
+            "MediaAttachments": [],
+            "MediaStreams": [
+              {
+                "AspectRatio": "4:3",
+                "AudioSpatialFormat": "None",
+                "AverageFrameRate": 25,
+                "BitDepth": 8,
+                "BitRate": 10012,
+                "Codec": "h264",
+                "DisplayTitle": "240p H264 SDR",
+                "Height": 240,
+                "Index": 0,
+                "IsAVC": true,
+                "IsAnamorphic": false,
+                "IsDefault": false,
+                "IsExternal": false,
+                "IsForced": false,
+                "IsHearingImpaired": false,
+                "IsInterlaced": false,
+                "IsOriginal": false,
+                "IsTextSubtitleStream": false,
+                "Level": 13,
+                "NalLengthSize": "4",
+                "PixelFormat": "yuv420p",
+                "Profile": "High",
+                "RealFrameRate": 25,
+                "RefFrames": 1,
+                "ReferenceFrameRate": 25,
+                "SupportsExternalStream": false,
+                "TimeBase": "1/1000",
+                "Type": "Video",
+                "VideoRange": "SDR",
+                "VideoRangeType": "SDR",
+                "Width": 320
+              }
+            ],
+            "Name": "Night of the Living Dead (1968)",
+            "Path": "/media/movies/Night of the Living Dead (1968)/Night of the Living Dead (1968).mkv",
+            "Protocol": "File",
+            "ReadAtNativeFramerate": false,
+            "RequiredHttpHeaders": {},
+            "RequiresClosing": false,
+            "RequiresLooping": false,
+            "RequiresOpening": false,
+            "RunTimeTicks": 20000000,
+            "Size": 2503,
+            "SupportsDirectPlay": true,
+            "SupportsDirectStream": true,
+            "SupportsProbing": true,
+            "SupportsTranscoding": true,
+            "TranscodingSubProtocol": "http",
+            "Type": "Default",
+            "UseMostCompatibleTranscodingProfile": false,
+            "VideoType": "VideoFile"
+          }
+        ],
+        "MediaType": "Video",
+        "Name": "Night of the Living Dead",
+        "OfficialRating": "NR",
+        "OriginalLanguage": "en",
+        "PremiereDate": "1968-10-04T00:00:00.0000000Z",
+        "ProductionYear": 1968,
+        "ProviderIds": {
+          "Imdb": "tt0063350",
+          "Tmdb": "10331",
+          "TmdbCollection": "261590"
+        },
+        "RunTimeTicks": 20000000,
+        "ServerId": "e913da5687b445d894b039991a61d436",
+        "Type": "Movie",
+        "UserData": {
+          "IsFavorite": false,
+          "ItemId": "b1eefaa05b41a9b583ea980d5a60b8d7",
+          "Key": "b1eefaa0-5b41-a9b5-83ea-980d5a60b8d7",
+          "PlayCount": 0,
+          "PlaybackPositionTicks": 0,
+          "Played": false
+        },
+        "VideoType": "VideoFile"
+      },
+      {
+        "AirDays": [],
+        "BackdropImageTags": [
+          "5105d3ec0a83e35b1fb5bdce8a0e4411"
+        ],
+        "ChannelId": null,
+        "CommunityRating": 8.52,
+        "EndDate": "1964-06-19T00:00:00.0000000Z",
+        "Id": "ee3b399aaae5caa81955fbfed7c464b6",
+        "ImageBlurHashes": {
+          "Backdrop": {
+            "5105d3ec0a83e35b1fb5bdce8a0e4411": "WC9tM*D%9F-;Rjt7~qIUD%%Mafays:ofM{j[s;RjWBxuWBM{t7WB"
+          },
+          "Logo": {
+            "3d622cc8279eb9ede71aaef82f815362": "VECP@et700j[M{IUofofRj%M9Fj[IUayt7M{j[M{M{t7"
+          },
+          "Primary": {
+            "5165a12c8ae8721069b4ea6663fb8043": "dHF68|M{00t7?bj[Rjt7M{%MWBIUIUoffQt79FM{xuxu"
+          },
+          "Thumb": {
+            "eb0ef1080ca1dfa41508db064e02982f": "WMB3+:9F9F~qITM{t7tRM{WBxuM{IUxut7IUt7j[t7RjfQofRPfQ"
+          }
+        },
+        "ImageTags": {
+          "Logo": "3d622cc8279eb9ede71aaef82f815362",
+          "Primary": "5165a12c8ae8721069b4ea6663fb8043",
+          "Thumb": "eb0ef1080ca1dfa41508db064e02982f"
+        },
+        "IsFolder": true,
+        "LocationType": "FileSystem",
+        "MediaType": "Unknown",
+        "Name": "The Twilight Zone",
+        "OfficialRating": "TV-PG",
+        "OriginalLanguage": "en",
+        "PremiereDate": "1959-10-02T00:00:00.0000000Z",
+        "ProductionYear": 1959,
+        "ProviderIds": {
+          "Imdb": "tt0052520",
+          "Tmdb": "6357",
+          "TvRage": "6258",
+          "Tvdb": "73587"
+        },
+        "RunTimeTicks": 15000000000,
+        "ServerId": "e913da5687b445d894b039991a61d436",
+        "Status": "Ended",
+        "Type": "Series",
+        "UserData": {
+          "IsFavorite": false,
+          "ItemId": "ee3b399aaae5caa81955fbfed7c464b6",
+          "Key": "73587",
+          "PlayCount": 0,
+          "PlaybackPositionTicks": 0,
+          "Played": false,
+          "PlayedPercentage": 0,
+          "UnplayedItemCount": 1
+        }
+      }
+    ],
+    "StartIndex": 0,
+    "TotalRecordCount": 3
+  }
+}

@@ -1,0 +1,23 @@
+# cargo-fuzz target for the header and archive reader. Not a workspace member: it builds
+# on nightly, in a container (run.sh).
+[package]
+name = "palantarr-probe-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+palantarr-probe = { path = ".." }
+
+[workspace]
+
+[[bin]]
+name = "probe"
+path = "fuzz_targets/probe.rs"
+test = false
+doc = false
+bench = false

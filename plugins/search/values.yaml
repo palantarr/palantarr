@@ -1,0 +1,7 @@
+# Values for deploy/helm/palantarr-plugin, installing the search plugin:
+#
+#   helm install palantarr-plugin-search deploy/helm/palantarr-plugin #     -f plugins/search/values.yaml --set serverUrl=http://palantarr-server:8081
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-search
+
+env: []

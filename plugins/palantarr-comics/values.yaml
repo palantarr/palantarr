@@ -1,0 +1,33 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-palantarr-comics
+
+# A manager holds its whole library while it scans and answers for it, past
+# the chart's 64Mi: docs/administering/configuration.md.
+resources:
+  limits: { memory: 256Mi }
+
+env: []
+  # - name: PALANTARR_COMICS_LIBRARY_ROOT
+  #   value: /media/library/comics
+  # - name: PALANTARR_COMICS_DOWNLOADS_ROOT
+  #   value: /media/downloads/comics
+  # - name: PALANTARR_COMICS_RECYCLE_DIR
+  #   value: /media/recycle/comics
+  # - name: PALANTARR_COMICS_REMOTE_PATH_MAPPINGS
+  #   value: "[{\"client\":\"a-client\",\"remote\":\"/downloads\",\"local\":\"/media/downloads\"}]"
+  # - name: PALANTARR_COMICS_SEED_RATIO
+  #   value: "1"
+  # - name: PALANTARR_COMICS_SEED_MINUTES
+  #   value: "4320"
+  # - name: PALANTARR_COMICS_VARIANT
+  #   value: ""
+  # - name: PALANTARR_COMICS_WHOLE_FILES
+  #   value: "true"
+  # - name: PALANTARR_COMICS_RENAME_TEMPLATE
+  #   value: "{series}/{title} ({year}).{ext}"
+
+# The shared media volume (docs/administering/storage.md), the same claim
+# as every plugin working on it:
+# mediaStorage:
+#   enabled: true
+#   existingClaim: palantarr-media

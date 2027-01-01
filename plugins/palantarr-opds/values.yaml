@@ -1,0 +1,10 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-palantarr-opds
+
+env: []
+  # - name: PALANTARR_OPDS_TITLE
+  #   value: "palantarr OPDS"
+  # - name: PALANTARR_OPDS_MEDIA_TYPES
+  #   value: "book,comic,manga"
+  # - name: PALANTARR_OPDS_PAGE_SIZE
+  #   value: "50"

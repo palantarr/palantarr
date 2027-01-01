@@ -1,0 +1,70 @@
+{
+  "failures": [],
+  "requests": [
+    {
+      "created_at": "2026-11-24T16:57:29.808898618Z",
+      "decided_by": "admin@example.com",
+      "item_id": "b6",
+      "key": "admin@example.com|demo-books|b6",
+      "media_type": "book",
+      "owner": "admin@example.com",
+      "owner_name": "admin",
+      "plugin": "demo-books",
+      "status": "approved",
+      "title": "Moby-Dick; or, The Whale",
+      "updated_at": "2026-11-24T16:57:29.813558784Z"
+    },
+    {
+      "created_at": "2026-11-24T16:57:29.244566707Z",
+      "decided_by": "admin@example.com",
+      "item_id": "m3",
+      "key": "user@example.com|demo-manga-comics|m3",
+      "media_type": "manga",
+      "message": "Already on order: the whole run, in a newer edition than this one",
+      "owner": "user@example.com",
+      "owner_name": "user",
+      "plugin": "demo-manga-comics",
+      "status": "declined",
+      "title": "Tagosaku and Mokube's Sightseeing in Tokyo",
+      "updated_at": "2026-11-24T16:57:29.510770230Z"
+    },
+    {
+      "created_at": "2026-11-24T16:57:28.720616355Z",
+      "decided_by": "admin@example.com",
+      "item_id": "c4",
+      "key": "user@example.com|demo-manga-comics|c4",
+      "media_type": "comic",
+      "owner": "user@example.com",
+      "owner_name": "user",
+      "plugin": "demo-manga-comics",
+      "status": "approved",
+      "title": "The Yellow Kid",
+      "updated_at": "2026-11-24T16:57:28.976264807Z"
+    },
+    {
+      "created_at": "2026-11-24T16:57:28.445384294Z",
+      "item_id": "b5",
+      "key": "user@example.com|demo-books|b5",
+      "media_type": "book",
+      "owner": "user@example.com",
+      "owner_name": "user",
+      "plugin": "demo-books",
+      "status": "waiting",
+      "title": "Alice's Adventures in Wonderland",
+      "updated_at": "2026-11-24T16:57:28.445384294Z"
+    },
+    {
+      "created_at": "2026-11-24T16:54:38.065148420Z",
+      "decided_by": "admin@example.com",
+      "item_id": "b7",
+      "key": "user@example.com|demo-books|b7",
+      "media_type": "book",
+      "owner": "user@example.com",
+      "owner_name": "user",
+      "plugin": "demo-books",
+      "status": "requested",
+      "title": "Persuasion",
+      "updated_at": "2026-11-24T16:57:30.070495380Z"
+    }
+  ]
+}

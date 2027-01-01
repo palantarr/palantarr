@@ -1,0 +1,115 @@
+{{- if and .Values.ingress.enabled (eq (include "palantarr.ingressController" .) "gateway") }}
+{{- $fullname := include "palantarr.fullname" . -}}
+{{- $gateway := .Values.ingress.gateway | default dict -}}
+{{- $parents := required "ingress.gateway.parentRefs: the Gateway (and listener) the routes attach to" $gateway.parentRefs -}}
+{{- $login := .Values.auth.external.gatewayFilters | default list -}}
+{{- $policy := $gateway.loginPolicy -}}
+{{- if and (include "palantarr.requireAuth" .) (not .Values.auth.enabled) (not $login) (not $policy) }}
+{{- fail "behind a Gateway, a login sets the user: auth.enabled, auth.external.gatewayFilters or ingress.gateway.loginPolicy (with server.requireAuth alone, nothing does and every request is refused)" }}
+{{- end }}
+{{- $https := hasPrefix "https://" (include "palantarr.baseUrl" .) -}}
+{{- $web := dict "name" (printf "%s-web" $fullname) "port" 8080 -}}
+{{- $open := dict "https" $https "backend" $web "timeouts" $gateway.timeouts -}}
+# Behind a Gateway API implementation, one HTTPRoute in place of the
+# Ingresses: everything to the UI pod, which serves the UI and passes /api
+# through to the server. Each rule to it removes the user's headers a client
+# could send. With auth on, the ExternalAuth filter (Extended, experimental
+# channel) then asks oauth2-proxy's root about every request: signed in, a
+# 200 whose user headers are copied onto the request; otherwise its redirect
+# to sign in, which reaches the browser where the implementation passes a
+# refusal's answer on. Filters run in their order where the implementation
+# can; one that removed the headers last would drop the login's user too,
+# and the server would refuse: never open. With ingress.gateway.loginPolicy
+# the login is instead the Gateway's own policy on the rule named app, which
+# runs before any route filter: that rule removes nothing (it would remove
+# the login's user), and the Gateway removes the headers before its policy.
+# Each rule is named, for a policy's sectionName. TLS and body size are the
+# Gateway's (its listeners, the implementation's policies).
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $fullname }}
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+  {{- with .Values.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  parentRefs:
+    {{- range $parents }}
+    - {{ toJson . }}
+    {{- end }}
+  hostnames: [{{ .Values.ingress.host | quote }}]
+  rules:
+    - name: app
+      matches:
+        - path: { type: PathPrefix, value: / }
+      {{- if or (not $policy) $https $login }}
+      filters:
+        {{- if not $policy }}
+        {{- include "palantarr.gatewayStrip" . | nindent 8 }}
+        {{- end }}
+        {{- if and .Values.auth.enabled (not $policy) }}
+        - type: ExternalAuth
+          externalAuth:
+            protocol: HTTP
+            backendRef: { name: {{ $fullname }}-oauth2-proxy, port: 4180 }
+            http:
+              # Its session; a bearer token comes as Authorization, always sent.
+              allowedHeaders: [Cookie]
+              allowedResponseHeaders: [X-Auth-Request-Email, X-Auth-Request-Preferred-Username, X-Auth-Request-Picture]
+        {{- end }}
+        {{- range $login }}
+        - {{ toJson . }}
+        {{- end }}
+        {{- if $https }}
+        {{- include "palantarr.gatewayHsts" . | nindent 8 }}
+        {{- end }}
+      {{- end }}
+      {{- include "palantarr.gatewayBackend" $open | nindent 6 }}
+    {{- if .Values.auth.enabled }}
+    # The login's own paths, without the login: asking oauth2-proxy whether
+    # you may reach oauth2-proxy would loop.
+    - name: oauth2
+      matches:
+        - path: { type: PathPrefix, value: /oauth2 }
+      {{- include "palantarr.gatewayBackend" (dict "backend" (dict "name" (printf "%s-oauth2-proxy" $fullname) "port" 4180) "timeouts" $gateway.timeouts) | nindent 6 }}
+    {{- if .Values.auth.dex.enabled }}
+    - name: dex
+      matches:
+        - path: { type: PathPrefix, value: /dex }
+      {{- include "palantarr.gatewayBackend" (dict "backend" (dict "name" (printf "%s-dex" $fullname) "port" 5556) "timeouts" $gateway.timeouts) | nindent 6 }}
+    {{- end }}
+    {{- if include "palantarr.appLogin" . }}
+    # Where the app signs in, a file of the web app's: read before it has.
+    - name: app-login
+      matches:
+        - path: { type: Exact, value: /app-login }
+      {{- include "palantarr.gatewayBackend" $open | nindent 6 }}
+    {{- end }}
+    # Invites: a page of what to do with the link, the web app's own files.
+    - name: invite
+      matches:
+        - path: { type: PathPrefix, value: /invite }
+      {{- include "palantarr.gatewayBackend" $open | nindent 6 }}
+    # Where people get the app: the web app's own page and files too.
+    - name: get-the-app
+      matches:
+        - path: { type: PathPrefix, value: /get }
+      {{- include "palantarr.gatewayBackend" $open | nindent 6 }}
+    # Short-lived single-asset grant URLs for sandboxed viewer frames (opaque
+    # origin, no cookies): the server authenticates them by their token
+    # alone and ignores user headers there.
+    {{- include "palantarr.gatewayOpenRule" (merge (dict "name" "asset-grants" "paths" (list "/api/v1/asset-grants")) $open) | nindent 4 }}
+    # A session viewer's stream, by its grant too: open for as long as the
+    # session, whatever the other routes' timeouts.
+    {{- $stream := ternary (dict "request" "0s") nil (not (empty $gateway.timeouts)) }}
+    {{- include "palantarr.gatewayOpenRule" (merge (dict "name" "session-grants" "paths" (list "/api/v1/session-grants") "timeouts" $stream) (omit $open "timeouts")) | nindent 4 }}
+    {{- end }}
+    {{- if and .Values.ingress.publicRoutes .Values.ingress.publicRoutes.enabled }}
+    # Opt-in public frontends: no login; the server runs them as a read-only
+    # anonymous principal scoped to frontends with `public: true`.
+    {{- include "palantarr.gatewayOpenRule" (merge (dict "name" "public" "paths" (list "/p" "/api/v1/public")) $open) | nindent 4 }}
+    {{- end }}
+{{- end }}

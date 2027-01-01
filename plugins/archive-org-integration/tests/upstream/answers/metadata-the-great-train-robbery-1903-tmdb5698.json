@@ -1,0 +1,361 @@
+{
+  "request": "GET /metadata/the-great-train-robbery-1903-tmdb5698",
+  "status": 200,
+  "answer": {
+    "created": 1798484872,
+    "d1": "ia600502.us.upstream.invalid",
+    "d2": "ia800502.us.upstream.invalid",
+    "dir": "/28/items/the-great-train-robbery-1903-tmdb5698",
+    "files": [
+      {
+        "crc32": "02531406",
+        "format": "MPEG4",
+        "height": "1080",
+        "length": "689.94",
+        "md5": "8dfde50aa0ca1a84c52dfac070d4444e",
+        "mtime": "1789871219",
+        "name": "The Great Train Robbery (1903).mp4",
+        "sha1": "462e67fb1573d8bc5f5068acd4b5febf3253d420",
+        "size": "206710327",
+        "source": "original",
+        "width": "1440"
+      },
+      {
+        "crc32": "54582f0c",
+        "format": "Item Tile",
+        "md5": "896db225385af00c41fd200ea3cde187",
+        "mtime": "1789874065",
+        "name": "__ia_thumb.jpg",
+        "sha1": "c354a53a0edd63db1309e949b531b9551b9b8b05",
+        "size": "7041",
+        "source": "original"
+      },
+      {
+        "crc32": "2f790b68",
+        "format": "Thumbnail",
+        "md5": "436e2f84b4841ba20ca87d724cc693fa",
+        "mtime": "1789872873",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000001.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "c1d1173243b164bcffad2d07e829648630d2de09",
+        "size": "23503",
+        "source": "derivative"
+      },
+      {
+        "crc32": "25c6f133",
+        "format": "Thumbnail",
+        "md5": "616aecbc0144c4ecb23f071311ada6ac",
+        "mtime": "1789872888",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000030.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "b6f8aed58693fee775094f44220a45e9c704ae34",
+        "size": "36566",
+        "source": "derivative"
+      },
+      {
+        "crc32": "ee5d120c",
+        "format": "Thumbnail",
+        "md5": "4d59604077e5a54ebd34608d27e0ad39",
+        "mtime": "1789872903",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000060.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "d8839427dcb8f3321af8b10f9c869333bc4e9b60",
+        "size": "34559",
+        "source": "derivative"
+      },
+      {
+        "crc32": "cec095d0",
+        "format": "Thumbnail",
+        "md5": "51c5bf101574ebd3ec6f8d5ffbe29025",
+        "mtime": "1789872921",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000090.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "da1c57eadcab671e4c83da30ad31f7cd52213c7b",
+        "size": "40486",
+        "source": "derivative"
+      },
+      {
+        "crc32": "dd0acda0",
+        "format": "Thumbnail",
+        "md5": "ea891b6963cf1c1bdac20bd7b459829e",
+        "mtime": "1789872938",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000120.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "461b81ce7432efbd85f1aa5c40851ff7c28e4902",
+        "size": "41654",
+        "source": "derivative"
+      },
+      {
+        "crc32": "bf6c2234",
+        "format": "Thumbnail",
+        "md5": "4201b5fcab0378f62fe2df4dee776094",
+        "mtime": "1789872954",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000150.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "304acaa52c5a58f954c78d1978fe13bd97eca4ca",
+        "size": "38867",
+        "source": "derivative"
+      },
+      {
+        "crc32": "32a547af",
+        "format": "Thumbnail",
+        "md5": "24e9aec5a197fa055d6273bc86243a2d",
+        "mtime": "1789872972",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000180.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "f996cd1f57ff7d3f1f45cc0bcc9e9dd89b117702",
+        "size": "29173",
+        "source": "derivative"
+      },
+      {
+        "crc32": "2a725f6b",
+        "format": "Thumbnail",
+        "md5": "dc8055163a9ecc58d557ab347ef281ee",
+        "mtime": "1789872991",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000210.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "47aec74dbcea382882990d3eb073fe06bb2da93e",
+        "size": "40989",
+        "source": "derivative"
+      },
+      {
+        "crc32": "19ecf3d0",
+        "format": "Thumbnail",
+        "md5": "f7a8408734b8d22eb9561168193cd4d7",
+        "mtime": "1789873009",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000240.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "d4813c704559c071d616a49f2ee53ca6aa7c7d8b",
+        "size": "38144",
+        "source": "derivative"
+      },
+      {
+        "crc32": "dbe9414c",
+        "format": "Thumbnail",
+        "md5": "96e3c3a45819c26a15fbae8bc04826b8",
+        "mtime": "1789873028",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000270.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "fd8888716986ba93479566774f1290e8b59438ab",
+        "size": "39312",
+        "source": "derivative"
+      },
+      {
+        "crc32": "e78c4a01",
+        "format": "Thumbnail",
+        "md5": "ef1bc1910316c70f38a6e54798a4e4d2",
+        "mtime": "1789873048",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000300.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "dcb22c1ec10cf4246fdcb2977a16d86aa726d042",
+        "size": "48938",
+        "source": "derivative"
+      },
+      {
+        "crc32": "5afb4dff",
+        "format": "Thumbnail",
+        "md5": "c93a0feedbeb313636ac6b205e25b65e",
+        "mtime": "1789873066",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000330.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "022dd7f623bdb1540bc45f66e73577b645bd14d0",
+        "size": "51987",
+        "source": "derivative"
+      },
+      {
+        "crc32": "cee284e0",
+        "format": "Thumbnail",
+        "md5": "fa70b76ac40c5961077506233d3a8fde",
+        "mtime": "1789873083",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000360.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "f7e3a7e170af3002959eccd79f8ea4432309237c",
+        "size": "54570",
+        "source": "derivative"
+      },
+      {
+        "crc32": "345e10d7",
+        "format": "Thumbnail",
+        "md5": "fd32abdb8888db67eea63505f713cfea",
+        "mtime": "1789873100",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000390.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "e3b20440c2e88187008e6dfa6ea155ebefed760e",
+        "size": "35863",
+        "source": "derivative"
+      },
+      {
+        "crc32": "9239adf1",
+        "format": "Thumbnail",
+        "md5": "ad63b250b0008fb65075a21417ee85c3",
+        "mtime": "1789873117",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000420.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "3bc36bf06287ee022c00b92a835e877662f96309",
+        "size": "62002",
+        "source": "derivative"
+      },
+      {
+        "crc32": "f41bae9e",
+        "format": "Thumbnail",
+        "md5": "13a59fe517f71a51dca234974f1cbd01",
+        "mtime": "1789873135",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000450.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "a799c823227ee487a99238cd4c3e3b01dfb9bfe7",
+        "size": "106997",
+        "source": "derivative"
+      },
+      {
+        "crc32": "825dadd1",
+        "format": "Thumbnail",
+        "md5": "69eb29e55d8058d8969a1861eb5997de",
+        "mtime": "1789873152",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000480.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "a6f4f296c16ca4dfa79c860434b01ff036da5024",
+        "size": "62469",
+        "source": "derivative"
+      },
+      {
+        "crc32": "bdb335d4",
+        "format": "Thumbnail",
+        "md5": "4b198c88e50dd106bd272c2a2cca1ae3",
+        "mtime": "1789873168",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000510.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "9a605747e1600333268778023fefa938131a2117",
+        "size": "37053",
+        "source": "derivative"
+      },
+      {
+        "crc32": "c48857c1",
+        "format": "Thumbnail",
+        "md5": "bb87f68ac9f4453dee00f2c45a2bd26b",
+        "mtime": "1789873185",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000540.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "c5588698b55da3b92c2c1ef47e0b146e69c0a0ff",
+        "size": "51366",
+        "source": "derivative"
+      },
+      {
+        "crc32": "a5701534",
+        "format": "Thumbnail",
+        "md5": "70fbd07d3c1975ee68a2a75c1a39963c",
+        "mtime": "1789873203",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000570.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "82366e3fc2fd839e146d7fc7699c6fc9f59c6f07",
+        "size": "51885",
+        "source": "derivative"
+      },
+      {
+        "crc32": "2669eebd",
+        "format": "Thumbnail",
+        "md5": "56773e12eef871a8b23faff60b9bdce7",
+        "mtime": "1789873220",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000600.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "cd2c7161f1b66d6d556d1832301a23ea3a6235a9",
+        "size": "53681",
+        "source": "derivative"
+      },
+      {
+        "crc32": "c35bf5f4",
+        "format": "Thumbnail",
+        "md5": "0dff6cc4ecdcddff9f07668c2769f6be",
+        "mtime": "1789873237",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000630.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "40f3619d0a0bebc91a9365c1b8ff74a574a58e75",
+        "size": "97452",
+        "source": "derivative"
+      },
+      {
+        "crc32": "f0b7749b",
+        "format": "Thumbnail",
+        "md5": "7bc18fb50ee285253fdb711d0c198091",
+        "mtime": "1789873253",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000660.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "4ca8430a8c5374bbb672a16762f08a5a4013697a",
+        "size": "69320",
+        "source": "derivative"
+      },
+      {
+        "crc32": "fb6e7780",
+        "format": "Thumbnail",
+        "md5": "abe3ef5b8effa13e2f587468cfbcdc18",
+        "mtime": "1789873270",
+        "name": "the-great-train-robbery-1903-tmdb5698.thumbs/The Great Train Robbery (1903)_000690.jpg",
+        "original": "The Great Train Robbery (1903).mp4",
+        "sha1": "f34356b8243181a68a0e25328f5dea67d6e71892",
+        "size": "58914",
+        "source": "derivative"
+      },
+      {
+        "btih": "d111c3471039c1fa01869232013c0b82968716e4",
+        "crc32": "a00b5a53",
+        "format": "Archive BitTorrent",
+        "md5": "a164dcfe64ab83553869e5ad02115dd1",
+        "mtime": "1789938933",
+        "name": "the-great-train-robbery-1903-tmdb5698_archive.torrent",
+        "sha1": "e8e22e03861799c73501822a573a6e5ae5f74cb7",
+        "size": "9946",
+        "source": "metadata"
+      },
+      {
+        "format": "Metadata",
+        "md5": "9ee70f0723882f89137a1f0a873326bc",
+        "name": "the-great-train-robbery-1903-tmdb5698_files.xml",
+        "source": "original",
+        "summation": "md5"
+      },
+      {
+        "crc32": "861361f3",
+        "format": "Metadata",
+        "md5": "11cfb489655c548155c3fd68c181c490",
+        "mtime": "1789871274",
+        "name": "the-great-train-robbery-1903-tmdb5698_meta.sqlite",
+        "sha1": "f77794a7ec776563852b3f82d29b8a7804d5dca6",
+        "size": "20480",
+        "source": "original"
+      },
+      {
+        "crc32": "5fb30c67",
+        "format": "Metadata",
+        "md5": "d89c24f108201f5ca7b41e81d055ad71",
+        "mtime": "1789938930",
+        "name": "the-great-train-robbery-1903-tmdb5698_meta.xml",
+        "sha1": "1059bf91419b050ce77be145c1cf7ebc76b9c366",
+        "size": "1125",
+        "source": "original"
+      }
+    ],
+    "files_count": 30,
+    "item_last_updated": 1789938933,
+    "item_size": 207954669,
+    "metadata": {
+      "addeddate": "2026-09-20 02:27:30",
+      "collection": "opensource_movies",
+      "creator": "<hidden>",
+      "curation": "[curator]validator@upstream.invalid[/curator][date]20260920022854[/date][comment]checked for malware[/comment]",
+      "description": "After the train station clerk is assaulted and left bound and gagged, then the departing train and its passengers robbed, a posse goes in hot pursuit of the fleeing bandits.  Public domain in the United States — released 1903, more than 95 years ago. US copyright term for works from this era has fully expired; no renewal exceptions apply.\n\nResolution: 1440x1080",
+      "identifier": "the-great-train-robbery-1903-tmdb5698",
+      "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "mediatype": "movies",
+      "publicdate": "2026-09-20 02:27:30",
+      "subject": "Western;Crime;Action;Adventure;Edwin S. Porter;Public Domain",
+      "title": "The Great Train Robbery",
+      "uploader": "<hidden>",
+      "year": "1903"
+    },
+    "server": "ia800502.us.upstream.invalid",
+    "uniq": 22381647,
+    "workable_servers": [
+      "ia800502.us.upstream.invalid",
+      "ia600502.us.upstream.invalid"
+    ]
+  }
+}

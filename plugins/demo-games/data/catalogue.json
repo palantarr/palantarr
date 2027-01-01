@@ -1,0 +1,165 @@
+{
+  "games": [
+    {
+      "id": "super-tilt-bro",
+      "title": "Super Tilt Bro.",
+      "platform": "NES",
+      "players": 2,
+      "genre": ["Platform Fighter", "Homebrew"],
+      "year": 2019,
+      "licence": "WTFPL",
+      "owned": true,
+      "added": "2026-11-18T18:00:00Z",
+      "link": "https://github.com/sgadrat/super-tilt-bro",
+      "overview": "Open-source platform fighter built natively for the NES with local multiplayer and rollback netcode via custom cartridge hardware.",
+      "cover": {
+        "source": "https://upload.wikimedia.org/wikipedia/commons/4/48/Super_Tilt_Bro.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Super_Tilt_Bro.png",
+        "licence": "Public domain",
+        "credit": "The game's logo, by Roger Bidon and Broke Studio"
+      }
+    },
+    {
+      "id": "nova-the-squirrel",
+      "title": "Nova the Squirrel",
+      "platform": "NES",
+      "players": 1,
+      "genre": ["Platformer", "Homebrew"],
+      "year": 2018,
+      "licence": "GPL-3.0",
+      "owned": true,
+      "added": "2026-11-11T18:00:00Z",
+      "link": "https://github.com/NovaSquirrel/NovaTheSquirrel",
+      "overview": "Open-source NES platformer featuring copyable enemy abilities, puzzle stages, and a built-in level editor."
+    },
+    {
+      "id": "tobu-tobu-girl",
+      "title": "Tobu Tobu Girl",
+      "platform": "Game Boy",
+      "players": 1,
+      "genre": ["Arcade", "Platformer", "Homebrew"],
+      "year": 2017,
+      "licence": "MIT / CC-BY-4.0",
+      "owned": true,
+      "added": "2026-11-04T18:00:00Z",
+      "link": "https://github.com/SimonLarsen/tobutobugirl",
+      "overview": "Fast-paced vertical arcade platformer for the original Game Boy by Tangram Games. Code is MIT-licensed; artwork and audio are CC-BY-4.0.",
+      "cover": {
+        "source": "https://raw.githubusercontent.com/SimonLarsen/tobutobugirl/048a22c2d7ebbe25811322e8692803fa86bb643a/data/bg/titlescreen.png",
+        "page": "https://github.com/SimonLarsen/tobutobugirl/blob/048a22c2d7ebbe25811322e8692803fa86bb643a/README.md",
+        "licence": "CC BY 4.0",
+        "credit": "Its title screen, by Tangram Games"
+      }
+    },
+    {
+      "id": "ucity",
+      "title": "µCity",
+      "platform": "Game Boy Color",
+      "players": 1,
+      "genre": ["Simulation", "City Builder", "Homebrew"],
+      "year": 2018,
+      "licence": "GPL-3.0",
+      "owned": true,
+      "added": "2026-10-28T18:00:00Z",
+      "link": "https://github.com/AntonioND/ucity",
+      "overview": "Open-source city-building simulation written in assembly for the Game Boy Color.",
+      "cover": {
+        "source": "https://raw.githubusercontent.com/AntonioND/ucity/71fb08e7ca53fe4228e66316968d9c6bea3439ba/screenshot.png",
+        "page": "https://github.com/AntonioND/ucity/blob/71fb08e7ca53fe4228e66316968d9c6bea3439ba/readme.rst",
+        "licence": "CC BY-SA 4.0",
+        "credit": "Its author's screenshot, by Antonio Niño Díaz"
+      }
+    },
+    {
+      "id": "mindustry",
+      "title": "Mindustry",
+      "platform": "PC",
+      "players": 16,
+      "genre": ["Tower Defense", "Automation", "Strategy"],
+      "year": 2019,
+      "licence": "GPL-3.0",
+      "owned": true,
+      "added": "2026-10-21T18:00:00Z",
+      "link": "https://github.com/Anuken/Mindustry",
+      "overview": "Open-source sandbox tower-defense and factory-automation game with cross-platform co-op and PvP multiplayer.",
+      "cover": {
+        "source": "https://raw.githubusercontent.com/Anuken/Mindustry/40da0047a1b78bd11d384ca5ea82e5722b84e0b5/android/ic_launcher-web.png",
+        "page": "https://github.com/Anuken/Mindustry/blob/40da0047a1b78bd11d384ca5ea82e5722b84e0b5/LICENSE",
+        "licence": "GPL-3.0",
+        "credit": "Its icon, by Anuken and Mindustry's contributors"
+      }
+    },
+    {
+      "id": "openttd",
+      "title": "OpenTTD",
+      "platform": "PC",
+      "players": 15,
+      "genre": ["Simulation", "Strategy"],
+      "year": 2004,
+      "licence": "GPL-2.0",
+      "owned": true,
+      "added": "2026-10-14T18:00:00Z",
+      "link": "https://github.com/OpenTTD/OpenTTD",
+      "overview": "Open-source transport business simulation game supporting road, rail, water, and air networks in solo or multiplayer.",
+      "cover": {
+        "source": "https://upload.wikimedia.org/wikipedia/commons/b/ba/OpenTTD-15.3-en.png",
+        "page": "https://commons.wikimedia.org/wiki/File:OpenTTD-15.3-en.png",
+        "licence": "GPL-2.0",
+        "credit": "Its title screen with OpenGFX, by OpenTTD's and OpenGFX's contributors, taken by theki"
+      }
+    },
+    {
+      "id": "0-ad",
+      "title": "0 A.D.",
+      "platform": "PC",
+      "players": 8,
+      "genre": ["Real-Time Strategy", "Historical"],
+      "year": 2009,
+      "licence": "GPL-2.0 / CC-BY-SA-3.0",
+      "owned": false,
+      "link": "https://play0ad.com/",
+      "overview": "Free, open-source historical real-time strategy game of ancient warfare developed by Wildfire Games."
+    },
+    {
+      "id": "shattered-pixel-dungeon",
+      "title": "Shattered Pixel Dungeon",
+      "platform": "PC",
+      "players": 1,
+      "genre": ["Roguelike", "RPG"],
+      "year": 2014,
+      "licence": "GPL-3.0",
+      "owned": false,
+      "link": "https://github.com/00-Evan/shattered-pixel-dungeon",
+      "overview": "Open-source traditional turn-based roguelike dungeon crawler with procedurally generated levels and deep item synergies."
+    }
+  ],
+  "events": [
+    {
+      "offset_days": 2,
+      "media_type": "game",
+      "title": "Super Tilt Bro.",
+      "subtitle": "NES · Homebrew showcase (demo)",
+      "label": "Arcade night (demo)",
+      "available": true,
+      "link": "https://github.com/sgadrat/super-tilt-bro"
+    },
+    {
+      "offset_days": 6,
+      "media_type": "game",
+      "title": "0 A.D.",
+      "subtitle": "PC · Open-source release spotlight (demo)",
+      "label": "Community event (demo)",
+      "available": false,
+      "link": "https://play0ad.com/"
+    },
+    {
+      "offset_days": 14,
+      "media_type": "game",
+      "title": "Tobu Tobu Girl",
+      "subtitle": "Game Boy · Speedrun challenge (demo)",
+      "label": "Arcade night (demo)",
+      "available": true,
+      "link": "https://github.com/SimonLarsen/tobutobugirl"
+    }
+  ]
+}

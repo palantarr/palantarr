@@ -1,0 +1,197 @@
+{
+  "_anchor": "2026-11-24",
+  "data": {
+    "start": "2026-11-17",
+    "end": "2026-12-22",
+    "entries": [
+      {
+        "plugin": "demo-books",
+        "all_day": true,
+        "at": "2026-11-21T00:00:00Z",
+        "available": true,
+        "id": "0",
+        "label": "Anniversary edition (demo)",
+        "link": "https://www.gutenberg.org/ebooks/1342",
+        "media_type": "book",
+        "subtitle": "Jane Austen · Demo edition",
+        "title": "Pride and Prejudice"
+      },
+      {
+        "plugin": "radarr-integration",
+        "id": "12:digital",
+        "media_type": "movie",
+        "title": "Harbour Lights",
+        "subtitle": "2026 · demo",
+        "label": "Digital release",
+        "at": "2026-11-24T00:00:00Z",
+        "all_day": true,
+        "available": false
+      },
+      {
+        "plugin": "demo-games",
+        "all_day": true,
+        "at": "2026-11-26T00:00:00Z",
+        "available": true,
+        "id": "0",
+        "label": "Arcade night (demo)",
+        "link": "https://github.com/sgadrat/super-tilt-bro",
+        "media_type": "game",
+        "subtitle": "NES · Homebrew showcase (demo)",
+        "title": "Super Tilt Bro."
+      },
+      {
+        "plugin": "demo-manga-comics",
+        "all_day": true,
+        "at": "2026-11-26T00:00:00Z",
+        "available": false,
+        "id": "0",
+        "label": "Webcomic release (demo)",
+        "link": "https://www.peppercarrot.com/",
+        "media_type": "comic",
+        "subtitle": "Episode 39 · David Revoy",
+        "title": "Pepper&Carrot"
+      },
+      {
+        "plugin": "demo-manga-comics",
+        "all_day": true,
+        "at": "2026-11-28T00:00:00Z",
+        "available": false,
+        "id": "1",
+        "label": "Archive edition (demo)",
+        "link": "https://www.si.edu/spotlight/hokusai-manga",
+        "media_type": "manga",
+        "subtitle": "Vol. 10 restoration · Katsushika Hokusai",
+        "title": "Hokusai Manga"
+      },
+      {
+        "plugin": "demo-books",
+        "all_day": true,
+        "at": "2026-11-29T00:00:00Z",
+        "available": false,
+        "id": "1",
+        "label": "Illustrated edition (demo)",
+        "link": "https://www.gutenberg.org/ebooks/11",
+        "media_type": "book",
+        "subtitle": "Lewis Carroll · Demo edition",
+        "title": "Alice's Adventures in Wonderland"
+      },
+      {
+        "plugin": "demo-games",
+        "all_day": true,
+        "at": "2026-11-30T00:00:00Z",
+        "available": false,
+        "id": "1",
+        "label": "Community event (demo)",
+        "link": "https://play0ad.com/",
+        "media_type": "game",
+        "subtitle": "PC · Open-source release spotlight (demo)",
+        "title": "0 A.D."
+      },
+      {
+        "plugin": "radarr-integration",
+        "id": "31:cinema",
+        "media_type": "movie",
+        "title": "The Quiet Engine",
+        "subtitle": "2026 · demo",
+        "label": "In cinemas",
+        "at": "2026-12-02T00:00:00Z",
+        "all_day": true,
+        "available": false
+      },
+      {
+        "plugin": "demo-manga-comics",
+        "all_day": true,
+        "at": "2026-12-03T00:00:00Z",
+        "available": false,
+        "id": "2",
+        "label": "Restored edition (demo)",
+        "link": "https://commons.wikimedia.org/wiki/Category:Krazy_Kat",
+        "media_type": "comic",
+        "subtitle": "Sunday strips · George Herriman",
+        "title": "Krazy Kat"
+      },
+      {
+        "plugin": "demo-manga-comics",
+        "all_day": true,
+        "at": "2026-12-06T00:00:00Z",
+        "available": false,
+        "id": "3",
+        "label": "Open edition (demo)",
+        "link": "https://densho810.com/free/",
+        "media_type": "manga",
+        "subtitle": "Vol. 13 · Shuho Sato",
+        "title": "Give My Regards to Black Jack"
+      },
+      {
+        "plugin": "demo-games",
+        "all_day": true,
+        "at": "2026-12-08T00:00:00Z",
+        "available": true,
+        "id": "2",
+        "label": "Arcade night (demo)",
+        "link": "https://github.com/SimonLarsen/tobutobugirl",
+        "media_type": "game",
+        "subtitle": "Game Boy · Speedrun challenge (demo)",
+        "title": "Tobu Tobu Girl"
+      },
+      {
+        "plugin": "radarr-integration",
+        "id": "8:physical",
+        "media_type": "movie",
+        "title": "Northern Glass",
+        "subtitle": "2026 · demo",
+        "label": "Physical release",
+        "at": "2026-12-08T00:00:00Z",
+        "all_day": true,
+        "available": true
+      },
+      {
+        "plugin": "demo-books",
+        "all_day": true,
+        "at": "2026-12-10T00:00:00Z",
+        "available": false,
+        "id": "2",
+        "label": "Annotated edition (demo)",
+        "link": "https://www.gutenberg.org/ebooks/105",
+        "media_type": "book",
+        "subtitle": "Jane Austen · Demo edition",
+        "title": "Persuasion"
+      },
+      {
+        "plugin": "demo-manga-comics",
+        "all_day": true,
+        "at": "2026-12-17T00:00:00Z",
+        "available": false,
+        "id": "4",
+        "label": "Anniversary edition (demo)",
+        "link": "https://comicbookplus.com/?cid=1051",
+        "media_type": "comic",
+        "subtitle": "Anniversary collection · Winsor McCay",
+        "title": "Little Nemo in Slumberland"
+      },
+      {
+        "plugin": "radarr-integration",
+        "id": "40:cinema",
+        "media_type": "movie",
+        "title": "Seven Winters",
+        "subtitle": "2026 · demo",
+        "label": "In cinemas",
+        "at": "2026-12-18T00:00:00Z",
+        "all_day": true,
+        "available": false
+      },
+      {
+        "plugin": "radarr-integration",
+        "id": "31:digital",
+        "media_type": "movie",
+        "title": "The Quiet Engine",
+        "subtitle": "2026 · demo",
+        "label": "Digital release",
+        "at": "2027-01-13T00:00:00Z",
+        "all_day": true,
+        "available": false
+      }
+    ],
+    "failures": []
+  }
+}

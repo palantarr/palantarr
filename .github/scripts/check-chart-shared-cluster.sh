@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# The chart on a cluster that brings its own login, media volume, registry
+# and GitOps (deploy/helm/palantarr/ci/shared-cluster-values.yaml): it fits
+# in beside them rather than over them.
+{
+set -uo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+. "$HERE/.github/scripts/lib/rendered.sh"
+CHART="$HERE/deploy/helm/palantarr"
+fail=0
+
+out="$(helm template p "$CHART" -n media -f "$CHART/ci/shared-cluster-values.yaml")" || { echo "FAIL rendering"; exit 1; }
+
+main="$(doc "$out" Ingress p-palantarr)"
+has "$main" 'router.middlewares: "media-p-palantarr-strip-user@kubernetescrd,oauth2-proxy-dex-users@kubernetescrd"' \
+  "the cluster's login isn't chained after the chart's header strip"
+has "$main" 'dashboard.example.com/enabled: "true"' "the Ingress's own annotations are lost"
+public="$(doc "$out" Ingress p-palantarr-public)"
+has "$public" 'router.middlewares: "media-p-palantarr-strip-user@kubernetescrd"' "the public routes aren't stripped"
+lacks "$public" 'oauth2-proxy-dex-users' "the public routes ask the login"
+[ -z "$(doc "$out" Deployment p-palantarr-oauth2-proxy)" ] || { echo "FAIL the chart runs a login of its own beside the cluster's"; fail=1; }
+has "$(doc "$out" Deployment p-palantarr-server | grep -A1 PALANTARR_REQUIRE_AUTH)" 'value: "true"' "the server takes requests without a user"
+
+deny="$(doc "$out" NetworkPolicy p-palantarr-default-deny)"
+has "$deny" 'app.kubernetes.io/instance: p' "the default deny isn't the release's own"
+lacks "$deny" 'podSelector: {}' "the default deny cuts off the namespace's other apps"
+
+movies="$(doc "$out" Deployment p-palantarr-plugin-palantarr-movies)"
+has "$movies" 'claimName: media' "a media plugin has no media volume"
+has "$movies" 'mountPath: "/data"' "the media volume isn't where the other apps have it"
+has "$movies" 'runAsUser: 1000' "media files aren't written as the other apps' user"
+has "$movies" 'runAsGroup: 1000' "media files aren't written as the other apps' group"
+has "$movies" 'value: /data/media/movies' "a plugin's environment is lost"
+lacks "$(doc "$out" Deployment p-palantarr-plugin-registry)" 'claimName: media' "a plugin not named for it gets the media volume"
+
+# Hosted in-process, the plugins write the media volume as the server.
+hosted="$(helm template p "$CHART" -n media -f "$CHART/ci/shared-cluster-values.yaml" --set global.pluginMode=in-process)" \
+  || { echo "FAIL rendering in-process"; exit 1; }
+server="$(doc "$hosted" Deployment p-palantarr-server)"
+has "$server" 'claimName: media' "the in-process server has no media volume"
+has "$server" 'runAsUser: 1000' "the in-process server's media files aren't the other apps' user"
+has "$server" 'runAsGroup: 1000' "the in-process server's media files aren't the other apps' group"
+has "$server" 'fsGroup: 1000' "the in-process server's volumes aren't the other apps' group"
+
+pods=0
+while IFS= read -r -d $'\x1e' d; do
+  grep -qE '^kind: (Deployment|Job)$' <<<"$d" || continue
+  pods=$((pods + 1))
+  grep -q -- '- name: ghcr-pull' <<<"$d" || { echo "FAIL $(sed -n 's/^  name: //p' <<<"$d" | head -1) has no pull secret"; fail=1; }
+done < <(docs "$out")
+[ "$pods" -gt 3 ] || { echo "FAIL only $pods pods rendered"; fail=1; }
+
+pvc="$(doc "$out" PersistentVolumeClaim p-palantarr-server-data)"
+has "$pvc" 'argocd.argoproj.io/sync-options: Prune=false,Delete=false' "the database's claim loses its annotations"
+has "$pvc" 'backup.example.com/enabled: "true"' "the database's claim loses its labels"
+has "$pvc" 'helm.sh/resource-policy: keep' "the database's claim isn't kept on uninstall"
+
+plugin="$(helm template m "$HERE/deploy/helm/palantarr-plugin" -f "$HERE/plugins/palantarr-movies/values.yaml" \
+  --set serverUrl=http://p-palantarr-server:8081 --set 'image.pullSecrets[0]=ghcr-pull' \
+  --set mediaStorage.enabled=true --set mediaStorage.existingClaim=media --set mediaStorage.mountPath=/data \
+  --set 'mediaStorage.more[0].existingClaim=other-machine' --set 'mediaStorage.more[0].mountPath=/data/library/games' \
+  --set mediaStorage.runAsUser=1000 --set mediaStorage.runAsGroup=1000)" || { echo "FAIL rendering the plugin chart"; exit 1; }
+has "$plugin" '- name: ghcr-pull' "the plugin chart has no pull secret"
+has "$plugin" 'claimName: other-machine' "the plugin chart mounts no more volumes than the media one"
+has "$plugin" 'mountPath: "/data/library/games"' "the plugin chart's other volume isn't at its path"
+has "$plugin" 'runAsUser: 1000' "the plugin chart's media files aren't the other apps' user"
+
+[ "$fail" = 0 ] && echo "ok   the chart fits a cluster with its own login, media volume, registry and GitOps"
+exit "$fail"
+}

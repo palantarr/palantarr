@@ -1,0 +1,11 @@
+{
+  "request": "GET /api/v1/status",
+  "status": 200,
+  "answer": {
+    "commitTag": "18a90b4ed962cc56abc9087e305da5c18a3c7275",
+    "commitsBehind": 0,
+    "restartRequired": false,
+    "updateAvailable": false,
+    "version": "3.5.2"
+  }
+}

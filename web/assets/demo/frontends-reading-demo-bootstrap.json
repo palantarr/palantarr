@@ -1,0 +1,88 @@
+{
+  "slug": "reading-demo",
+  "name": "Reading (demo)",
+  "description": "Books and audiobooks and nothing else. A device that keeps a copy starts by keeping what its user asked for.",
+  "allow_search": true,
+  "hide_sidebar": true,
+  "large": false,
+  "threads": [],
+  "public": false,
+  "views": [
+    {
+      "by_media_type": true,
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h4v16H4zM10 4h4v16h-4z'/%3E%3Cpath d='m16 5 3.5-1 3 15.5-3.5 1z'/%3E%3C/svg%3E",
+      "id": "library",
+      "label": "Library",
+      "needs": "browse",
+      "order": -30,
+      "plugin": "library",
+      "reads": [
+        "library"
+      ],
+      "section": "main",
+      "ui": {
+        "element": "palantarr-library",
+        "module": "library.js"
+      }
+    }
+  ],
+  "widgets": [],
+  "fills": [
+    {
+      "content": {
+        "kind": "component",
+        "ui": {
+          "element": "palantarr-request-button",
+          "module": "requests.js"
+        }
+      },
+      "id": "request",
+      "label": "Request",
+      "media_types": [
+        "*"
+      ],
+      "needs": "request",
+      "order": 0,
+      "plugin": "palantarr-requests",
+      "slot": "item.action"
+    },
+    {
+      "content": {
+        "kind": "component",
+        "ui": {
+          "element": "palantarr-request-row",
+          "module": "requests.js"
+        }
+      },
+      "id": "request-row",
+      "label": "Request",
+      "media_types": [
+        "*"
+      ],
+      "needs": "request",
+      "order": 0,
+      "plugin": "palantarr-requests",
+      "slot": "item.row_action"
+    }
+  ],
+  "in_app": [
+    "calendar",
+    "inbox",
+    "library",
+    "palantarr-requests",
+    "registry",
+    "reports",
+    "search"
+  ],
+  "branding": {
+    "app_name": "palantarr",
+    "app_name_locked": false,
+    "has_custom_logo": false,
+    "logo_animation": "hover",
+    "logo_locked": false,
+    "stored_logo_animation": "hover",
+    "logo_url": null,
+    "default_theme": null
+  },
+  "viewers": []
+}

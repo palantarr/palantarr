@@ -1,0 +1,44 @@
+[
+  {
+    "case": "check.upstream: its API key answers",
+    "call": "check.upstream",
+    "expect": {
+      "ok": true
+    }
+  },
+  {
+    "case": "check.comicvine: a fresh Comicarr has no ComicVine key, and says so",
+    "call": "check.comicvine",
+    "expect": {
+      "ok": false
+    }
+  },
+  {
+    "case": "library: the manga it was given",
+    "call": "library",
+    "input": {},
+    "expect": [
+      {
+        "media_type": "manga",
+        "title": "Yotsuba to!"
+      }
+    ]
+  },
+  {
+    "case": "calendar: a week it has nothing out in",
+    "call": "calendar",
+    "input": {
+      "start": "2026-01-04",
+      "end": "2026-01-10"
+    },
+    "expect": []
+  },
+  {
+    "case": "search: nothing found is no result, not a failure",
+    "call": "search",
+    "input": {
+      "q": "batman"
+    },
+    "expect": []
+  }
+]

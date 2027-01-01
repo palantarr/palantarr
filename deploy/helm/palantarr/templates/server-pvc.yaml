@@ -1,0 +1,29 @@
+{{- with .Values.server.persistence }}
+{{- if and .enabled (not .existingClaim) }}
+# The server's database (settings, requests). Kept on uninstall: deleting
+# it is deleting everyone's settings, so that's left to you.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "palantarr.fullname" $ }}-server-data
+  labels:
+    {{- include "palantarr.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: server
+    {{- with .labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  annotations:
+    helm.sh/resource-policy: keep
+    {{- with .annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  accessModes: [ReadWriteOnce]
+  {{- if .storageClass }}
+  storageClassName: {{ .storageClass | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .size }}
+{{- end }}
+{{- end }}

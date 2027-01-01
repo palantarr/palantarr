@@ -1,0 +1,133 @@
+{
+  "request": "GET /Users/recorded-user/Items?Fields=ProviderIds%2CUserData%2CMediaSources&Filters=IsPlayed&IncludeItemTypes=Movie&Recursive=true",
+  "status": 200,
+  "answer": {
+    "Items": [
+      {
+        "BackdropImageTags": [
+          "b0e07618e5e07a81b664c672e6e2fb6b"
+        ],
+        "ChannelId": null,
+        "CommunityRating": 7.912,
+        "Container": "mkv",
+        "CriticRating": 92,
+        "Id": "96d6507d0dbb52a389569efa2e5ec383",
+        "ImageBlurHashes": {
+          "Backdrop": {
+            "b0e07618e5e07a81b664c672e6e2fb6b": "WTGSDhRjt7-;%Mj[~qxu-;of%Mxu%Mt7xuof?bxu%Mt7xuxu-;j["
+          },
+          "Logo": {
+            "7b4e1791aaab3bf8ee9062e482764ad6": "HoQuvqW:tloztRaKayn%tl?^aeROt8V@kCRPj[ae"
+          },
+          "Primary": {
+            "9eb440531fc91d201f6f38aaead33ea2": "dVLX[3s9Rj.S_NW.WUtR-pozNGM{%MIoIVV@T0IoRjxt"
+          },
+          "Thumb": {
+            "a5fdd1c0f5f0a3902e002d6611f39d33": "WdNmQX^kkX%M-=xu~pM{ofxuRkt6*0tlVsV@Rjs:^,niWUofjrfl"
+          }
+        },
+        "ImageTags": {
+          "Logo": "7b4e1791aaab3bf8ee9062e482764ad6",
+          "Primary": "9eb440531fc91d201f6f38aaead33ea2",
+          "Thumb": "a5fdd1c0f5f0a3902e002d6611f39d33"
+        },
+        "IsFolder": false,
+        "LocationType": "FileSystem",
+        "MediaSources": [
+          {
+            "Bitrate": 10012,
+            "Container": "mkv",
+            "ETag": "2b161b7d9d4fb473185de34435247bfa",
+            "Formats": [],
+            "GenPtsInput": false,
+            "HasSegments": false,
+            "Id": "96d6507d0dbb52a389569efa2e5ec383",
+            "IgnoreDts": false,
+            "IgnoreIndex": false,
+            "IsInfiniteStream": false,
+            "IsRemote": false,
+            "MediaAttachments": [],
+            "MediaStreams": [
+              {
+                "AspectRatio": "4:3",
+                "AudioSpatialFormat": "None",
+                "AverageFrameRate": 25,
+                "BitDepth": 8,
+                "BitRate": 10012,
+                "Codec": "h264",
+                "DisplayTitle": "240p H264 SDR",
+                "Height": 240,
+                "Index": 0,
+                "IsAVC": true,
+                "IsAnamorphic": false,
+                "IsDefault": false,
+                "IsExternal": false,
+                "IsForced": false,
+                "IsHearingImpaired": false,
+                "IsInterlaced": false,
+                "IsOriginal": false,
+                "IsTextSubtitleStream": false,
+                "Level": 13,
+                "NalLengthSize": "4",
+                "PixelFormat": "yuv420p",
+                "Profile": "High",
+                "RealFrameRate": 25,
+                "RefFrames": 1,
+                "ReferenceFrameRate": 25,
+                "SupportsExternalStream": false,
+                "TimeBase": "1/1000",
+                "Type": "Video",
+                "VideoRange": "SDR",
+                "VideoRangeType": "SDR",
+                "Width": 320
+              }
+            ],
+            "Name": "The General (1926)",
+            "Path": "/media/movies/The General (1926)/The General (1926).mkv",
+            "Protocol": "File",
+            "ReadAtNativeFramerate": false,
+            "RequiredHttpHeaders": {},
+            "RequiresClosing": false,
+            "RequiresLooping": false,
+            "RequiresOpening": false,
+            "RunTimeTicks": 20000000,
+            "Size": 2503,
+            "SupportsDirectPlay": true,
+            "SupportsDirectStream": true,
+            "SupportsProbing": true,
+            "SupportsTranscoding": true,
+            "TranscodingSubProtocol": "http",
+            "Type": "Default",
+            "UseMostCompatibleTranscodingProfile": false,
+            "VideoType": "VideoFile"
+          }
+        ],
+        "MediaType": "Video",
+        "Name": "The General",
+        "OfficialRating": "NR",
+        "OriginalLanguage": "en",
+        "PremiereDate": "1926-12-25T00:00:00.0000000Z",
+        "ProductionYear": 1926,
+        "ProviderIds": {
+          "Imdb": "tt0017925",
+          "Tmdb": "961"
+        },
+        "RunTimeTicks": 20000000,
+        "ServerId": "e913da5687b445d894b039991a61d436",
+        "Type": "Movie",
+        "UserData": {
+          "IsFavorite": false,
+          "ItemId": "96d6507d0dbb52a389569efa2e5ec383",
+          "Key": "96d6507d-0dbb-52a3-8956-9efa2e5ec383",
+          "LastPlayedDate": "2026-12-30T11:35:31.2753778Z",
+          "PlayCount": 1,
+          "PlaybackPositionTicks": 0,
+          "Played": true
+        },
+        "VideoType": "VideoFile"
+      }
+    ],
+    "StartIndex": 0,
+    "TotalRecordCount": 1
+  }
+}

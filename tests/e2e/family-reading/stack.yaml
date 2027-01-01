@@ -1,0 +1,33 @@
+# On top of compose.yaml, compose.media.yaml, compose.auth.yaml and
+# scenario/watching.yaml, for a family's reading (run.sh): a book server in
+# place of the films', and the comics' catalogue's stand-in.
+services:
+  jellyfin: !reset null
+
+  komga:
+    image: ${E2E_KOMGA:?run.sh sets it}
+    networks: [plugins, home]
+    volumes:
+      - { type: volume, source: media, target: /media, read_only: true, volume: { nocopy: true } }
+      - komga:/config
+
+  # Whoever's the device is has its page too.
+  browser:
+    networks: [device]
+
+  catalogue:
+    image: ${E2E_IMAGE:?scenario.sh sets it}
+    command: [node, /w/tests/e2e/family-reading/catalogue.mjs]
+    init: true
+    networks: [plugins]
+    volumes: [".:/w:ro"]
+
+networks:
+  # The device's (device.yaml): its server's, to reach this one, and its
+  # page's.
+  home: { name: "${E2E_HOME:?scenario.sh sets it}" }
+  device: { name: "${E2E_HOME}-device" }
+
+volumes:
+  jellyfin: !reset null
+  komga:

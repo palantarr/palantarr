@@ -1,0 +1,8 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-palantarr-http-directory
+
+env: []
+  # - name: PALANTARR_HTTP_DIRECTORY_SOURCES
+  #   value: ""
+  # - name: PALANTARR_HTTP_DIRECTORY_USER_AGENT
+  #   value: palantarr-http-directory/0.1

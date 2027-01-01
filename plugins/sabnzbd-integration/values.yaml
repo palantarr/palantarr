@@ -1,0 +1,12 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-sabnzbd-integration
+
+env: []
+  # - name: PALANTARR_SABNZBD_INTEGRATION_URL
+  #   value: http://sabnzbd:8080
+  # - name: PALANTARR_SABNZBD_INTEGRATION_API_KEY
+  #   valueFrom: { secretKeyRef: { name: sabnzbd, key: api-key } }
+  # - name: PALANTARR_SABNZBD_INTEGRATION_PUBLIC_URL
+  #   value: https://sabnzbd.example
+  # - name: PALANTARR_SABNZBD_INTEGRATION_STALLED_MINUTES
+  #   value: "30"

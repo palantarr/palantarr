@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "file": "palantarr_0.1.0_arm64.apk",
+      "platform": "android",
+      "arch": "arm64",
+      "version": "0.1.0",
+      "size": 38000000,
+      "sha256": "1858ec4064d422303b3bd1c518174f2753174b6146ec8c6f7cfd7f5b6e4c63d5"
+    },
+    {
+      "file": "palantarr_0.1.0_x86_64.AppImage",
+      "platform": "linux",
+      "arch": "x86_64",
+      "version": "0.1.0",
+      "size": 164000000,
+      "sha256": "39feafe112c31755916c707e22966820c598e8116e8001bbccd34a83228c045e"
+    },
+    {
+      "file": "palantarr_0.1.0_x86_64.msi",
+      "platform": "windows",
+      "arch": "x86_64",
+      "version": "0.1.0",
+      "size": 41000000,
+      "sha256": "21a413942b1a0529c479c9a745458b0bc7fa4c9f85252171993e91015ab90dea"
+    }
+  ]
+}

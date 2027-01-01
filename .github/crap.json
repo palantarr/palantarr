@@ -1,0 +1,37 @@
+[
+  {
+    "path": "crates/server/src/main.rs",
+    "name": "main",
+    "crap": 132
+  },
+  {
+    "path": "plugins/reports/src/main.rs",
+    "name": "main",
+    "crap": 42
+  },
+  {
+    "path": "crates/cli/src/lib.rs",
+    "name": "run",
+    "crap": 40
+  },
+  {
+    "path": "plugins/registry/src/main.rs",
+    "name": "main",
+    "crap": 35
+  },
+  {
+    "path": "crates/server/src/branding.rs",
+    "name": "validate_logo",
+    "crap": 33
+  },
+  {
+    "path": "crates/titles/src/episode.rs",
+    "name": "find_season_pack_marker",
+    "crap": 30
+  },
+  {
+    "path": "plugins/reports/src/lib.rs",
+    "name": "ui_file",
+    "crap": 30
+  }
+]

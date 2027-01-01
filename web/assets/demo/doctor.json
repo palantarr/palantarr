@@ -1,0 +1,126 @@
+[
+  {
+    "id": "storage",
+    "label": "Storage",
+    "ok": true,
+    "severity": "critical",
+    "message": "SQLite at /data/palantarr.db",
+    "can_fix": false,
+    "auto_fix": false,
+    "fix_action": null
+  },
+  {
+    "id": "storage:kept",
+    "label": "Settings kept across restarts",
+    "ok": true,
+    "severity": "warning",
+    "message": "On disk",
+    "can_fix": false,
+    "auto_fix": false,
+    "fix_action": null
+  },
+  {
+    "id": "sealing-key",
+    "label": "Sealing key kept apart from the data",
+    "ok": true,
+    "severity": "warning",
+    "message": "Not beside the database",
+    "can_fix": false,
+    "auto_fix": false,
+    "fix_action": null
+  },
+  {
+    "id": "login",
+    "label": "Sign-in",
+    "ok": true,
+    "severity": "warning",
+    "message": "Off: everyone on this machine is the one default user",
+    "can_fix": false,
+    "auto_fix": false,
+    "fix_action": null
+  },
+  {
+    "id": "admins",
+    "label": "Admins",
+    "ok": true,
+    "severity": "warning",
+    "message": "From PALANTARR_ADMINS: admin@example.com",
+    "can_fix": false,
+    "auto_fix": false,
+    "fix_action": null
+  },
+  {
+    "id": "plugins",
+    "label": "Plugins registered",
+    "ok": true,
+    "severity": "warning",
+    "message": "3 plugins",
+    "can_fix": false,
+    "auto_fix": false,
+    "fix_action": null
+  },
+  {
+    "id": "update",
+    "label": "Updates",
+    "ok": true,
+    "severity": "warning",
+    "message": "Up to date (0.1.0)",
+    "can_fix": false,
+    "auto_fix": false,
+    "fix_action": null
+  },
+  {
+    "id": "plugin:radarr-integration",
+    "label": "Radarr plugin",
+    "ok": true,
+    "severity": "warning",
+    "message": "v0.1.0 at http://palantarr-plugin-radarr-integration:8080",
+    "can_fix": false,
+    "auto_fix": false,
+    "fix_action": null
+  },
+  {
+    "id": "plugin-check:demo-books:catalogue",
+    "label": "Demo books: Catalogue readable",
+    "ok": true,
+    "severity": "warning",
+    "message": "7 books",
+    "can_fix": false,
+    "auto_fix": false,
+    "fix_action": null
+  },
+  {
+    "id": "plugin-config:demo-books",
+    "label": "Demo books settings",
+    "ok": true,
+    "severity": "warning",
+    "message": "Configured",
+    "can_fix": false,
+    "auto_fix": false,
+    "fix_action": null
+  },
+  {
+    "id": "plugin:demo-books",
+    "label": "Demo books plugin",
+    "ok": true,
+    "severity": "warning",
+    "message": "v0.1.0 at http://palantarr-plugin-demo-books.palantarr.svc:8080",
+    "can_fix": false,
+    "auto_fix": false,
+    "fix_action": null
+  },
+  {
+    "id": "plugin:demo-manga-comics",
+    "label": "Demo manga & comics plugin",
+    "ok": true,
+    "severity": "warning",
+    "message": "v0.1.0 at http://palantarr-plugin-demo-manga-comics.palantarr.svc:8080",
+    "can_fix": false,
+    "auto_fix": false,
+    "fix_action": null
+  },
+  {
+    "health": "green",
+    "checked_at": "2026-11-24T09:00:00Z"
+  }
+]

@@ -1,0 +1,186 @@
+[
+  {
+    "case": "valid credentials reach IGDB",
+    "call": "check.upstream",
+    "expect": {
+      "ok": true
+    }
+  },
+  {
+    "case": "catalogue.search: a game by its title, in IGDB's order",
+    "call": "catalogue.search",
+    "input": {
+      "query": "Portal 2",
+      "limit": 3
+    },
+    "expect": {
+      "items": [
+        {
+          "id": "193776",
+          "title": "Portal Maze 2"
+        },
+        {
+          "id": "99969",
+          "title": "Portal 2: In Motion"
+        },
+        {
+          "id": "72",
+          "title": "Portal 2",
+          "media_type": "game"
+        }
+      ]
+    }
+  },
+  {
+    "case": "catalogue.lookup: a game by its IGDB id",
+    "call": "catalogue.lookup",
+    "input": {
+      "id": "72"
+    },
+    "expect": {
+      "item": {
+        "id": "72",
+        "title": "Portal 2",
+        "media_type": "game",
+        "year": 2011,
+        "link": "https://www.igdb.com/games/portal-2",
+        "genres": ["Platform", "Puzzle", "Adventure"],
+        "fields": {
+          "released_on": ["PlayStation 3", "Linux", "PC (Microsoft Windows)", "Mac", "Xbox 360", "Nintendo Switch"],
+          "studio": ["Valve"],
+          "publisher": ["Valve", "Electronic Arts"],
+          "collection": ["Portal"]
+        }
+      }
+    }
+  },
+  {
+    "case": "catalogue.lookup: a game's alternative names are its aliases, each once",
+    "call": "catalogue.lookup",
+    "input": {
+      "id": "57317"
+    },
+    "expect": {
+      "item": {
+        "id": "57317",
+        "title": "Tobu Tobu Girl",
+        "aliases": [
+          { "title": "飛ぶ飛ぶGirl" },
+          { "title": "飛ぶ飛ぶガール" },
+          { "title": "とぶとぶがーる" }
+        ]
+      }
+    }
+  },
+  {
+    "case": "catalogue.tagged: a studio's games, those it developed, newest first",
+    "call": "catalogue.tagged",
+    "input": { "prefix": "studio", "value": "FromSoftware", "limit": 3 },
+    "expect": {
+      "items": [
+        { "id": "434491", "media_type": "game", "release_date": "2027-12-31", "title": "Armored Core Prisoner's Vigil" },
+        { "id": "338104", "media_type": "game", "release_date": "2027-03-18", "title": "The Duskbloods" },
+        { "id": "338079", "media_type": "game", "release_date": "2026-08-28", "title": "Elden Ring: Tarnished Edition" }
+      ]
+    }
+  },
+  {
+    "case": "catalogue.tagged: a publisher's games out since a date",
+    "call": "catalogue.tagged",
+    "input": { "prefix": "publisher", "value": "nintendo", "since": "2026-01-01", "limit": 3 },
+    "expect": {
+      "items": [
+        { "id": "407138", "media_type": "game", "release_date": "2027-12-31" },
+        { "id": "405450", "media_type": "game", "release_date": "2027-12-31", "title": "Xenoblade Genesis" },
+        { "id": "393105", "media_type": "game", "release_date": "2027-12-31" }
+      ]
+    }
+  },
+  {
+    "case": "catalogue.tagged: a collection's games are a franchise's, where no collection has its name",
+    "call": "catalogue.tagged",
+    "input": { "prefix": "collection", "value": "Mario", "limit": 3 },
+    "expect": {
+      "items": [
+        { "id": "424071", "media_type": "game", "release_date": "2026-10-05", "title": "Hello, Peach!" },
+        { "id": "366881", "media_type": "game", "release_date": "2026-03-26" },
+        { "id": "366880", "media_type": "game", "release_date": "2026-02-12", "title": "Mario Tennis Fever" }
+      ]
+    }
+  },
+  {
+    "case": "catalogue.tagged: a genre's games out since a date",
+    "call": "catalogue.tagged",
+    "input": { "prefix": "genre", "value": "Platform", "media_type": "game", "since": "2026-06-01", "limit": 3 },
+    "expect": {
+      "items": [
+        { "id": "434478", "media_type": "game", "release_date": "2028-12-31", "title": "It Takes Another Two" },
+        { "id": "413264", "media_type": "game", "release_date": "2028-12-31" },
+        { "id": "381234", "media_type": "game", "release_date": "2028-12-31", "title": "Tomb Raider: Catalyst" }
+      ]
+    }
+  },
+  {
+    "case": "discover: the most rated games, and the next 90 days' releases",
+    "call": "discover",
+    "input": {
+      "limit": 3
+    },
+    "expect": {
+      "lists": [
+        {
+          "id": "popular",
+          "label": "Popular games",
+          "items": [
+            {
+              "id": "1020",
+              "title": "Grand Theft Auto V"
+            },
+            {
+              "id": "1942",
+              "title": "The Witcher 3: Wild Hunt"
+            },
+            {
+              "id": "72",
+              "title": "Portal 2"
+            }
+          ]
+        },
+        {
+          "id": "upcoming",
+          "label": "Upcoming games",
+          "items": [
+            {
+              "id": "238459",
+              "title": "Zombie Warz"
+            },
+            {}, {}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "case": "calendar: games released in a week, each once a day across its platforms",
+    "call": "calendar",
+    "input": {
+      "start": "2026-12-01",
+      "end": "2026-12-07"
+    },
+    "expect": [
+      {
+        "id": "rel-667751",
+        "title": "Former Dawn",
+        "at": "2026-12-01T00:00:00Z",
+        "label": "Release",
+        "link": "https://www.igdb.com/games/former-dawn"
+      },
+      {
+        "id": "rel-667753",
+        "title": "Former Dawn",
+        "link": "https://www.igdb.com/games/former-dawn--1"
+      },
+      {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
+    ]
+  }
+]

@@ -1,0 +1,428 @@
+{
+  "request": "GET /api/v1/discover/tv?page=1",
+  "status": 200,
+  "answer": {
+    "keywords": [],
+    "page": 1,
+    "results": [
+      {
+        "backdropPath": "/hINekSpbcBxjnjGqmIm6I4bz2ab.jpg",
+        "firstAirDate": "2009-07-16",
+        "genreIds": [
+          10767,
+          35
+        ],
+        "id": 22980,
+        "mediaType": "tv",
+        "name": "Watch What Happens Live with Andy Cohen",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "Watch What Happens Live with Andy Cohen",
+        "overview": "Bravo network executive Andy Cohen discusses pop culture topics with celebrities and reality show personalities.",
+        "popularity": 734.1579,
+        "posterPath": "/onSD9UXfJwrMXWhq7UY7hGF2S1h.jpg",
+        "voteAverage": 4.942,
+        "voteCount": 103
+      },
+      {
+        "backdropPath": "/afUVsProh46h31w2EvL7qyHXrqj.jpg",
+        "firstAirDate": "2022-01-24",
+        "genreIds": [
+          18
+        ],
+        "id": 81723,
+        "mediaType": "tv",
+        "name": "The Gilded Age",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "The Gilded Age",
+        "overview": "It's 1882 and the Gilded Age is in full swing when Marian Brook moves in with her rigidly conventional aunts in New York City. With the help of Peggy Scott, an African-American woman masquerading as her maid, Marian gets caught up in the dazzling lives of her rich neighbors as she struggles to decide between adhering to the rules or forging her own path.",
+        "popularity": 683.4717,
+        "posterPath": "/tdsuFe0JVLqjxfptElRA9YFJcUE.jpg",
+        "voteAverage": 7.7,
+        "voteCount": 310
+      },
+      {
+        "backdropPath": "/6iNWfGVCEfASDdlNb05TP5nG0ll.jpg",
+        "firstAirDate": "2018-10-16",
+        "genreIds": [
+          80,
+          18,
+          35
+        ],
+        "id": 79744,
+        "mediaType": "tv",
+        "name": "The Rookie",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "The Rookie",
+        "overview": "Starting over isn't easy, especially for small-town guy John Nolan who, after a life-altering incident, is pursuing his dream of being an LAPD officer. As the force's oldest rookie, he's met with skepticism from some higher-ups who see him as just a walking midlife crisis.",
+        "popularity": 683.3031,
+        "posterPath": "/70kTz0OmjjZe7zHvIDrq2iKW7PJ.jpg",
+        "voteAverage": 8.53,
+        "voteCount": 3647
+      },
+      {
+        "backdropPath": "/959IFVeGqz2M6qGvQ1RxN2r6Mq6.jpg",
+        "firstAirDate": "2011-09-20",
+        "genreIds": [
+          35
+        ],
+        "id": 1420,
+        "mediaType": "tv",
+        "name": "New Girl",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "New Girl",
+        "overview": "Jessica Day is an offbeat and adorable girl in her late 20s who, after a bad breakup, moves in with three single guys. Goofy, positive, vulnerable and honest to a fault, Jess has faith in people, even when she shouldn't. Although she's dorky and awkward, she's comfortable in her own skin. More prone to friendships with women, she's not used to hanging with the boys—especially at home.",
+        "popularity": 639.707,
+        "posterPath": "/8oCqMlKKomCArVtyOjRzMN6g40Z.jpg",
+        "voteAverage": 7.4,
+        "voteCount": 1796
+      },
+      {
+        "backdropPath": "/aQTtua5pG490fMfeKgtYg5B853e.jpg",
+        "firstAirDate": "2002-06-02",
+        "genreIds": [
+          80,
+          18
+        ],
+        "id": 1438,
+        "mediaType": "tv",
+        "name": "The Wire",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "The Wire",
+        "overview": "Told from the points of view of both the Baltimore homicide and narcotics detectives and their targets, the series captures a universe in which the national war on drugs has become a permanent, self-sustaining bureaucracy, and distinctions between good and evil are routinely obliterated.",
+        "popularity": 632.2753,
+        "posterPath": "/4lbclFySvugI51fwsyxBTOm4DqK.jpg",
+        "voteAverage": 8.6,
+        "voteCount": 2940
+      },
+      {
+        "backdropPath": "/uVOcz7JBOuZxsx9IYpx6Ah174LX.jpg",
+        "firstAirDate": "2022-09-01",
+        "genreIds": [
+          10759,
+          10765
+        ],
+        "id": 84773,
+        "mediaType": "tv",
+        "name": "The Lord of the Rings: The Rings of Power",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "The Lord of the Rings: The Rings of Power",
+        "overview": "Beginning in a time of relative peace, we follow an ensemble cast of characters as they confront the re-emergence of evil to Middle-earth. From the darkest depths of the Misty Mountains, to the majestic forests of Lindon, to the breathtaking island kingdom of Númenor, to the furthest reaches of the map, these kingdoms and characters will carve out legacies that live on long after they are gone.",
+        "popularity": 621.7348,
+        "posterPath": "/bMXWXKM9ydUmMTNvDnYo9QtCBRt.jpg",
+        "voteAverage": 7.224,
+        "voteCount": 4182
+      },
+      {
+        "backdropPath": "/rJFqKcmMSttdNP58l0dVzY2NcTA.jpg",
+        "firstAirDate": "2008-09-23",
+        "genreIds": [
+          80,
+          18,
+          9648
+        ],
+        "id": 5920,
+        "mediaType": "tv",
+        "name": "The Mentalist",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "The Mentalist",
+        "overview": "Patrick Jane, a former celebrity psychic medium, uses his razor sharp skills of observation and expertise at \"reading\" people to solve serious crimes with the California Bureau of Investigation.",
+        "popularity": 592.7097,
+        "posterPath": "/k0kMdO52LpC5JWgd0uWEH7gqcCe.jpg",
+        "voteAverage": 8.4,
+        "voteCount": 5067
+      },
+      {
+        "backdropPath": "/aJtG4txtmiRHwAAqENQHZvBs6kY.jpg",
+        "firstAirDate": "2022-06-23",
+        "genreIds": [
+          18,
+          35
+        ],
+        "id": 136315,
+        "mediaType": "tv",
+        "name": "The Bear",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "The Bear",
+        "overview": "Carmy, a young fine-dining chef, comes home to Chicago to run his family sandwich shop. As he fights to transform the shop and himself, he works alongside a rough-around-the-edges crew that ultimately reveal themselves as his chosen family.",
+        "popularity": 589.8714,
+        "posterPath": "/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg",
+        "voteAverage": 8.151,
+        "voteCount": 2079
+      },
+      {
+        "backdropPath": "/gPQppUnLx9vqPDLz3WwZ2HJsNbt.jpg",
+        "firstAirDate": "2022-04-01",
+        "genreIds": [
+          80,
+          18,
+          9648
+        ],
+        "id": 95480,
+        "mediaType": "tv",
+        "name": "Slow Horses",
+        "originCountry": [
+          "GB"
+        ],
+        "originalLanguage": "en",
+        "originalName": "Slow Horses",
+        "overview": "Follow a dysfunctional team of MI5 agents—and their obnoxious boss, the notorious Jackson Lamb—as they navigate the espionage world's smoke and mirrors to defend England from sinister forces.",
+        "popularity": 584.9181,
+        "posterPath": "/AdYr4DjOgXvDUMwu6vEhZy1Rnxk.jpg",
+        "voteAverage": 8.1,
+        "voteCount": 1169
+      },
+      {
+        "backdropPath": "/u2K2hyUSds4KzOegsC8Eon9oNf2.jpg",
+        "firstAirDate": "2005-08-04",
+        "genreIds": [
+          35
+        ],
+        "id": 2710,
+        "mediaType": "tv",
+        "name": "It's Always Sunny in Philadelphia",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "It's Always Sunny in Philadelphia",
+        "overview": "Four egocentric friends run a neighborhood Irish pub in Philadelphia and try to find their way through the adult world of work and relationships. Unfortunately, their warped views and precarious judgments often lead them to trouble, creating a myriad of uncomfortable situations that usually only get worse before they get better.",
+        "popularity": 560.984,
+        "posterPath": "/o0tMMK33JqmtpcWw0H41cEr9xQB.jpg",
+        "voteAverage": 8.248,
+        "voteCount": 1483
+      },
+      {
+        "backdropPath": "/wsHj4oHQJoe7DMYaqNFwVoyLiAh.jpg",
+        "firstAirDate": "2010-07-11",
+        "genreIds": [
+          35,
+          10764
+        ],
+        "id": 33238,
+        "mediaType": "tv",
+        "name": "Running Man",
+        "originCountry": [
+          "KR"
+        ],
+        "originalLanguage": "ko",
+        "originalName": "런닝맨",
+        "overview": "These days, as variety shows are gradually disappearing, this is one of Korea’s representative variety shows that has been responsible for Sunday evenings for over 10 years. This program features numerous stars and members going around various places, playing games, and completing missions. In particular, among the many fun elements of variety shows, this one focuses solely on laughter.\n\nOpen your eyes! Big fun is coming in!\n\nOpen your mouth! Big laughter is coming in!\n\nOpen your heart! Useful lessons are coming in!",
+        "popularity": 559.5604,
+        "posterPath": "/2Wmmu1MkqxJ48J7aySET9EKEjXz.jpg",
+        "voteAverage": 8.2,
+        "voteCount": 227
+      },
+      {
+        "backdropPath": "/nO7EzksrBzlNpAg5rgv8HzaBIkx.jpg",
+        "firstAirDate": "2009-09-23",
+        "genreIds": [
+          35
+        ],
+        "id": 1421,
+        "mediaType": "tv",
+        "name": "Modern Family",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "Modern Family",
+        "overview": "The Pritchett-Dunphy-Tucker clan is a wonderfully large and blended family. They give us an honest and often hilarious look into the sometimes warm, sometimes twisted, embrace of the modern family.",
+        "popularity": 550.3753,
+        "posterPath": "/k5Qg5rgPoKdh3yTJJrLtyoyYGwC.jpg",
+        "voteAverage": 7.91,
+        "voteCount": 3664
+      },
+      {
+        "backdropPath": "/vcFW09U4834DyFOeRZpsx9x1D3S.jpg",
+        "firstAirDate": "2005-03-26",
+        "genreIds": [
+          10759,
+          18,
+          10765
+        ],
+        "id": 57243,
+        "mediaType": "tv",
+        "name": "Doctor Who",
+        "originCountry": [
+          "GB"
+        ],
+        "originalLanguage": "en",
+        "originalName": "Doctor Who",
+        "overview": "The Doctor is a Time Lord: a 900 year old alien with 2 hearts, part of a gifted civilization who mastered time travel. The Doctor saves planets for a living—more of a hobby actually, and the Doctor's very, very good at it.",
+        "popularity": 549.7679,
+        "posterPath": "/lHfmc6d8pOVFrD0eOKPiDbjeucG.jpg",
+        "voteAverage": 7.636,
+        "voteCount": 3531
+      },
+      {
+        "backdropPath": "/coHpOy9OJyFiHWeH36cSHMpLUHC.jpg",
+        "firstAirDate": "2003-09-22",
+        "genreIds": [
+          35
+        ],
+        "id": 2691,
+        "mediaType": "tv",
+        "name": "Two and a Half Men",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "Two and a Half Men",
+        "overview": "A hedonistic jingle writer's free-wheeling life comes to an abrupt halt when his brother and 10-year-old nephew move into his beach-front house.",
+        "popularity": 538.1601,
+        "posterPath": "/xgfjxyV3g1S68opzuvG6G87muDp.jpg",
+        "voteAverage": 7.435,
+        "voteCount": 3874
+      },
+      {
+        "backdropPath": "/i4OYRb5V13BrOnTPJGdyXWg4r0J.jpg",
+        "firstAirDate": "2014-02-17",
+        "genreIds": [
+          35,
+          10767
+        ],
+        "id": 59941,
+        "mediaType": "tv",
+        "name": "The Tonight Show Starring Jimmy Fallon",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "The Tonight Show Starring Jimmy Fallon",
+        "overview": "After Jay Leno's second retirement from the program, Jimmy Fallon stepped in as his permanent replacement. After 42 years in Los Angeles the program was brought back to New York.",
+        "popularity": 525.6157,
+        "posterPath": "/1N4o5PmmqhlVDrcdJ2RlCFWbLGX.jpg",
+        "voteAverage": 5.802,
+        "voteCount": 406
+      },
+      {
+        "backdropPath": "/qFfWFwfaEHzDLWLuttWiYq7Poy2.jpg",
+        "firstAirDate": "1962-10-01",
+        "genreIds": [
+          10767
+        ],
+        "id": 2261,
+        "mediaType": "tv",
+        "name": "The Tonight Show Starring Johnny Carson",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "The Tonight Show Starring Johnny Carson",
+        "overview": "The Tonight Show Starring Johnny Carson is a talk show hosted by Johnny Carson under The Tonight Show franchise from 1962 to 1992. It originally aired during late-night. For its first ten years, Carson's Tonight Show was based in New York City with occasional trips to Burbank, California; in May 1972, the show moved permanently to Burbank, California. In 2002, The Tonight Show Starring Johnny Carson was ranked #12 on TV Guide's 50 Greatest TV Shows of All Time.",
+        "popularity": 525.5918,
+        "posterPath": "/uSvET5YUvHNDIeoCpErrbSmasFb.jpg",
+        "voteAverage": 7.5,
+        "voteCount": 102
+      },
+      {
+        "backdropPath": "/h0OC7ouop8YLwbAVfS3UUE2Lw4T.jpg",
+        "firstAirDate": "2025-03-30",
+        "genreIds": [
+          80,
+          18
+        ],
+        "id": 247718,
+        "mediaType": "tv",
+        "name": "MobLand",
+        "originCountry": [
+          "GB",
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "MobLand",
+        "overview": "Two mob families clash in a war that threatens to topple empires and lives.",
+        "popularity": 523.773,
+        "posterPath": "/5Xc7WpWsgflfgEMoBlf9TmWhfbH.jpg",
+        "voteAverage": 8.677,
+        "voteCount": 1339
+      },
+      {
+        "backdropPath": "/3f8aW6vcYRP6mTZdgXm83BiuB9t.jpg",
+        "firstAirDate": "2005-09-19",
+        "genreIds": [
+          35
+        ],
+        "id": 1100,
+        "mediaType": "tv",
+        "name": "How I Met Your Mother",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "How I Met Your Mother",
+        "overview": "A father recounts to his children - through a series of flashbacks - the journey he and his four best friends took leading up to him meeting their mother.",
+        "popularity": 512.8675,
+        "posterPath": "/b34jPzmB0wZy7EjUZoleXOl2RRI.jpg",
+        "voteAverage": 8.108,
+        "voteCount": 6132
+      },
+      {
+        "backdropPath": "/bY2J2Jq8rSrKm5xCFtzYzqFh44o.jpg",
+        "firstAirDate": "2005-03-24",
+        "genreIds": [
+          35
+        ],
+        "id": 2316,
+        "mediaType": "tv",
+        "name": "The Office",
+        "originCountry": [
+          "US"
+        ],
+        "originalLanguage": "en",
+        "originalName": "The Office",
+        "overview": "The everyday lives of office employees in the Scranton, Pennsylvania branch of the fictional Dunder Mifflin Paper Company.",
+        "popularity": 511.734,
+        "posterPath": "/7DJKHzAi83BmQrWLrYYOqcoKfhR.jpg",
+        "voteAverage": 8.582,
+        "voteCount": 5790
+      },
+      {
+        "backdropPath": "/jWXrQstj7p3Wl5MfYWY6IHqRpDb.jpg",
+        "firstAirDate": "1952-12-26",
+        "genreIds": [
+          10763
+        ],
+        "id": 94722,
+        "mediaType": "tv",
+        "name": "Tagesschau",
+        "originCountry": [
+          "DE"
+        ],
+        "originalLanguage": "de",
+        "originalName": "Tagesschau",
+        "overview": "German daily news program, the oldest still existing program on German television.",
+        "popularity": 506.6721,
+        "posterPath": "/7dFZJ2ZJJdcmkp05B9NWlqTJ5tq.jpg",
+        "voteAverage": 6.8,
+        "voteCount": 256
+      }
+    ],
+    "totalPages": 1001,
+    "totalResults": 20001
+  }
+}

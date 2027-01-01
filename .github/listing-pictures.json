@@ -1,0 +1,62 @@
+[
+  {
+    "path": "reports",
+    "text": "widget"
+  },
+  {
+    "path": "activity",
+    "text": "widget"
+  },
+  {
+    "path": "jellyfin-integration",
+    "text": "widget"
+  },
+  {
+    "path": "qbittorrent-integration",
+    "text": "widget"
+  },
+  {
+    "path": "dashboard",
+    "text": "widget"
+  },
+  {
+    "path": "komga-integration",
+    "text": "widget"
+  },
+  {
+    "path": "palantarr-http-download",
+    "text": "widget"
+  },
+  {
+    "path": "youtube-integration",
+    "text": "view"
+  },
+  {
+    "path": "yt-dlp-integration",
+    "text": "widget"
+  },
+  {
+    "path": "palantarr-games",
+    "text": "widget"
+  },
+  {
+    "path": "palantarr-comics",
+    "text": "widget"
+  },
+  {
+    "path": "palantarr-movies",
+    "text": "widget"
+  },
+  {
+    "path": "palantarr-tv",
+    "text": "widget"
+  },
+  {
+    "path": "palantarr-videos",
+    "text": "view"
+  },
+  {
+    "path": "palantarr-videos",
+    "text": "widget"
+  }
+]

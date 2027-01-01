@@ -1,0 +1,427 @@
+{
+  "request": "GET /movie/upcoming?api_key=recorded&language=en-US",
+  "status": 200,
+  "answer": {
+    "dates": {
+      "maximum": "2026-12-30",
+      "minimum": "2026-12-09"
+    },
+    "page": 1,
+    "results": [
+      {
+        "adult": false,
+        "backdrop_path": "/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg",
+        "genre_ids": [
+          878,
+          28,
+          12
+        ],
+        "id": 1003596,
+        "original_language": "en",
+        "original_title": "Avengers: Doomsday",
+        "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+        "popularity": 256.7176,
+        "poster_path": "/sLYCyO58UvBuBtbHTQjPCCgJ4dG.jpg",
+        "release_date": "2026-12-16",
+        "softcore": false,
+        "title": "Avengers: Doomsday",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+        "genre_ids": [
+          99
+        ],
+        "id": 1765072,
+        "original_language": "en",
+        "original_title": "You Can See Everything",
+        "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+        "popularity": 107.4482,
+        "poster_path": "/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+        "release_date": "2026-10-16",
+        "softcore": false,
+        "title": "You Can See Everything",
+        "video": false,
+        "vote_average": 8.4,
+        "vote_count": 363
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/wdjW11Tp4w9EfDBxbjyBJvDVHDA.jpg",
+        "genre_ids": [
+          16,
+          12,
+          14,
+          10751,
+          35
+        ],
+        "id": 1538497,
+        "original_language": "en",
+        "original_title": "Hexed",
+        "overview": "An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice, they uncover family mysteries that could change the world of witches forever.",
+        "popularity": 89.7234,
+        "poster_path": "/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg",
+        "release_date": "2026-11-25",
+        "softcore": false,
+        "title": "Hexed",
+        "video": false,
+        "vote_average": 6.5,
+        "vote_count": 83
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/pmJmyFilPESnOxnrsx7hoHGdlix.jpg",
+        "genre_ids": [
+          35
+        ],
+        "id": 1584720,
+        "original_language": "tr",
+        "original_title": "Recep İvedik 8: Veresiye",
+        "overview": "Nurullah’s coffeehouse is on the verge of closing under mounting unpaid tabs. When Recep learns that one of its biggest debtors, Hulusi, was fired and denied his retirement payment, he decides to step in. Taking Hulusi’s place, Recep becomes a security guard for the first time. His new job soon leads him into a string of funny, unexpected, and increasingly complicated adventures in every new role.",
+        "popularity": 85.2269,
+        "poster_path": "/ceBi43r8lBssQ59hFqWxzN1tJ0s.jpg",
+        "release_date": "2026-12-11",
+        "softcore": false,
+        "title": "Recep Ivedik 8: On Tab",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg",
+        "genre_ids": [
+          878,
+          12
+        ],
+        "id": 1170608,
+        "original_language": "en",
+        "original_title": "Dune: Part Three",
+        "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+        "popularity": 77.1687,
+        "poster_path": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+        "release_date": "2026-12-15",
+        "softcore": false,
+        "title": "Dune: Part Three",
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/oG2xaOERbYKs9RtEtOBkkDqqChb.jpg",
+        "genre_ids": [
+          28,
+          53
+        ],
+        "id": 1562642,
+        "original_language": "en",
+        "original_title": "Ghost Soldier",
+        "overview": "Henry “Fitz” Fitzgerald has spent years living quietly off the grid, hiding from a past few people know anything about. But when a powerful foreign corporation moves into his hometown to seize his neighbors’ land for a massive payday, Fitz is forced to reveal who he really is: a former Special Forces soldier and advanced weapons developer. Armed with experimental technology, lethal combat skills, and an unwavering code of justice, Fitz wages a one-man war against an enemy that never saw him coming.",
+        "popularity": 68.9378,
+        "poster_path": "/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg",
+        "release_date": "2026-11-04",
+        "softcore": false,
+        "title": "Ghost Soldier",
+        "video": false,
+        "vote_average": 8.511,
+        "vote_count": 44
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/eZ239CUp1d6OryZEBPnO2n87gMG.jpg",
+        "genre_ids": [
+          878,
+          12
+        ],
+        "id": 693134,
+        "original_language": "en",
+        "original_title": "Dune: Part Two",
+        "overview": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.",
+        "popularity": 63.9901,
+        "poster_path": "/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+        "release_date": "2024-02-27",
+        "softcore": false,
+        "title": "Dune: Part Two",
+        "video": false,
+        "vote_average": 8.145,
+        "vote_count": 9121
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/2I1OFQJ0L9T0dpU6FobKFWV2PxX.jpg",
+        "genre_ids": [
+          878,
+          12
+        ],
+        "id": 687163,
+        "original_language": "en",
+        "original_title": "Project Hail Mary",
+        "overview": "Science teacher Ryland Grace wakes up on a spaceship light years from home with no recollection of who he is or how he got there. As his memory returns, he begins to uncover his mission: solve the riddle of the mysterious substance causing the sun to die out. He must call on his scientific knowledge and unorthodox ideas to save everything on Earth from extinction.",
+        "popularity": 61.5185,
+        "poster_path": "/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
+        "release_date": "2026-03-15",
+        "softcore": false,
+        "title": "Project Hail Mary",
+        "video": false,
+        "vote_average": 8.611,
+        "vote_count": 9119
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/9vVJCgiUJXbUSFOz1P4QOxHYnUU.jpg",
+        "genre_ids": [
+          10749,
+          14,
+          35
+        ],
+        "id": 1195803,
+        "original_language": "en",
+        "original_title": "Wicker",
+        "overview": "On the outskirts of a village by the sea, lives a Fisherwoman; smelly, single and perpetually ridiculed. One day, fed up with her stuffy, small-minded neighbours, she commissions herself a husband to be made from wicker. In an otherwise conservative town, this unconventional romance sparks outrage, jealousy and chaos.",
+        "popularity": 58.1024,
+        "poster_path": "/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
+        "release_date": "2026-10-21",
+        "softcore": false,
+        "title": "Wicker",
+        "video": false,
+        "vote_average": 7.528,
+        "vote_count": 107
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/xS0g3s4blsiPmtpjjb7chFjI1ip.jpg",
+        "genre_ids": [
+          878,
+          12
+        ],
+        "id": 438631,
+        "original_language": "en",
+        "original_title": "Dune",
+        "overview": "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence - a commodity capable of unlocking humanity's greatest potential - only those who can conquer their fear will survive.",
+        "popularity": 53.0724,
+        "poster_path": "/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+        "release_date": "2021-09-15",
+        "softcore": false,
+        "title": "Dune",
+        "video": false,
+        "vote_average": 7.787,
+        "vote_count": 16108
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/oqrYIDH4tvfEzPe1yqT4jzmAWHQ.jpg",
+        "genre_ids": [
+          878,
+          27,
+          28
+        ],
+        "id": 1381071,
+        "original_language": "ja",
+        "original_title": "ゴジラ-0.0",
+        "overview": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant. There is no third time. Everything ends here.",
+        "popularity": 47.4843,
+        "poster_path": "/hSmIJluOJmTWvJs4d7kHRxjc8s8.jpg",
+        "release_date": "2026-11-03",
+        "softcore": false,
+        "title": "Godzilla Minus Zero",
+        "video": false,
+        "vote_average": 7.632,
+        "vote_count": 334
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/m4TUa2ciEWSlk37rOsjiSIvZDXE.jpg",
+        "genre_ids": [
+          16,
+          10751,
+          14,
+          12
+        ],
+        "id": 129,
+        "original_language": "ja",
+        "original_title": "千と千尋の神隠し",
+        "overview": "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family.",
+        "popularity": 43.577,
+        "poster_path": "/jUo8cNmU400WtZiJss45HNXlQ2e.jpg",
+        "release_date": "2001-07-20",
+        "softcore": false,
+        "title": "Spirited Away",
+        "video": false,
+        "vote_average": 8.536,
+        "vote_count": 19334
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/lQNmDca1jbDtjo7WunEiqhWYtFA.jpg",
+        "genre_ids": [
+          12,
+          27,
+          53
+        ],
+        "id": 1244523,
+        "original_language": "en",
+        "original_title": "Beware Boiúna",
+        "overview": "A medical mission deep in the Amazon becomes a desperate fight for survival when a colossal ancient predator awakens, turning the jungle into a deadly battleground where nature decides who lives and dies.",
+        "popularity": 42.3706,
+        "poster_path": "/tENVMxKvOkslv8kagVNdIEQ13RT.jpg",
+        "release_date": "2026-10-01",
+        "softcore": false,
+        "title": "Beware Boiúna",
+        "video": false,
+        "vote_average": 5.9,
+        "vote_count": 78
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/1YOXsFT9UUZxs1R5j6RGjueI3G6.jpg",
+        "genre_ids": [
+          28,
+          35
+        ],
+        "id": 1078446,
+        "original_language": "en",
+        "original_title": "Violent Night 2",
+        "overview": "When Santa forgets the true meaning of Christmas, he finds himself in the heart of a lively mall community in desperate need of his help. Sapped of his magic, he’ll need another way to take on the goons threatening the mall, and time is running out. Santa has to rediscover his faith in goodness and call in some last-minute reinforcements from the one person no baddie wants to tangle with: Mrs. Claus.",
+        "popularity": 39.8371,
+        "poster_path": "/3yG1gcbTUFueYZh5NE0ReLRAe6U.jpg",
+        "release_date": "2026-12-02",
+        "softcore": false,
+        "title": "Violent Night 2",
+        "video": false,
+        "vote_average": 6.8,
+        "vote_count": 10
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/bDsmYvrzto7xrEwqDpLC3SPhn9A.jpg",
+        "genre_ids": [
+          18,
+          10752
+        ],
+        "id": 1422041,
+        "original_language": "es",
+        "original_title": "La bola negra",
+        "overview": "The intertwined lives of three men in three different eras, three lives intimately linked by sexuality and desire, pain, and legacy.",
+        "popularity": 37.1887,
+        "poster_path": "/7HwFQTMghL6HOvzEnXYUvyuZXeh.jpg",
+        "release_date": "2026-09-25",
+        "softcore": false,
+        "title": "LA BOLA NEGRA",
+        "video": false,
+        "vote_average": 7.9,
+        "vote_count": 284
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/sl5NJ1vtyhP9Vr88bB4blULsJYp.jpg",
+        "genre_ids": [
+          16,
+          12,
+          14
+        ],
+        "id": 791523,
+        "original_language": "en",
+        "original_title": "Wildwood",
+        "overview": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted baby brother from a murder of crows led by a mysterious woman named Alexandra.",
+        "popularity": 37.0186,
+        "poster_path": "/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
+        "release_date": "2026-10-22",
+        "softcore": false,
+        "title": "Wildwood",
+        "video": false,
+        "vote_average": 8.5,
+        "vote_count": 347
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/uAe2LEuZ2xg312FY7D8Ei4bl0aG.jpg",
+        "genre_ids": [
+          28,
+          53
+        ],
+        "id": 1294189,
+        "original_language": "en",
+        "original_title": "The Mongoose",
+        "overview": "A falsely accused war hero with nothing to lose leads police on an epic televised cross-country car chase, helped by members of his former Special Forces Army battalion and closely monitored by a fascinated public rooting for his safe getaway.",
+        "popularity": 33.9198,
+        "poster_path": "/eSS5mvSG84UUuvtbHel5Yu3Wik4.jpg",
+        "release_date": "2026-10-29",
+        "softcore": false,
+        "title": "The Mongoose",
+        "video": false,
+        "vote_average": 6.647,
+        "vote_count": 290
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/qqPspJFy0XrEoVTKZdp0Em7kej6.jpg",
+        "genre_ids": [
+          53,
+          80
+        ],
+        "id": 1457866,
+        "original_language": "en",
+        "original_title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+        "overview": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
+        "popularity": 30.9779,
+        "poster_path": "/5jO6rhfethzH7xdWl6KCOxCNCzQ.jpg",
+        "release_date": "2026-11-25",
+        "softcore": false,
+        "title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+        "video": false,
+        "vote_average": 7.7,
+        "vote_count": 39
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/4E5RVsSUG1A4Adwbqupu5w6kofZ.jpg",
+        "genre_ids": [
+          53,
+          18,
+          80
+        ],
+        "id": 1375441,
+        "original_language": "en",
+        "original_title": "Primetime",
+        "overview": "In 2006, To Catch a Predator host Chris Hansen sets out to make television history. When a high stakes operation goes fatally wrong, his veneered dream of fame curdles into a nightmare of performative justice.",
+        "popularity": 29.2941,
+        "poster_path": "/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
+        "release_date": "2026-09-23",
+        "softcore": false,
+        "title": "Primetime",
+        "video": false,
+        "vote_average": 6.7,
+        "vote_count": 537
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/9y9o686DsQg0KzPtERzcW7Cf8IE.jpg",
+        "genre_ids": [
+          16,
+          14,
+          12,
+          10751,
+          35
+        ],
+        "id": 1117898,
+        "original_language": "en",
+        "original_title": "The Cat in the Hat",
+        "overview": "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever.",
+        "popularity": 27.1474,
+        "poster_path": "/mWN6knIVJ2o7eGwSm7mOgSCwNUc.jpg",
+        "release_date": "2026-10-31",
+        "softcore": false,
+        "title": "The Cat in the Hat",
+        "video": false,
+        "vote_average": 7.4,
+        "vote_count": 39
+      }
+    ],
+    "total_pages": 39,
+    "total_results": 766
+  }
+}

@@ -1,0 +1,35 @@
+[package]
+name = "palantarr-e2e-integration"
+description = "What the live tests share: upstreams in Docker containers, seeded, and plugins as processes of their own"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+palantarr-sdk = { workspace = true, features = ["plugin", "testing"] }
+palantarr-server.workspace = true
+palantarr-stack-tests.workspace = true
+palantarr-store.workspace = true
+async-trait.workspace = true
+axum.workspace = true
+crc32fast.workspace = true
+hex.workspace = true
+reqwest.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+tokio = { workspace = true, features = ["io-util", "net"] }
+
+[dev-dependencies]
+base64.workspace = true
+chrono.workspace = true
+image.workspace = true
+# The server's own test support, which own_storage.rs takes.
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zip.workspace = true
+
+[lints]
+workspace = true

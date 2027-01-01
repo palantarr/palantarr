@@ -1,0 +1,34 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-dolphin-integration
+
+env: []
+  # - name: PALANTARR_DOLPHIN_INTEGRATION_MEDIA_ROOT
+  #   value: /media/library
+  # - name: PALANTARR_DOLPHIN_INTEGRATION_MAX_SESSIONS
+  #   value: "2"
+
+# Each game running has a Dolphin and a screen of its own. This is for two:
+# raise it with maxSessions.
+resources:
+  requests: { cpu: 5m, memory: 32Mi }
+  limits: { memory: 2Gi }
+
+# Dolphin, unpacked, and each game's own folder; its memory is shared
+# between its parts and with its screen.
+runs:
+  writable:
+    - { path: /tmp, sizeLimit: 1Gi, exec: true }
+  sharedMemory: 512Mi
+
+# The shared media volume (docs/administering/storage.md), the same claim
+# as every plugin working on it. Games are only read.
+mediaStorage:
+  readOnly: true
+#   enabled: true
+#   existingClaim: palantarr-media
+
+# The shared media volume (docs/administering/storage.md), the same claim
+# as every plugin working on it:
+# mediaStorage:
+#   enabled: true
+#   existingClaim: palantarr-media

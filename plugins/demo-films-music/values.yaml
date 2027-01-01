@@ -1,0 +1,8 @@
+# Values for deploy/helm/palantarr-plugin, installing the demo-films-music plugin:
+#
+#   helm install palantarr-plugin-demo-films-music deploy/helm/palantarr-plugin \
+#     -f plugins/demo-films-music/values.yaml --set serverUrl=http://palantarr-server:8081
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-demo-films-music
+
+env: []

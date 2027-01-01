@@ -1,0 +1,264 @@
+{
+  "request": "GET /person/66633/combined_credits?api_key=recorded&language=en-US",
+  "status": 200,
+  "answer": {
+    "cast": [],
+    "crew": [
+      {
+        "adult": false,
+        "backdrop_path": "/rpwWJbqI8br33aktuKTz1ml6uee.jpg",
+        "credit_id": "52fe44d59251416c75042907",
+        "department": "Writing",
+        "genre_ids": [
+          35,
+          18,
+          10749
+        ],
+        "id": 12257,
+        "job": "Screenplay",
+        "media_type": "movie",
+        "original_language": "en",
+        "original_title": "Home Fries",
+        "overview": "Dorian and Angus chase down their womanizing stepfather with a helicopter, frightening him to death. In his effort to cover their tracks, Dorian begins investigating his stepfather's mistress, Sally. She works at a fast-food drive-through, she's pregnant and Dorian quickly falls in love with her. Unfortunately, his scheming mother wants Sally dead. And Sally isn't sure she wants Dorian to be her child's father and also his brother.",
+        "popularity": 1.7642,
+        "poster_path": "/rXEpaJIPlBqKq7QepB8uowmeAT2.jpg",
+        "release_date": "1998-11-25",
+        "softcore": false,
+        "title": "Home Fries",
+        "video": false,
+        "vote_average": 5.1,
+        "vote_count": 110
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/1jPvMFRNRRAKjmbRcmpcYuDrRVt.jpg",
+        "credit_id": "52fe48e7c3a36847f817fc27",
+        "department": "Writing",
+        "genre_ids": [
+          14,
+          35,
+          10749
+        ],
+        "id": 55950,
+        "job": "Writer",
+        "media_type": "movie",
+        "original_language": "en",
+        "original_title": "Wilder Napalm",
+        "overview": "Wilder and Wallace are brothers and pyrokinetics. Ever since childhood they've been able to start fires with their minds but following a tragedy in which they accidentally killed a man, the brothers have grown up very differently. Wilder has become a regular 9-5 workaday joe but Wallace performs his feats with a traveling circus. When the circus comes to Wilder's home town Wallace starts coming on strong to Wilder's wife, Vida who, ironically, is a slight pyromaniac.",
+        "popularity": 0.8925,
+        "poster_path": "/hPTfbU3NWxTy5RUKG3h4WXXW4N5.jpg",
+        "release_date": "1993-08-20",
+        "softcore": false,
+        "title": "Wilder Napalm",
+        "video": false,
+        "vote_average": 5.6,
+        "vote_count": 30
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/9igMXvlUR1zrahnQdiXAg3dtaTb.jpg",
+        "credit_id": "5be2d25e0e0a2614b60124c0",
+        "department": "Writing",
+        "genre_ids": [
+          80,
+          18,
+          53
+        ],
+        "id": 559969,
+        "job": "Writer",
+        "media_type": "movie",
+        "original_language": "en",
+        "original_title": "El Camino: A Breaking Bad Movie",
+        "overview": "In the wake of his dramatic escape from captivity, Jesse Pinkman must come to terms with his past in order to forge some kind of future.",
+        "popularity": 8.4022,
+        "poster_path": "/ePXuKdXZuJx8hHMNr2yM4jY2L7Z.jpg",
+        "release_date": "2019-10-11",
+        "softcore": false,
+        "title": "El Camino: A Breaking Bad Movie",
+        "video": false,
+        "vote_average": 7.057,
+        "vote_count": 6038
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/9igMXvlUR1zrahnQdiXAg3dtaTb.jpg",
+        "credit_id": "5cd0552a0e0a2627aa016405",
+        "department": "Directing",
+        "genre_ids": [
+          80,
+          18,
+          53
+        ],
+        "id": 559969,
+        "job": "Director",
+        "media_type": "movie",
+        "original_language": "en",
+        "original_title": "El Camino: A Breaking Bad Movie",
+        "overview": "In the wake of his dramatic escape from captivity, Jesse Pinkman must come to terms with his past in order to forge some kind of future.",
+        "popularity": 8.4022,
+        "poster_path": "/ePXuKdXZuJx8hHMNr2yM4jY2L7Z.jpg",
+        "release_date": "2019-10-11",
+        "softcore": false,
+        "title": "El Camino: A Breaking Bad Movie",
+        "video": false,
+        "vote_average": 7.057,
+        "vote_count": 6038
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/xh0ZRdnL4pSqfW73HBf97xiNEFP.jpg",
+        "credit_id": "6a9f045fed47e3edd0ca4831",
+        "department": "Writing",
+        "genre_ids": [
+          14,
+          28
+        ],
+        "id": 8960,
+        "job": "Writer",
+        "media_type": "movie",
+        "original_language": "en",
+        "original_title": "Hancock",
+        "overview": "Hancock is a down-and-out superhero who's forced to employ a PR expert to help repair his image when the public grows weary of all the damage he's inflicted during his lifesaving heroics. The agent's idea of imprisoning the antihero to make the world miss him proves successful, but will Hancock stick to his new sense of purpose or slip back into old habits?",
+        "popularity": 8.4844,
+        "poster_path": "/7DyuV2G0hLEqHeueDfOqhZ2DVut.jpg",
+        "release_date": "2008-07-01",
+        "softcore": false,
+        "title": "Hancock",
+        "video": false,
+        "vote_average": 6.359,
+        "vote_count": 10725
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg",
+        "credit_id": "52542286760ee31328001a7b",
+        "department": "Creator",
+        "first_air_date": "2008-01-20",
+        "genre_ids": [
+          18,
+          80
+        ],
+        "id": 1396,
+        "job": "Creator",
+        "media_type": "tv",
+        "name": "Breaking Bad",
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "Breaking Bad",
+        "overview": "Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family's financial future at any cost as he enters the dangerous world of drugs and crime.",
+        "popularity": 199.4451,
+        "poster_path": "/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
+        "softcore": false,
+        "vote_average": 8.961,
+        "vote_count": 19326
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/AoFevRLyAzZHs2jVsgZkhzqiJhV.jpg",
+        "credit_id": "525782e719c29531db276bbb",
+        "department": "Creator",
+        "first_air_date": "2001-03-04",
+        "genre_ids": [
+          35,
+          18
+        ],
+        "id": 5715,
+        "job": "Creator",
+        "media_type": "tv",
+        "name": "The Lone Gunmen",
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "The Lone Gunmen",
+        "overview": "After years of playing second fiddle to Agents Mulder and Scully on  The X-Files, the trio of computer-hacking conspiracy geeks popularly known as The Lone Gunmen are finally heading out on their own. Never ones to stray far from the center of corporate and government intrigue, the threesome play like a misguided Mission Impossible team, embarking on a series of comic adventures that simultaneously highlight their genius and ineptitude.",
+        "popularity": 9.9353,
+        "poster_path": "/3vTu54RlPi0y3AzzUaGeqNmsFs3.jpg",
+        "softcore": false,
+        "vote_average": 6.792,
+        "vote_count": 108
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/rfxryDIv8huejujg4JueDJx8zCz.jpg",
+        "credit_id": "52599cb3760ee34661b60d94",
+        "department": "Creator",
+        "first_air_date": "2015-02-08",
+        "genre_ids": [
+          80,
+          18
+        ],
+        "id": 60059,
+        "job": "Creator",
+        "media_type": "tv",
+        "name": "Better Call Saul",
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "Better Call Saul",
+        "overview": "Six years before Saul Goodman meets Walter White. We meet him when the man who will become Saul Goodman is known as Jimmy McGill, a small-time lawyer searching for his destiny, and, more immediately, hustling to make ends meet. Working alongside, and, often, against Jimmy, is “fixer” Mike Ehrmantraut. The series tracks Jimmy’s transformation into Saul Goodman, the man who puts “criminal” in “criminal lawyer\".",
+        "popularity": 85.4162,
+        "poster_path": "/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg",
+        "softcore": false,
+        "vote_average": 8.716,
+        "vote_count": 7191
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/8LbosMH7p8vlcUkL13DrBVmeQPf.jpg",
+        "credit_id": "5482411cc3a3685c0e000d58",
+        "department": "Creator",
+        "first_air_date": "2015-03-01",
+        "genre_ids": [
+          35,
+          18
+        ],
+        "id": 61676,
+        "job": "Creator",
+        "media_type": "tv",
+        "name": "Battle Creek",
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "Battle Creek",
+        "overview": "In this mismatched buddy cop dramedy, an amazingly handsome, happy-go-lucky FBI agent is paired with a local, hard scrabble Michigan homicide detective. As they solve crimes together, their polar opposite methods only slightly outweigh their disdain for each other.",
+        "popularity": 7.4166,
+        "poster_path": "/5oqPaAiwflr1o4PlNvkAGRC9DCX.jpg",
+        "softcore": false,
+        "vote_average": 6.909,
+        "vote_count": 88
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/vNCNUxNHHgP0WsA19hxztUsG3yG.jpg",
+        "credit_id": "64466dc8b3f6f515559fb439",
+        "department": "Creator",
+        "first_air_date": "2025-11-06",
+        "genre_ids": [
+          18,
+          10765
+        ],
+        "id": 225171,
+        "job": "Creator",
+        "media_type": "tv",
+        "name": "Pluribus",
+        "origin_country": [
+          "US"
+        ],
+        "original_language": "en",
+        "original_name": "Pluribus",
+        "overview": "The most miserable person on Earth must save the world from happiness.",
+        "popularity": 22.3169,
+        "poster_path": "/z7Nga7Q9IGFWs5OEduY2gGFxnX3.jpg",
+        "softcore": false,
+        "vote_average": 7.928,
+        "vote_count": 1274
+      }
+    ],
+    "id": 66633
+  }
+}

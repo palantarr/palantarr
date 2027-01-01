@@ -1,0 +1,76 @@
+[
+  {
+    "case": "a reachable catalogue passes its check",
+    "call": "check.upstream",
+    "expect": { "ok": true }
+  },
+  {
+    "case": "search: Gutenberg's own catalogue, its books by number, each with its author",
+    "call": "search",
+    "input": { "q": "pride and prejudice" },
+    "expect": [
+      { "id": "1342", "media_type": "book", "title": "Pride and Prejudice", "subtitle": "Jane Austen", "in_library": false },
+      "..."
+    ]
+  },
+  {
+    "case": "search: the language setting narrows it to that language's books",
+    "call": "search",
+    "input": { "q": "pride", "language": "fr" },
+    "expect": [{ "title": "Traité de la concupiscence (French)" }, "..."]
+  },
+  {
+    "case": "lookup: a book's own feed gives its author, language and subjects",
+    "call": "item",
+    "input": { "id": "1342" },
+    "expect": {
+      "id": "1342",
+      "media_type": "book",
+      "title": "Pride and Prejudice",
+      "subtitle": "Austen, Jane",
+      "fields": {
+        "author": ["Austen, Jane"],
+        "language": ["en"],
+        "subject": ["England -- Fiction", "..."]
+      }
+    }
+  },
+  {
+    "case": "lookup: a number Gutenberg doesn't have is nothing",
+    "call": "item",
+    "input": { "id": "99999999" },
+    "expect": null
+  },
+  {
+    "case": "lookup: an id that isn't a number asks Gutenberg nothing",
+    "call": "item",
+    "input": { "id": "prideandprejudic20687gut" },
+    "expect": null
+  },
+  {
+    "case": "assets: a book's one asset is its EPUB, named by its title",
+    "call": "assets",
+    "input": { "id": "1342" },
+    "expect": {
+      "assets": [{ "id": "epub:1342", "filename": "Pride and Prejudice.epub", "role": "primary", "content_type": "application/epub+zip" }]
+    }
+  },
+  {
+    "case": "assets: a number Gutenberg doesn't have still names its EPUB, by its number",
+    "call": "assets",
+    "input": { "id": "99999999" },
+    "expect": { "assets": [{ "id": "epub:99999999", "filename": "gutenberg-99999999.epub" }] }
+  },
+  {
+    "case": "assets: an id that isn't a number has none, and asks Gutenberg nothing",
+    "call": "assets",
+    "input": { "id": "prideandprejudic20687gut" },
+    "expect": { "assets": [] }
+  },
+  {
+    "case": "assets: another media type has none",
+    "call": "assets",
+    "input": { "id": "1342", "media_type": "audiobook" },
+    "expect": { "assets": [] }
+  }
+]

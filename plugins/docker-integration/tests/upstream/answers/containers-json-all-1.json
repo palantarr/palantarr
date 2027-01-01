@@ -1,0 +1,226 @@
+{
+  "request": "GET /containers/json?all=1",
+  "status": 200,
+  "answer": [
+    {
+      "Command": "sleep 3600",
+      "Created": 1796299597,
+      "Health": {
+        "FailingStreak": 0,
+        "Status": "none"
+      },
+      "HostConfig": {
+        "NetworkMode": "bridge"
+      },
+      "Id": "717a3206bc540ca4779e978c64fb3fdd2c42c64cb247b50a7f4ee0f8354c1f5f",
+      "Image": "busybox:1.36",
+      "ImageID": "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+      "ImageManifestDescriptor": {
+        "annotations": {
+          "com.docker.official-images.bashbrew.arch": "amd64",
+          "org.opencontainers.image.base.name": "scratch",
+          "org.opencontainers.image.created": "2026-03-18T22:39:12Z",
+          "org.opencontainers.image.revision": "c1375496373e76f680b1ef5f713500e98921a45c",
+          "org.opencontainers.image.source": "https://github.com/docker-library/busybox.git",
+          "org.opencontainers.image.url": "https://hub.docker.com/_/busybox",
+          "org.opencontainers.image.version": "1.36.1-glibc"
+        },
+        "digest": "sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "platform": {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        "size": 610
+      },
+      "Labels": {},
+      "Mounts": "<hidden>",
+      "Names": [
+        "/sidecar"
+      ],
+      "NetworkSettings": "<hidden>",
+      "Ports": [],
+      "State": "running",
+      "Status": "Up 4 seconds"
+    },
+    {
+      "Command": "sleep 3600",
+      "Created": 1796299597,
+      "Health": {
+        "FailingStreak": 0,
+        "Status": "none"
+      },
+      "HostConfig": {
+        "NetworkMode": "bridge"
+      },
+      "Id": "fb70c196d9c44b9c6282cd32e8a34c1c694404d7658cc4cf7e55ebc3b8eee47a",
+      "Image": "busybox:1.36",
+      "ImageID": "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+      "ImageManifestDescriptor": {
+        "annotations": {
+          "com.docker.official-images.bashbrew.arch": "amd64",
+          "org.opencontainers.image.base.name": "scratch",
+          "org.opencontainers.image.created": "2026-03-18T22:39:12Z",
+          "org.opencontainers.image.revision": "c1375496373e76f680b1ef5f713500e98921a45c",
+          "org.opencontainers.image.source": "https://github.com/docker-library/busybox.git",
+          "org.opencontainers.image.url": "https://hub.docker.com/_/busybox",
+          "org.opencontainers.image.version": "1.36.1-glibc"
+        },
+        "digest": "sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "platform": {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        "size": 610
+      },
+      "Labels": {
+        "homepage.name": "Hidden",
+        "palantarr.dashboard.enable": "false"
+      },
+      "Mounts": "<hidden>",
+      "Names": [
+        "/hidden"
+      ],
+      "NetworkSettings": "<hidden>",
+      "Ports": [],
+      "State": "running",
+      "Status": "Up 4 seconds"
+    },
+    {
+      "Command": "true",
+      "Created": 1796299596,
+      "Health": {
+        "FailingStreak": 0,
+        "Status": "none"
+      },
+      "HostConfig": {
+        "NetworkMode": "bridge"
+      },
+      "Id": "6a1ba6197b6fd8831adabddcd9f279edede489e78cad0b4660ba955d75f329ee",
+      "Image": "busybox:1.36",
+      "ImageID": "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+      "ImageManifestDescriptor": {
+        "annotations": {
+          "com.docker.official-images.bashbrew.arch": "amd64",
+          "org.opencontainers.image.base.name": "scratch",
+          "org.opencontainers.image.created": "2026-03-18T22:39:12Z",
+          "org.opencontainers.image.revision": "c1375496373e76f680b1ef5f713500e98921a45c",
+          "org.opencontainers.image.source": "https://github.com/docker-library/busybox.git",
+          "org.opencontainers.image.url": "https://hub.docker.com/_/busybox",
+          "org.opencontainers.image.version": "1.36.1-glibc"
+        },
+        "digest": "sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "platform": {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        "size": 610
+      },
+      "Labels": {
+        "palantarr.dashboard.group": "Storage",
+        "palantarr.dashboard.name": "Backup"
+      },
+      "Mounts": "<hidden>",
+      "Names": [
+        "/backup"
+      ],
+      "NetworkSettings": "<hidden>",
+      "Ports": [],
+      "State": "exited",
+      "Status": "Exited (0) 5 seconds ago"
+    },
+    {
+      "Command": "sleep 3600",
+      "Created": 1796299595,
+      "Health": {
+        "FailingStreak": 0,
+        "Status": "none"
+      },
+      "HostConfig": {
+        "NetworkMode": "bridge"
+      },
+      "Id": "73c432c50a014699f6975946a174f22ab9b0e09bc52a10802f71be59a5da904b",
+      "Image": "busybox:1.36",
+      "ImageID": "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+      "ImageManifestDescriptor": {
+        "annotations": {
+          "com.docker.official-images.bashbrew.arch": "amd64",
+          "org.opencontainers.image.base.name": "scratch",
+          "org.opencontainers.image.created": "2026-03-18T22:39:12Z",
+          "org.opencontainers.image.revision": "c1375496373e76f680b1ef5f713500e98921a45c",
+          "org.opencontainers.image.source": "https://github.com/docker-library/busybox.git",
+          "org.opencontainers.image.url": "https://hub.docker.com/_/busybox",
+          "org.opencontainers.image.version": "1.36.1-glibc"
+        },
+        "digest": "sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "platform": {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        "size": 610
+      },
+      "Labels": {
+        "homepage.description": "Keeps the records",
+        "homepage.group": "Storage",
+        "homepage.name": "Database"
+      },
+      "Mounts": "<hidden>",
+      "Names": [
+        "/db"
+      ],
+      "NetworkSettings": "<hidden>",
+      "Ports": [],
+      "State": "running",
+      "Status": "Up 5 seconds"
+    },
+    {
+      "Command": "sleep 3600",
+      "Created": 1796299593,
+      "Health": {
+        "FailingStreak": 0,
+        "Status": "none"
+      },
+      "HostConfig": {
+        "NetworkMode": "bridge"
+      },
+      "Id": "e821c4926921eb6a891b0d87352e8cdcf75505a1e18960664e4901cf102ac7cd",
+      "Image": "busybox:1.36",
+      "ImageID": "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+      "ImageManifestDescriptor": {
+        "annotations": {
+          "com.docker.official-images.bashbrew.arch": "amd64",
+          "org.opencontainers.image.base.name": "scratch",
+          "org.opencontainers.image.created": "2026-03-18T22:39:12Z",
+          "org.opencontainers.image.revision": "c1375496373e76f680b1ef5f713500e98921a45c",
+          "org.opencontainers.image.source": "https://github.com/docker-library/busybox.git",
+          "org.opencontainers.image.url": "https://hub.docker.com/_/busybox",
+          "org.opencontainers.image.version": "1.36.1-glibc"
+        },
+        "digest": "sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "platform": {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        "size": 610
+      },
+      "Labels": {
+        "palantarr.dashboard.group": "Media",
+        "palantarr.dashboard.href": "https://web.example",
+        "palantarr.dashboard.name": "Web",
+        "palantarr.dashboard.order": "1"
+      },
+      "Mounts": "<hidden>",
+      "Names": [
+        "/web"
+      ],
+      "NetworkSettings": "<hidden>",
+      "Ports": [],
+      "State": "running",
+      "Status": "Up 6 seconds"
+    }
+  ]
+}

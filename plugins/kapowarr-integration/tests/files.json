@@ -1,0 +1,32 @@
+[
+  {
+    "case": "a volume's issue files, named within its folder, each holding its issue",
+    "folder": "/comics/Saga (2012)",
+    "issues": [
+      { "id": 11, "volume_id": 1, "issue_number": "1", "title": "Chapter One", "date": "2012-03-14", "monitored": true,
+        "files": [{ "id": 5, "filepath": "/comics/Saga (2012)/Saga (2012) Volume 01 Issue 001.cbz", "size": 52428800 }] },
+      { "id": 12, "volume_id": 1, "issue_number": "2", "title": null, "date": "2012-04-11", "monitored": true,
+        "files": [{ "id": 6, "filepath": "/comics/Saga (2012)/Saga (2012) Volume 01 Issue 002.cbz", "size": 50331648 }] },
+      { "id": 13, "volume_id": 1, "issue_number": "66", "title": "Chapter Sixty-Six", "date": "2026-12-09", "monitored": true, "files": [] }
+    ],
+    "expect": [
+      { "name": "Saga (2012) Volume 01 Issue 001.cbz", "size_bytes": 52428800, "parts": ["issue-11"] },
+      { "name": "Saga (2012) Volume 01 Issue 002.cbz", "size_bytes": 50331648, "parts": ["issue-12"] }
+    ]
+  },
+  {
+    "case": "a collected edition is one file holding each of its issues",
+    "folder": "/comics/Saga (2012)",
+    "issues": [
+      { "id": 21, "issue_number": "1", "files": [{ "id": 9, "filepath": "/comics/Saga (2012)/Saga Volume 1 TPB.cbz", "size": 300000000 }] },
+      { "id": 22, "issue_number": "2", "files": [{ "id": 9, "filepath": "/comics/Saga (2012)/Saga Volume 1 TPB.cbz", "size": 300000000 }] }
+    ],
+    "expect": [{ "name": "Saga Volume 1 TPB.cbz", "size_bytes": 300000000, "parts": ["issue-21", "issue-22"] }]
+  },
+  {
+    "case": "a volume with no files has none",
+    "folder": "/comics/Paper Girls (2015)",
+    "issues": [{ "id": 31, "issue_number": "1", "files": [] }],
+    "expect": []
+  }
+]

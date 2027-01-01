@@ -1,0 +1,40 @@
+[
+  {
+    "case": "no ComicInfo: the first page by name",
+    "entries": [["002.jpg", "page two"], ["001.jpg", "page one"], ["notes.txt", "not a page"]],
+    "cover": "page one"
+  },
+  {
+    "case": "pages in a folder, sorted without regard to case",
+    "entries": [["Issue 3/b.png", "page b"], ["Issue 3/A.png", "page a"]],
+    "cover": "page a"
+  },
+  {
+    "case": "ComicInfo names its front cover, by page index",
+    "entries": [
+      ["001.jpg", "page one"],
+      ["002.jpg", "page two"],
+      ["ComicInfo.xml", "<ComicInfo><Series>Pioneer Tales</Series><Pages><Page Image=\"0\" Type=\"InnerCover\"/><Page Image=\"1\" Type=\"FrontCover\"/></Pages></ComicInfo>"]
+    ],
+    "cover": "page two"
+  },
+  {
+    "case": "ComicInfo's front cover past its pages: the first page",
+    "entries": [
+      ["001.jpg", "page one"],
+      ["ComicInfo.xml", "<ComicInfo><Pages><Page Image=\"9\" Type=\"FrontCover\"/></Pages></ComicInfo>"]
+    ],
+    "cover": "page one"
+  },
+  {
+    "case": "deflated pages",
+    "deflated": true,
+    "entries": [["01.webp", "the cover"], ["02.webp", "the next"]],
+    "cover": "the cover"
+  },
+  {
+    "case": "no pages: no cover",
+    "entries": [["ComicInfo.xml", "<ComicInfo><Series>X</Series></ComicInfo>"]],
+    "cover": null
+  }
+]

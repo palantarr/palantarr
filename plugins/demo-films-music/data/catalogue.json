@@ -1,0 +1,130 @@
+{
+  "works": [
+    {
+      "id": "f1",
+      "media_type": "movie",
+      "title": "Frankenstein",
+      "year": 1910,
+      "tags": {
+        "author": ["J. Searle Dawley", "Mary Shelley"],
+        "director": ["J. Searle Dawley"],
+        "cast": ["Augustus Phillips", "Charles Ogle", "Mary Fuller"],
+        "studio": ["Edison Manufacturing Company"],
+        "genre": ["Horror", "Silent"],
+        "collection": ["Frankenstein"]
+      },
+      "owned": true,
+      "added": "2026-11-15T18:00:00Z",
+      "license": "Public Domain (US, published 1910)",
+      "link": "https://en.wikipedia.org/wiki/Frankenstein_(1910_film)",
+      "overview": "Edison's one-reel Frankenstein, the first film of Mary Shelley's novel: Frankenstein creates his monster in a cauldron, and is haunted by it until his wedding day. Public domain.",
+      "external_ids": { "imdb": "tt0001223" },
+      "cover": {
+        "source": "https://upload.wikimedia.org/wikipedia/commons/8/88/Frankenstein_%281910%29_poster.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Frankenstein_(1910)_poster.jpg",
+        "licence": "Public domain",
+        "credit": "Poster (Edison Manufacturing Company, 1910)"
+      }
+    },
+    {
+      "id": "f2",
+      "media_type": "movie",
+      "title": "Nosferatu",
+      "year": 1922,
+      "tags": {
+        "author": ["Henrik Galeen", "Bram Stoker"],
+        "director": ["F. W. Murnau"],
+        "cast": ["Max Schreck", "Gustav von Wangenheim", "Greta Schröder", "Alexander Granach"],
+        "studio": ["Prana Film"],
+        "genre": ["Horror", "Silent"],
+        "collection": ["Dracula"]
+      },
+      "owned": true,
+      "added": "2026-11-08T18:00:00Z",
+      "license": "Public Domain (US, published 1922; worldwide since 2019)",
+      "link": "https://en.wikipedia.org/wiki/Nosferatu",
+      "overview": "Murnau's unauthorised Dracula: the estate agent Hutter travels to Count Orlok's castle, and the vampire follows him home. Public domain.",
+      "external_ids": { "imdb": "tt0013442" },
+      "cover": {
+        "source": "https://upload.wikimedia.org/wikipedia/en/9/90/Nosferatu_poster_%28Albin_Grau%2C_1922%29_1.jpg",
+        "page": "https://en.wikipedia.org/wiki/File:Nosferatu_poster_(Albin_Grau,_1922)_1.jpg",
+        "licence": "Public domain in the US",
+        "credit": "Poster by Albin Grau (1922)"
+      }
+    },
+    {
+      "id": "f3",
+      "media_type": "movie",
+      "title": "Sherlock Holmes",
+      "year": 1916,
+      "tags": {
+        "author": ["H. S. Sheldon", "William Gillette", "Arthur Conan Doyle"],
+        "director": ["Arthur Berthelet"],
+        "cast": ["William Gillette", "Edward Fielding", "Ernest Maupain"],
+        "studio": ["Essanay Studios"],
+        "genre": ["Mystery", "Silent"],
+        "collection": ["Sherlock Holmes"]
+      },
+      "owned": true,
+      "added": "2026-11-01T18:00:00Z",
+      "license": "Public Domain (US, published 1916)",
+      "link": "https://en.wikipedia.org/wiki/Sherlock_Holmes_(1916_film)",
+      "overview": "William Gillette plays the Holmes of his own stage play, against Professor Moriarty; thought lost until a print was found in 2014. Public domain.",
+      "external_ids": { "iarchive": "SherlockHolmes1916" },
+      "cover": {
+        "source": "https://upload.wikimedia.org/wikipedia/commons/0/06/Sherlock_Holmes_1916_2.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sherlock_Holmes_1916_2.jpg",
+        "licence": "Public domain",
+        "credit": "Trade advertisement (Moving Picture World, 1916)"
+      }
+    },
+    {
+      "id": "f4",
+      "media_type": "movie",
+      "title": "Big Buck Bunny",
+      "year": 2008,
+      "tags": {
+        "author": ["Sacha Goedegebure"],
+        "director": ["Sacha Goedegebure"],
+        "studio": ["Blender Institute"],
+        "genre": ["Animation", "Comedy"]
+      },
+      "owned": true,
+      "added": "2026-10-18T18:00:00Z",
+      "license": "CC BY 3.0",
+      "link": "https://en.wikipedia.org/wiki/Big_Buck_Bunny",
+      "overview": "A giant rabbit takes his revenge on three rodents who bully the forest's smaller creatures: the Blender Foundation's second open film. © 2008 Blender Foundation, www.bigbuckbunny.org, licensed CC BY 3.0.",
+      "external_ids": { "imdb": "tt1254207" },
+      "cover": {
+        "source": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Big_buck_bunny_poster_big.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Big_buck_bunny_poster_big.jpg",
+        "licence": "CC BY 3.0",
+        "credit": "© Blender Foundation, www.bigbuckbunny.org"
+      }
+    },
+    {
+      "id": "r1",
+      "media_type": "music",
+      "title": "Danse macabre",
+      "year": 1915,
+      "tags": {
+        "artist": ["Prince's Orchestra"],
+        "author": ["Camille Saint-Saëns"],
+        "genre": ["Classical", "Horror"]
+      },
+      "owned": true,
+      "added": "2026-10-25T18:00:00Z",
+      "license": "Public Domain (US, sound recording published 1915)",
+      "link": "https://www.loc.gov/item/jukebox-651962/",
+      "overview": "Saint-Saëns' tone poem of Death fiddling for the dead at midnight, recorded by Prince's Orchestra for Columbia on 10 August 1915. Public domain.",
+      "external_ids": { "iarchive": "loc-jukebox-651962-danse-macabre" },
+      "cover": {
+        "source": "https://archive.org/download/loc-jukebox-651962-danse-macabre/jukebox-651962_label.jpg",
+        "page": "https://archive.org/details/loc-jukebox-651962-danse-macabre",
+        "licence": "Public domain",
+        "credit": "The record's label (Columbia Graphophone Company, 1915), from the Library of Congress National Jukebox"
+      }
+    }
+  ],
+  "events": []
+}

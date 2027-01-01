@@ -1,0 +1,245 @@
+{
+  "request": "POST /games fields id,name,alternative_names.name,summary,first_release_date,rating,url,cover.image_id,screenshots.image_id,platforms.name,genres.name,involved_companies.company.name,involved_companies.developer,involved_companies.publisher,collections.name,franchises.name; where involved_companies.company = (70) & involved_companies.publisher = true & first_release_date >= 1767225600; sort first_release_date desc; limit 3;",
+  "status": 200,
+  "answer": [
+    {
+      "cover": {
+        "id": 649796,
+        "image_id": "codxdw"
+      },
+      "first_release_date": 1830211200,
+      "id": 407138,
+      "involved_companies": [
+        {
+          "company": {
+            "id": 1394,
+            "name": "Omega Force"
+          },
+          "developer": true,
+          "id": 404760,
+          "publisher": false
+        },
+        {
+          "company": {
+            "id": 1617,
+            "name": "Game Freak"
+          },
+          "developer": true,
+          "id": 404761,
+          "publisher": false
+        },
+        {
+          "company": {
+            "id": 70,
+            "name": "Nintendo"
+          },
+          "developer": false,
+          "id": 404762,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 1074,
+            "name": "The Pokémon Company"
+          },
+          "developer": false,
+          "id": 404763,
+          "publisher": true
+        }
+      ],
+      "name": "Pokémon Pokopia: Part 3",
+      "platforms": [
+        {
+          "id": 508,
+          "name": "Nintendo Switch 2"
+        }
+      ],
+      "url": "https://www.igdb.com/games/pokemon-pokopia-part-3"
+    },
+    {
+      "collections": [
+        {
+          "id": 1161,
+          "name": "Xenoblade Chronicles"
+        }
+      ],
+      "cover": {
+        "id": 570618,
+        "image_id": "coc8ai"
+      },
+      "first_release_date": 1830211200,
+      "franchises": [
+        {
+          "id": 1932,
+          "name": "Xenoblade"
+        },
+        {
+          "id": 4564,
+          "name": "Xeno"
+        }
+      ],
+      "genres": [
+        {
+          "id": 12,
+          "name": "Role-playing (RPG)"
+        }
+      ],
+      "id": 405450,
+      "involved_companies": [
+        {
+          "company": {
+            "id": 1119,
+            "name": "Monolith Soft"
+          },
+          "developer": true,
+          "id": 393314,
+          "publisher": false
+        },
+        {
+          "company": {
+            "id": 70,
+            "name": "Nintendo"
+          },
+          "developer": false,
+          "id": 393315,
+          "publisher": true
+        }
+      ],
+      "name": "Xenoblade Genesis",
+      "platforms": [
+        {
+          "id": 508,
+          "name": "Nintendo Switch 2"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": 1854871,
+          "image_id": "sc13r87"
+        },
+        {
+          "id": 1854872,
+          "image_id": "sc13r88"
+        },
+        {
+          "id": 1854873,
+          "image_id": "sc13r89"
+        }
+      ],
+      "summary": "A new beginning for the Xenoblade series is coming to Nintendo Switch 2 in 2027.",
+      "url": "https://www.igdb.com/games/xenoblade-genesis"
+    },
+    {
+      "alternative_names": [
+        {
+          "id": 264031,
+          "name": "Pokemon Winds"
+        },
+        {
+          "id": 301940,
+          "name": "Pokémon Vento"
+        },
+        {
+          "id": 302032,
+          "name": "Pokémon Viento"
+        },
+        {
+          "id": 302033,
+          "name": "Pokémon Wind"
+        },
+        {
+          "id": 302034,
+          "name": "Pokémon Vents"
+        }
+      ],
+      "collections": [
+        {
+          "id": 314,
+          "name": "Pokémon"
+        }
+      ],
+      "cover": {
+        "id": 544664,
+        "image_id": "cobo9k"
+      },
+      "first_release_date": 1830211200,
+      "franchises": [
+        {
+          "id": 60,
+          "name": "Pokémon"
+        }
+      ],
+      "genres": [
+        {
+          "id": 12,
+          "name": "Role-playing (RPG)"
+        }
+      ],
+      "id": 393105,
+      "involved_companies": [
+        {
+          "company": {
+            "id": 1617,
+            "name": "Game Freak"
+          },
+          "developer": true,
+          "id": 374159,
+          "publisher": false
+        },
+        {
+          "company": {
+            "id": 1074,
+            "name": "The Pokémon Company"
+          },
+          "developer": false,
+          "id": 374162,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 70,
+            "name": "Nintendo"
+          },
+          "developer": false,
+          "id": 374219,
+          "publisher": true
+        }
+      ],
+      "name": "Pokémon Winds",
+      "platforms": [
+        {
+          "id": 508,
+          "name": "Nintendo Switch 2"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": 1793762,
+          "image_id": "sc12g2q"
+        },
+        {
+          "id": 1793759,
+          "image_id": "sc12g2n"
+        },
+        {
+          "id": 1793760,
+          "image_id": "sc12g2o"
+        },
+        {
+          "id": 1793761,
+          "image_id": "sc12g2p"
+        },
+        {
+          "id": 1793763,
+          "image_id": "sc12g2r"
+        },
+        {
+          "id": 1793758,
+          "image_id": "sc12g2m"
+        }
+      ],
+      "summary": "Pokémon Winds and Pokémon Waves are upcoming role-playing video games developed by Game Freak and published by Nintendo and The Pokémon Company for the Nintendo Switch 2. Announced on 27 February 2026, on the franchise's 30th anniversary, they are the first installments in the tenth generation of the Pokémon video game series and the first to be exclusively available on the Switch 2. They are set to release in 2027.",
+      "url": "https://www.igdb.com/games/pokemon-winds"
+    }
+  ]
+}

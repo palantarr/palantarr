@@ -1,0 +1,12 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-kavita-integration
+
+env: []
+  # - name: PALANTARR_KAVITA_INTEGRATION_URL
+  #   value: http://kavita:5000
+  # - name: PALANTARR_KAVITA_INTEGRATION_API_KEY
+  #   valueFrom: { secretKeyRef: { name: kavita, key: api-key } }
+  # - name: PALANTARR_KAVITA_INTEGRATION_PUBLIC_URL
+  #   value: https://kavita.example
+  # - name: PALANTARR_KAVITA_INTEGRATION_MEDIA_ROOT
+  #   value: /data

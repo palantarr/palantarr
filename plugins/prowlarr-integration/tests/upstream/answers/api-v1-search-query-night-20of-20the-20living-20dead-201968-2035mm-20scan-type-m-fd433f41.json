@@ -1,0 +1,152 @@
+{
+  "request": "GET /api/v1/search?query=Night%20of%20the%20Living%20Dead%201968%2035mm%20scan&type=movie",
+  "status": 200,
+  "answer": [
+    {
+      "age": 94,
+      "ageHours": 2261.939927464472,
+      "ageMinutes": 135716.39564790833,
+      "categories": [
+        {
+          "id": 2000,
+          "name": "Movies",
+          "subCategories": [
+            {
+              "id": 2010,
+              "name": "Movies/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            },
+            {
+              "id": 2030,
+              "name": "Movies/SD",
+              "subCategories": []
+            },
+            {
+              "id": 2040,
+              "name": "Movies/HD",
+              "subCategories": []
+            },
+            {
+              "id": 2045,
+              "name": "Movies/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 2050,
+              "name": "Movies/BluRay",
+              "subCategories": []
+            },
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2070,
+              "name": "Movies/DVD",
+              "subCategories": []
+            },
+            {
+              "id": 2080,
+              "name": "Movies/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 2090,
+              "name": "Movies/x265",
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": 112696,
+          "subCategories": []
+        },
+        {
+          "id": 5000,
+          "name": "TV",
+          "subCategories": [
+            {
+              "id": 5010,
+              "name": "TV/WEB-DL",
+              "subCategories": []
+            },
+            {
+              "id": 5020,
+              "name": "TV/Foreign",
+              "subCategories": []
+            },
+            {
+              "id": 5030,
+              "name": "TV/SD",
+              "subCategories": []
+            },
+            {
+              "id": 5040,
+              "name": "TV/HD",
+              "subCategories": []
+            },
+            {
+              "id": 5045,
+              "name": "TV/UHD",
+              "subCategories": []
+            },
+            {
+              "id": 5050,
+              "name": "TV/Other",
+              "subCategories": []
+            },
+            {
+              "id": 5060,
+              "name": "TV/Sport",
+              "subCategories": []
+            },
+            {
+              "id": 5070,
+              "name": "TV/Anime",
+              "subCategories": []
+            },
+            {
+              "id": 5080,
+              "name": "TV/Documentary",
+              "subCategories": []
+            },
+            {
+              "id": 5090,
+              "name": "TV/x265",
+              "subCategories": []
+            }
+          ]
+        }
+      ],
+      "downloadUrl": "http://upstream.invalid/1/download?apikey=<api-key>&link=YWx6NlNTdkVCTjB6S0xYd0xJakY0YXZUM3VGSWNsc0E1d2ZrOUdHODlEYnR2aWdVclBuL0VOOFl0dElIR1pGV2RXbEJCNHp6NlN3YlE2ZkhXSEZNL0hUQUl4dXdYZDh2THJiaGE0VVVrUkEvaUFpYy9CTXFsaFNjMTZiZ1FEeDBQZk1OSHJoN2JhNWVUQ2JUamwxSlRaNGNlYlEyOUw1Ukt2ZEY1d2tBTndBaGZ5a1NVdkp3ZGxhUDBJc2FpTjIw&file=Night+Of+The+Living+Dead+(1968)+35mm+scan",
+      "fileName": "Night Of The Living Dead (1968) 35mm scan.torrent",
+      "grabs": 240,
+      "guid": "https://archive.org/download/night-of-the-living-dead-1968-35mm-scan/night-of-the-living-dead-1968-35mm-scan_archive.torrent",
+      "imdbId": 0,
+      "indexer": "Internet Archive",
+      "indexerFlags": [
+        "freeleech"
+      ],
+      "indexerId": 1,
+      "infoHash": "1073d3c79d71224dc4a2a66c41651a1f29c5c9db",
+      "infoUrl": "https://archive.org/details/night-of-the-living-dead-1968-35mm-scan",
+      "leechers": 1,
+      "magnetUrl": "http://upstream.invalid/1/download?apikey=<api-key>&link=YTgrOFJFamsvTUpaZEEwdFdNNkpQTUgvNENsdDcwWWRqVUZ1N25PTVpRV2g0azFMcENOSUFjdWlRU2M4d0JFUzlrcFNQZUh3OTFwVzJ3RG1DTzFGUnVKMEVjWU5oVHlHdVRpOWVOVmwzYzRnQmllQ0gwYWZXNzJtSXllWE01amdMaTJqeVpic3hDd1ZuTjI0WW1uN3docjV5aGwwazBHVUMrVGk0TTAwSmFnbXVYaHdWQjdsZFJ0ayttT0xRTWZ3YzYvZDhIV3Z2YzdVV3h4ZG8ycG1kWkJlbmhYWnRac3cwbHBPTlhhVXZsZi94SGtlTWUzTVpEZVR5cVdaN2lhTzgzYko3djR6Z0RUNXVVakJRWCtaZkI0MEgyWTM3WDNvODQzVThGTS8zYjI1QVNVNDdxWG1FZXNrQ2JHWDhwd2QwMnNVejRSYjVraFVzWi9MdUE0cjIwaWRhNWp0L1ZjckNqWmR2dStQa05FMUtZaEpzK0t6U3puMFZIWW5yeXQ3TSt5VGw4cHpkM3Voci9QZW9jZjBCVG5nL3E4dkgvQ2NqcnRKYlh0SVJ6eEg0cTZMTVpVd2RpTjd1VitSbmNKUlUreUhQNU5IWkU1RGNMYW5IRW9qeVFsWHBCZGZubnBFM3pDK3ZwNHFsWjZZdTFRVWQwYk84VVg4bFFUSW81NWxNbHc4ZlF2elYxbmVleFp1VTZZUkhTQmhqSlh5dE9RTWh2WHl2OHJmZFV4aWNiRjVOU3FQelBZY0tUT1pJQXo5V1J1Y09qSXRjY21JMGkxZld0MUJxYTg0ZVhVRWxJUDJReCsrSXhPUWI3OXNOTVYvcERHaWp2V1dLa01hOHlHbGdmVFQxZTQzZ2lCWWM1dFhoVkhzenBEalUrTW83RlJHTExSOUd2ZnIzMEljOVJ1aGlwRzlzMFh6ZDdJZ0dsM3F6ZUdudFNnUGpFN2NQZTJ3T2F6TFpNbEJVcEFPV1lCdC96YndwV01GUUFoeGdTK0swWWlTOFE4TzliRURiQkc4cStTQ3cxN1loajREZkptc21HcFNQYjRiVndETml1eDBlV0FxbTBsSS80OHVOYm5iR09VODZiaXZpbWlRMm5PbGhnbS9tM25OazhXd1ZyZW8wYXU0OU5UbFdtNUxaUFBZcXdVSWZPSFZUWFNacngxZTBIVzhlaTdPcHYvVXJpdndrYzNlYTZEZDNuVmNpdmdOYThDNm5KVkhyQlRoeUxvb28yczcyODdvUWQ2RXI2VnZ2NE1STDZUZHJZWUtFd1Z1MHVuN0tSOGpaenlTWlVxL0RjNjJNcXNEWkJPd1lTSWFId0JJUVlPZGNNdTdvS1pRMmNPanMwQkdnRkFnQ3BCSG9aRFc3QUUvWkV3ODRsNW5ycEhNZnUrbkg5VVFycnp4UDB0d2xNc1BneXpsWmVXbTl4bmNHK0FOcEFIbUN2OXI5YWRHWW5LQU5xNmluWDJ0N3FiUzgwR0RJU3l6ZlZUeGd0WjBtQ2gzalJpeUZpY0VVSnpkWlh3cVpFUU84WnZweGYzSjltVXkxc3RhdS95Q1d4K2pUQmhIWlMrNTMvUHhERFdIbWRNdGl3S0RTNlFnMXlkcTltNjBpcmw0QjBZUEtKWjFwNDdZRUgrTDBtRDRjYlhkek0xbkRYZnJ4VXJMNUVwS2RYMHp0VFgyQ1hKUSs3Z3VnYklrdEw1YVVJamordUxoUFBvM1pJNk5oRHVjTStURytxalhWbUplTVQzcW9DR3pOdXZDSTBocEo1YUJzYXZ2aUZXQVJyWUEvS1BvcWpMSFhEL0dlV1k2Wk5TMENQOCtLT3VjV3duNlUwMnJETjhDOTNlNHgzNldIdTlUZHdGOTlwMmJtdHVmTUVnNy9zUTF5aGQ0SnBuODBHbDJSTENnQysyZVcwaFM1T3pXa09Eeml0RUp6QThqV0F4cGRqNS9HUGRLZGZIYWZxYUN3ZSsySE9Vbk9pem9hZzhXRm9VbkQxYnVTaEZEcVFsU3JQMXBjcGRLZjI5b056dXRFWGE1TnRqazZpY0Vmb0tTZTRkY0hhbVlpTmt4RU5IbHhYa081bkxZNTkxSXFRVk1JTHdjTjIvb1ROaz0&file=Night+Of+The+Living+Dead+(1968)+35mm+scan",
+      "protocol": "torrent",
+      "publishDate": "2026-08-29T18:29:41Z",
+      "seeders": 1,
+      "size": 5903237518,
+      "sortTitle": "night living dead 1968 35mm scan",
+      "title": "Night Of The Living Dead (1968) 35mm scan",
+      "tmdbId": 0,
+      "tvMazeId": 0,
+      "tvdbId": 0
+    }
+  ]
+}

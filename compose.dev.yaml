@@ -1,0 +1,20 @@
+# Development additions to compose.yaml, not part of an install:
+#   docker compose -f compose.yaml -f compose.dev.yaml up -d
+# with OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-lgtm:4318 in .env, then Grafana
+# is at http://localhost:3000. See docs/developing/palantarr/dev-loop.md.
+
+services:
+  # Local OpenTelemetry LGTM stack (Loki, Grafana, Tempo, Mimir/Prometheus).
+  otel-lgtm:
+    image: grafana/otel-lgtm:0.11.4@sha256:518d264f8f57afd9f0f73b9b85a4e6440afec0254ea1d78a8333330070d40175
+    restart: unless-stopped
+    networks: [plugins]
+    environment:
+      GOMEMLIMIT: 768MiB
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+      - "127.0.0.1:4318:4318"
+    volumes:
+      - ./deploy/observability/grafana/provisioning/dashboards/palantarr.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/palantarr.yaml:ro
+      - ./deploy/observability/grafana/dashboards:/otel-lgtm/palantarr-dashboards:ro
+      - ./deploy/observability/tempo.yaml:/otel-lgtm/tempo-config.yaml:ro

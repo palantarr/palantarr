@@ -1,0 +1,31 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-palantarr-movies
+
+# A manager holds its whole library while it scans and answers for it, past
+# the chart's 64Mi: docs/administering/configuration.md.
+resources:
+  limits: { memory: 256Mi }
+
+env: []
+  # - name: PALANTARR_MOVIES_LIBRARY_ROOT
+  #   value: /media/library/movies
+  # - name: PALANTARR_MOVIES_DOWNLOADS_ROOT
+  #   value: /media/downloads/movies
+  # - name: PALANTARR_MOVIES_RECYCLE_DIR
+  #   value: /media/recycle/movies
+  # - name: PALANTARR_MOVIES_REMOTE_PATH_MAPPINGS
+  #   value: "[{\"client\":\"a-client\",\"remote\":\"/downloads\",\"local\":\"/media/downloads\"}]"
+  # - name: PALANTARR_MOVIES_SEED_RATIO
+  #   value: "1"
+  # - name: PALANTARR_MOVIES_SEED_MINUTES
+  #   value: "4320"
+  # - name: PALANTARR_MOVIES_VARIANT
+  #   value: ""
+  # - name: PALANTARR_MOVIES_RENAME_TEMPLATE
+  #   value: "{title} ({year})/{title} ({year}) [{quality}].{ext}"
+
+# The shared media volume (docs/administering/storage.md), the same claim
+# as every plugin working on it:
+# mediaStorage:
+#   enabled: true
+#   existingClaim: palantarr-media

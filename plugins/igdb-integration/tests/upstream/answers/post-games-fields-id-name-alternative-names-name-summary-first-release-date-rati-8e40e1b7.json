@@ -1,0 +1,569 @@
+{
+  "request": "POST /games fields id,name,alternative_names.name,summary,first_release_date,rating,url,cover.image_id,screenshots.image_id,platforms.name,genres.name,involved_companies.company.name,involved_companies.developer,involved_companies.publisher,collections.name,franchises.name; where total_rating_count != null; sort total_rating_count desc; limit 3;",
+  "status": 200,
+  "answer": [
+    {
+      "alternative_names": [
+        {
+          "id": 30476,
+          "name": "俠盜獵車手 5"
+        },
+        {
+          "id": 168251,
+          "name": "Grand Theft Auto V Legacy"
+        },
+        {
+          "id": 89447,
+          "name": "GTA 5"
+        },
+        {
+          "id": 89445,
+          "name": "GTA V"
+        },
+        {
+          "id": 90133,
+          "name": "그랜드 테프트 오토 V "
+        },
+        {
+          "id": 103297,
+          "name": "Grand Theft Auto 5"
+        },
+        {
+          "id": 119282,
+          "name": "GTAV"
+        },
+        {
+          "id": 119283,
+          "name": "GTA5"
+        }
+      ],
+      "collections": [
+        {
+          "id": 847,
+          "name": "Grand Theft Auto"
+        }
+      ],
+      "cover": {
+        "id": 120937,
+        "image_id": "co2lbd"
+      },
+      "first_release_date": 1379376000,
+      "franchises": [
+        {
+          "id": 493,
+          "name": "Grand Theft Auto"
+        }
+      ],
+      "genres": [
+        {
+          "id": 5,
+          "name": "Shooter"
+        },
+        {
+          "id": 10,
+          "name": "Racing"
+        },
+        {
+          "id": 31,
+          "name": "Adventure"
+        }
+      ],
+      "id": 1020,
+      "involved_companies": [
+        {
+          "company": {
+            "id": 139,
+            "name": "Take-Two Interactive"
+          },
+          "developer": false,
+          "id": 20018,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 29,
+            "name": "Rockstar Games"
+          },
+          "developer": false,
+          "id": 18071,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 365,
+            "name": "Rockstar North"
+          },
+          "developer": true,
+          "id": 18070,
+          "publisher": false
+        },
+        {
+          "company": {
+            "id": 306,
+            "name": "Rockstar Toronto"
+          },
+          "developer": false,
+          "id": 246057,
+          "publisher": false
+        }
+      ],
+      "name": "Grand Theft Auto V",
+      "platforms": [
+        {
+          "id": 169,
+          "name": "Xbox Series X|S"
+        },
+        {
+          "id": 9,
+          "name": "PlayStation 3"
+        },
+        {
+          "id": 48,
+          "name": "PlayStation 4"
+        },
+        {
+          "id": 6,
+          "name": "PC (Microsoft Windows)"
+        },
+        {
+          "id": 167,
+          "name": "PlayStation 5"
+        },
+        {
+          "id": 12,
+          "name": "Xbox 360"
+        },
+        {
+          "id": 49,
+          "name": "Xbox One"
+        }
+      ],
+      "rating": 89.54331819093161,
+      "screenshots": [
+        {
+          "id": 6913,
+          "image_id": "n3t2agwuxlqggp3kryf9"
+        },
+        {
+          "id": 1699381,
+          "image_id": "sc10f91"
+        },
+        {
+          "id": 1699382,
+          "image_id": "sc10f92"
+        },
+        {
+          "id": 1699383,
+          "image_id": "sc10f93"
+        },
+        {
+          "id": 1699384,
+          "image_id": "sc10f94"
+        },
+        {
+          "id": 1699385,
+          "image_id": "sc10f95"
+        },
+        {
+          "id": 1699386,
+          "image_id": "sc10f96"
+        },
+        {
+          "id": 1699387,
+          "image_id": "sc10f97"
+        },
+        {
+          "id": 1699388,
+          "image_id": "sc10f98"
+        },
+        {
+          "id": 1699389,
+          "image_id": "sc10f99"
+        },
+        {
+          "id": 1699392,
+          "image_id": "sc10f9c"
+        },
+        {
+          "id": 5673,
+          "image_id": "hjnzngnrtwr82jzmmkef"
+        },
+        {
+          "id": 5670,
+          "image_id": "o7q3ikzmkjxbftrd64ok"
+        },
+        {
+          "id": 5672,
+          "image_id": "eepecmqsq6uqxiaukar1"
+        },
+        {
+          "id": 5671,
+          "image_id": "vfdeo6kgu0o4cyzd0sng"
+        },
+        {
+          "id": 1699391,
+          "image_id": "sc10f9b"
+        },
+        {
+          "id": 5674,
+          "image_id": "glvmulyejlde31q8b70z"
+        },
+        {
+          "id": 1699390,
+          "image_id": "sc10f9a"
+        }
+      ],
+      "summary": "Grand Theft Auto V is a vast open world game set in Los Santos, a sprawling sun-soaked metropolis struggling to stay afloat in an era of economic uncertainty and cheap reality TV. The game blends storytelling and gameplay in new ways as players repeatedly jump in and out of the lives of the game’s three lead characters, playing all sides of the game’s interwoven story.",
+      "url": "https://www.igdb.com/games/grand-theft-auto-v"
+    },
+    {
+      "alternative_names": [
+        {
+          "id": 173745,
+          "name": "Witcher III"
+        },
+        {
+          "id": 2427,
+          "name": "Ведьмак 3: Дикая охота"
+        },
+        {
+          "id": 2495,
+          "name": "Wiedźmin 3: Dziki Gon"
+        },
+        {
+          "id": 71879,
+          "name": "巫师3：狂猎"
+        },
+        {
+          "id": 51941,
+          "name": "The Witcher III: Wild Hunt"
+        },
+        {
+          "id": 74560,
+          "name": "Witcher 3"
+        },
+        {
+          "id": 74561,
+          "name": "TW3"
+        },
+        {
+          "id": 121895,
+          "name": "巫師3：狂獵"
+        },
+        {
+          "id": 179756,
+          "name": "redprelauncher.exe"
+        },
+        {
+          "id": 256031,
+          "name": "Zaklínač 3: Divoký hon"
+        },
+        {
+          "id": 276816,
+          "name": "Вещерът 3 - Дивият лов"
+        },
+        {
+          "id": 282455,
+          "name": "ウィッチャー３　ワイルドハント"
+        },
+        {
+          "id": 276919,
+          "name": "Вещерът 3: Дивият лов"
+        }
+      ],
+      "collections": [
+        {
+          "id": 62,
+          "name": "The Witcher"
+        }
+      ],
+      "cover": {
+        "id": 480513,
+        "image_id": "coaarl"
+      },
+      "first_release_date": 1431993600,
+      "franchises": [
+        {
+          "id": 452,
+          "name": "The Witcher"
+        }
+      ],
+      "genres": [
+        {
+          "id": 12,
+          "name": "Role-playing (RPG)"
+        },
+        {
+          "id": 31,
+          "name": "Adventure"
+        }
+      ],
+      "id": 1942,
+      "involved_companies": [
+        {
+          "company": {
+            "id": 50,
+            "name": "WB Games"
+          },
+          "developer": false,
+          "id": 17436,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 3119,
+            "name": "cdp.pl"
+          },
+          "developer": false,
+          "id": 17769,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 1217,
+            "name": "Spike Chunsoft"
+          },
+          "developer": false,
+          "id": 17771,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 248,
+            "name": "Bandai Namco Entertainment"
+          },
+          "developer": false,
+          "id": 17768,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 5696,
+            "name": "D3T Limited"
+          },
+          "developer": false,
+          "id": 64293,
+          "publisher": false
+        },
+        {
+          "company": {
+            "id": 946,
+            "name": "Saber Interactive"
+          },
+          "developer": false,
+          "id": 196544,
+          "publisher": false
+        },
+        {
+          "company": {
+            "id": 908,
+            "name": "CD Projekt RED"
+          },
+          "developer": true,
+          "id": 418547,
+          "publisher": false
+        }
+      ],
+      "name": "The Witcher 3: Wild Hunt",
+      "platforms": [
+        {
+          "id": 169,
+          "name": "Xbox Series X|S"
+        },
+        {
+          "id": 48,
+          "name": "PlayStation 4"
+        },
+        {
+          "id": 508,
+          "name": "Nintendo Switch 2"
+        },
+        {
+          "id": 6,
+          "name": "PC (Microsoft Windows)"
+        },
+        {
+          "id": 167,
+          "name": "PlayStation 5"
+        },
+        {
+          "id": 49,
+          "name": "Xbox One"
+        },
+        {
+          "id": 130,
+          "name": "Nintendo Switch"
+        }
+      ],
+      "rating": 93.76805923319417,
+      "screenshots": [
+        {
+          "id": 1377966,
+          "image_id": "sctj8u"
+        },
+        {
+          "id": 21107,
+          "image_id": "farvemmmxav0bgt6wx7t"
+        },
+        {
+          "id": 9743,
+          "image_id": "em1y2ugcwy2myuhvb9db"
+        },
+        {
+          "id": 9744,
+          "image_id": "usxccsncekxg0wd1v6ee"
+        },
+        {
+          "id": 853179,
+          "image_id": "sciabf"
+        },
+        {
+          "id": 1377965,
+          "image_id": "sctj8t"
+        },
+        {
+          "id": 853177,
+          "image_id": "sciabd"
+        },
+        {
+          "id": 853181,
+          "image_id": "sciabh"
+        },
+        {
+          "id": 853178,
+          "image_id": "sciabe"
+        },
+        {
+          "id": 9745,
+          "image_id": "z5t0yuhyiiui1ickwhgj"
+        },
+        {
+          "id": 9742,
+          "image_id": "mnljdjtrh44x4snmierh"
+        },
+        {
+          "id": 853180,
+          "image_id": "sciabg"
+        }
+      ],
+      "summary": "The Witcher 3: Wild Hunt is an open-world action role-playing game developed by CD Projekt Red.\n\nSet in a dark fantasy world, the game follows Geralt of Rivia, a monster hunter searching for his adopted daughter, Ciri, while navigating political conflicts and supernatural threats. Gameplay features exploration, combat, character progression, and branching narratives shaped by player choices. Widely acclaimed for its writing, world-building, and depth, it is considered one of the most influential RPGs of its generation.",
+      "url": "https://www.igdb.com/games/the-witcher-3-wild-hunt"
+    },
+    {
+      "alternative_names": [
+        {
+          "id": 50135,
+          "name": "포털 2"
+        },
+        {
+          "id": 210601,
+          "name": "portal2.exe"
+        }
+      ],
+      "collections": [
+        {
+          "id": 87,
+          "name": "Portal"
+        }
+      ],
+      "cover": {
+        "id": 82660,
+        "image_id": "co1rs4"
+      },
+      "first_release_date": 1303084800,
+      "franchises": [
+        {
+          "id": 1724,
+          "name": "Portal"
+        }
+      ],
+      "genres": [
+        {
+          "id": 8,
+          "name": "Platform"
+        },
+        {
+          "id": 9,
+          "name": "Puzzle"
+        },
+        {
+          "id": 31,
+          "name": "Adventure"
+        }
+      ],
+      "id": 72,
+      "involved_companies": [
+        {
+          "company": {
+            "id": 56,
+            "name": "Valve"
+          },
+          "developer": true,
+          "id": 265481,
+          "publisher": true
+        },
+        {
+          "company": {
+            "id": 1,
+            "name": "Electronic Arts"
+          },
+          "developer": false,
+          "id": 265482,
+          "publisher": true
+        }
+      ],
+      "name": "Portal 2",
+      "platforms": [
+        {
+          "id": 9,
+          "name": "PlayStation 3"
+        },
+        {
+          "id": 3,
+          "name": "Linux"
+        },
+        {
+          "id": 6,
+          "name": "PC (Microsoft Windows)"
+        },
+        {
+          "id": 14,
+          "name": "Mac"
+        },
+        {
+          "id": 12,
+          "name": "Xbox 360"
+        },
+        {
+          "id": 130,
+          "name": "Nintendo Switch"
+        }
+      ],
+      "rating": 91.32943938472197,
+      "screenshots": [
+        {
+          "id": 725,
+          "image_id": "i9ys3zdhph1mh3futdit"
+        },
+        {
+          "id": 726,
+          "image_id": "rvrge8js7xnhr4z1vrbk"
+        },
+        {
+          "id": 729,
+          "image_id": "m4hdhjptmmwvrjbojzp0"
+        },
+        {
+          "id": 727,
+          "image_id": "cmxaa4r52exlqvzwtxkh"
+        },
+        {
+          "id": 728,
+          "image_id": "vghkwbdabx0cri7thb9y"
+        }
+      ],
+      "summary": "Sequel to the acclaimed Portal (2007), Portal 2 pits the protagonist of the original game, Chell, and her new robot friend, Wheatley, against more puzzles conceived by GLaDOS, an A.I. with the sole purpose of testing the Portal Gun's mechanics and taking revenge on Chell for the events of Portal. As a result of several interactions and revelations, Chell once again pushes to escape Aperture Science Labs.",
+      "url": "https://www.igdb.com/games/portal-2"
+    }
+  ]
+}

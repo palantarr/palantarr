@@ -1,0 +1,22 @@
+{
+  "request": "GET /manga/c071276e-abd4-4711-8b14-544431eb152a/aggregate",
+  "status": 200,
+  "answer": {
+    "result": "ok",
+    "volumes": {
+      "2": {
+        "chapters": {
+          "6": {
+            "chapter": "6",
+            "count": 1,
+            "id": "88c03788-d3f7-4636-857a-df5fba56add1",
+            "isUnavailable": false,
+            "others": []
+          }
+        },
+        "count": 1,
+        "volume": "2"
+      }
+    }
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "items": [
+    {
+      "plugin": "demo-books",
+      "media_type": "book",
+      "id": "b4",
+      "name": "the-time-machine.epub",
+      "content_type": "application/epub+zip",
+      "note": "Opens here: Standard Ebooks' edition (standardebooks.org), in the public domain (CC0 1.0).",
+      "licence": "CC0 1.0",
+      "page": "https://github.com/standardebooks/h-g-wells_the-time-machine/blob/fbd98543d4195ffdd8dbb90facb4309223bcb147/LICENSE.md",
+      "pack": true,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/mimetype",
+          "as": "mimetype",
+          "size": 20,
+          "sha256": "e468e350d1143eb648f60c7b0bd6031101ec0544a361ca74ecef256ac901f48b"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/META-INF/container.xml",
+          "as": "META-INF/container.xml",
+          "size": 247,
+          "sha256": "f592a9e370836e90de654534994b41d9216b6b1f046432d4d68bebce9eb6c5a2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/content.opf",
+          "as": "epub/content.opf",
+          "size": 9656,
+          "sha256": "6d56a6e060a661a4a9f7d528dfe7dee5e5f5f1e352256e25d7704686c80ce862"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/toc.xhtml",
+          "as": "epub/toc.xhtml",
+          "size": 2314,
+          "sha256": "035f38a153e6f0692e68a591c53656f91109b4278ecdc63dfee68fd6275fa61a"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/css/core.css",
+          "as": "epub/css/core.css",
+          "size": 2655,
+          "sha256": "2a2b5cba385d9c9795a81fc7a06566079c17f7b2275c43d6a3ea994d53f6ea8a"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/css/local.css",
+          "as": "epub/css/local.css",
+          "size": 123,
+          "sha256": "490161824f5e92f325fbc2742a1b2c2815fb1838a87576b8161221abe65359fe"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/css/se.css",
+          "as": "epub/css/se.css",
+          "size": 1690,
+          "sha256": "1679bd77a405049214df5372e7301699513e5cfe85b2497f0c3fe8295cc605d5"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/images/cover.svg",
+          "as": "epub/images/cover.svg",
+          "size": 573514,
+          "sha256": "89182a6ed1997f931a90e34ea90b866b7a072091bdcdd691543093632865c346"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/images/logo.svg",
+          "as": "epub/images/logo.svg",
+          "size": 20461,
+          "sha256": "5e621f7bcb1cb1323f81ca17dd8252f334fb8f44b8409c5b335e9fc6a8472a91"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/images/titlepage.svg",
+          "as": "epub/images/titlepage.svg",
+          "size": 4384,
+          "sha256": "de3b96cfd8dc6af082176d84d2804064c1c2c4d96333b221a28c0fa0a744c567"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/titlepage.xhtml",
+          "as": "epub/text/titlepage.xhtml",
+          "size": 807,
+          "sha256": "fa84a9a856a788e6d676541681d077949ccff548ead99633df80a81fcf0ba6fd"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/imprint.xhtml",
+          "as": "epub/text/imprint.xhtml",
+          "size": 2248,
+          "sha256": "13146ed75730c92c7c1405086d5d8b72d78a90e5306c9252d66de6a216b2e684"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/chapter-1.xhtml",
+          "as": "epub/text/chapter-1.xhtml",
+          "size": 19201,
+          "sha256": "271ade0cbef9469a3b6afac85e6b76d49f632398ff35dae08c7cf1f63ee268ee"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/chapter-2.xhtml",
+          "as": "epub/text/chapter-2.xhtml",
+          "size": 12268,
+          "sha256": "cb7ed8ceec4b08ad13b4bd0d80890e1fdf6d981344d02213c9185db12ff4194a"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/chapter-3.xhtml",
+          "as": "epub/text/chapter-3.xhtml",
+          "size": 12521,
+          "sha256": "a41554ea42988f9dfbabccf0fbc64f4ddec47dc7b79b4ef4c8d4d8e1002eea5b"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/chapter-4.xhtml",
+          "as": "epub/text/chapter-4.xhtml",
+          "size": 22974,
+          "sha256": "f48797e9353fb8322148d77cfde4e4178823428fdb21acc96d89876877c79bca"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/chapter-5.xhtml",
+          "as": "epub/text/chapter-5.xhtml",
+          "size": 37020,
+          "sha256": "e330e4c088d3c8bcc5f8a779be31295afd486dba83ce6eca6bf9d5009da9c91c"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/chapter-6.xhtml",
+          "as": "epub/text/chapter-6.xhtml",
+          "size": 12583,
+          "sha256": "e9b36771d39be05b6916313f51f98f23ae0c970d6c9b34c133a7297a1ff5da21"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/chapter-7.xhtml",
+          "as": "epub/text/chapter-7.xhtml",
+          "size": 14593,
+          "sha256": "3e62c3d055ad95cbacbb234ac1adb49d1d446cb34dab5f2dd093fda56c0888c2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/chapter-8.xhtml",
+          "as": "epub/text/chapter-8.xhtml",
+          "size": 14478,
+          "sha256": "db2ef974cf9eb3ae9d7626195b8f9d67463c5da03668cc06da59b958c89736b6"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/chapter-9.xhtml",
+          "as": "epub/text/chapter-9.xhtml",
+          "size": 14770,
+          "sha256": "3cb59e4348986f5050c8f43f5682c426d72460788f3d9fd89e8fb7b7b7624248"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/chapter-10.xhtml",
+          "as": "epub/text/chapter-10.xhtml",
+          "size": 6709,
+          "sha256": "d315e566f89f0fa0ed58c8ace8f9fff33e07e1b0fc570da5986ebf8d07ad1a52"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/chapter-11.xhtml",
+          "as": "epub/text/chapter-11.xhtml",
+          "size": 11169,
+          "sha256": "c0e832ef3520e178011267eda3030340383ab29d8a75fa7584ac3ca49ca1ae2b"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/chapter-12.xhtml",
+          "as": "epub/text/chapter-12.xhtml",
+          "size": 11350,
+          "sha256": "a0da3f5b5159ce7e9acc38b616f03e270aa73d3f69ac8559d2b984791e450675"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/epilogue.xhtml",
+          "as": "epub/text/epilogue.xhtml",
+          "size": 2168,
+          "sha256": "b0160019ef31fdba4683bb66ddf954f0a81743cfb0e853db44ca4b9af59b9d92"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/endnotes.xhtml",
+          "as": "epub/text/endnotes.xhtml",
+          "size": 863,
+          "sha256": "54ddad93104df2944c34350ca3d02ca4f7e98b11620b691a02b0013c97f00d21"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/colophon.xhtml",
+          "as": "epub/text/colophon.xhtml",
+          "size": 2754,
+          "sha256": "3b56d2c663733872741e4e631f3a1d9d936620301bf7864a5fd3588dd01347d4"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/fbd98543d4195ffdd8dbb90facb4309223bcb147/src/epub/text/uncopyright.xhtml",
+          "as": "epub/text/uncopyright.xhtml",
+          "size": 2913,
+          "sha256": "ac42c6c238a057e35db7f2fd4c14423440a1c5ea438f856b44d88ec662b09b9a"
+        }
+      ]
+    },
+    {
+      "plugin": "demo-books",
+      "media_type": "audiobook",
+      "id": "a1",
+      "name": "frankenstein-letter-3.mp3",
+      "content_type": "audio/mpeg",
+      "note": "Opens here: volume 1, letter 3, read by Cori Samuel for LibriVox (librivox.org). Public domain.",
+      "licence": "Public domain",
+      "page": "https://archive.org/details/frankenstein_cs_librivox",
+      "sources": [
+        {
+          "url": "https://archive.org/download/frankenstein_cs_librivox/frankenstein_04_shelley_64kb.mp3",
+          "size": 881511,
+          "sha256": "ddf40f5592b5141f3e8f96f4ad15e07f241fbe99e121cb24492c0179ec2f6a04"
+        }
+      ]
+    },
+    {
+      "plugin": "demo-manga-comics",
+      "media_type": "comic",
+      "id": "c1",
+      "name": "pepper-and-carrot-1.cbz",
+      "content_type": "application/vnd.comicbook+zip",
+      "note": "Opens here: episode 1, by David Revoy (www.davidrevoy.com), licensed CC BY 4.0 (creativecommons.org/licenses/by/4.0).",
+      "licence": "CC BY 4.0",
+      "page": "https://www.peppercarrot.com/en/about/index.html",
+      "sources": [
+        {
+          "url": "https://archive.org/download/peppercarrot-en/peppercarrot_episode01.cbz",
+          "size": 1078314,
+          "sha256": "02e28b6d55d9d02b7ebaa2e0ba4a20e652c4fdcb63579b1169f8c0328689d2fe"
+        }
+      ]
+    },
+    {
+      "plugin": "demo-manga-comics",
+      "media_type": "manga",
+      "id": "m1",
+      "name": "hokusai-manga-1.cbz",
+      "content_type": "application/vnd.comicbook+zip",
+      "note": "Opens here: the first pages of volume 1, scanned by the Metropolitan Museum of Art (CC0 1.0).",
+      "licence": "CC0 1.0",
+      "page": "https://commons.wikimedia.org/wiki/File:MET_LC-JIB111_a_k_a_002.jpg",
+      "pack": true,
+      "cut": [
+        "-vf",
+        "scale=-2:1400",
+        "-q:v",
+        "4"
+      ],
+      "sources": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/MET_LC-JIB111_a_k_a_002.jpg",
+          "as": "001.jpg",
+          "size": 1944718,
+          "sha256": "3ed6d0803cfbd5c443ae7db563728baae9f95c2b95cb037fb5ef47254fc33eac"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/MET_LC-JIB111_a_k_a_003.jpg",
+          "as": "002.jpg",
+          "size": 2093133,
+          "sha256": "3038be1cff5d363a6bce12ec11c0596171a7a9eac6b821a068896285021f29ac"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/MET_LC-JIB111_a_k_a_004.jpg",
+          "as": "003.jpg",
+          "size": 2067226,
+          "sha256": "5da0006ca46f510c827ea27faf4125bb93e2eb103fde157f7a69e792c7ce4ce9"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/MET_LC-JIB111_a_k_a_005.jpg",
+          "as": "004.jpg",
+          "size": 2006421,
+          "sha256": "79a8246e93a560ef0b905a59d9ee42fbf0ec3fb162e375b2b72c70b0bac21d4f"
+        }
+      ]
+    },
+    {
+      "plugin": "demo-films-music",
+      "media_type": "movie",
+      "id": "f1",
+      "name": "frankenstein-1910-climax.webm",
+      "content_type": "video/webm",
+      "note": "Opens here: its climax, a minute and a half without sound. Public domain.",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:Frankenstein1910-clip.ogv",
+      "cut": [
+        "-an",
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "0",
+        "-crf",
+        "36",
+        "-pix_fmt",
+        "yuv420p",
+        "-g",
+        "60"
+      ],
+      "sources": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Frankenstein1910-clip.ogv",
+          "size": 3007081,
+          "sha256": "372c1e9ac08942498b39ad131a7be6368effe125d5e03814e47d885451c40b54"
+        }
+      ]
+    },
+    {
+      "plugin": "demo-films-music",
+      "media_type": "movie",
+      "id": "f4",
+      "name": "big-buck-bunny-disc.webm",
+      "content_type": "video/webm",
+      "note": "A recording of its disc opens here: github.com/palantarr/big-buck-bunny-bluray, whose menus are under the MIT licence.",
+      "licence": "CC BY 3.0, MIT",
+      "page": "https://github.com/palantarr/big-buck-bunny-bluray#licences",
+      "asset_types": [
+        "application/x-video-disc"
+      ],
+      "recording": {
+        "needs": "On a server of your own your discs open like this, their menus yours to use: with the plugin VLC integration, which runs in a container and takes about 350 MB of memory and most of a processor for each disc playing."
+      },
+      "sources": [
+        {
+          "path": ".github/demo-media/big-buck-bunny-disc.webm",
+          "size": 1174791,
+          "sha256": "0d53443060c28822e11047956c583dfecb746511a899fc6a762c90576678b8ed"
+        }
+      ]
+    },
+    {
+      "plugin": "demo-films-music",
+      "media_type": "music",
+      "id": "r1",
+      "name": "danse-macabre-1915.mp3",
+      "content_type": "audio/mpeg",
+      "note": "Opens here: that recording, from the Library of Congress's National Jukebox.",
+      "licence": "Public domain in the US",
+      "page": "https://archive.org/details/loc-jukebox-651962-danse-macabre",
+      "cut": [
+        "-vn",
+        "-ac",
+        "1",
+        "-b:a",
+        "64k"
+      ],
+      "sources": [
+        {
+          "url": "https://archive.org/download/loc-jukebox-651962-danse-macabre/jukebox-651962_danse-macabre.mp3",
+          "size": 6098904,
+          "sha256": "18046c5e4d4f55667862cfb82502ddf65b40bf1679af7a5094ded3b19f746bc9"
+        }
+      ]
+    },
+    {
+      "plugin": "demo-games",
+      "media_type": "game",
+      "id": "ucity",
+      "name": "ucity.gbc",
+      "content_type": "application/x-gameboy-color-rom",
+      "note": "Opens here: version 1.2, by Antonio Niño Díaz, licensed GPL 3.0 or later, its graphics and music CC BY-SA 4.0. Its source: github.com/AntonioND/ucity/tree/v1.2.",
+      "licence": "GPL-3.0-or-later, CC BY-SA 4.0",
+      "page": "https://github.com/AntonioND/ucity/blob/v1.2/readme.rst",
+      "sources": [
+        {
+          "url": "https://github.com/AntonioND/ucity/releases/download/v1.2/ucity.gbc",
+          "size": 131072,
+          "sha256": "39a254f95672c3dafe8ae0e12763366b990bc9993fab13bd0c8283b0459be102"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "plugin": "emulatorjs-integration",
+      "notice": [
+        "EmulatorJS 4.2.3, GPL-3.0 (data/licenses/EmulatorJS.txt): https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3",
+        "gambatte, GPL-2.0 (data/licenses/gambatte.txt), EmulatorJS 4.2.3's build of it, each 7z archive repacked as a ZIP: https://github.com/libretro/gambatte-libretro"
+      ],
+      "sources": [
+        {
+          "url": "https://cdn.emulatorjs.org/4.2.3/data/emulator.min.js",
+          "as": "data/emulator.min.js",
+          "size": 426343,
+          "sha256": "6aec3fd7bb2721255801b0a6af02e47e78b05e28a1822b1f213aacbd348abaee"
+        },
+        {
+          "url": "https://cdn.emulatorjs.org/4.2.3/data/emulator.min.css",
+          "as": "data/emulator.min.css",
+          "size": 25630,
+          "sha256": "16406c60b2dc3b04ae9b115e308613e6f567a0cc7068e21d9d0c1e5030fb395e"
+        },
+        {
+          "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/gambatte.json",
+          "as": "data/cores/reports/gambatte.json",
+          "size": 122,
+          "sha256": "a240a47bd6b2a38a6c46ee63c80bdcd24befbd50474453df4898d49282bd5f57"
+        },
+        {
+          "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/gambatte-wasm.data",
+          "as": "data/cores/gambatte-wasm.data",
+          "size": 967156,
+          "sha256": "ad67c7bf57f8f8b62606048e6ea498afac5b5abc76ad8de5f9dfc2a6719374bb",
+          "as_zip": true
+        },
+        {
+          "url": "https://cdn.emulatorjs.org/4.2.3/data/cores/gambatte-legacy-wasm.data",
+          "as": "data/cores/gambatte-legacy-wasm.data",
+          "size": 967022,
+          "sha256": "940a7381d51223c0be0c0f98d1a988d42cc98d03c27b392cbd29cb9f357b5f62",
+          "as_zip": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EmulatorJS/EmulatorJS/v4.2.3/LICENSE",
+          "as": "data/licenses/EmulatorJS.txt",
+          "size": 35111,
+          "sha256": "a617fab6d251b3302b1cb2c1c94f52d1c584f6fcb2fc218ec1a475bc08053a61"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/libretro/gambatte-libretro/5ab5012179b54dd2f8c142f324d3e714c98cecac/COPYING",
+          "as": "data/licenses/gambatte.txt",
+          "size": 17987,
+          "sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
+          "licence": "GPL-2.0"
+        }
+      ]
+    }
+  ]
+}

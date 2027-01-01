@@ -1,0 +1,8 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-openlibrary-integration
+
+env: []
+  # - name: PALANTARR_OPENLIBRARY_INTEGRATION_COVERS_URL
+  #   value: https://covers.openlibrary.org
+  # - name: PALANTARR_OPENLIBRARY_INTEGRATION_USER_AGENT
+  #   value: palantarr-openlibrary-integration/0.1

@@ -1,0 +1,38 @@
+[
+  {
+    "case": "a scraped ROM: its name, year and box art",
+    "gamelist": "<?xml version=\"1.0\"?><gameList><game id=\"1\" source=\"ScreenScraper.fr\"><path>./Chrono Trigger (USA).sfc</path><name>Chrono Trigger</name><desc>A time-travel RPG.</desc><image>./images/Chrono Trigger (USA)-image.png</image><thumbnail>./images/Chrono Trigger (USA)-thumb.png</thumbnail><releasedate>19950311T000000</releasedate></game></gameList>",
+    "rom": "Chrono Trigger (USA).sfc",
+    "game": {"name": "Chrono Trigger", "year": 1995, "art": "images/Chrono Trigger (USA)-thumb.png"}
+  },
+  {
+    "case": "a screenshot alone is its art",
+    "gamelist": "<gameList><game><path>./sub/Game.zip</path><name>Game</name><image>./images/Game-image.jpg</image></game></gameList>",
+    "rom": "sub/Game.zip",
+    "game": {"name": "Game", "year": null, "art": "images/Game-image.jpg"}
+  },
+  {
+    "case": "a path written without ./, with backslashes, another case",
+    "gamelist": "<gameList><game><path>Sub\\GAME.ZIP</path><name>Game</name></game></gameList>",
+    "rom": "Sub/Game.zip",
+    "game": {"name": "Game", "year": null, "art": null}
+  },
+  {
+    "case": "a release date of nothing",
+    "gamelist": "<gameList><game><path>./a.nes</path><name>A</name><releasedate>00000000T000000</releasedate></game></gameList>",
+    "rom": "a.nes",
+    "game": {"name": "A", "year": null, "art": null}
+  },
+  {
+    "case": "not listed",
+    "gamelist": "<gameList><game><path>./a.nes</path><name>A</name></game></gameList>",
+    "rom": "b.nes",
+    "game": null
+  },
+  {
+    "case": "not a gamelist that parses",
+    "gamelist": "<gameList><game><path>./a.nes",
+    "rom": "a.nes",
+    "game": null
+  }
+]

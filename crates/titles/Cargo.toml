@@ -1,0 +1,21 @@
+[package]
+name = "palantarr-titles"
+description = "Release and file names for palantarr plugins: a film's, an episode's or a comic's name parsed, its catalogue ids and quality, and whether it names the title that's wanted; and the platforms games are for"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+palantarr-xml.workspace = true
+chrono.workspace = true
+palantarr-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+unicode-normalization.workspace = true
+
+[dev-dependencies]
+palantarr-sdk = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

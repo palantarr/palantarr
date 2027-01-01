@@ -1,0 +1,19 @@
+{{- /* The app's clients at the bundled Dex, the chart's and Compose's: made as
+     its config is rendered on start (gomplate), from APP_CLIENT.
+     Dex keeps one refresh token for a user at a client, so a second device
+     signing in as the same client would sign the first out: each sign-in is
+     given a client of its own, <APP_CLIENT>-000 to -fff (/app-login), and
+     asks for tokens the first, APP_CLIENT, is an audience of: the one the
+     login proxy takes. Each is public (no secret) and has no redirect but
+     Dex's own for the device flow, the only way to sign in as it: both ways
+     Dex has written that one. */ -}}
+{{- $app := getenv "APP_CLIENT" -}}
+{{- $only := "redirectURIs: [/device/callback, /dex/device/callback]" -}}
+{{- $last := 4095 }}  - id: {{ $app }}
+    name: palantarr app
+    public: true
+    {{ $only }}
+    trustedPeers: [{{ range (math.Seq 0 $last) }}{{ printf "%s-%03x," $app . }}{{ end }}]
+{{- range (math.Seq 0 $last) }}
+  - { id: {{ printf "%s-%03x" $app . }}, name: palantarr app, public: true, {{ $only }} }
+{{- end }}

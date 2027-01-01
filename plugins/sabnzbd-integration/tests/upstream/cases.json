@@ -1,0 +1,53 @@
+[
+  {
+    "case": "a running SABnzbd reaches its check",
+    "call": "check.upstream",
+    "expect": { "ok": true, "message": "SABnzbd 5.1.3 reachable and API key accepted" }
+  },
+  {
+    "case": "the queue has the paused film, what it's for, and that it can go",
+    "call": "queue",
+    "input": {},
+    "expect": {
+      "items": [
+        { "id": "recorded-job", "title": "Nosferatu.1922", "client": "sabnzbd", "protocol": "nzb", "status": "paused", "category": "movies", "progress": 0.0, "size_bytes": 62915, "remaining_bytes": 62915, "removable": true }
+      ]
+    }
+  },
+  {
+    "case": "the queue dataset",
+    "call": "dataset",
+    "input": "queue",
+    "expect": { "rows": [{ "nzo_id": "recorded-job", "title": "Nosferatu.1922", "category": "movies", "status": "paused", "progress": 0.0, "size_bytes": 62915 }] }
+  },
+  {
+    "case": "the speed fill: a queue of paused jobs is paused",
+    "call": "fill",
+    "input": "speed",
+    "expect": { "kind": "stat", "value": "Paused", "caption": "1 queued", "tone": "warn", "link": "https://sabnzbd.example" }
+  },
+  {
+    "case": "the history has the film it downloaded",
+    "call": "history",
+    "input": {},
+    "expect": { "items": [{ "title": "The.General.1926", "event_type": "imported", "at": "2026-12-08T06:32:42Z", "details": "Category: movies" }] }
+  },
+  {
+    "case": "an NZB added paused, for a film",
+    "call": "download.submit",
+    "input": { "url": "http://nzb.invalid/Metropolis.1927.nzb", "category": "movies", "paused": true },
+    "expect": { "ok": true, "protocol": "nzb", "paused": true, "category": "movies", "source": "http://nzb.invalid/Metropolis.1927.nzb" }
+  },
+  {
+    "case": "a removal takes the paused film from the queue, its files kept",
+    "call": "download.remove",
+    "input": { "id": "recorded-job" },
+    "expect": { "ok": true, "id": "recorded-job", "delete_files": false, "source": "queue" }
+  },
+  {
+    "case": "a removal of a job it doesn't have says so",
+    "call": "download.remove",
+    "input": { "id": "SABnzbd_nzo_unknown" },
+    "expect": { "error": "SABnzbd item SABnzbd_nzo_unknown not found in queue or history" }
+  }
+]

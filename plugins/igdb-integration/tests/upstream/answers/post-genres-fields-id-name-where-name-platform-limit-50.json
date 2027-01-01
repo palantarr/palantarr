@@ -1,0 +1,10 @@
+{
+  "request": "POST /genres fields id,name; where name ~ \"Platform\"; limit 50;",
+  "status": 200,
+  "answer": [
+    {
+      "id": 8,
+      "name": "Platform"
+    }
+  ]
+}

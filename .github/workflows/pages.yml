@@ -1,0 +1,78 @@
+name: pages
+
+# The landing page and the demo on GitHub Pages. No build
+# step: the web app is plain files, uploaded as they are, with the docs copied
+# in whole (a flat copy loses docs/operating/, docs/administering/ and
+# docs/developing/, and their pages 404 in the app's viewer), and what the demo
+# opens (demo-media.mjs), fetched from its pinned sources. One that can't be had,
+# or a demo that fails its browser specs (tests/e2e/demo), fails the deploy,
+# and the site stays as it was. On Pages, the landing page's
+# button opens the app in demo mode (sample data, no server).
+#
+# One-time setup: Settings -> Pages -> Source: GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "docs/**"
+      - "registry/screenshots/**"
+      - ".github/demo-media.json"
+      - ".github/demo-media/**"
+      - ".github/scripts/demo-media.mjs"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  # Built and checked with no right to publish: what the demo is made with
+  # (tools, their packages) never holds the token that does.
+  site:
+    # main only, dispatched or pushed. Skip automatic push deploys while the
+    # repository is private (GitHub Pages on a private repo requires
+    # Team/Enterprise; manual dispatch still runs).
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || !github.event.repository.private)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Bundle the docs with the app
+        run: |
+          rm -rf web/assets/docs web/assets/registry
+          mkdir -p web/assets/docs web/assets/registry/screenshots
+          cp -R docs/. web/assets/docs/
+          cp -R registry/screenshots/. web/assets/registry/screenshots/
+          rm -f web/nginx.conf.template web/apps.sh
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+      - name: Build what the demo opens
+        run: node .github/scripts/demo-media.mjs
+      # A demo that fails its specs isn't put up: the site stays as it was.
+      - name: Open the demo in a browser, every screen of it
+        run: bash tests/e2e/static.sh demo
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: web
+
+  deploy:
+    needs: [site]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

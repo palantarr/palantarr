@@ -1,0 +1,98 @@
+{
+  "request": "GET /Users/recorded-user/Items?Fields=Overview%2CGenres%2CDateCreated%2CProductionYear%2CCommunityRating%2COfficialRating%2CStudios%2CRunTimeTicks%2CProviderIds&IncludeItemTypes=Series&Limit=20&Recursive=true&SortBy=DateCreated&SortOrder=Descending",
+  "status": 200,
+  "answer": {
+    "Items": [
+      {
+        "AirDays": [],
+        "BackdropImageTags": [
+          "5105d3ec0a83e35b1fb5bdce8a0e4411"
+        ],
+        "ChannelId": null,
+        "CommunityRating": 8.52,
+        "DateCreated": "2026-12-30T11:35:25.2413234Z",
+        "EndDate": "1964-06-19T00:00:00.0000000Z",
+        "GenreItems": [
+          {
+            "Id": "3d621c0b6dc1921bc93fa859f7512270",
+            "Name": "Sci-Fi & Fantasy"
+          },
+          {
+            "Id": "d3a0ead52489743e5a68704142092c71",
+            "Name": "Mystery"
+          },
+          {
+            "Id": "090eac6e9de4fe1fbc194e5b96691277",
+            "Name": "Drama"
+          }
+        ],
+        "Genres": [
+          "Sci-Fi & Fantasy",
+          "Mystery",
+          "Drama"
+        ],
+        "Id": "ee3b399aaae5caa81955fbfed7c464b6",
+        "ImageBlurHashes": {
+          "Backdrop": {
+            "5105d3ec0a83e35b1fb5bdce8a0e4411": "WC9tM*D%9F-;Rjt7~qIUD%%Mafays:ofM{j[s;RjWBxuWBM{t7WB"
+          },
+          "Logo": {
+            "3d622cc8279eb9ede71aaef82f815362": "VECP@et700j[M{IUofofRj%M9Fj[IUayt7M{j[M{M{t7"
+          },
+          "Primary": {
+            "5165a12c8ae8721069b4ea6663fb8043": "dHF68|M{00t7?bj[Rjt7M{%MWBIUIUoffQt79FM{xuxu"
+          },
+          "Thumb": {
+            "eb0ef1080ca1dfa41508db064e02982f": "WMB3+:9F9F~qITM{t7tRM{WBxuM{IUxut7IUt7j[t7RjfQofRPfQ"
+          }
+        },
+        "ImageTags": {
+          "Logo": "3d622cc8279eb9ede71aaef82f815362",
+          "Primary": "5165a12c8ae8721069b4ea6663fb8043",
+          "Thumb": "eb0ef1080ca1dfa41508db064e02982f"
+        },
+        "IsFolder": true,
+        "LocationType": "FileSystem",
+        "MediaType": "Unknown",
+        "Name": "The Twilight Zone",
+        "OfficialRating": "TV-PG",
+        "OriginalLanguage": "en",
+        "Overview": "An anthology series containing drama, psychological thriller, fantasy, science fiction, suspense, and/or horror, often concluding with a macabre or unexpected twist.",
+        "PremiereDate": "1959-10-02T00:00:00.0000000Z",
+        "ProductionYear": 1959,
+        "ProviderIds": {
+          "Imdb": "tt0052520",
+          "Tmdb": "6357",
+          "TvRage": "6258",
+          "Tvdb": "73587"
+        },
+        "RunTimeTicks": 15000000000,
+        "ServerId": "e913da5687b445d894b039991a61d436",
+        "Status": "Ended",
+        "Studios": [
+          {
+            "Id": "0f59424070d17d52775061ff61a822b8",
+            "Name": "CBS"
+          },
+          {
+            "Id": "b307dd3c52b4ca06c2c77d4541674d11",
+            "Name": "Cayuga Productions"
+          }
+        ],
+        "Type": "Series",
+        "UserData": {
+          "IsFavorite": false,
+          "ItemId": "ee3b399aaae5caa81955fbfed7c464b6",
+          "Key": "73587",
+          "PlayCount": 0,
+          "PlaybackPositionTicks": 0,
+          "Played": false,
+          "PlayedPercentage": 0,
+          "UnplayedItemCount": 1
+        }
+      }
+    ],
+    "StartIndex": 0,
+    "TotalRecordCount": 1
+  }
+}

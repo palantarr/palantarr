@@ -1,0 +1,155 @@
+{
+  "platforms": [
+    {
+      "games": [
+        {
+          "added": "2026-11-04T18:00:00Z",
+          "genre": [
+            "Arcade",
+            "Platformer",
+            "Homebrew"
+          ],
+          "id": "tobu-tobu-girl",
+          "licence": "MIT / CC-BY-4.0",
+          "link": "https://github.com/SimonLarsen/tobutobugirl",
+          "overview": "Fast-paced vertical arcade platformer for the original Game Boy by Tangram Games. Code is MIT-licensed; artwork and audio are CC-BY-4.0.",
+          "owned": true,
+          "platform": "Game Boy",
+          "players": 1,
+          "title": "Tobu Tobu Girl",
+          "year": 2017
+        }
+      ],
+      "platform": "Game Boy"
+    },
+    {
+      "games": [
+        {
+          "added": "2026-10-28T18:00:00Z",
+          "genre": [
+            "Simulation",
+            "City Builder",
+            "Homebrew"
+          ],
+          "id": "ucity",
+          "licence": "GPL-3.0",
+          "link": "https://github.com/AntonioND/ucity",
+          "overview": "Open-source city-building simulation written in assembly for the Game Boy Color.",
+          "owned": true,
+          "platform": "Game Boy Color",
+          "players": 1,
+          "title": "µCity",
+          "year": 2018
+        }
+      ],
+      "platform": "Game Boy Color"
+    },
+    {
+      "games": [
+        {
+          "added": "2026-11-18T18:00:00Z",
+          "genre": [
+            "Platform Fighter",
+            "Homebrew"
+          ],
+          "id": "super-tilt-bro",
+          "licence": "WTFPL",
+          "link": "https://github.com/sgadrat/super-tilt-bro",
+          "overview": "Open-source platform fighter built natively for the NES with local multiplayer and rollback netcode via custom cartridge hardware.",
+          "owned": true,
+          "platform": "NES",
+          "players": 2,
+          "title": "Super Tilt Bro.",
+          "year": 2019
+        },
+        {
+          "added": "2026-11-11T18:00:00Z",
+          "genre": [
+            "Platformer",
+            "Homebrew"
+          ],
+          "id": "nova-the-squirrel",
+          "licence": "GPL-3.0",
+          "link": "https://github.com/NovaSquirrel/NovaTheSquirrel",
+          "overview": "Open-source NES platformer featuring copyable enemy abilities, puzzle stages, and a built-in level editor.",
+          "owned": true,
+          "platform": "NES",
+          "players": 1,
+          "title": "Nova the Squirrel",
+          "year": 2018
+        }
+      ],
+      "platform": "NES"
+    },
+    {
+      "games": [
+        {
+          "added": "2026-10-21T18:00:00Z",
+          "genre": [
+            "Tower Defense",
+            "Automation",
+            "Strategy"
+          ],
+          "id": "mindustry",
+          "licence": "GPL-3.0",
+          "link": "https://github.com/Anuken/Mindustry",
+          "overview": "Open-source sandbox tower-defense and factory-automation game with cross-platform co-op and PvP multiplayer.",
+          "owned": true,
+          "platform": "PC",
+          "players": 16,
+          "title": "Mindustry",
+          "year": 2019
+        },
+        {
+          "added": "2026-10-14T18:00:00Z",
+          "genre": [
+            "Simulation",
+            "Strategy"
+          ],
+          "id": "openttd",
+          "licence": "GPL-2.0",
+          "link": "https://github.com/OpenTTD/OpenTTD",
+          "overview": "Open-source transport business simulation game supporting road, rail, water, and air networks in solo or multiplayer.",
+          "owned": true,
+          "platform": "PC",
+          "players": 15,
+          "title": "OpenTTD",
+          "year": 2004
+        },
+        {
+          "added": null,
+          "genre": [
+            "Real-Time Strategy",
+            "Historical"
+          ],
+          "id": "0-ad",
+          "licence": "GPL-2.0 / CC-BY-SA-3.0",
+          "link": "https://play0ad.com/",
+          "overview": "Free, open-source historical real-time strategy game of ancient warfare developed by Wildfire Games.",
+          "owned": false,
+          "platform": "PC",
+          "players": 8,
+          "title": "0 A.D.",
+          "year": 2009
+        },
+        {
+          "added": null,
+          "genre": [
+            "Roguelike",
+            "RPG"
+          ],
+          "id": "shattered-pixel-dungeon",
+          "licence": "GPL-3.0",
+          "link": "https://github.com/00-Evan/shattered-pixel-dungeon",
+          "overview": "Open-source traditional turn-based roguelike dungeon crawler with procedurally generated levels and deep item synergies.",
+          "owned": false,
+          "platform": "PC",
+          "players": 1,
+          "title": "Shattered Pixel Dungeon",
+          "year": 2014
+        }
+      ],
+      "platform": "PC"
+    }
+  ]
+}

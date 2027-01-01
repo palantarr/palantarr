@@ -1,0 +1,16 @@
+# Values for deploy/helm/palantarr-plugin, installing the notifications plugin:
+#
+#   helm install palantarr-plugin-notifications deploy/helm/palantarr-plugin \
+#     -f plugins/notifications/values.yaml --set serverUrl=http://palantarr-server:8081
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-notifications
+
+env: []
+  # - name: PALANTARR_NOTIFICATIONS_CHANNELS
+  #   value: ""
+  # - name: PALANTARR_NOTIFICATIONS_DEFAULT_MODE
+  #   value: instant
+  # - name: PALANTARR_NOTIFICATIONS_INSTANCE_NAME
+  #   value: palantarr
+  # - name: PALANTARR_NOTIFICATIONS_SUMMARIZE_DIGESTS
+  #   value: "false"

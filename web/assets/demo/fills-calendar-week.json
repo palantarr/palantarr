@@ -1,0 +1,38 @@
+{
+  "_anchor": "2026-11-24",
+  "data": {
+    "kind": "list",
+    "items": [
+      {
+        "title": "Super Tilt Bro.",
+        "subtitle": "Arcade night (demo) · NES · Homebrew showcase (demo)",
+        "link": "#calendar?open=demo-games:0",
+        "at": "2026-11-26T00:00:00Z"
+      },
+      {
+        "title": "Pepper&Carrot",
+        "subtitle": "Webcomic release (demo) · Episode 39 · David Revoy",
+        "link": "#calendar?open=demo-manga-comics:0",
+        "at": "2026-11-26T00:00:00Z"
+      },
+      {
+        "title": "Hokusai Manga",
+        "subtitle": "Archive edition (demo) · Vol. 10 restoration · Katsushika Hokusai",
+        "link": "#calendar?open=demo-manga-comics:1",
+        "at": "2026-11-28T00:00:00Z"
+      },
+      {
+        "title": "Alice's Adventures in Wonderland",
+        "subtitle": "Illustrated edition (demo) · Lewis Carroll · Demo edition",
+        "link": "#calendar?open=demo-books:1",
+        "at": "2026-11-29T00:00:00Z"
+      },
+      {
+        "title": "0 A.D.",
+        "subtitle": "Community event (demo) · PC · Open-source release spotlight (demo)",
+        "link": "#calendar?open=demo-games:1",
+        "at": "2026-11-30T00:00:00Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# Values for deploy/helm/palantarr-plugin, installing the library plugin:
+#
+#   helm install palantarr-plugin-library deploy/helm/palantarr-plugin #     -f plugins/library/values.yaml --set serverUrl=http://palantarr-server:8081
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-library
+
+env: []

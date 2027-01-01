@@ -1,0 +1,21 @@
+# Values for deploy/helm/palantarr-plugin, installing the Comicarr plugin:
+#
+#   helm install palantarr-plugin-comicarr-integration deploy/helm/palantarr-plugin \
+#     -f plugins/comicarr-integration/values.yaml --set serverUrl=http://palantarr-server:8081
+#
+# Its settings are set here (and then locked in the app) or by an admin in
+# palantarr's Settings. See plugins/comicarr-integration/docs/README.md.
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-comicarr-integration
+
+env: []
+  # - name: PALANTARR_COMICARR_INTEGRATION_URL
+  #   value: http://comicarr:8090
+  # - name: PALANTARR_COMICARR_INTEGRATION_API_KEY
+  #   valueFrom: { secretKeyRef: { name: comicarr, key: api-key } }
+  # - name: PALANTARR_COMICARR_INTEGRATION_USERNAME
+  #   value: palantarr
+  # - name: PALANTARR_COMICARR_INTEGRATION_PASSWORD
+  #   valueFrom: { secretKeyRef: { name: comicarr, key: password } }
+  # - name: PALANTARR_COMICARR_INTEGRATION_PUBLIC_URL
+  #   value: ""

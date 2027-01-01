@@ -1,0 +1,120 @@
+{{- if .Values.admissionPolicy.enabled }}
+{{- $fullname := include "palantarr.fullname" . -}}
+{{- $trusted := .Values.admissionPolicy.trusted -}}
+{{- $images := list -}}
+{{- range $trusted }}{{ $images = append $images .images }}{{ end -}}
+{{- /* The chart's own third-party images, each pinned by digest: run as
+       pinned, unsigned by any trusted signer. */ -}}
+{{- $own := list .Values.auth.oauth2Proxy.image .Values.auth.dex.image .Values.secretBootstrap.image -}}
+{{- if eq (.Values.admissionPolicy.engine | default "kyverno") "kyverno" }}
+apiVersion: kyverno.io/v1
+kind: Policy
+metadata:
+  name: {{ $fullname }}-verify-plugin-signatures
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+spec:
+  validationFailureAction: Enforce
+  background: false
+  rules:
+    # Every image is from a trusted signer's images (or the chart's own, as
+    # pinned)...
+    {{- $allowed := concat $images $own | join " | " | quote }}
+    - name: trusted-images-only
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+                - Pod/ephemeralcontainers
+      validate:
+        message: "an image no trusted signer covers"
+        pattern:
+          spec:
+            =(initContainers):
+              - image: {{ $allowed }}
+            =(ephemeralContainers):
+              - image: {{ $allowed }}
+            containers:
+              - image: {{ $allowed }}
+    # ...and signed by them.
+    - name: verify-cosign-keyless
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+                - Pod/ephemeralcontainers
+      verifyImages:
+        {{- range $trusted }}
+        - imageReferences:
+            - {{ .images | quote }}
+          attestors:
+            - entries:
+                - keyless:
+                    issuer: {{ .issuer | quote }}
+                    subjectRegExp: {{ .subjectRegExp | quote }}
+                    {{- with .repository }}
+                    additionalExtensions:
+                      githubWorkflowRepository: {{ . | quote }}
+                    {{- end }}
+                    rekor:
+                      url: https://rekor.sigstore.dev
+        {{- end }}
+{{- else if eq .Values.admissionPolicy.engine "sigstore" }}
+{{- /* The policy-controller enforces only in namespaces opted in by label,
+       which the chart can't set on a namespace it doesn't own: an install
+       or upgrade into one without it is refused. (`helm template` reads no
+       cluster, so renders regardless.) */ -}}
+{{- $ns := lookup "v1" "Namespace" "" .Release.Namespace }}
+{{- if and $ns (ne (dig "metadata" "labels" "policy.sigstore.dev/include" "" $ns) "true") }}
+{{- fail (printf "admissionPolicy.engine=sigstore enforces nothing in %s until it's opted in: kubectl label namespace %s policy.sigstore.dev/include=true" .Release.Namespace .Release.Namespace) }}
+{{- end }}
+{{- range $i, $t := $trusted }}
+---
+apiVersion: policy.sigstore.dev/v1beta1
+kind: ClusterImagePolicy
+metadata:
+  name: {{ $fullname }}-verify-plugin-signatures-{{ $i }}
+  labels:
+    {{- include "palantarr.labels" $ | nindent 4 }}
+spec:
+  images:
+    - glob: {{ $t.images | quote }}
+  authorities:
+    - name: signer
+      keyless:
+        url: https://fulcio.sigstore.dev
+        identities:
+          - issuer: {{ $t.issuer | quote }}
+            subjectRegExp: {{ $t.subjectRegExp | quote }}
+      ctlog:
+        url: https://rekor.sigstore.dev
+  {{- with $t.repository }}
+  # Every signature the signer's identity matched, its certificate's
+  # repository this one.
+  policy:
+    type: cue
+    data: |
+      import "list"
+      authorityMatches: signer: signatures: list.MinItems(1) & [...{githubWorkflowRepo: {{ . | quote }}}]
+  {{- end }}
+{{- end }}
+---
+# The chart's own third-party images, as pinned.
+apiVersion: policy.sigstore.dev/v1beta1
+kind: ClusterImagePolicy
+metadata:
+  name: {{ $fullname }}-chart-images
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+spec:
+  images:
+    {{- range $own }}
+    - glob: {{ . | quote }}
+    {{- end }}
+  authorities:
+    - static:
+        action: pass
+{{- end }}
+{{- end }}

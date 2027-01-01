@@ -1,0 +1,21 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-palantarr-videos
+
+# A manager holds its whole library while it scans and answers for it, past
+# the chart's 64Mi: docs/administering/configuration.md.
+resources:
+  limits: { memory: 256Mi }
+
+env: []
+  # - name: PALANTARR_VIDEOS_LIBRARY_ROOT
+  #   value: /media/library/videos
+  # - name: PALANTARR_VIDEOS_MEDIA_TYPE
+  #   value: video
+  # - name: PALANTARR_VIDEOS_MEDIA_TYPE_LABEL
+  #   value: Videos
+
+# The shared media volume (docs/administering/storage.md), the same claim
+# as every plugin working on it:
+# mediaStorage:
+#   enabled: true
+#   existingClaim: palantarr-media

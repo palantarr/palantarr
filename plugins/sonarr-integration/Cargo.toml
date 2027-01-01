@@ -1,0 +1,36 @@
+[package]
+name = "palantarr-plugin-sonarr-integration"
+description = "palantarr plugin: Sonarr's series, as the series media type"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+palantarr-ratings.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+palantarr-arr-client.workspace = true
+palantarr-titles.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+palantarr-sdk = { workspace = true, features = ["plugin"] }
+anyhow.workspace = true
+tokio.workspace = true
+tracing-subscriber.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+palantarr-sdk = { workspace = true, features = ["wasm"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+palantarr-sdk = { workspace = true, features = ["testing"] }
+palantarr-arr-client = { workspace = true, features = ["testing"] }
+palantarr-corpus.workspace = true
+
+[lints]
+workspace = true

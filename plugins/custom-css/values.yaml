@@ -1,0 +1,10 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-custom-css
+
+env: []
+  # - name: PALANTARR_CUSTOM_CSS_ADMIN_CSS
+  #   value: ""
+  # - name: PALANTARR_CUSTOM_CSS_ALLOW_USER_CSS
+  #   value: "true"
+  # - name: PALANTARR_CUSTOM_CSS_MAX_BYTES
+  #   value: "32768"

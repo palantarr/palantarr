@@ -1,0 +1,33 @@
+[package]
+name = "palantarr-media-server"
+description = "Shared parts of palantarr's media-server integrations: a server's API, its manifest and assets, discover and progress alike, and a film or series as an item"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+# What a media server's tests ask and read.
+testing = ["dep:palantarr-corpus"]
+
+[dependencies]
+async-trait.workspace = true
+base64.workspace = true
+chrono.workspace = true
+palantarr-ratings.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+palantarr-titles.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+palantarr-corpus = { workspace = true, optional = true }
+palantarr-sdk = { workspace = true, features = ["plugin"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+palantarr-sdk = { workspace = true, features = ["wasm"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+tokio.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,28 @@
+name: Bug
+description: Something doesn't work as its page or its docs say.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you got.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The commit or tag, from Settings.
+    validations: { required: true }
+  - type: dropdown
+    id: how
+    attributes:
+      label: How it runs
+      options: [Docker Compose, Kubernetes, Desktop app, Android app, The demo, From source]
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, and what the Doctor says
+      description: Remove tokens, addresses and names first. Issues are public.
+      render: text

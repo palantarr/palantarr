@@ -1,0 +1,26 @@
+{
+  "request": "GET /manga/ba7908db-5c9e-4f78-9fc1-3b3581f752e9/aggregate",
+  "status": 200,
+  "answer": {
+    "result": "ok",
+    "volumes": {
+      "none": {
+        "chapters": {
+          "none": {
+            "chapter": "none",
+            "count": 4,
+            "id": "5c89d3ad-5754-477b-97cb-2dae54b7d885",
+            "isUnavailable": false,
+            "others": [
+              "c759cb31-5c24-44e5-b769-9b92a5d2c2f9",
+              "0423bb1e-44cd-48f3-b908-440c12989884",
+              "91e4aa92-de41-4420-8b3b-1da0ee38e62a"
+            ]
+          }
+        },
+        "count": 4,
+        "volume": "none"
+      }
+    }
+  }
+}

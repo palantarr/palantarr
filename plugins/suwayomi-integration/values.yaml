@@ -1,0 +1,14 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-suwayomi-integration
+
+env: []
+  # - name: PALANTARR_SUWAYOMI_INTEGRATION_URL
+  #   value: http://suwayomi:4567
+  # - name: PALANTARR_SUWAYOMI_INTEGRATION_USERNAME
+  #   value: ""
+  # - name: PALANTARR_SUWAYOMI_INTEGRATION_PASSWORD
+  #   valueFrom: { secretKeyRef: { name: suwayomi, key: password } }
+  # - name: PALANTARR_SUWAYOMI_INTEGRATION_SOURCE_ID
+  #   value: ""
+  # - name: PALANTARR_SUWAYOMI_INTEGRATION_PUBLIC_URL
+  #   value: https://suwayomi.example

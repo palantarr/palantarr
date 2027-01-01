@@ -1,0 +1,5 @@
+{
+  "request": "POST /api/Series/on-deck {}",
+  "status": 200,
+  "answer": []
+}

@@ -1,0 +1,286 @@
+{
+  "request": "GET /metadata/pirates-comics-002",
+  "status": 200,
+  "answer": {
+    "alternate_locations": {
+      "servers": [
+        {
+          "dir": "/0/items/pirates-comics-002",
+          "server": "dn721704.ca.upstream.invalid"
+        },
+        {
+          "dir": "/0/items/pirates-comics-002",
+          "server": "dn760005.eu.upstream.invalid"
+        }
+      ],
+      "workable": [
+        {
+          "dir": "/0/items/pirates-comics-002",
+          "server": "dn721704.ca.upstream.invalid"
+        },
+        {
+          "dir": "/0/items/pirates-comics-002",
+          "server": "dn760005.eu.upstream.invalid"
+        }
+      ]
+    },
+    "created": 1798496404,
+    "d1": "ia601602.us.upstream.invalid",
+    "d2": "ia801602.us.upstream.invalid",
+    "dir": "/35/items/pirates-comics-002",
+    "files": [
+      {
+        "crc32": "fca7ebe1",
+        "filecount": "52",
+        "format": "Comic Book RAR",
+        "md5": "ba5a9efccdb62995b0cb047f20e8acd8",
+        "mtime": "1685137626",
+        "name": "Pirates_Comics_002.cbr",
+        "sha1": "add16d15e4f40543c8f89cc48a6630b834efb630",
+        "size": "18210289",
+        "source": "original",
+        "viruscheck": "1685138160"
+      },
+      {
+        "crc32": "4116bfd6",
+        "format": "Text PDF",
+        "md5": "70199c112b2f2546c5b9948f28c98e55",
+        "mtime": "1685139617",
+        "name": "Pirates_Comics_002.pdf",
+        "original": "Pirates_Comics_002_page_numbers.json",
+        "pdf_module_version": "0.0.22",
+        "sha1": "58f43574b1810448d7dce60727413889ec36e6ac",
+        "size": "3326188",
+        "source": "derivative"
+      },
+      {
+        "crc32": "fb804dfd",
+        "format": "chOCR",
+        "md5": "d5982713d5e4278a1b195b72459bb0c2",
+        "mtime": "1685138879",
+        "name": "Pirates_Comics_002_chocr.html.gz",
+        "ocr": "tesseract 5.3.0-3-g9920",
+        "ocr_detected_lang": "en",
+        "ocr_detected_lang_conf": "1.0000",
+        "ocr_detected_script": "Cyrillic",
+        "ocr_detected_script_conf": "0.7284",
+        "ocr_module_version": "0.0.21",
+        "ocr_parameters": "lang-eng;two-pass-disabled;pass-dpi-disabled;autonomous-mode-disabled;binarisation-method-otsu",
+        "original": "Pirates_Comics_002_jp2.zip",
+        "sha1": "01ff43fea886351c2984ec117439eef0c7b96948",
+        "size": "841235",
+        "source": "derivative"
+      },
+      {
+        "crc32": "1ca44b9d",
+        "format": "DjVuTXT",
+        "md5": "27a20f345bb799da1b936360b79c3e41",
+        "mtime": "1685139222",
+        "name": "Pirates_Comics_002_djvu.txt",
+        "original": "Pirates_Comics_002_djvu.xml",
+        "sha1": "2df11ccbd85f32c562ea4244282d2426600d85ce",
+        "size": "62115",
+        "source": "derivative"
+      },
+      {
+        "crc32": "8a718526",
+        "format": "Djvu XML",
+        "md5": "3f5fd798a549017c82194abe7085bc7e",
+        "mtime": "1685139033",
+        "name": "Pirates_Comics_002_djvu.xml",
+        "original": "Pirates_Comics_002_hocr.html",
+        "sha1": "60912d640fe5fb45a62fe5f7efa679c344b06617",
+        "size": "896243",
+        "source": "derivative"
+      },
+      {
+        "crc32": "db867772",
+        "format": "hOCR",
+        "hocr_char_to_word_hocr_version": "1.1.15",
+        "hocr_char_to_word_module_version": "1.1.0",
+        "md5": "67a8797056ccd2bdfec90ea5c96cf9a6",
+        "mtime": "1685138988",
+        "name": "Pirates_Comics_002_hocr.html",
+        "ocr_detected_lang": "en",
+        "ocr_detected_lang_conf": "1.0000",
+        "ocr_detected_script": "Cyrillic",
+        "ocr_detected_script_conf": "0.7284",
+        "ocr_module_version": "0.0.21",
+        "ocr_parameters": "lang-eng;two-pass-disabled;pass-dpi-disabled;autonomous-mode-disabled;binarisation-method-otsu",
+        "original": "Pirates_Comics_002_chocr.html.gz",
+        "sha1": "03186f652d497601fd7090306ae1d75c61f5389c",
+        "size": "1788051",
+        "source": "derivative"
+      },
+      {
+        "crc32": "0e267b58",
+        "format": "OCR Page Index",
+        "hocr_pageindex_hocr_version": "1.1.15",
+        "hocr_pageindex_module_version": "1.0.0",
+        "md5": "42106329afa7dda42f9954938ef493f0",
+        "mtime": "1685139110",
+        "name": "Pirates_Comics_002_hocr_pageindex.json.gz",
+        "original": "Pirates_Comics_002_hocr.html",
+        "sha1": "ccaf5a597ded37df143ac4df99a049bd9219bae1",
+        "size": "598",
+        "source": "derivative"
+      },
+      {
+        "crc32": "ed6b75e0",
+        "format": "OCR Search Text",
+        "hocr_fts_text_hocr_version": "1.1.15",
+        "hocr_fts_text_module_version": "1.1.0",
+        "md5": "313a021fef50b84d5ff1b7f05d52afec",
+        "mtime": "1685139177",
+        "name": "Pirates_Comics_002_hocr_searchtext.txt.gz",
+        "original": "Pirates_Comics_002_hocr.html",
+        "sha1": "372496e28f3c61848f66b786188c097b0a786341",
+        "size": "29205",
+        "source": "derivative",
+        "word_conf_0_10": "354",
+        "word_conf_11_20": "167",
+        "word_conf_21_30": "215",
+        "word_conf_31_40": "267",
+        "word_conf_41_50": "322",
+        "word_conf_51_60": "357",
+        "word_conf_61_70": "509",
+        "word_conf_71_80": "715",
+        "word_conf_81_90": "1464",
+        "word_conf_91_100": "6503"
+      },
+      {
+        "crc32": "796e1fab",
+        "filecount": "52",
+        "format": "Single Page Processed JP2 ZIP",
+        "md5": "5dd303f6e1d2831ddfde58bbacd36f4e",
+        "mtime": "1685138523",
+        "name": "Pirates_Comics_002_jp2.zip",
+        "original": "Pirates_Comics_002.cbr",
+        "sha1": "1849172f4f9ff9d072e5fb442048d448a68ea0f2",
+        "size": "13524437",
+        "source": "derivative"
+      },
+      {
+        "crc32": "60a456c3",
+        "format": "Page Numbers JSON",
+        "md5": "393edb4bcc62782ffc961bb771c6b44c",
+        "mtime": "1685139307",
+        "name": "Pirates_Comics_002_page_numbers.json",
+        "original": "Pirates_Comics_002_djvu.xml",
+        "sha1": "43dfcea5f07a158501a97f42937269146009a84b",
+        "size": "7583",
+        "source": "derivative"
+      },
+      {
+        "crc32": "79f91c2c",
+        "format": "Scandata",
+        "md5": "a9703b09571eabc885b14248f13a050b",
+        "mtime": "1685139272",
+        "name": "Pirates_Comics_002_scandata.xml",
+        "original": "Pirates_Comics_002_djvu.xml",
+        "sha1": "1c1ec68ec767c0ba788777f898e2de806398ced9",
+        "size": "16841",
+        "source": "derivative"
+      },
+      {
+        "crc32": "12a22b7a",
+        "format": "Item Tile",
+        "md5": "31d7798533e82697c1b4ddc02d4d9ce4",
+        "mtime": "1685140089",
+        "name": "__ia_thumb.jpg",
+        "rotation": "0",
+        "sha1": "576314567f6e342bbc3c192a89b7b7093b35654f",
+        "size": "26520",
+        "source": "original"
+      },
+      {
+        "btih": "31ea0547b5e1b0f740edb65fe5a301c59c07befa",
+        "crc32": "e8e80b5b",
+        "format": "Archive BitTorrent",
+        "md5": "db4a6e83537ad3797345e29a8efc3d73",
+        "mtime": "1766283920",
+        "name": "pirates-comics-002_archive.torrent",
+        "sha1": "0e621185536e9edc04a23fd62cc09b4f08428a56",
+        "size": "5200",
+        "source": "metadata"
+      },
+      {
+        "format": "Metadata",
+        "md5": "0d539f43978cd434e17d73041b5893a5",
+        "name": "pirates-comics-002_files.xml",
+        "source": "original",
+        "summation": "md5"
+      },
+      {
+        "crc32": "1283bd3a",
+        "format": "Metadata",
+        "md5": "a070d8ca493fe505805d3fcdf7948d0a",
+        "mtime": "1685137705",
+        "name": "pirates-comics-002_meta.sqlite",
+        "sha1": "ecdd9a1925c23114175b25a5ab9ef39d74717d8e",
+        "size": "20480",
+        "source": "original"
+      },
+      {
+        "crc32": "b7bb9e76",
+        "format": "Metadata",
+        "md5": "8d092d49930628f323178f85952a6d9d",
+        "mtime": "1766283917",
+        "name": "pirates-comics-002_meta.xml",
+        "sha1": "67d1d21cab9b42c7a858568bb2e50023df0d10a0",
+        "size": "1774",
+        "source": "original"
+      }
+    ],
+    "files_count": 16,
+    "item_last_updated": 1766283920,
+    "item_size": 38756759,
+    "metadata": {
+      "addeddate": "2023-05-26 21:48:19",
+      "collection": [
+        "comics_inbox",
+        "comics",
+        "folkscanomy"
+      ],
+      "collection_added": [
+        "comics",
+        "additional_collections"
+      ],
+      "creator": "<hidden>",
+      "curation": "[curator]validator@upstream.invalid[/curator][date]20230526215600[/date][comment]checked for malware[/comment]",
+      "date": "1950",
+      "description": "Issue #2 of Pirates Comics. This marks the first appearance of the humor strip Porkchop the Pirate, which was drawn <i>The Lighter Side of... </i>cartoonist Dave Berg.",
+      "identifier": "pirates-comics-002",
+      "identifier-access": "http://upstream.invalid/details/pirates-comics-002",
+      "identifier-ark": "ark:/13960/s2wwj7v1ckv",
+      "language": "eng",
+      "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "mediatype": "texts",
+      "ocr": "tesseract 5.3.0-3-g9920",
+      "ocr_detected_lang": "en",
+      "ocr_detected_lang_conf": "1.0000",
+      "ocr_detected_script": "Cyrillic",
+      "ocr_detected_script_conf": "0.7284",
+      "ocr_module_version": "0.0.21",
+      "ocr_parameters": "-l eng",
+      "pdf_module_version": "0.0.22",
+      "publicdate": "2023-05-26 21:48:19",
+      "scanner": "Internet Archive HTML5 Uploader 1.7.0",
+      "subject": [
+        "Pirates",
+        "Comics",
+        "1950",
+        "Dave Berg"
+      ],
+      "title": "Pirates Comics 002",
+      "uploader": "<hidden>",
+      "year": "1950"
+    },
+    "server": "ia801602.us.upstream.invalid",
+    "uniq": 2007783527,
+    "workable_servers": [
+      "ia801602.us.upstream.invalid",
+      "ia601602.us.upstream.invalid"
+    ]
+  }
+}

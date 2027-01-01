@@ -1,0 +1,62 @@
+{
+  "request": "GET /api/Library/libraries",
+  "status": 200,
+  "answer": [
+    {
+      "allowMetadataMatching": false,
+      "allowScrobbling": false,
+      "collapseSeriesRelationships": false,
+      "coverImage": null,
+      "defaultLanguage": "",
+      "enableMetadata": true,
+      "excludePatterns": [],
+      "folderWatching": false,
+      "folders": [
+        "/data/comics"
+      ],
+      "id": 1,
+      "includeInDashboard": true,
+      "includeInRecommended": true,
+      "includeInSearch": true,
+      "inheritWebLinksFromFirstChapter": false,
+      "lastScanned": "2026-12-30T11:34:57.0097719",
+      "libraryFileTypes": [
+        1
+      ],
+      "manageCollections": false,
+      "manageReadingLists": false,
+      "metadataProvider": 2,
+      "name": "Comics",
+      "removePrefixForSortName": false,
+      "type": 1
+    },
+    {
+      "allowMetadataMatching": false,
+      "allowScrobbling": false,
+      "collapseSeriesRelationships": false,
+      "coverImage": null,
+      "defaultLanguage": "",
+      "enableMetadata": true,
+      "excludePatterns": [],
+      "folderWatching": false,
+      "folders": [
+        "/data/manga"
+      ],
+      "id": 2,
+      "includeInDashboard": true,
+      "includeInRecommended": true,
+      "includeInSearch": true,
+      "inheritWebLinksFromFirstChapter": false,
+      "lastScanned": "2026-12-30T11:34:58.5173368",
+      "libraryFileTypes": [
+        1
+      ],
+      "manageCollections": false,
+      "manageReadingLists": false,
+      "metadataProvider": 3,
+      "name": "Manga",
+      "removePrefixForSortName": false,
+      "type": 0
+    }
+  ]
+}

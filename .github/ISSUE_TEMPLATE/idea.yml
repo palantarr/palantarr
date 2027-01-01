@@ -1,0 +1,15 @@
+name: Idea
+description: Something palantarr or a plugin could do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you're trying to do
+      description: The need, before the feature.
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes:
+      label: How it might work
+      description: For every kind of media, device and program, not only yours.

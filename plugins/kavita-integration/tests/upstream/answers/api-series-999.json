@@ -1,0 +1,10 @@
+{
+  "request": "GET /api/Series/999",
+  "status": 404,
+  "answer": {
+    "status": 404,
+    "title": "Not Found",
+    "traceId": "00-e78045136e9a46e55b70eb5ed0f2c55c-f9620926bc0f7ce8-00",
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5"
+  }
+}

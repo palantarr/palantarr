@@ -1,0 +1,5 @@
+{
+  "request": "GET /api/v3/series?tvdbId=121361",
+  "status": 200,
+  "answer": []
+}

@@ -1,0 +1,16 @@
+[
+  {"case": "nothing said", "folder": "ps1", "tag": null, "platform": "ps1"},
+  {"case": "nothing at all", "folder": null, "tag": null, "platform": null},
+  {"case": "tagged as its folder", "folder": "ps1", "tag": "platform:ps1", "platform": "ps1"},
+  {"case": "tagged as another", "folder": "ps1", "tag": "platform:ps2", "platform": "ps2"},
+  {"case": "tagged in no platform's folder", "folder": null, "tag": "platform:ps2", "platform": "ps2"},
+  {"case": "in no platform's folder, by its extension alone", "folder": null, "tag": "platform:ps2", "confidence": 50, "platform": null},
+  {"case": "in no platform's folder, by another folder's name", "folder": null, "tag": "platform:ps2", "confidence": 65, "platform": null},
+  {"case": "in no platform's folder, by a person", "folder": null, "tag": "platform:ps2", "corrected": true, "platform": "ps2"},
+  {"case": "in a platform's folder, by less than its bytes", "folder": "ps1", "tag": "platform:ps2", "confidence": 60, "platform": "ps2"},
+  {"case": "tagged as one not configured", "folder": "gamecube", "tag": "platform:wii", "platform": "gamecube"},
+  {"case": "in a folder of the owner's own", "folder": "homebrew", "tag": "platform:nes", "platform": "homebrew"},
+  {"case": "moved out of that by a person", "folder": "homebrew", "tag": "platform:nes", "corrected": true, "platform": "nes"},
+  {"case": "moved into that by a person", "folder": "nes", "tag": "platform:homebrew", "corrected": true, "platform": "homebrew"},
+  {"case": "another kind of tag", "folder": "ps1", "tag": "format:iso", "platform": "ps1"}
+]

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Merged into the app's manifest. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Servers and clients on the home network (Android 17's local network protection). -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <!-- Whether the network is metered, for what's kept offline by a rule. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Scanning an invite's code in setup: asked for only then. A device
+         without a camera types the address. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <!-- Serving, saving to the device, and playing, with the screen off: the foreground
+         services, their notifications, and the processor kept awake. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- The launcher reads an approved app's signing certificates: apps
+         with a launcher activity are visible to it (Android 11's package
+         visibility). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <!-- Replaces the verifier's own, which allows http only to the CAs'
+         revocation lists: ours allows it everywhere, those included. -->
+    <application
+        android:networkSecurityConfig="@xml/palantarr_network_security"
+        tools:replace="android:networkSecurityConfig">
+        <service
+            android:name=".ServingService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <service
+            android:name=".PlayingService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <!-- The app's window, which a film pops out into. -->
+        <activity
+            android:name="io.github.palantarr.desktop.MainActivity"
+            android:supportsPictureInPicture="true"
+            tools:node="merge" />
+    </application>
+</manifest>

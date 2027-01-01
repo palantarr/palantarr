@@ -1,0 +1,32 @@
+{
+  "request": "GET /Users/recorded-user/Items?Fields=ProviderIds%2CUserData%2CUserDataPlayCount%2CUserDataLastPlayedDate&IncludeItemTypes=Series&Recursive=true",
+  "status": 200,
+  "answer": {
+    "Items": [
+      {
+        "AirDays": [],
+        "BackdropImageTags": [],
+        "Id": "13",
+        "ImageTags": {
+          "Primary": "a0bc19ece148e2db68b0307036729a8b_639343387832088770"
+        },
+        "IsFolder": true,
+        "Name": "The Twilight Zone",
+        "ProviderIds": {
+          "Tmdb": "6357",
+          "Tvdb": "73587"
+        },
+        "ServerId": "8e24ba25ce374075a115c40168cb17bd",
+        "Type": "Series",
+        "UserData": {
+          "IsFavorite": false,
+          "PlayCount": 0,
+          "PlaybackPositionTicks": 0,
+          "Played": false,
+          "UnplayedItemCount": 1
+        }
+      }
+    ],
+    "TotalRecordCount": 1
+  }
+}

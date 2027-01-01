@@ -1,0 +1,201 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <style>:root.palantarr-holds-focus { outline: 2px solid var(--accent-primary, Highlight); outline-offset: -2px; }</style>
+  <script>
+// The document a framed plugin screen runs in (frame.html), opaque in a
+// sandbox. It waits for the shell's one message: the screen's policy, the
+// app's look, the host API's description, the element helper (lib/el.js)
+// and the module, with a nonce it shows on every message back (so the shell
+// hears only this document, not one its screen sent the frame to). Then it tightens its policy to the screen's, gives every
+// element `this.palantarr` (calls that go to the shell and come back as
+// promises; `el`; `module(path)`, the plugin's other modules, imported from
+// their text), imports the module from a blob: URL and adds its element,
+// reports its height as it changes, and passes Escape on to the shell (held, its repeats too). Asked as it's closed, it lets the screen finish first. Arrows, Back and a pad's keys work as
+// in the shell (lib/spatial.js, sent as `nav`), unless the screen takes the input (`captures`). Its images come through the host too,
+// and its look again whenever the app's theme changes.
+// Inline, so it fetches nothing: from an opaque origin a request goes
+// without the login cookie. nginx's policy allows it by its hash
+// (web/tests/app-policy.test.mjs keeps the two in step).
+(() => {
+  // Focus come in by the keyboard with nothing in the frame focused (its
+  // screen not drawn yet, or nothing to focus) shows on the frame, by its
+  // own ring from first paint: the frame element in the shell never
+  // matches :focus-visible. Not after a pointer, as :focus-visible isn't.
+  let byKeys = false;
+  let queued = false;
+  const ring = () => {
+    if (queued) return;
+    queued = true;
+    setTimeout(() => {
+      queued = false;
+      const holds = document.hasFocus() && (!document.activeElement || document.activeElement === document.body);
+      document.documentElement.classList.toggle('palantarr-holds-focus', byKeys && holds);
+    });
+  };
+  const keyed = () => { byKeys = true; ring(); };
+  addEventListener('keydown', keyed, true);
+  addEventListener('pointerdown', () => { byKeys = false; ring(); }, true);
+  addEventListener('message', (m) => { if (m.source === parent && m.data && (m.data.palantarrFocus || m.data.palantarrKey)) keyed(); });
+  addEventListener('focus', ring, true);
+  addEventListener('blur', ring, true);
+  new MutationObserver(ring).observe(document, { childList: true, subtree: true });
+  // Asked before anything opens in it: whether it can have threads (lib/threads.js).
+  addEventListener('message', (m) => { if (m.source === parent && m.data && m.data.palantarrThreads === true) parent.postMessage({ palantarrThreads: self.crossOriginIsolated }, '*'); });
+  // Focus moved into the frame before navigation starts: kept for it.
+  let cameIn = null;
+  const held = (m) => { if (m.source === parent && m.data && m.data.palantarrFocus) cameIn = m.data.palantarrFocus; };
+  addEventListener('message', held);
+  addEventListener('message', function start(e) {
+    const screen = e.source === parent && e.data && e.data.palantarrFrame;
+    if (!screen) return;
+    removeEventListener('message', start);
+    const { version, nonce, calls, csp, styles, look, kept, host, kit, nav, module, element, captures } = screen;
+    const add = (tag, props) => document.head.appendChild(Object.assign(document.createElement(tag), props));
+    add('meta', { httpEquiv: 'Content-Security-Policy', content: csp });
+    for (const css of styles) add('style', { textContent: css });
+    // The app's tokens and scheme, sent again when its theme changes.
+    const root = add('style', { textContent: look });
+    addEventListener('message', (m) => {
+      if (m.source === parent && m.data && typeof m.data.palantarrLook === 'string') root.textContent = m.data.palantarrLook;
+    });
+
+    const pending = new Map();
+    let next = 0;
+    // A function can't cross postMessage: a progress callback goes as a
+    // mark (lib/frame-calls.js), and is called with each progress message.
+    const ask = (name, args) => new Promise((resolve, reject) => {
+      const id = ++next;
+      let progress = null;
+      const sent = args.map((a) => (typeof a === 'function' ? ((progress = a), { 'palantarr:progress': true }) : a));
+      pending.set(id, { resolve, reject, progress });
+      parent.postMessage({ palantarr: version, nonce, id, call: name, args: sent }, '*');
+    });
+    addEventListener('message', (m) => {
+      if (m.source !== parent || !m.data || m.data.palantarr !== version) return;
+      const p = pending.get(m.data.id);
+      if (!p) return;
+      if (Array.isArray(m.data.progress)) { if (p.progress) p.progress(...m.data.progress); return; }
+      pending.delete(m.data.id);
+      if (m.data.error != null) p.reject(new Error(m.data.error)); else p.resolve(m.data.result);
+    });
+    const api = { version, user: host.user, doctor: !!host.doctor, branding: host.branding || null, context: host.context, params: host.params || {} };
+    for (const name of calls) api[name] = (...args) => ask(name, args);
+
+    // The content's own height, not the frame's: it shrinks as the content
+    // does, and a screen showing nothing reports 0.
+    const height = () => Math.ceil(document.body.getBoundingClientRect().height);
+    let told = null;
+    const report = () => { told = height(); parent.postMessage({ palantarr: version, nonce, height: told }, '*'); };
+    new ResizeObserver(report).observe(document.body);
+    // An observer of sizes waits for the page to be drawn, which one nobody
+    // sees (another tab in front) isn't, and WebKit's comes late: so it's
+    // measured, too, after what may change it, and told again once seen.
+    let measuring = null;
+    const changed = () => { measuring ??= setTimeout(() => { measuring = null; if (height() !== told) report(); }); };
+    new MutationObserver(changed).observe(document, { subtree: true, childList: true, characterData: true, attributes: true });
+    for (const settled of ['load', 'error', 'toggle']) addEventListener(settled, changed, true);
+    document.addEventListener('visibilitychange', report);
+    // Escape is the shell's (it closes a full viewer, the inspector): a key
+    // pressed in a frame never reaches the shell's page, so it's passed on,
+    // whatever the screen does with it too.
+    addEventListener('keydown', (k) => {
+      if (k.key === 'Escape') parent.postMessage({ palantarr: version, nonce, key: 'Escape', repeat: k.repeat }, '*');
+    }, true);
+
+    const load = (source) => {
+      const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+      return import(url).finally(() => URL.revokeObjectURL(url));
+    };
+    // The plugin's own modules, imported once each from their text.
+    const modules = new Map();
+    api.module = (path) => {
+      if (!modules.has(path)) modules.set(path, api.moduleSource(path).then(load).catch((e) => { modules.delete(path); throw e; }));
+      return modules.get(path);
+    };
+    // Its own requests go without the login (its origin is opaque, so
+    // they're cross-site): an image on the app's plugin image proxies is
+    // asked of the host and shown from a blob: URL, set as a property, an
+    // attribute or in markup. The latest asked for an image wins.
+    const app = new URL(location.href).origin;
+    const imagePath = (v) => {
+      try {
+        const u = new URL(String(v), location.href);
+        return u.origin === app && u.pathname.startsWith('/api/v1/plugins/') ? u.pathname + u.search : null;
+      } catch { return null; }
+    };
+    const srcProp = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+    const setAttribute = Element.prototype.setAttribute;
+    const wanted = new WeakMap();
+    const viaHost = (img, v) => {
+      const path = imagePath(v);
+      wanted.set(img, path);
+      if (!path) return false;
+      ask('image', [path]).then((blob) => {
+        if (wanted.get(img) !== path) return;
+        const url = URL.createObjectURL(blob);
+        const done = () => URL.revokeObjectURL(url);
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+        srcProp.set.call(img, url);
+      }).catch(() => { if (wanted.get(img) === path) img.dispatchEvent(new Event('error')); });
+      return true;
+    };
+    Object.defineProperty(HTMLImageElement.prototype, 'src', { ...srcProp, set(v) { if (!viaHost(this, v)) srcProp.set.call(this, v); } });
+    Element.prototype.setAttribute = function (name, value) {
+      if (this instanceof HTMLImageElement && String(name).toLowerCase() === 'src' && viaHost(this, value)) return undefined;
+      return setAttribute.call(this, name, value);
+    };
+    new MutationObserver((records) => {
+      for (const r of records) {
+        for (const n of r.addedNodes) {
+          if (n.nodeType !== 1) continue;
+          for (const img of [n, ...n.querySelectorAll('img')]) {
+            if (img instanceof HTMLImageElement && imagePath(img.getAttribute('src'))) viaHost(img, img.getAttribute('src'));
+          }
+        }
+      }
+    }).observe(document, { childList: true, subtree: true });
+    load(nav).then(({ startFrameNav }) => {
+      removeEventListener('message', held);
+      startFrameNav(window, (m) => parent.postMessage({ palantarr: version, nonce, ...m }, '*'), cameIn, { captured: !!captures });
+    });
+    // Asked as it's closed: the screen finishes first (lib/el.js
+    // screenClosing), and says whether it lets go.
+    let shown = null;
+    let closing = async () => true;
+    addEventListener('message', (m) => {
+      if (m.source !== parent || !m.data || m.data.palantarrClosing !== true) return;
+      closing(shown).then((letGo) => parent.postMessage({ palantarr: version, nonce, closing: letGo }, '*'));
+    });
+    load(kit)
+      .then(({ HOST_HELPERS, unanswered, screenClosing, valueSlot }) => {
+        Object.assign(api, HOST_HELPERS);
+        // Its storage is the app's, a copy of it here so reading is at once:
+        // each change is kept there too.
+        const values = new Map(Object.entries(kept));
+        const { keep } = api;
+        delete api.keep;
+        api.storage = (name) => valueSlot(() => values.get(String(name)) ?? null, (value) => {
+          const next = value == null ? null : String(value);
+          if (next === null) values.delete(String(name)); else values.set(String(name), next);
+          keep(String(name), next).catch((err) => console.error(`${name} wasn't kept:`, err));
+        });
+        const settings = api.doctor ? (id) => api.showPlugin(id, { settings: true }) : null;
+        api.unanswered = (failures, name) => unanswered(failures, { name, doctor: api.doctor, settings });
+        closing = screenClosing;
+        window.palantarr = Object.freeze(api);
+        Object.defineProperty(HTMLElement.prototype, 'palantarr', { get: () => window.palantarr });
+        return load(module);
+      })
+      .then(() => { shown = document.body.appendChild(document.createElement(element)); })
+      .catch((err) => { document.body.textContent = `This screen didn't load: ${err.message || err}`; })
+      .finally(report);
+  });
+})();
+</script>
+</head>
+<body></body>
+</html>

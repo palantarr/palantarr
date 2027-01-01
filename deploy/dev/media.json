@@ -1,0 +1,268 @@
+{
+  "within": 1800,
+  "plugins": [
+    "palantarr-requests",
+    "palantarr-quality",
+    "palantarr-fingerprinter",
+    "palantarr-http-download",
+    "palantarr-http-directory",
+    "palantarr-player",
+    "palantarr-reader",
+    "archive-org-integration",
+    "youtube-integration",
+    "github-integration"
+  ],
+  "settings": {
+    "palantarr-quality": {
+      "profiles": [
+        { "id": "sd", "name": "SD", "mediaTypes": "movie", "allowed": "DVD 480p, 480p", "rejectWords": "sample" },
+        { "id": "any", "name": "Any", "rejectWords": "sample" }
+      ]
+    },
+    "github-integration": {
+      "projects": [
+        {
+          "repository": "joyrider3774/sokoban_embedded",
+          "media_type": "game",
+          "title": "Sokoban",
+          "include": "PSP_*.PBP, 3DS_*.3dsx, GameCube_*.dol, Switch_*.nro",
+          "cover": "metadata/boxart.png"
+        },
+        {
+          "repository": "joyrider3774/znax_embedded",
+          "media_type": "game",
+          "title": "Znax",
+          "include": "PSP_*.PBP, 3DS_*.3dsx, GameCube_*.dol, Switch_*.nro",
+          "cover": "metadata/boxart.png"
+        },
+        {
+          "repository": "joyrider3774/blockdude_embedded",
+          "media_type": "game",
+          "title": "Blockdude",
+          "include": "PSP_*.PBP, 3DS_*.3dsx, GameCube_*.dol, Switch_*.nro",
+          "cover": "metadata/boxart.png"
+        },
+        {
+          "repository": "joyrider3774/mazethingie_embedded",
+          "media_type": "game",
+          "title": "Mazethingie",
+          "include": "PSP_*.PBP, 3DS_*.3dsx, GameCube_*.dol, Switch_*.nro",
+          "cover": "metadata/boxart.png"
+        },
+        {
+          "repository": "liamhays/tunnel",
+          "media_type": "game",
+          "title": "Tunnel",
+          "include": "tunnel.gg",
+          "cover": "title_screen.png"
+        }
+      ]
+    },
+    "palantarr-http-directory": {
+      "sources": [
+        {
+          "name": "Debian 12.0 ISOs",
+          "url": "https://cdimage.debian.org/cdimage/archive/12.0.0/amd64/iso-cd/",
+          "media_type": "file",
+          "max_depth": 0,
+          "include": "debian-12.0.0-amd64-netinst.iso",
+          "cover": "https://www.debian.org/logos/openlogo-nd-100.png"
+        },
+        {
+          "name": "Shock Lobster",
+          "url": "https://archive.org/download/shock-lobster-v-1.3/",
+          "media_type": "game",
+          "library": false,
+          "max_depth": 0,
+          "cover": "TxxSH_.png"
+        },
+        {
+          "name": "uCity",
+          "url": "https://archive.org/download/ucity-1.2/",
+          "media_type": "game",
+          "library": false,
+          "max_depth": 0,
+          "cover": "screenshot.png"
+        },
+        {
+          "name": "Twin Dragons",
+          "url": "https://cdn.jsdelivr.net/gh/Garydos/twin-dragons-nes@bcf27d0c5117/bin/",
+          "media_type": "game",
+          "library": false,
+          "max_depth": 0,
+          "include": "twin_dragons.nes",
+          "cover": "../res/twin_dragons.gif"
+        },
+        {
+          "name": "Beacon",
+          "url": "https://cdn.jsdelivr.net/gh/ImperishableNEET/BEACON@a38686e2699e/",
+          "media_type": "game",
+          "library": false,
+          "max_depth": 0,
+          "include": "Beacon.sfc",
+          "cover": "screen.png"
+        },
+        {
+          "name": "Space Rocks",
+          "url": "https://cdn.jsdelivr.net/gh/ExStefenGR/SpaceRocks@12d7d9ead40f/",
+          "media_type": "game",
+          "library": false,
+          "max_depth": 0,
+          "include": "SpaceRocks.gba",
+          "cover": "texture/mainMenu.bmp"
+        },
+        {
+          "name": "Pong",
+          "url": "https://cdn.jsdelivr.net/gh/Chi-Iroh/Pong-NDS@dfabbdde030b/",
+          "media_type": "game",
+          "library": false,
+          "max_depth": 0,
+          "include": "Pong-NDS.nds",
+          "cover": "doc/in-game%20screenshot.png"
+        },
+        {
+          "name": "Castle",
+          "url": "https://cdn.jsdelivr.net/gh/danbolt/old-castle@414b0a606ae7/dist/",
+          "media_type": "game",
+          "library": false,
+          "max_depth": 0,
+          "include": "castle.n64"
+        },
+        {
+          "name": "ZeroSouls",
+          "url": "https://cdn.jsdelivr.net/gh/CartridgeStack/ZeroSouls@368e5f655d60/out/",
+          "media_type": "game",
+          "library": false,
+          "max_depth": 0,
+          "include": "zerosouls.bin",
+          "cover": "../res/gfx/title/title_screen.png"
+        },
+        {
+          "name": "Tideline GT",
+          "url": "https://cdn.jsdelivr.net/gh/haroldo-ok/tideline-gt-sms@dbca625cb969/",
+          "media_type": "game",
+          "library": false,
+          "max_depth": 0,
+          "include": "TidelineGT.sms"
+        },
+        {
+          "name": "Big Buck Bunny",
+          "url": "https://archive.org/download/BigBuckBunny_328/",
+          "media_type": "video",
+          "library": false,
+          "max_depth": 0,
+          "include": "BigBuckBunny_512kb.mp4",
+          "cover": "__ia_thumb.jpg"
+        },
+        {
+          "name": "The Lone Ranger",
+          "url": "https://archive.org/download/the-lone-ranger-1949-s-01-e-01-enter-the-lone-ranger/",
+          "media_type": "series",
+          "library": false,
+          "max_depth": 0,
+          "include": "*Enter the Lone Ranger.mp4"
+        },
+        {
+          "name": "Pepper&Carrot",
+          "url": "https://archive.org/download/peppercarrot-en/",
+          "media_type": "manga",
+          "label": "Manga",
+          "max_depth": 0,
+          "include": "peppercarrot_episode01.cbz",
+          "cover": "__ia_thumb.jpg"
+        },
+        {
+          "name": "Danse macabre",
+          "url": "https://archive.org/download/loc-jukebox-651962-danse-macabre/",
+          "media_type": "music",
+          "label": "Music",
+          "max_depth": 0,
+          "include": "jukebox-651962_danse-macabre.mp3",
+          "cover": "jukebox-651962_label.jpg"
+        },
+        {
+          "name": "Weird Fins",
+          "url": "https://archive.org/download/WeirdFins-podcast-archive-NOAA-Fisheries/",
+          "media_type": "podcast",
+          "label": "Podcasts",
+          "max_depth": 0,
+          "include": "Weird Fins - 01 - Sea Hares.mp3",
+          "cover": "Sea-Hare.jpg"
+        },
+        {
+          "name": "NASA technical documents",
+          "url": "https://archive.org/download/nasa_techdoc_19730011545/",
+          "media_type": "document",
+          "label": "Documents",
+          "max_depth": 0,
+          "include": "19730011545.pdf",
+          "cover": "__ia_thumb.jpg"
+        }
+      ]
+    },
+    "youtube-integration": {
+      "channels": [
+        { "name": "Prelinger Archives Official", "channel_id": "UCYKCItgnCFKxxEKcCP87R7g", "label": "Public Domain", "enabled": true }
+      ]
+    }
+  },
+  "titles": [
+    {
+      "title": "The Great Train Robbery",
+      "media_type": "movie",
+      "plugin": "palantarr-movies",
+      "item_id": "5698",
+      "variant": "sd",
+      "needs": ["tmdb-integration"]
+    },
+    {
+      "title": "The Lone Ranger",
+      "media_type": "series",
+      "plugin": "palantarr-tv",
+      "item_id": "31179",
+      "variant": "any",
+      "parts": ["s1e1"],
+      "needs": ["tmdb-integration"]
+    },
+    {
+      "title": "BigBuckBunny 512kb",
+      "media_type": "video",
+      "plugin": "palantarr-videos",
+      "item_id": "https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4"
+    },
+    {
+      "title": "big-buck-bunny-test-disc",
+      "media_type": "video",
+      "plugin": "palantarr-videos",
+      "item_id": "https://github.com/palantarr/big-buck-bunny-bluray/releases/download/latest-main/big-buck-bunny-test-disc.iso"
+    },
+    { "title": "Gettysburg Address", "media_type": "audiobook", "plugin": "librivox-integration", "item_id": "389" },
+    { "title": "Viewpoint", "media_type": "book", "plugin": "gutenberg-integration", "item_id": "23563" },
+    { "title": "Pirates Comics #2", "media_type": "comic", "plugin": "palantarr-comics", "item_id": "Pirates Comics #2" },
+    { "title": "peppercarrot_episode01.cbz", "media_type": "manga", "plugin": "palantarr-http-directory" },
+    {
+      "title": "Shock Lobster",
+      "media_type": "game",
+      "plugin": "palantarr-games",
+      "item_id": "220781",
+      "needs": ["igdb-integration"]
+    },
+    { "title": "uCity", "media_type": "game", "plugin": "palantarr-games", "item_id": "uCity", "variant": "game-boy-color", "file": "^gbc/.*\\.gbc$" },
+    { "title": "Twin Dragons", "media_type": "game", "plugin": "palantarr-games", "item_id": "Twin Dragons", "variant": "nes", "file": "^nes/.*\\.nes$" },
+    { "title": "Beacon", "media_type": "game", "plugin": "palantarr-games", "item_id": "Beacon", "variant": "snes", "file": "^snes/.*\\.sfc$" },
+    { "title": "Space Rocks", "media_type": "game", "plugin": "palantarr-games", "item_id": "Space Rocks", "variant": "gba", "file": "^gba/.*\\.gba$" },
+    { "title": "Pong", "media_type": "game", "plugin": "palantarr-games", "item_id": "Pong", "variant": "nds", "file": "^nds/.*\\.nds$" },
+    { "title": "Castle", "media_type": "game", "plugin": "palantarr-games", "item_id": "Castle", "variant": "n64", "file": "^n64/.*\\.n64$" },
+    { "title": "ZeroSouls", "media_type": "game", "plugin": "palantarr-games", "item_id": "ZeroSouls", "variant": "megadrive", "file": "^megadrive/.*\\.bin$" },
+    { "title": "Tideline GT", "media_type": "game", "plugin": "palantarr-games", "item_id": "Tideline GT", "variant": "mastersystem", "file": "^mastersystem/.*\\.sms$" },
+    { "title": "Tunnel", "media_type": "game", "plugin": "palantarr-games", "item_id": "Tunnel", "variant": "gamegear", "file": "^gamegear/.*\\.gg$" },
+    { "title": "Sokoban", "media_type": "game", "plugin": "palantarr-games", "item_id": "Sokoban", "variant": "psp", "file": "^psp/.*\\.pbp$" },
+    { "title": "Znax", "media_type": "game", "plugin": "palantarr-games", "item_id": "Znax", "variant": "3ds", "file": "^3ds/.*\\.3dsx$" },
+    { "title": "Blockdude", "media_type": "game", "plugin": "palantarr-games", "item_id": "Blockdude", "variant": "gamecube", "file": "^gamecube/.*\\.dol$" },
+    { "title": "Mazethingie", "media_type": "game", "plugin": "palantarr-games", "item_id": "Mazethingie", "variant": "switch", "file": "^switch/.*\\.nro$" },
+    { "title": "debian-12.0.0-amd64-netinst.iso", "media_type": "file", "plugin": "palantarr-http-directory" },
+    { "title": "jukebox-651962_danse-macabre.mp3", "media_type": "music", "plugin": "palantarr-http-directory" },
+    { "title": "Weird Fins - 01 - Sea Hares.mp3", "media_type": "podcast", "plugin": "palantarr-http-directory" },
+    { "title": "19730011545.pdf", "media_type": "document", "plugin": "palantarr-http-directory" }
+  ]
+}

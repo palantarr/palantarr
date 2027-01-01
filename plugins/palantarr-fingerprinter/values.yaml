@@ -1,0 +1,12 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-palantarr-fingerprinter
+
+env: []
+  # - name: PALANTARR_FINGERPRINTER_MEDIA_ROOT
+  #   value: /media
+
+# The shared media volume (docs/administering/storage.md), the same claim
+# as every plugin working on it:
+# mediaStorage:
+#   enabled: true
+#   existingClaim: palantarr-media

@@ -1,0 +1,288 @@
+{
+  "request": "GET /hubs/search?query=Potemkin",
+  "status": 200,
+  "answer": {
+    "MediaContainer": {
+      "Hub": [
+        {
+          "context": "",
+          "hubIdentifier": "show",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Shows",
+          "type": "show"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "artist",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Artists",
+          "type": "artist"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "album",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Albums",
+          "type": "album"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "episode",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Episodes",
+          "type": "episode"
+        },
+        {
+          "Metadata": [
+            {
+              "Director": [
+                {
+                  "tag": "Sergei Eisenstein"
+                }
+              ],
+              "Genre": [
+                {
+                  "tag": "Drama"
+                },
+                {
+                  "tag": "War"
+                }
+              ],
+              "Image": [
+                {
+                  "alt": "Battleship Potemkin",
+                  "type": "coverPoster",
+                  "url": "/library/metadata/6/thumb/1795486668"
+                },
+                {
+                  "alt": "Battleship Potemkin",
+                  "type": "background",
+                  "url": "/library/metadata/6/art/1795486668"
+                },
+                {
+                  "alt": "Battleship Potemkin",
+                  "type": "clearLogo",
+                  "url": "/library/metadata/6/clearLogo/1795486668"
+                },
+                {
+                  "alt": "Battleship Potemkin",
+                  "type": "backgroundSquare",
+                  "url": "/library/metadata/6/squareArt/1795486668"
+                }
+              ],
+              "Media": [
+                {
+                  "Part": [
+                    {
+                      "container": "mp4",
+                      "duration": 4297200,
+                      "file": "<hidden>",
+                      "has64bitOffsets": false,
+                      "id": 6,
+                      "key": "/library/parts/6/1795471536/file.mp4",
+                      "optimizedForStreaming": true,
+                      "size": 1406275936,
+                      "videoProfile": "main"
+                    }
+                  ],
+                  "aspectRatio": 1.33,
+                  "audioChannels": 2,
+                  "audioCodec": "aac",
+                  "bitrate": 2614,
+                  "container": "mp4",
+                  "duration": 4297200,
+                  "has64bitOffsets": false,
+                  "hasVoiceActivity": false,
+                  "height": 720,
+                  "id": 6,
+                  "optimizedForStreaming": 1,
+                  "videoCodec": "h264",
+                  "videoProfile": "main",
+                  "videoResolution": "720",
+                  "width": 918
+                }
+              ],
+              "Role": [
+                {
+                  "tag": "Aleksandr Antonov"
+                },
+                {
+                  "tag": "Vladimir Barsky"
+                },
+                {
+                  "tag": "Grigori Aleksandrov"
+                }
+              ],
+              "UltraBlurColors": {
+                "bottomLeft": "9c3634",
+                "bottomRight": "494241",
+                "topLeft": "55130f",
+                "topRight": "a1312c"
+              },
+              "Writer": [
+                {
+                  "tag": "Sergei Tretyakov"
+                },
+                {
+                  "tag": "Sergei Eisenstein"
+                }
+              ],
+              "addedAt": 1795471552,
+              "art": "/library/metadata/6/art/1795486668",
+              "audienceRating": 8.5,
+              "audienceRatingImage": "rottentomatoes://image.rating.upright",
+              "contentRating": "Not Rated",
+              "duration": 4297200,
+              "guid": "plex://movie/5d7768276f4521001ea98f75",
+              "key": "/library/metadata/6",
+              "librarySectionID": 1,
+              "librarySectionKey": "/library/sections/1",
+              "librarySectionTitle": "Films",
+              "loudnessAnalysisVersion": "0.02",
+              "originalTitle": "Броненосец Потёмкин",
+              "originallyAvailableAt": "1925-12-24",
+              "primaryExtraKey": "/library/metadata/7",
+              "rating": 10.0,
+              "ratingImage": "rottentomatoes://image.rating.ripe",
+              "ratingKey": "6",
+              "score": "0.33085",
+              "slug": "battleship-potemkin-1925",
+              "studio": "Mosfilm",
+              "summary": "In the midst of the Russian Revolution of 1905, the crew of the battleship Potemkin mutiny against the brutal, tyrannical regime of the vessel's officers. The resulting street demonstration in Odessa brings on a police massacre.",
+              "tagline": "Revolution is the only lawful, equal, effectual war. It was in Russia that this war was declared and begun.",
+              "thumb": "/library/metadata/6/thumb/1795486668",
+              "title": "Battleship Potemkin",
+              "type": "movie",
+              "updatedAt": 1795486668,
+              "year": 1925
+            }
+          ],
+          "context": "",
+          "hubIdentifier": "movie",
+          "more": false,
+          "size": 1,
+          "style": "shelf",
+          "title": "Movies",
+          "type": "movie"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "track",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Tracks",
+          "type": "track"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "photoalbum",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Photo Albums",
+          "type": "photoalbum"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "autotag",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Automatic Tags",
+          "type": "autotag"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "photo",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Photos",
+          "type": "photo"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "tag",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Tags",
+          "type": "tag"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "actor",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Actors",
+          "type": "actor"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "director",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Directors",
+          "type": "director"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "genre",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Genres",
+          "type": "genre"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "collection",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Collections",
+          "type": "collection"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "playlist",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Playlists",
+          "type": "playlist"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "shared",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Shared",
+          "type": "shared"
+        },
+        {
+          "context": "",
+          "hubIdentifier": "place",
+          "more": false,
+          "size": 0,
+          "style": "shelf",
+          "title": "Places",
+          "type": "place"
+        }
+      ],
+      "size": 17
+    }
+  }
+}

@@ -1,0 +1,13 @@
+[package]
+name = "palantarr-xml"
+description = "XML for palantarr plugins: a feed or an upstream's answer read whole, its elements found by name, their text and attributes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+quick-xml.workspace = true
+
+[lints]
+workspace = true

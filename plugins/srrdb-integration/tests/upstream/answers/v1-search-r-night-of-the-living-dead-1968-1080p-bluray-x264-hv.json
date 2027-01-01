@@ -1,0 +1,25 @@
+{
+  "request": "GET /v1/search/r:night.of.the.living.dead.1968.1080p.bluray.x264-hv",
+  "status": 200,
+  "set_cookie": [
+    "srrdb_session=<session>; expires=Fri, 04 Dec 2026 22:04:28 GMT; Max-Age=7200; path=/; HttpOnly; SameSite=Lax"
+  ],
+  "answer": {
+    "query": [
+      "night.of.the.living.dead.1968.1080p.bluray.x264-hv"
+    ],
+    "results": [
+      {
+        "date": "2011-09-22 00:00:00",
+        "hasNFO": "yes",
+        "hasSRS": "yes",
+        "imdbId": "0063350",
+        "isForeign": "no",
+        "release": "Night.Of.The.Living.Dead.1968.1080p.Bluray.x264-hV",
+        "size": 8702778209
+      }
+    ],
+    "resultsCount": 1,
+    "warnings": []
+  }
+}

@@ -1,0 +1,50 @@
+[package]
+name = "palantarr-managers-tests"
+description = "The managers' group through a real server, in one process"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[features]
+default = []
+# The plugins as WebAssembly components in the server's plugin host. Off by
+# default: it builds the server with Wasmtime.
+plugin-host = ["palantarr-stack-tests/plugin-host"]
+
+[dependencies]
+palantarr-sdk = { workspace = true, features = ["plugin", "testing"] }
+palantarr-file-ops = { workspace = true }
+palantarr-manager = { workspace = true, features = ["testing"] }
+palantarr-plugin-palantarr-comics.workspace = true
+palantarr-plugin-palantarr-games.workspace = true
+palantarr-plugin-palantarr-movies.workspace = true
+palantarr-plugin-palantarr-quality.workspace = true
+palantarr-plugin-palantarr-requests.workspace = true
+palantarr-plugin-palantarr-tv.workspace = true
+palantarr-probe = { workspace = true, features = ["testing"] }
+palantarr-stack-tests.workspace = true
+palantarr-store.workspace = true
+async-trait.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+palantarr-plugin-llm.workspace = true
+palantarr-plugin-inbox.workspace = true
+palantarr-plugin-palantarr-fingerprinter = { path = "../../plugins/palantarr-fingerprinter", version = "0.1.0" }
+palantarr-plugin-palantarr-http-directory = { path = "../../plugins/palantarr-http-directory", version = "0.1.0" }
+palantarr-plugin-palantarr-http-download = { path = "../../plugins/palantarr-http-download", version = "0.1.0" }
+palantarr-plugin-palantarr-nfo = { path = "../../plugins/palantarr-nfo", version = "0.1.0" }
+palantarr-plugin-palantarr-videos = { path = "../../plugins/palantarr-videos", version = "0.1.0" }
+palantarr-plugin-palantarr-wanted.workspace = true
+palantarr-plugin-yt-dlp-integration = { path = "../../plugins/yt-dlp-integration", version = "0.1.0" }
+palantarr-server.workspace = true
+axum.workspace = true
+reqwest.workspace = true
+
+[lints]
+workspace = true

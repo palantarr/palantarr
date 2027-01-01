@@ -1,0 +1,108 @@
+{
+  "request": "GET /library/sections/2/all?includeGuids=1",
+  "status": 200,
+  "answer": {
+    "MediaContainer": {
+      "Metadata": [
+        {
+          "Country": [
+            {
+              "tag": "United States of America"
+            }
+          ],
+          "Genre": [
+            {
+              "tag": "Drama"
+            },
+            {
+              "tag": "Science Fiction"
+            }
+          ],
+          "Guid": [
+            {
+              "id": "imdb://tt1748166"
+            },
+            {
+              "id": "tmdb://33050"
+            },
+            {
+              "id": "tvdb://170551"
+            }
+          ],
+          "Image": [
+            {
+              "alt": "Pioneer One",
+              "type": "coverPoster",
+              "url": "/library/metadata/8/thumb/1795476426"
+            },
+            {
+              "alt": "Pioneer One",
+              "type": "background",
+              "url": "/library/metadata/8/art/1795476426"
+            },
+            {
+              "alt": "Pioneer One",
+              "type": "backgroundSquare",
+              "url": "/library/metadata/8/squareArt/1795476426"
+            }
+          ],
+          "Role": [
+            {
+              "tag": "Alexandra Blatt"
+            },
+            {
+              "tag": "Laura Graham"
+            },
+            {
+              "tag": "James Rich"
+            }
+          ],
+          "UltraBlurColors": {
+            "bottomLeft": "3c443c",
+            "bottomRight": "28533a",
+            "topLeft": "040404",
+            "topRight": "2b5c47"
+          },
+          "addedAt": 1795476425,
+          "art": "/library/metadata/8/art/1795476426",
+          "audienceRating": 6.2,
+          "audienceRatingImage": "themoviedb://image.rating",
+          "childCount": 1,
+          "contentRating": "Not Rated",
+          "duration": 2100000,
+          "guid": "plex://show/5d9c085cba2e21001f18fc5d",
+          "index": 1,
+          "key": "/library/metadata/8/children",
+          "leafCount": 6,
+          "originallyAvailableAt": "2010-06-16",
+          "ratingKey": "8",
+          "slug": "pioneer-one",
+          "studio": "lastsat productions",
+          "summary": "A Cold War relic returns amid fears of terrorism but turns out to be a forgotten Soviet space mission. What it brings back will have implications for the entire world.",
+          "tagline": "The race has already begun.",
+          "thumb": "/library/metadata/8/thumb/1795476426",
+          "title": "Pioneer One",
+          "type": "show",
+          "updatedAt": 1795476426,
+          "viewedLeafCount": 0,
+          "year": 2010
+        }
+      ],
+      "allowSync": true,
+      "art": "/:/resources/show-fanart.jpg",
+      "identifier": "com.plexapp.plugins.library",
+      "librarySectionID": 2,
+      "librarySectionTitle": "TV Programmes",
+      "librarySectionUUID": "fcc9a2e6-8d08-4785-af5f-72201ebb51c4",
+      "mediaTagPrefix": "/system/bundle/media/flags/",
+      "mediaTagVersion": 1792751798,
+      "nocache": true,
+      "size": 1,
+      "thumb": "/:/resources/show.png",
+      "title1": "TV Programmes",
+      "title2": "All Shows",
+      "viewGroup": "show",
+      "viewMode": 65592
+    }
+  }
+}

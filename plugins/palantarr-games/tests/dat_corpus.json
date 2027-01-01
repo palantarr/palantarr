@@ -1,0 +1,79 @@
+[
+  {
+    "name": "nointro-snes-basic",
+    "xml": "<?xml version=\"1.0\"?>\n<datafile>\n  <header><name>Nintendo - Super Nintendo Entertainment System</name></header>\n  <game name=\"Chrono Trigger (USA)\">\n    <rom name=\"Chrono Trigger (USA).sfc\" size=\"4194304\" crc=\"2d206bf7\" sha1=\"1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d\"/>\n  </game>\n</datafile>",
+    "expected": [
+      {
+        "game_name": "Chrono Trigger (USA)",
+        "rom_name": "Chrono Trigger (USA).sfc",
+        "size": 4194304,
+        "crc": "2d206bf7",
+        "sha1": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+        "dat_name": "Nintendo - Super Nintendo Entertainment System"
+      }
+    ]
+  },
+  {
+    "name": "redump-xml-entities-and-multi-rom",
+    "xml": "<datafile>\n  <header><name>Sony - PlayStation</name></header>\n  <!-- comment with <rom name=\"ignored\"/> -->\n  <game name='Castlevania &amp; Friends (USA)'>\n    <rom name=\"Castlevania &amp; Friends (USA) (Track 1).bin\" size=\"123456\" crc=\"AABBCCDD\" sha1=\"0123456789ABCDEF0123456789ABCDEF01234567\" md5=\"deadbeef\"/>\n    <rom name=\"Castlevania &amp; Friends (USA).cue\" size=\"256\" crc=\"11223344\"></rom>\n  </game>\n</datafile>",
+    "expected": [
+      {
+        "game_name": "Castlevania & Friends (USA)",
+        "rom_name": "Castlevania & Friends (USA) (Track 1).bin",
+        "size": 123456,
+        "crc": "aabbccdd",
+        "sha1": "0123456789abcdef0123456789abcdef01234567",
+        "md5": "deadbeef",
+        "dat_name": "Sony - PlayStation"
+      },
+      {
+        "game_name": "Castlevania & Friends (USA)",
+        "rom_name": "Castlevania & Friends (USA).cue",
+        "size": 256,
+        "crc": "11223344",
+        "dat_name": "Sony - PlayStation"
+      }
+    ]
+  },
+  {
+    "name": "machine-tag-style",
+    "xml": "<datafile><machine name=\"Homebrew Demo\"><rom name=\"demo.gba\" size=\"9\" crc=\"cbf43926\" sha1=\"a9993e364706816aba3e25717850c26c9cd0d89d\"/></machine></datafile>",
+    "expected": [
+      {
+        "game_name": "Homebrew Demo",
+        "rom_name": "demo.gba",
+        "size": 9,
+        "crc": "cbf43926",
+        "sha1": "a9993e364706816aba3e25717850c26c9cd0d89d"
+      }
+    ]
+  },
+  {
+    "name": "logiqx-doctype-and-character-references",
+    "xml": "<?xml version=\"1.0\"?>\n<!DOCTYPE datafile PUBLIC \"-//Logiqx//DTD ROM Management Datafile//EN\" \"http://www.logiqx.com/Dats/datafile.dtd\">\n<datafile>\n  <header>\n    <name>Pok&#233;mon &#x26; Co</name>\n    <description>Pok&#233;mon &#x26; Co</description>\n  </header>\n  <game name=\"Pok&#233;mon Mini (Europe)\">\n    <description>Pok&#233;mon Mini (Europe)</description>\n    <rom name=\"Pok&#233;mon Mini &apos;Party&apos; (Europe).min\" size=\"524288\" crc=\"0A1B2C3D\"/>\n  </game>\n</datafile>",
+    "expected": [
+      {
+        "game_name": "Pokémon Mini (Europe)",
+        "rom_name": "Pokémon Mini 'Party' (Europe).min",
+        "size": 524288,
+        "crc": "0a1b2c3d",
+        "dat_name": "Pokémon & Co"
+      }
+    ]
+  },
+  {
+    "name": "only-a-games-named-roms",
+    "xml": "<datafile>\n  <rom name=\"loose.bin\" crc=\"11111111\"/>\n  <game name=\"Kept\">\n    <rom crc=\"22222222\"/>\n    <rom name=\"kept.bin\" size=\"unknown\" crc=\" \" sha1=\"\"/>\n  </game>\n  <game name=\"\">\n    <rom name=\"nameless.bin\" crc=\"33333333\"/>\n  </game>\n  <game name=\"Empty\"/>\n  <rom name=\"after.bin\" crc=\"44444444\"/>\n</datafile>",
+    "expected": [
+      {
+        "game_name": "Kept",
+        "rom_name": "kept.bin"
+      }
+    ]
+  },
+  {
+    "name": "truncated-is-not-a-dat",
+    "xml": "<datafile>\n  <game name=\"Cut Short\">\n    <rom name=\"cut.bin\" size=\"1\" crc=\"aabbccdd\"/>\n",
+    "expected": []
+  }
+]

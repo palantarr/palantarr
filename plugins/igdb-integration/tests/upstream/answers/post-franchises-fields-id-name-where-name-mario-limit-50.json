@@ -1,0 +1,10 @@
+{
+  "request": "POST /franchises fields id,name; where name ~ \"Mario\"; limit 50;",
+  "status": 200,
+  "answer": [
+    {
+      "id": 845,
+      "name": "Mario"
+    }
+  ]
+}

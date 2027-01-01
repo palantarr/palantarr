@@ -1,0 +1,257 @@
+# The web app's files, and its API passed through to the server: one origin
+# for both. ${PALANTARR_SERVER_URL}, ${PALANTARR_VERSION},
+# ${PALANTARR_LOGIN_SECRET} and the ${PALANTARR_APP_LOGIN}s are filled in
+# when the container starts.
+# What's logged of a path: all of it, but a grant's token (the whole
+# permission to use it), nor what follows that. Whoever reads the log could.
+map $uri $logged_uri {
+    "~^(?<up_to_token>.*?/(asset|session)-grants/)." "${up_to_token}...";
+    default $uri;
+}
+log_format palantarr_json escape=json
+    '{"time":"$time_iso8601","method":"$request_method","uri":"$logged_uri","status":$status,'
+    '"bytes":$body_bytes_sent,"request_time":$request_time,"upstream_time":"$upstream_response_time",'
+    '"traceparent":"$http_traceparent","trace_id":"$upstream_http_x_trace_id"}';
+
+# The login-free paths (asset and session grants, public frontends) come through an
+# Ingress with no login, which leaves a client's user headers as sent: none
+# is passed on from them. Everywhere else the login set them.
+map $uri $login_email {
+    ~^/api/v1/(asset-grants|session-grants|public)/ "";
+    default $http_x_auth_request_email;
+}
+map $uri $login_username {
+    ~^/api/v1/(asset-grants|session-grants|public)/ "";
+    default $http_x_auth_request_preferred_username;
+}
+map $uri $login_picture {
+    ~^/api/v1/(asset-grants|session-grants|public)/ "";
+    default $http_x_auth_request_picture;
+}
+
+# What the app is told to sign in as: the one client, or a client drawn for
+# this sign-in, and the scope it asks for with that.
+map "${PALANTARR_APP_LOGIN_PER_DEVICE}:$request_id" $app_login_as {
+    "~^true:(?<drawn>[0-9a-f]{3})" '"client_id":"${PALANTARR_APP_LOGIN_CLIENT_ID}-$drawn","scope":"${PALANTARR_APP_LOGIN_SCOPE}"';
+    default '"client_id":"${PALANTARR_APP_LOGIN_CLIENT_ID}"';
+}
+
+# A viewer with threads has the frame's document from an address of its own
+# (lib/threads.js), which has the browser give it a process of its own. An
+# empty header isn't sent: the two differ by this alone. By the address
+# asked for: $uri is the file's by then.
+map $request_uri $frame_isolation {
+    ~^[^?]*/frame-threads\.html(\?|$) "isolate-and-require-corp";
+    default "";
+}
+
+server {
+    listen 8080;
+    access_log /dev/stdout palantarr_json;
+    root /usr/share/nginx/html;
+    # The app, not the landing page (that's for static hosts).
+    index app.html;
+    etag on;
+
+    # A big file is passed on as it's read: what a slower reader hasn't taken
+    # yet isn't kept in /tmp, which is in the pod's memory.
+    proxy_max_temp_file_size 0;
+
+    # The app's text, and the API's JSON, compressed for whoever asks (the
+    # event stream isn't: it's sent as it happens).
+    gzip on;
+    gzip_proxied any;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types application/javascript text/css application/json image/svg+xml text/markdown text/plain;
+
+    # On every answer. The app runs only its own scripts and plugin modules
+    # (imported from blob: URLs), frames only its own documents, isn't framed
+    # by other sites, a file is what its type says, and no page here sets a
+    # base, a plugin object or a form to elsewhere. Anything else is its own,
+    # but inline styles, https images (where artwork is) and https
+    # connections (Ask fetches models from https origins plugins declare);
+    # nothing over plain http. No page uses the camera, microphone, location,
+    # payments or USB. HSTS is where TLS is (the chart's Ingress). Locations
+    # with headers of their own keep these: `add_header_inherit`.
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+    add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https:; script-src 'self' blob:; frame-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" always;
+
+    # A path with a dot segment (`..`, `.`, raw or %2e) is refused: the
+    # Ingress chose its route, and its login, by the path resolved, and the
+    # server would route it as written.
+    if ($request_uri ~* "^[^?]*/(\.|%2e){1,2}(/|\?|$)") {
+        return 400;
+    }
+
+    location = /healthz {
+        access_log off;
+        return 200 "ok";
+    }
+
+    # The runtime environment: the build's version, for the reload nudge.
+    # Never cached, so a long-open tab compares against the live build.
+    location = /env.js {
+        default_type application/javascript;
+        add_header_inherit merge;
+        add_header Cache-Control "no-store";
+        return 200 'window.__PALANTARR_ENV__ = { "version": "${PALANTARR_VERSION}" };';
+    }
+
+    # Where the app signs in to a server behind a login, and as which client:
+    # public (no secret in it), so it's read before anyone has signed in.
+    # Not there where the login doesn't take the app's tokens.
+    location = /app-login {
+        default_type application/json;
+        add_header_inherit merge;
+        add_header Cache-Control "no-store";
+        set $app_login "${PALANTARR_APP_LOGIN}";
+        if ($app_login != "true") {
+            return 404;
+        }
+        return 200 '{"issuer":"${PALANTARR_APP_LOGIN_ISSUER}",$app_login_as}';
+    }
+
+    # An invite's address (/invite/<frontend>): one page, whichever it names.
+    # Read before anyone has signed in, like the folder's files; none of it
+    # comes from the server.
+    location ~ "^/invite(/[A-Za-z0-9][A-Za-z0-9-]{0,47})?/?$" {
+        add_header_inherit merge;
+        add_header Cache-Control "no-cache";
+        try_files /invite/index.html =404;
+    }
+
+    # Where people get the app (/get/): a page, and the app files of whoever
+    # runs this server, from the folder mounted at /srv/palantarr/apps. Read
+    # before anyone has signed in; nothing here is the server's.
+    location = /get {
+        absolute_redirect off;
+        return 301 /get/;
+    }
+    location /get/ {
+        add_header_inherit merge;
+        add_header Cache-Control "no-cache";
+        index index.html;
+        try_files $uri $uri/ =404;
+    }
+    # What's in the folder, listed once the container has started (apps.sh).
+    location = /get/files.json {
+        default_type application/json;
+        add_header_inherit merge;
+        add_header Cache-Control "no-cache";
+        alias /tmp/apps.json;
+    }
+    # One name in the folder, never a path, and no link out of it. Saved under
+    # the same name whatever its version, so a launcher's entry (Steam's)
+    # finds the new one in the old one's place.
+    location ~ "^/get/files/(?<app_file>[A-Za-z0-9][A-Za-z0-9._-]*\.(?<app_kind>apk|AppImage|exe|msi|dmg))$" {
+        types {
+            application/vnd.android.package-archive apk;
+            application/vnd.appimage AppImage;
+            application/vnd.microsoft.portable-executable exe;
+            application/x-msi msi;
+            application/x-apple-diskimage dmg;
+        }
+        add_header_inherit merge;
+        add_header Cache-Control "no-cache";
+        add_header Content-Disposition 'attachment; filename="palantarr.$app_kind"';
+        disable_symlinks on from=/srv/palantarr/apps;
+        alias /srv/palantarr/apps/$app_file;
+    }
+
+    location ~ ^/api/(media/)?v1/events$ {
+        proxy_pass ${PALANTARR_SERVER_URL};
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 3600s;
+        proxy_set_header X-Palantarr-Login "${PALANTARR_LOGIN_SECRET}";
+    }
+
+    # A file by its grant. Only the access log says of these: an error's
+    # line has the request whole, token and all.
+    location /api/v1/asset-grants/ {
+        error_log /dev/stderr emerg;
+        proxy_pass ${PALANTARR_SERVER_URL};
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Auth-Request-Email "";
+        proxy_set_header X-Auth-Request-Preferred-Username "";
+        proxy_set_header X-Auth-Request-Picture "";
+    }
+
+    # A session viewer's stream: the one WebSocket, passed on as it comes.
+    # Its plugin pings, so an hour's silence is a dead one.
+    location /api/v1/session-grants/ {
+        error_log /dev/stderr emerg;
+        proxy_pass ${PALANTARR_SERVER_URL};
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Auth-Request-Email "";
+        proxy_set_header X-Auth-Request-Preferred-Username "";
+        proxy_set_header X-Auth-Request-Picture "";
+        proxy_buffering off;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+
+    # Behind a login, the secret beside the login's user headers: the
+    # server takes them from here alone. Blank (no login), none is sent, and
+    # whatever a client sent under the name is dropped.
+    location /api/ {
+        proxy_pass ${PALANTARR_SERVER_URL};
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Palantarr-Login "${PALANTARR_LOGIN_SECRET}";
+        proxy_set_header X-Auth-Request-Email $login_email;
+        proxy_set_header X-Auth-Request-Preferred-Username $login_username;
+        proxy_set_header X-Auth-Request-Picture $login_picture;
+    }
+
+    # A framed plugin screen's document: the app's policy, framed by the app
+    # alone (frame.js tightens it to the screen's). Its one inline script is
+    # allowed by hash: change frame.html, change the hash (the web tests say).
+    location ~ "^(/[pf]/[A-Za-z0-9][A-Za-z0-9-]{0,47})?/frame(-threads)?\.html$" {
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header Referrer-Policy "no-referrer" always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+        add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https: blob: data:; worker-src 'self' blob:; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-y3u7gN3KmIDVAeCbunEXmNOlTxtDTiwo/tDdv35hI3E='; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" always;
+        add_header Document-Isolation-Policy $frame_isolation always;
+        add_header Cache-Control "no-cache";
+        try_files /frame.html =404;
+    }
+
+    # A frontend's address (/p/<slug>/, /f/<slug>/) is the app, and the
+    # page's relative URLs land under it: they're the app's own files.
+    location ~ "^/[pf]/[A-Za-z0-9][A-Za-z0-9-]{0,47}$" {
+        absolute_redirect off;
+        return 301 $uri/;
+    }
+    location ~ "^/[pf]/[A-Za-z0-9][A-Za-z0-9-]{0,47}/(.+)$" {
+        add_header_inherit merge;
+        add_header Cache-Control "no-cache";
+        try_files /$1 =404;
+    }
+
+    # File names aren't hashed: revalidate everything (cheap, with ETags), or
+    # a deploy wouldn't reach browsers that had the old files.
+    location / {
+        add_header_inherit merge;
+        add_header Cache-Control "no-cache";
+        try_files $uri $uri/ /app.html;
+    }
+}

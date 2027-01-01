@@ -1,0 +1,81 @@
+{
+  "request": "GET /api/v1/bookfile?bookId=1",
+  "status": 200,
+  "answer": [
+    {
+      "authorId": 1,
+      "bookId": 1,
+      "dateAdded": "2026-12-07T20:58:55Z",
+      "id": 1,
+      "indexerFlags": 0,
+      "isGraphicAudio": false,
+      "matchProvenance": {
+        "authorProviderIds": [
+          "hc:136218",
+          "gr:6988",
+          "az:B000AQ3N1C",
+          "az:B077TSHK5B",
+          "az:B0BNG9Z1QV",
+          "az:B0H1K5XMD8",
+          "gr:19749155"
+        ],
+        "bookProviderIds": [
+          "hc:58472",
+          "gr:109103605"
+        ],
+        "conflictingSignals": [],
+        "decisionId": "814ea80a522641fa8aaee05775d5d8af",
+        "editionProviderIds": [
+          "gr:40771027",
+          "gr:40771027-ebook"
+        ],
+        "evidenceValues": [],
+        "excludedSignals": [],
+        "importExcludedSourcePaths": [],
+        "importSourcePaths": [],
+        "matchedAtUtc": "2026-12-07T20:58:55Z",
+        "matchedVia": "manual_selection",
+        "matcherVersion": "evidence-v2.7-exact-group-spans",
+        "mode": "Manual",
+        "neutralSignals": [],
+        "route": "manual_selection",
+        "schemaVersion": 2,
+        "selectionSource": "user_local",
+        "summary": "Edition selected manually",
+        "supportingSignals": [
+          {
+            "detail": "The user explicitly selected this edition.",
+            "expected": "Dracula",
+            "scope": "edition",
+            "source": "user",
+            "type": "manual_selection"
+          }
+        ]
+      },
+      "mediaInfo": {
+        "audioBitRate": "0 kbps",
+        "audioBits": "",
+        "audioChannels": 0,
+        "audioCodec": "Unknown",
+        "audioSampleRate": "0kHz"
+      },
+      "mediaType": "ebook",
+      "path": "/books/ebooks/Bram Stoker/Dracula/Dracula - Bram Stoker.epub",
+      "quality": {
+        "quality": {
+          "id": 3,
+          "isConversionTarget": false,
+          "name": "EPUB"
+        },
+        "revision": {
+          "isRepack": false,
+          "real": 0,
+          "version": 1
+        }
+      },
+      "qualityCutoffNotMet": false,
+      "qualityWeight": 12,
+      "size": 1247
+    }
+  ]
+}

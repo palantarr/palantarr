@@ -1,0 +1,376 @@
+{
+  "request": "GET /api/feed/audiobooks?extended=1&format=json&id=253",
+  "status": 200,
+  "answer": {
+    "books": [
+      {
+        "authors": [
+          {
+            "dob": "1775",
+            "dod": "1817",
+            "first_name": "Jane",
+            "id": "155",
+            "last_name": "Austen"
+          }
+        ],
+        "copyright_year": "1813",
+        "description": "<em>Pride and Prejudice</em> is the most famous of Jane Austen’s novels, and its opening is one of the most famous lines in English literature - “It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.” Its manuscript was first written between 1796 and 1797, and was initially called <em>First Impressions</em>, but was never published under that title. Following revisions it was published on 28 January 1813 by the same Mr. Egerton of the Military Library, Whitehall, who had brought out <em>Sense and Sensibility</em>. Like both its predecessor and <em>Northanger Abbey</em>, it was written at Steventon Rectory.<br />(Summary from Wikipedia)",
+        "genres": [
+          {
+            "id": "27",
+            "name": "Romance"
+          }
+        ],
+        "id": "253",
+        "language": "English",
+        "num_sections": "37",
+        "sections": [
+          {
+            "file_name": null,
+            "id": "124135",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_01-03_austen_64kb.mp3",
+            "playtime": "1132",
+            "section_number": "1",
+            "title": "Chapters 1-3"
+          },
+          {
+            "file_name": null,
+            "id": "124136",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_04-05_austen_64kb.mp3",
+            "playtime": "865",
+            "section_number": "2",
+            "title": "Chapters 4-5"
+          },
+          {
+            "file_name": null,
+            "id": "124137",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_06_austen_64kb.mp3",
+            "playtime": "777",
+            "section_number": "3",
+            "title": "Chapter 6"
+          },
+          {
+            "file_name": null,
+            "id": "124138",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_07_austen_64kb.mp3",
+            "playtime": "638",
+            "section_number": "4",
+            "title": "Chapter 7"
+          },
+          {
+            "file_name": null,
+            "id": "124139",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_08_austen_64kb.mp3",
+            "playtime": "819",
+            "section_number": "5",
+            "title": "Chapter 8"
+          },
+          {
+            "file_name": null,
+            "id": "124140",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_09_austen_64kb.mp3",
+            "playtime": "701",
+            "section_number": "6",
+            "title": "Chapter 9"
+          },
+          {
+            "file_name": null,
+            "id": "124141",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_10-11_austen_64kb.mp3",
+            "playtime": "1563",
+            "section_number": "7",
+            "title": "Chapters 10-11"
+          },
+          {
+            "file_name": null,
+            "id": "124142",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_12-13_austen_64kb.mp3",
+            "playtime": "901",
+            "section_number": "8",
+            "title": "Chapters 12-13"
+          },
+          {
+            "file_name": null,
+            "id": "124143",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_14-15_austen_64kb.mp3",
+            "playtime": "997",
+            "section_number": "9",
+            "title": "Chapters 14-15"
+          },
+          {
+            "file_name": null,
+            "id": "124144",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_16-17_austen_64kb.mp3",
+            "playtime": "1830",
+            "section_number": "10",
+            "title": "Chapters 16-17"
+          },
+          {
+            "file_name": null,
+            "id": "124145",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_18-19_austen_64kb.mp3",
+            "playtime": "2853",
+            "section_number": "11",
+            "title": "Chapters 18-19"
+          },
+          {
+            "file_name": null,
+            "id": "124146",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_20_austen_64kb.mp3",
+            "playtime": "750",
+            "section_number": "12",
+            "title": "Chapter 20"
+          },
+          {
+            "file_name": null,
+            "id": "124147",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_21-22_austen_64kb.mp3",
+            "playtime": "1643",
+            "section_number": "13",
+            "title": "Chapters 21-22"
+          },
+          {
+            "file_name": null,
+            "id": "124148",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_23-25_austen_64kb.mp3",
+            "playtime": "2269",
+            "section_number": "14",
+            "title": "Chapters 23-25"
+          },
+          {
+            "file_name": null,
+            "id": "124149",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_26_austen_64kb.mp3",
+            "playtime": "740",
+            "section_number": "15",
+            "title": "Chapter 26"
+          },
+          {
+            "file_name": null,
+            "id": "124150",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_27_austen_64kb.mp3",
+            "playtime": "419",
+            "section_number": "16",
+            "title": "Chapter 27"
+          },
+          {
+            "file_name": null,
+            "id": "124151",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_28-29_austen_64kb.mp3",
+            "playtime": "1590",
+            "section_number": "17",
+            "title": "Chapters 28-29"
+          },
+          {
+            "file_name": null,
+            "id": "124152",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_30_austen_64kb.mp3",
+            "playtime": "402",
+            "section_number": "18",
+            "title": "Chapter 30"
+          },
+          {
+            "file_name": null,
+            "id": "124153",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_31_austen_64kb.mp3",
+            "playtime": "526",
+            "section_number": "19",
+            "title": "Chapter 31"
+          },
+          {
+            "file_name": null,
+            "id": "124154",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_32-33_austen_64kb.mp3",
+            "playtime": "1140",
+            "section_number": "20",
+            "title": "Chapters 32-33"
+          },
+          {
+            "file_name": null,
+            "id": "124155",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_34-35_austen_64kb.mp3",
+            "playtime": "2158",
+            "section_number": "21",
+            "title": "Chapters 34-35"
+          },
+          {
+            "file_name": null,
+            "id": "124156",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_36-37_austen_64kb.mp3",
+            "playtime": "1414",
+            "section_number": "22",
+            "title": "Chapters 36-37"
+          },
+          {
+            "file_name": null,
+            "id": "124157",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_38-39_austen_64kb.mp3",
+            "playtime": "1030",
+            "section_number": "23",
+            "title": "Chapters 38-39"
+          },
+          {
+            "file_name": null,
+            "id": "124158",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_40-41_austen_64kb.mp3",
+            "playtime": "1677",
+            "section_number": "24",
+            "title": "Chapters 40-41"
+          },
+          {
+            "file_name": null,
+            "id": "124159",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_42-43_austen_64kb.mp3",
+            "playtime": "2624",
+            "section_number": "25",
+            "title": "Chapters 42-43"
+          },
+          {
+            "file_name": null,
+            "id": "124160",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_44-45_austen_64kb.mp3",
+            "playtime": "1470",
+            "section_number": "26",
+            "title": "Chapters 44-45"
+          },
+          {
+            "file_name": null,
+            "id": "124161",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_46_austen_64kb.mp3",
+            "playtime": "1191",
+            "section_number": "27",
+            "title": "Chapter 46"
+          },
+          {
+            "file_name": null,
+            "id": "124162",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_47-48_austen_64kb.mp3",
+            "playtime": "2320",
+            "section_number": "28",
+            "title": "Chapters 47-48"
+          },
+          {
+            "file_name": null,
+            "id": "124163",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_49_austen_64kb.mp3",
+            "playtime": "935",
+            "section_number": "29",
+            "title": "Chapter 49"
+          },
+          {
+            "file_name": null,
+            "id": "124164",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_50-51_austen_64kb.mp3",
+            "playtime": "1379",
+            "section_number": "30",
+            "title": "Chapters 50-51"
+          },
+          {
+            "file_name": null,
+            "id": "124165",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_52-53f_austen_64kb.mp3",
+            "playtime": "2287",
+            "section_number": "31",
+            "title": "Chapters 52-53"
+          },
+          {
+            "file_name": null,
+            "id": "124166",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_54_austen_64kb.mp3",
+            "playtime": "632",
+            "section_number": "32",
+            "title": "Chapter 54"
+          },
+          {
+            "file_name": null,
+            "id": "124167",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_55_austen_64kb.mp3",
+            "playtime": "956",
+            "section_number": "33",
+            "title": "Chapter 55"
+          },
+          {
+            "file_name": null,
+            "id": "124168",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_56-57_austen_64kb.mp3",
+            "playtime": "1714",
+            "section_number": "34",
+            "title": "Chapters 56-57"
+          },
+          {
+            "file_name": null,
+            "id": "124169",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_58_austen_64kb.mp3",
+            "playtime": "908",
+            "section_number": "35",
+            "title": "Chapter 58"
+          },
+          {
+            "file_name": null,
+            "id": "124170",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_59_austen_64kb.mp3",
+            "playtime": "919",
+            "section_number": "36",
+            "title": "Chapter 59"
+          },
+          {
+            "file_name": null,
+            "id": "124171",
+            "language": "English",
+            "listen_url": "https://www.archive.org/download/pride_and_prejudice_librivox/prideandprejudice_60-61_austen_64kb.mp3",
+            "playtime": "1034",
+            "section_number": "37",
+            "title": "Chapters 60-61"
+          }
+        ],
+        "title": "Pride and Prejudice",
+        "totaltime": "13:06:44",
+        "totaltimesecs": 47204,
+        "translators": [],
+        "url_iarchive": "https://www.archive.org/details/pride_and_prejudice_librivox",
+        "url_librivox": "https://upstream.invalid/pride-and-prejudice-by-jane-austen/",
+        "url_other": "",
+        "url_project": "https://en.wikipedia.org/wiki/Pride_and_Prejudice",
+        "url_rss": "https://upstream.invalid/rss/253",
+        "url_text_source": "https://www.gutenberg.org/etext/1342",
+        "url_zip_file": "https://archive.org/compress/pride_and_prejudice_librivox/formats=64KBPS MP3&file=/pride_and_prejudice_librivox.zip"
+      }
+    ]
+  }
+}

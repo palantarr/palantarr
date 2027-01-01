@@ -1,0 +1,31 @@
+The plugin's image has these programs and libraries, each Debian's own
+package, unmodified, its licence in /usr/share/doc/<package>/copyright:
+
+- VLC 3.0 (libvlc5, libvlccore9, vlc-plugin-base), LGPL-2.1+ and GPL-2+:
+  https://www.videolan.org/vlc/
+- libbluray and its Java (libbluray2, libbluray-bdj), LGPL-2.1+:
+  https://www.videolan.org/developers/libbluray.html
+- libdvdread, libdvdnav, GPL-2+: https://dvdnav.mplayerhq.hu/
+- x264 (libx264-164), GPL-2+: https://www.videolan.org/developers/x264.html
+- FFmpeg's libraries (libavcodec61 and the rest), GPL-2+ as Debian builds
+  them: https://ffmpeg.org/
+- OpenJDK 21 (openjdk-21-jre), GPL-2 with the Classpath Exception:
+  https://openjdk.org/
+- Opus (libopus0), BSD; libjpeg-turbo (libturbojpeg0), BSD and IJG;
+  libseccomp (libseccomp2), LGPL-2.1; DejaVu's fonts, their own licence.
+
+The program that plays with them (plugins/vlc-integration/player) links
+GPL-2+ libraries: the image's copy of it is distributed under the GPL,
+version 3. Its source is in palantarr's repository, at the commit the image is
+labelled with:
+https://github.com/palantarr/palantarr/tree/main/plugins/vlc-integration/player
+https://github.com/palantarr/palantarr/tree/main/crates/session-program/c
+
+Every package's source, at its exact version, is in the snapshot of Debian the
+image is built from (SNAPSHOT and SECURITY_SNAPSHOT in the plugin's
+Dockerfile): http://snapshot.debian.org/
+
+The image has no code that undoes a disc's encryption: no libaacs, libbdplus
+or libdvdcss, and no keys.
+
+H.264 and other codecs it has may be covered by patents where it's used.

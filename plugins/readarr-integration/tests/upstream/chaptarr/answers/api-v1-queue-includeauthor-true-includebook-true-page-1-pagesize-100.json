@@ -1,0 +1,12 @@
+{
+  "request": "GET /api/v1/queue?includeAuthor=true&includeBook=true&page=1&pageSize=100",
+  "status": 200,
+  "answer": {
+    "page": 1,
+    "pageSize": 100,
+    "records": [],
+    "sortDirection": "ascending",
+    "sortKey": "timeleft",
+    "totalRecords": 0
+  }
+}

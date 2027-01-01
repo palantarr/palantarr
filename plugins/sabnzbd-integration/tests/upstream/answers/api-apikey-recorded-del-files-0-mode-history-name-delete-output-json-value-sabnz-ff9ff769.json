@@ -1,0 +1,7 @@
+{
+  "request": "GET /api?apikey=recorded&del_files=0&mode=history&name=delete&output=json&value=SABnzbd_nzo_unknown",
+  "status": 200,
+  "answer": {
+    "status": true
+  }
+}

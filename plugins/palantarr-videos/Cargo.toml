@@ -1,0 +1,37 @@
+[package]
+name = "palantarr-plugin-palantarr-videos"
+description = "palantarr native plugin: generic offline video library manager with multi-instance support, optional brokered downloads, and Range streaming"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+palantarr-file-ops.workspace = true
+palantarr-manager.workspace = true
+palantarr-probe.workspace = true
+palantarr-titles.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+palantarr-sdk = { workspace = true, features = ["plugin"] }
+anyhow.workspace = true
+tokio.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+palantarr-sdk = { workspace = true, features = ["wasm"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+palantarr-manager = { workspace = true, features = ["testing"] }
+palantarr-probe = { workspace = true, features = ["testing"] }
+palantarr-sdk = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

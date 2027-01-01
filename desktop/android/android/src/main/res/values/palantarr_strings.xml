@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="palantarr_serving_channel">Running in the background</string>
+    <string name="palantarr_serving_text">This device is the server</string>
+    <string name="palantarr_fetching_text">Saving to this device</string>
+    <string name="palantarr_serving_stop">Stop</string>
+    <string name="palantarr_playing_channel">Playing</string>
+    <string name="palantarr_back">Back</string>
+    <string name="palantarr_play">Play</string>
+    <string name="palantarr_pause">Pause</string>
+    <string name="palantarr_on">Forward</string>
+</resources>

@@ -1,0 +1,4 @@
+# The settings that take any text because the plugin has no list of what they
+# may say: `plugin setting: why`, a list's field as `list.field`. Any other has
+# its options, or its plugin's "settings" check says what isn't known in it
+# (crates/conformance/src/settings.rs).

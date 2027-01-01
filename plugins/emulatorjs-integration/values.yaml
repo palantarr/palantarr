@@ -1,0 +1,10 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-emulatorjs-integration
+
+env: []
+  # - name: PALANTARR_EMULATORJS_INTEGRATION_SAVES_FOLDER
+  #   value: /home/me/Saves
+  # - name: PALANTARR_EMULATORJS_INTEGRATION_SAVES_NAME
+  #   value: "{file}.srm"
+  # - name: PALANTARR_EMULATORJS_INTEGRATION_SYSTEM_FOLDER
+  #   value: /home/me/System

@@ -1,0 +1,30 @@
+{
+  "request": "POST /api/v1/command {\"artistId\":1,\"name\":\"ArtistSearch\"}",
+  "status": 201,
+  "answer": {
+    "body": {
+      "artistId": 1,
+      "isExclusive": false,
+      "isLongRunning": false,
+      "isTypeExclusive": false,
+      "name": "ArtistSearch",
+      "requiresDiskAccess": false,
+      "sendUpdatesToClient": true,
+      "suppressMessages": false,
+      "trigger": "manual",
+      "updateScheduledTask": true
+    },
+    "commandName": "Artist Search",
+    "id": 6,
+    "name": "ArtistSearch",
+    "priority": "normal",
+    "queued": "2026-12-07T20:50:49Z",
+    "result": "unknown",
+    "sendUpdatesToClient": true,
+    "started": "2026-12-07T20:50:49Z",
+    "stateChangeTime": "2026-12-07T20:50:49Z",
+    "status": "started",
+    "trigger": "manual",
+    "updateScheduledTask": true
+  }
+}

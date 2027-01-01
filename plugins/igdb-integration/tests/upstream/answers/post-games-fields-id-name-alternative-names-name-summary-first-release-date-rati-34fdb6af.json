@@ -1,0 +1,78 @@
+{
+  "request": "POST /games fields id,name,alternative_names.name,summary,first_release_date,rating,url,cover.image_id,screenshots.image_id,platforms.name,genres.name,involved_companies.company.name,involved_companies.developer,involved_companies.publisher,collections.name,franchises.name; where id = 57317; limit 1;",
+  "status": 200,
+  "answer": [
+    {
+      "alternative_names": [
+        {
+          "id": 92300,
+          "name": "飛ぶ飛ぶGirl"
+        },
+        {
+          "id": 92216,
+          "name": "飛ぶ飛ぶGirl"
+        },
+        {
+          "id": 92217,
+          "name": "飛ぶ飛ぶガール"
+        },
+        {
+          "id": 92218,
+          "name": "とぶとぶがーる"
+        }
+      ],
+      "collections": [
+        {
+          "id": 6653,
+          "name": "Tobu Tobu Girl"
+        }
+      ],
+      "cover": {
+        "id": 129212,
+        "image_id": "co2rp8"
+      },
+      "first_release_date": 1512259200,
+      "genres": [
+        {
+          "id": 8,
+          "name": "Platform"
+        }
+      ],
+      "id": 57317,
+      "involved_companies": [
+        {
+          "company": {
+            "id": 26082,
+            "name": "Tangram Games"
+          },
+          "developer": true,
+          "id": 101109,
+          "publisher": true
+        }
+      ],
+      "name": "Tobu Tobu Girl",
+      "platforms": [
+        {
+          "id": 33,
+          "name": "Game Boy"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": 387752,
+          "image_id": "sc8b6w"
+        },
+        {
+          "id": 387751,
+          "image_id": "sc8b6v"
+        },
+        {
+          "id": 387750,
+          "image_id": "sc8b6u"
+        }
+      ],
+      "summary": "In Tobu Tobu Girl, players bounce higher and higher into the sky in order to rescue a cat.",
+      "url": "https://www.igdb.com/games/tobu-tobu-girl"
+    }
+  ]
+}

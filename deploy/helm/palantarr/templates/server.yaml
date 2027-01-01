@@ -1,0 +1,238 @@
+{{- $name := printf "%s-server" (include "palantarr.fullname" .) -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+    app.kubernetes.io/component: server
+spec:
+  # One replica, deliberately: SQLite (WAL, one host) and in-memory plugin
+  # state. The old pod goes before the new one opens the database.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: server
+  template:
+    metadata:
+      labels:
+        {{- include "palantarr.labels" . | nindent 8 }}
+        app.kubernetes.io/component: server
+      {{- if and .Values.server.kubernetesInstaller.enabled (ne ((.Values.global).pluginMode | default "distributed") "in-process") }}
+      annotations:
+        # Read as it starts: the pods its installer makes.
+        checksum/plugin-pod: {{ include "palantarr.installerPods" . | sha256sum }}
+      {{- end }}
+    spec:
+      {{- include "palantarr.pullSecrets" $ | nindent 6 }}
+      {{- if and .Values.server.kubernetesInstaller.enabled (ne ((.Values.global).pluginMode | default "distributed") "in-process") }}
+      serviceAccountName: {{ $name }}
+      {{- else }}
+      # It doesn't call the Kubernetes API without the installer.
+      automountServiceAccountToken: false
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+        {{- $media := .Values.plugins.media }}
+        {{- if and (eq ((.Values.global).pluginMode | default "distributed") "in-process") $media.existingClaim }}
+        # The plugins it hosts write the media volume as the other apps on it.
+        {{- with $media.runAsUser }}
+        runAsUser: {{ . }}
+        {{- end }}
+        {{- with $media.runAsGroup }}
+        runAsGroup: {{ . }}
+        {{- end }}
+        fsGroup: {{ $media.runAsGroup | default 65532 }}
+        {{- else }}
+        # The image's nonroot user, so it can write the volume.
+        fsGroup: 65532
+        {{- end }}
+      volumes:
+        - name: data
+          {{- with .Values.server.persistence }}
+          {{- if .enabled }}
+          persistentVolumeClaim:
+            claimName: {{ .existingClaim | default (printf "%s-server-data" (include "palantarr.fullname" $)) }}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+          {{- end }}
+        {{- if and (eq ((.Values.global).pluginMode | default "distributed") "in-process") .Values.plugins.media.existingClaim }}
+        # The shared media volume, for the plugins it hosts.
+        - name: media
+          persistentVolumeClaim:
+            claimName: {{ .Values.plugins.media.existingClaim }}
+        {{- end }}
+        {{- if and .Values.server.kubernetesInstaller.enabled (ne ((.Values.global).pluginMode | default "distributed") "in-process") }}
+        # The plugin pod the installer makes (plugins.yaml).
+        - name: plugin-pod
+          configMap:
+            name: {{ include "palantarr.fullname" . }}-plugin-pod
+        {{- end }}
+      containers:
+        - name: server
+          image: {{ include "palantarr.image" (dict "root" . "name" (include "palantarr.serverImageName" .)) }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            {{- with include "palantarr.buildEnv" . | trim }}{{ . | nindent 12 }}{{- end }}
+            # The app's API, for the web pod (and the login proxy's user headers).
+            - { name: PORT, value: "8080" }
+            # The plugins' API: registering, and acting for the user they were
+            # called for. It trusts no user headers.
+            - { name: PLUGIN_PORT, value: "8081" }
+            {{- with .Values.server.admins }}
+            - name: PALANTARR_ADMINS
+              value: {{ join "," . | quote }}
+            {{- end }}
+            # The sealing key, from its own Secret (see server-secret.yaml):
+            # the server waits for it, never starting without one.
+            - name: PALANTARR_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.server.secretKey.existingSecret | default $name }}
+                  key: {{ .Values.server.secretKey.key }}
+            {{- with .Values.server.pluginIndexes }}
+            # Where the server finds the default plugins.
+            - name: PALANTARR_PLUGIN_INDEXES
+              value: {{ . | quote }}
+            {{- end }}
+            {{- if or (eq ((.Values.global).pluginMode | default "distributed") "in-process") .Values.server.kubernetesInstaller.enabled }}
+            {{- with .Values.server.defaultPlugins }}
+            - name: PALANTARR_DEFAULT_PLUGINS
+              value: {{ join "," . | quote }}
+            {{- end }}
+            {{- end }}
+            {{- if eq ((.Values.global).pluginMode | default "distributed") "in-process" }}
+            - { name: PALANTARR_PLUGIN_HOST, value: "true" }
+            {{- with .Values.server.plugins }}
+            - name: PALANTARR_PLUGINS
+              value: {{ join "," . | quote }}
+            {{- end }}
+            {{- with .Values.server.pluginsDir }}
+            - name: PALANTARR_PLUGINS_DIR
+              value: {{ . | quote }}
+            {{- end }}
+            {{- else if .Values.server.kubernetesInstaller.enabled }}
+            - { name: PALANTARR_K8S_INSTALLER, value: "true" }
+            - { name: PALANTARR_K8S_NAMESPACE, value: {{ .Release.Namespace | quote }} }
+            - { name: PALANTARR_K8S_PLUGIN_POD, value: /etc/palantarr/plugin-pod/pod.json }
+            {{- end }}
+            - name: PALANTARR_REQUIRE_AUTH
+              value: {{ eq (include "palantarr.requireAuth" .) "true" | quote }}
+            {{- include "palantarr.loginSecretEnv" . | nindent 12 }}
+            # The UI pod reaches it through its Service; the NetworkPolicies
+            # keep everyone else out.
+            - { name: PALANTARR_UI_HOST, value: "0.0.0.0" }
+            {{- $published := .Values.server.publishedOn }}
+            {{- if .Values.ingress.enabled }}{{ $published = prepend $published .Values.ingress.host }}{{ end }}
+            {{- with $published }}
+            # The names it answers by without login; the Doctor warns of them.
+            - name: PALANTARR_PUBLISHED_ON
+              value: {{ join "," . | quote }}
+            {{- end }}
+            - name: PALANTARR_PLUGIN_ALLOWED_HOSTS
+              value: {{ join "," (.Values.server.pluginAllowedHosts | default (list (printf ".%s.svc" .Release.Namespace))) | quote }}
+            {{- with .Values.server.trustedSigners }}
+            - name: PALANTARR_TRUSTED_SIGNERS
+              value: {{ join "," . | quote }}
+            {{- end }}
+            {{- with .Values.server.verifySignatures }}
+            - name: PALANTARR_VERIFY_SIGNATURES
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.server.inAppPlugins }}
+            - name: PALANTARR_IN_APP_PLUGINS
+              value: {{ join "," . | quote }}
+            {{- end }}
+            {{- with .Values.server.updateCheck }}
+            - name: PALANTARR_UPDATE_CHECK
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.server.libraryCacheMb }}
+            - name: PALANTARR_LIBRARY_CACHE_MB
+              value: {{ . | quote }}
+            {{- end }}
+            {{- if ne (toString .Values.server.dataReserveMb) "" }}
+            - name: PALANTARR_DATA_RESERVE_MB
+              value: {{ .Values.server.dataReserveMb | quote }}
+            {{- end }}
+            {{- with .Values.server.appName }}
+            - name: PALANTARR_APP_NAME
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.server.appLogo }}
+            - name: PALANTARR_APP_LOGO
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.server.logLevel }}
+            - name: RUST_LOG
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.observability.otlpEndpoint }}
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.observability.logFormat }}
+            - name: PALANTARR_LOG_FORMAT
+              value: {{ . | quote }}
+            {{- end }}
+            # The key each plugin's token is derived from (the bootstrap Job
+            # makes it), and the plugins the deployment runs: they start on.
+            - name: PALANTARR_PLUGIN_TOKEN_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "palantarr.tokenKeySecret" . }}
+                  key: {{ .Values.pluginTokenKey.key }}
+            - name: PALANTARR_DEPLOYED_PLUGINS
+              value: {{ include "palantarr.deployedPlugins" . | quote }}
+          volumeMounts:
+            - { name: data, mountPath: /data }
+            {{- if and (eq ((.Values.global).pluginMode | default "distributed") "in-process") .Values.plugins.media.existingClaim }}
+            - name: media
+              mountPath: {{ .Values.plugins.media.mountPath | default "/media" | quote }}
+              readOnly: {{ .Values.plugins.media.readOnly | default false }}
+            {{- end }}
+            {{- if and .Values.server.kubernetesInstaller.enabled (ne ((.Values.global).pluginMode | default "distributed") "in-process") }}
+            - { name: plugin-pod, mountPath: /etc/palantarr/plugin-pod, readOnly: true }
+            {{- end }}
+          ports:
+            - { name: http, containerPort: 8080 }
+            - { name: plugins, containerPort: 8081 }
+          startupProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            # Lenient: a slow pod on a busy node is not a dead one.
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 6
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          resources:
+            {{- toYaml .Values.server.resources | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+    app.kubernetes.io/component: server
+spec:
+  selector:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: server
+  ports:
+    - { name: http, port: 8080, targetPort: http }
+    - { name: plugins, port: 8081, targetPort: plugins }

@@ -1,0 +1,8 @@
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-coverartarchive-integration
+
+env: []
+  # - name: PALANTARR_COVERARTARCHIVE_INTEGRATION_URL
+  #   value: https://coverartarchive.org
+  # - name: PALANTARR_COVERARTARCHIVE_INTEGRATION_USER_AGENT
+  #   value: palantarr-coverartarchive-integration/0.1

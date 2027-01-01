@@ -1,0 +1,8 @@
+The plugin's image and its WebAssembly module bundle, unmodified:
+
+- EmulatorJS 4.2.3, GPL-3.0 (licenses/EmulatorJS.txt):
+  https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3
+
+None of the cores EmulatorJS plays with is in them: palantarr's server fetches
+each from https://cdn.emulatorjs.org/4.2.3/data/cores/, once its admin approves
+it. Each holds its own licence.

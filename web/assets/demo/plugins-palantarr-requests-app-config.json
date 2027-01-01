@@ -1,0 +1,8 @@
+{
+  "config": {
+    "auto_approve_rules": [],
+    "quotas": [],
+    "routing_rules": []
+  },
+  "version": 0
+}

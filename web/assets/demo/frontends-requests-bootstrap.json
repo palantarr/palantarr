@@ -1,0 +1,98 @@
+{
+  "slug": "requests",
+  "name": "Requests",
+  "description": "A page to search for media and request it, and to follow your requests.",
+  "allow_search": false,
+  "hide_sidebar": true,
+  "large": false,
+  "threads": [],
+  "public": false,
+  "views": [
+    {
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3Cpath d='M11 8v6M8 11h6'/%3E%3C/svg%3E",
+      "id": "request",
+      "label": "Request media",
+      "needs": "request",
+      "order": 0,
+      "plugin": "palantarr-requests",
+      "section": "main",
+      "ui": {
+        "element": "palantarr-request-search",
+        "module": "request.js"
+      }
+    },
+    {
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l2.5-8h11L20 13v6H4z'/%3E%3Cpath d='M4 13h5l1 2h4l1-2h5'/%3E%3C/svg%3E",
+      "id": "mine",
+      "label": "My requests",
+      "needs": "request",
+      "order": 1,
+      "plugin": "palantarr-requests",
+      "section": "main",
+      "ui": {
+        "element": "palantarr-my-requests",
+        "module": "requests.js"
+      },
+      "unlisted": true
+    }
+  ],
+  "widgets": [],
+  "fills": [
+    {
+      "content": {
+        "kind": "component",
+        "ui": {
+          "element": "palantarr-request-button",
+          "module": "requests.js"
+        }
+      },
+      "id": "request",
+      "label": "Request",
+      "media_types": [
+        "*"
+      ],
+      "needs": "request",
+      "order": 0,
+      "plugin": "palantarr-requests",
+      "slot": "item.action"
+    },
+    {
+      "content": {
+        "kind": "component",
+        "ui": {
+          "element": "palantarr-request-row",
+          "module": "requests.js"
+        }
+      },
+      "id": "request-row",
+      "label": "Request",
+      "media_types": [
+        "*"
+      ],
+      "needs": "request",
+      "order": 0,
+      "plugin": "palantarr-requests",
+      "slot": "item.row_action"
+    }
+  ],
+  "in_app": [
+    "calendar",
+    "inbox",
+    "library",
+    "palantarr-requests",
+    "registry",
+    "reports",
+    "search"
+  ],
+  "branding": {
+    "app_name": "palantarr",
+    "app_name_locked": false,
+    "has_custom_logo": false,
+    "logo_animation": "hover",
+    "logo_locked": false,
+    "stored_logo_animation": "hover",
+    "logo_url": null,
+    "default_theme": null
+  },
+  "viewers": []
+}

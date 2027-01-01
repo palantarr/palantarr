@@ -1,0 +1,11 @@
+# Values for deploy/helm/palantarr-plugin, installing the demo-manga-comics plugin:
+#
+#   helm install palantarr-plugin-demo-manga-comics deploy/helm/palantarr-plugin \
+#     -f plugins/demo-manga-comics/values.yaml --set serverUrl=http://palantarr-server:8081
+image:
+  repository: ghcr.io/palantarr/images/palantarr-plugin-demo-manga-comics
+
+env: []
+
+# palantarr.sh verify asserts the stack through it, released on its own:
+# devStack: demo

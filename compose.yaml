@@ -1,0 +1,1301 @@
+# palantarr on Docker Compose: defaults to in-process WebAssembly plugins
+# (three containers: server, web and the plugin store) so you can install
+# plugins with one click from the Plugins page or declare them with
+# PALANTARR_PLUGINS in .env. The server installs PALANTARR_DEFAULT_PLUGINS
+# from the store on first start.
+#
+#   cp .env.example .env                      configure port, secrets, plugins & profiles
+#   docker compose pull && docker compose up -d
+#
+# To build from a checkout instead of pulling (and for a local Grafana,
+# compose.dev.yaml): see docs/developing/palantarr/dev-loop.md.
+#
+# Then open http://localhost:8080. Only this machine can: there's no login
+# without compose.auth.yaml, and everyone is admin. To open it to your network
+# anyway, set PALANTARR_BIND=0.0.0.0 in .env.
+# - In-process plugins: install from Plugins in the UI, or set PALANTARR_PLUGINS
+#   in .env (e.g. PALANTARR_PLUGINS=demo-books,demo-manga-comics).
+# - Container plugins: set COMPOSE_PROFILES in .env
+#   (e.g. COMPOSE_PROFILES=reports or COMPOSE_PROFILES=demo).
+# See docs/administering/deployment-modes.md and docs/administering/docker.md.
+# One project wherever these files are unpacked, so a new release's beside
+# the old one (its `check` before an upgrade) opens the same volumes. A
+# project of its own: COMPOSE_PROJECT_NAME or -p.
+name: palantarr
+
+# Every container: its own files read-only, no capabilities, no privilege
+# gained, and a memory limit. Stopped, each is given past the 10 s the
+# server and plugins drain requests in, before it's killed.
+x-locked: &locked
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  stop_grace_period: 15s
+
+x-plugin: &plugin
+  <<: *locked
+  deploy: { resources: { limits: { memory: 64M } } }
+  restart: unless-stopped
+  # The plugins' network: the server's plugin port, never the UI's or web.
+  networks: [plugins]
+  # Registering needs the server answering, and its token written: its
+  # image's healthcheck says so.
+  depends_on:
+    server: { condition: service_healthy }
+
+# Each plugin's own token: the server writes it on start, into the
+# plugin-tokens volume, and each plugin service mounts its own (`subpath`:
+# its id) at /run/palantarr. Docker Engine 26 or later.
+x-plugin-env: &plugin-env
+  PALANTARR_SERVER_URL: http://server:8081
+  PALANTARR_PLUGIN_TOKEN_FILE: /run/palantarr/plugin-token
+  PALANTARR_INSTALL_SOURCE: compose
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+  PALANTARR_LOG_FORMAT: ${PALANTARR_LOG_FORMAT:-}
+  RUST_LOG: ${RUST_LOG:-info}
+
+services:
+  server:
+    <<: *locked
+    image: ${PALANTARR_SERVER_IMAGE:-ghcr.io/palantarr/images/palantarr-server-wasm}:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    deploy: { resources: { limits: { memory: 512M } } }
+    restart: unless-stopped
+    environment:
+      # The key each container plugin's token is derived from with its id:
+      # unset, made on first boot in the key's own volume, which no plugin
+      # mounts. Each plugin service's token is written to plugin-tokens.
+      PALANTARR_PLUGIN_TOKEN_KEY: ${PALANTARR_PLUGIN_TOKEN_KEY:-}
+      PALANTARR_PLUGIN_TOKEN_KEY_FILE: /run/palantarr-key/plugin-token-key
+      PALANTARR_PLUGIN_TOKEN_DIR: /run/palantarr
+      # Every plugin service below (written by .github/scripts/plugin-files.mjs):
+      # each on for the services it offers until an admin says otherwise.
+      PALANTARR_DEPLOYED_PLUGINS: registry,activity,age-restriction,archive-org-integration,audiobookshelf-integration,bazarr-integration,calendar,comicarr-integration,coverartarchive-integration,custom-css,dashboard,demo-books,demo-films-music,demo-games,demo-manga-comics,demo-sessions,device-sync,docker-integration,dolphin-integration,emby-integration,emulatorjs-integration,github-integration,grimmory-integration,gutenberg-integration,homepage-integration,igdb-integration,inbox,jellyfin-integration,kapowarr-integration,kavita-integration,komga-integration,kubernetes-integration,library,librivox-integration,lidarr-integration,llm,mangadex-integration,metube-integration,mylar3-integration,navidrome-integration,newznab-integration,notifications,openlibrary-integration,opensubtitles-integration,palantarr-comics,palantarr-fingerprinter,palantarr-games,palantarr-http-directory,palantarr-http-download,palantarr-movies,palantarr-nfo,palantarr-opds,palantarr-player,palantarr-quality,palantarr-reader,palantarr-requests,palantarr-tv,palantarr-videos,palantarr-wanted,paperless-integration,plex-integration,prowlarr-integration,qbittorrent-integration,radarr-integration,rclone-integration,readarr-integration,reports,romm-integration,sabnzbd-integration,search,seerr-integration,sonarr-integration,srrdb-integration,suwayomi-integration,tmdb-integration,vlc-integration,youtube-integration,yt-dlp-integration
+      # Seals plugins' secrets stored in palantarr. Unset, the key is made on
+      # first boot in its own volume, apart from the data (and its backups).
+      PALANTARR_SECRET_KEY: ${PALANTARR_SECRET_KEY:-}
+      PALANTARR_SECRET_KEY_FILE: /run/palantarr-key/secret-key
+      # Where web is published (below): without login, the names it answers
+      # by besides addresses and localhost, and beyond this machine the
+      # Doctor warns.
+      PALANTARR_PUBLISHED_ON: ${PALANTARR_PUBLISHED_ON:-${PALANTARR_BIND:-127.0.0.1}}
+      # In-process WebAssembly plugin host (default: enabled in Docker Compose).
+      # Set PALANTARR_PLUGIN_HOST=false and PALANTARR_SERVER_IMAGE=ghcr.io/palantarr/images/palantarr-server
+      # to run the lean server with container plugins only.
+      PALANTARR_PLUGIN_HOST: ${PALANTARR_PLUGIN_HOST:-true}
+      # Installed on first start from the plugin store, each once (comma-separated:
+      # id or id@version). Blank: none.
+      PALANTARR_DEFAULT_PLUGINS: ${PALANTARR_DEFAULT_PLUGINS-library,calendar,search}
+      # The registries' indexes those are found in. Blank: palantarr's own.
+      PALANTARR_PLUGIN_INDEXES: ${PALANTARR_PLUGIN_INDEXES:-}
+      # Optional declarative in-process plugins (comma-separated: id, id@version, or id=ref).
+      PALANTARR_PLUGINS: ${PALANTARR_PLUGINS:-}
+      # Optional read-only directory of pre-mounted .wasm plugins inside the container.
+      PALANTARR_PLUGINS_DIR: ${PALANTARR_PLUGINS_DIR:-}
+      # Optional OpenTelemetry OTLP/HTTP endpoint (e.g. http://otel-lgtm:4318).
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      PALANTARR_LOG_FORMAT: ${PALANTARR_LOG_FORMAT:-}
+      RUST_LOG: ${RUST_LOG:-info}
+      # Signers ("<issuer> <identity>", comma-separated) whose signed plugins
+      # run in-app by default, besides palantarr's own registry's.
+      PALANTARR_TRUSTED_SIGNERS: ${PALANTARR_TRUSTED_SIGNERS:-}
+      # Plugin signature checks: auto (blank), strict or false.
+      PALANTARR_VERIFY_SIGNATURES: ${PALANTARR_VERIFY_SIGNATURES:-}
+      # Hosts plugins may register from, comma-separated. Blank: any.
+      PALANTARR_PLUGIN_ALLOWED_HOSTS: ${PALANTARR_PLUGIN_ALLOWED_HOSTS:-}
+      # Plugin ids whose screens run in-app though unsigned (development).
+      PALANTARR_IN_APP_PLUGINS: ${PALANTARR_IN_APP_PLUGINS:-}
+      # The most the plugins' libraries take in memory, in megabytes. Blank: 96.
+      PALANTARR_LIBRARY_CACHE_MB: ${PALANTARR_LIBRARY_CACHE_MB:-}
+      # What users' data leaves free of the data's disk, in megabytes. Blank: 200.
+      PALANTARR_DATA_RESERVE_MB: ${PALANTARR_DATA_RESERVE_MB:-}
+      # The app's name and logo (a URL), over what admins set in Settings.
+      PALANTARR_APP_NAME: ${PALANTARR_APP_NAME:-}
+      PALANTARR_APP_LOGO: ${PALANTARR_APP_LOGO:-}
+      # The UI's port listens on the UI's network only (its name there), so
+      # a plugin can't reach it and claim to be any user.
+      PALANTARR_UI_HOST: server-ui
+    # Settings, requests, and UI-installed .wasm plugins live at /data.
+    volumes:
+      - server-data:/data
+      - plugin-tokens:/run/palantarr
+      - secret-key:/run/palantarr-key
+    networks:
+      ui: { aliases: [server-ui] }
+      plugins: {}
+
+  # The UI, and /api passed through to the server.
+  web:
+    <<: *locked
+    image: ghcr.io/palantarr/images/palantarr-web:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    deploy: { resources: { limits: { memory: 64M } } }
+    # nginx's only writes: its config, rendered from the template on start,
+    # and its pid and temp files.
+    tmpfs: ["/etc/nginx/conf.d:uid=101,gid=101", "/tmp:uid=101,gid=101"]
+    restart: unless-stopped
+    depends_on:
+      server: { condition: service_healthy }
+    environment:
+      PALANTARR_SERVER_URL: http://server-ui:8080
+    # The app files people get at /get/: a folder of yours.
+    volumes: ["${PALANTARR_APPS:-/dev/null}:/srv/palantarr/apps:ro"]
+    ports:
+      - "${PALANTARR_BIND:-127.0.0.1}:${PALANTARR_PORT:-8080}:8080"
+    networks: [ui]
+
+  # The plugin store (the registry plugin): the Plugins page.
+  plugin-registry:
+    <<: *plugin
+    image: ghcr.io/palantarr/images/palantarr-plugin-registry:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-registry:8080
+      PALANTARR_INSTALL_NAME: plugin-registry
+      # The store's registries. Blank: palantarr's own.
+      PALANTARR_REGISTRY_INDEXES: ${PALANTARR_PLUGIN_INDEXES:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: registry } }
+
+  # Every other plugin as a container, behind its profile (COMPOSE_PROFILES;
+  # the default plugins are also the `defaults` profile, for the lean server
+  # with PALANTARR_DEFAULT_PLUGINS= blank). Each setting is its variable from
+  # .env, or blank to set it in the app.
+  # --- generated by .github/scripts/plugin-files.mjs ---
+
+  plugin-activity:
+    <<: *plugin
+    profiles: [activity]
+    image: ghcr.io/palantarr/images/palantarr-plugin-activity:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-activity:8080
+      PALANTARR_INSTALL_NAME: plugin-activity
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: activity } }
+
+  plugin-age-restriction:
+    <<: *plugin
+    profiles: [age-restriction]
+    image: ghcr.io/palantarr/images/palantarr-plugin-age-restriction:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-age-restriction:8080
+      PALANTARR_INSTALL_NAME: plugin-age-restriction
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: age-restriction } }
+
+  plugin-archive-org-integration:
+    <<: *plugin
+    profiles: [archive-org]
+    image: ghcr.io/palantarr/images/palantarr-plugin-archive-org-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-archive-org-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-archive-org-integration
+      PALANTARR_ARCHIVE_ORG_INTEGRATION_API_URL: ${PALANTARR_ARCHIVE_ORG_INTEGRATION_API_URL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: archive-org-integration } }
+
+  plugin-audiobookshelf-integration:
+    <<: *plugin
+    profiles: [audiobookshelf]
+    image: ghcr.io/palantarr/images/palantarr-plugin-audiobookshelf-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-audiobookshelf-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-audiobookshelf-integration
+      PALANTARR_AUDIOBOOKSHELF_INTEGRATION_URL: ${PALANTARR_AUDIOBOOKSHELF_INTEGRATION_URL:-}
+      PALANTARR_AUDIOBOOKSHELF_INTEGRATION_TOKEN: ${PALANTARR_AUDIOBOOKSHELF_INTEGRATION_TOKEN:-}
+      PALANTARR_AUDIOBOOKSHELF_INTEGRATION_PUBLIC_URL: ${PALANTARR_AUDIOBOOKSHELF_INTEGRATION_PUBLIC_URL:-}
+      PALANTARR_AUDIOBOOKSHELF_INTEGRATION_MEDIA_ROOT: ${PALANTARR_AUDIOBOOKSHELF_INTEGRATION_MEDIA_ROOT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: audiobookshelf-integration } }
+
+  plugin-bazarr-integration:
+    <<: *plugin
+    profiles: [bazarr]
+    image: ghcr.io/palantarr/images/palantarr-plugin-bazarr-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-bazarr-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-bazarr-integration
+      PALANTARR_BAZARR_INTEGRATION_URL: ${PALANTARR_BAZARR_INTEGRATION_URL:-}
+      PALANTARR_BAZARR_INTEGRATION_API_KEY: ${PALANTARR_BAZARR_INTEGRATION_API_KEY:-}
+      PALANTARR_BAZARR_INTEGRATION_PUBLIC_URL: ${PALANTARR_BAZARR_INTEGRATION_PUBLIC_URL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: bazarr-integration } }
+
+  plugin-calendar:
+    <<: *plugin
+    profiles: [calendar, defaults]
+    image: ghcr.io/palantarr/images/palantarr-plugin-calendar:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-calendar:8080
+      PALANTARR_INSTALL_NAME: plugin-calendar
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: calendar } }
+
+  plugin-comicarr-integration:
+    <<: *plugin
+    profiles: [comicarr]
+    image: ghcr.io/palantarr/images/palantarr-plugin-comicarr-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-comicarr-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-comicarr-integration
+      PALANTARR_COMICARR_INTEGRATION_URL: ${PALANTARR_COMICARR_INTEGRATION_URL:-}
+      PALANTARR_COMICARR_INTEGRATION_API_KEY: ${PALANTARR_COMICARR_INTEGRATION_API_KEY:-}
+      PALANTARR_COMICARR_INTEGRATION_USERNAME: ${PALANTARR_COMICARR_INTEGRATION_USERNAME:-}
+      PALANTARR_COMICARR_INTEGRATION_PASSWORD: ${PALANTARR_COMICARR_INTEGRATION_PASSWORD:-}
+      PALANTARR_COMICARR_INTEGRATION_PUBLIC_URL: ${PALANTARR_COMICARR_INTEGRATION_PUBLIC_URL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: comicarr-integration } }
+
+  plugin-coverartarchive-integration:
+    <<: *plugin
+    profiles: [coverartarchive]
+    image: ghcr.io/palantarr/images/palantarr-plugin-coverartarchive-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-coverartarchive-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-coverartarchive-integration
+      PALANTARR_COVERARTARCHIVE_INTEGRATION_URL: ${PALANTARR_COVERARTARCHIVE_INTEGRATION_URL:-}
+      PALANTARR_COVERARTARCHIVE_INTEGRATION_USER_AGENT: ${PALANTARR_COVERARTARCHIVE_INTEGRATION_USER_AGENT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: coverartarchive-integration } }
+
+  plugin-custom-css:
+    <<: *plugin
+    profiles: [custom-css]
+    image: ghcr.io/palantarr/images/palantarr-plugin-custom-css:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-custom-css:8080
+      PALANTARR_INSTALL_NAME: plugin-custom-css
+      PALANTARR_CUSTOM_CSS_ADMIN_CSS: ${PALANTARR_CUSTOM_CSS_ADMIN_CSS:-}
+      PALANTARR_CUSTOM_CSS_ALLOW_USER_CSS: ${PALANTARR_CUSTOM_CSS_ALLOW_USER_CSS:-}
+      PALANTARR_CUSTOM_CSS_MAX_BYTES: ${PALANTARR_CUSTOM_CSS_MAX_BYTES:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: custom-css } }
+
+  plugin-dashboard:
+    <<: *plugin
+    profiles: [dashboard]
+    image: ghcr.io/palantarr/images/palantarr-plugin-dashboard:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-dashboard:8080
+      PALANTARR_INSTALL_NAME: plugin-dashboard
+      PALANTARR_DASHBOARD_TITLE: ${PALANTARR_DASHBOARD_TITLE:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: dashboard } }
+
+  plugin-demo-books:
+    <<: *plugin
+    profiles: [demo-books, demo]
+    image: ghcr.io/palantarr/images/palantarr-plugin-demo-books:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-demo-books:8080
+      PALANTARR_INSTALL_NAME: plugin-demo-books
+      PALANTARR_DEMO_BOOKS_WANTED_CAPTION: ${PALANTARR_DEMO_BOOKS_WANTED_CAPTION:-}
+      PALANTARR_DEMO_BOOKS_CATALOGUE_KEY: ${PALANTARR_DEMO_BOOKS_CATALOGUE_KEY:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: demo-books } }
+
+  plugin-demo-films-music:
+    <<: *plugin
+    profiles: [demo-films-music, demo]
+    image: ghcr.io/palantarr/images/palantarr-plugin-demo-films-music:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-demo-films-music:8080
+      PALANTARR_INSTALL_NAME: plugin-demo-films-music
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: demo-films-music } }
+
+  plugin-demo-games:
+    <<: *plugin
+    profiles: [demo-games, demo]
+    image: ghcr.io/palantarr/images/palantarr-plugin-demo-games:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-demo-games:8080
+      PALANTARR_INSTALL_NAME: plugin-demo-games
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: demo-games } }
+
+  plugin-demo-manga-comics:
+    <<: *plugin
+    profiles: [demo-manga-comics, demo]
+    image: ghcr.io/palantarr/images/palantarr-plugin-demo-manga-comics:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-demo-manga-comics:8080
+      PALANTARR_INSTALL_NAME: plugin-demo-manga-comics
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: demo-manga-comics } }
+
+  plugin-demo-sessions:
+    <<: *plugin
+    profiles: [demo-sessions, demo]
+    image: ghcr.io/palantarr/images/palantarr-plugin-demo-sessions:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-demo-sessions:8080
+      PALANTARR_INSTALL_NAME: plugin-demo-sessions
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: demo-sessions } }
+
+  plugin-device-sync:
+    <<: *plugin
+    profiles: [device-sync]
+    image: ghcr.io/palantarr/images/palantarr-plugin-device-sync:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-device-sync:8080
+      PALANTARR_INSTALL_NAME: plugin-device-sync
+      PALANTARR_DEVICE_SYNC_FOLDERS: ${PALANTARR_DEVICE_SYNC_FOLDERS:-}
+      PALANTARR_DEVICE_SYNC_SHARED: ${PALANTARR_DEVICE_SYNC_SHARED:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: device-sync } }
+
+  plugin-docker-integration:
+    <<: *plugin
+    profiles: [docker]
+    image: ghcr.io/palantarr/images/palantarr-plugin-docker-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-docker-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-docker-integration
+      PALANTARR_DOCKER_INTEGRATION_URL: ${PALANTARR_DOCKER_INTEGRATION_URL:-}
+      PALANTARR_DOCKER_INTEGRATION_TOKEN: ${PALANTARR_DOCKER_INTEGRATION_TOKEN:-}
+      PALANTARR_DOCKER_INTEGRATION_LABEL_PREFIX: ${PALANTARR_DOCKER_INTEGRATION_LABEL_PREFIX:-}
+      PALANTARR_DOCKER_INTEGRATION_INCLUDE_UNLABELLED: ${PALANTARR_DOCKER_INTEGRATION_INCLUDE_UNLABELLED:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: docker-integration } }
+
+  plugin-dolphin-integration:
+    <<: *plugin
+    deploy: { resources: { limits: { memory: 2G } } }
+    shm_size: 512M
+    tmpfs: ["/tmp:size=1G,uid=65532,gid=65532,exec"]
+    profiles: [dolphin]
+    image: ghcr.io/palantarr/images/palantarr-plugin-dolphin-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-dolphin-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-dolphin-integration
+      PALANTARR_DOLPHIN_INTEGRATION_MEDIA_ROOT: ${PALANTARR_DOLPHIN_INTEGRATION_MEDIA_ROOT:-}
+      PALANTARR_DOLPHIN_INTEGRATION_MAX_SESSIONS: ${PALANTARR_DOLPHIN_INTEGRATION_MAX_SESSIONS:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: dolphin-integration } }
+
+  plugin-emby-integration:
+    <<: *plugin
+    profiles: [emby]
+    image: ghcr.io/palantarr/images/palantarr-plugin-emby-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-emby-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-emby-integration
+      PALANTARR_EMBY_INTEGRATION_URL: ${PALANTARR_EMBY_INTEGRATION_URL:-}
+      PALANTARR_EMBY_INTEGRATION_API_KEY: ${PALANTARR_EMBY_INTEGRATION_API_KEY:-}
+      PALANTARR_EMBY_INTEGRATION_PUBLIC_URL: ${PALANTARR_EMBY_INTEGRATION_PUBLIC_URL:-}
+      PALANTARR_EMBY_INTEGRATION_USER_ID: ${PALANTARR_EMBY_INTEGRATION_USER_ID:-}
+      PALANTARR_EMBY_INTEGRATION_MEDIA_ROOT: ${PALANTARR_EMBY_INTEGRATION_MEDIA_ROOT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: emby-integration } }
+
+  plugin-emulatorjs-integration:
+    <<: *plugin
+    profiles: [emulatorjs]
+    image: ghcr.io/palantarr/images/palantarr-plugin-emulatorjs-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-emulatorjs-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-emulatorjs-integration
+      PALANTARR_EMULATORJS_INTEGRATION_SAVES_FOLDER: ${PALANTARR_EMULATORJS_INTEGRATION_SAVES_FOLDER:-}
+      PALANTARR_EMULATORJS_INTEGRATION_SAVES_NAME: ${PALANTARR_EMULATORJS_INTEGRATION_SAVES_NAME:-}
+      PALANTARR_EMULATORJS_INTEGRATION_SYSTEM_FOLDER: ${PALANTARR_EMULATORJS_INTEGRATION_SYSTEM_FOLDER:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: emulatorjs-integration } }
+
+  plugin-github-integration:
+    <<: *plugin
+    profiles: [github]
+    image: ghcr.io/palantarr/images/palantarr-plugin-github-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-github-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-github-integration
+      PALANTARR_GITHUB_INTEGRATION_PROJECTS: ${PALANTARR_GITHUB_INTEGRATION_PROJECTS:-}
+      PALANTARR_GITHUB_INTEGRATION_TOKEN: ${PALANTARR_GITHUB_INTEGRATION_TOKEN:-}
+      PALANTARR_GITHUB_INTEGRATION_API_URL: ${PALANTARR_GITHUB_INTEGRATION_API_URL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: github-integration } }
+
+  plugin-grimmory-integration:
+    <<: *plugin
+    profiles: [grimmory]
+    image: ghcr.io/palantarr/images/palantarr-plugin-grimmory-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-grimmory-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-grimmory-integration
+      PALANTARR_GRIMMORY_INTEGRATION_URL: ${PALANTARR_GRIMMORY_INTEGRATION_URL:-}
+      PALANTARR_GRIMMORY_INTEGRATION_USERNAME: ${PALANTARR_GRIMMORY_INTEGRATION_USERNAME:-}
+      PALANTARR_GRIMMORY_INTEGRATION_PASSWORD: ${PALANTARR_GRIMMORY_INTEGRATION_PASSWORD:-}
+      PALANTARR_GRIMMORY_INTEGRATION_PUBLIC_URL: ${PALANTARR_GRIMMORY_INTEGRATION_PUBLIC_URL:-}
+      PALANTARR_GRIMMORY_INTEGRATION_MEDIA_ROOT: ${PALANTARR_GRIMMORY_INTEGRATION_MEDIA_ROOT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: grimmory-integration } }
+
+  plugin-gutenberg-integration:
+    <<: *plugin
+    profiles: [gutenberg]
+    image: ghcr.io/palantarr/images/palantarr-plugin-gutenberg-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-gutenberg-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-gutenberg-integration
+      PALANTARR_GUTENBERG_INTEGRATION_API_URL: ${PALANTARR_GUTENBERG_INTEGRATION_API_URL:-}
+      PALANTARR_GUTENBERG_INTEGRATION_LANGUAGE: ${PALANTARR_GUTENBERG_INTEGRATION_LANGUAGE:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: gutenberg-integration } }
+
+  plugin-homepage-integration:
+    <<: *plugin
+    profiles: [homepage]
+    image: ghcr.io/palantarr/images/palantarr-plugin-homepage-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-homepage-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-homepage-integration
+      PALANTARR_HOMEPAGE_INTEGRATION_SERVICES_YAML: ${PALANTARR_HOMEPAGE_INTEGRATION_SERVICES_YAML:-}
+      PALANTARR_HOMEPAGE_INTEGRATION_SERVICES_URL: ${PALANTARR_HOMEPAGE_INTEGRATION_SERVICES_URL:-}
+      PALANTARR_HOMEPAGE_INTEGRATION_DEFAULT_GROUPS: ${PALANTARR_HOMEPAGE_INTEGRATION_DEFAULT_GROUPS:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: homepage-integration } }
+
+  plugin-igdb-integration:
+    <<: *plugin
+    profiles: [igdb]
+    image: ghcr.io/palantarr/images/palantarr-plugin-igdb-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-igdb-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-igdb-integration
+      PALANTARR_IGDB_INTEGRATION_CLIENT_ID: ${PALANTARR_IGDB_INTEGRATION_CLIENT_ID:-}
+      PALANTARR_IGDB_INTEGRATION_CLIENT_SECRET: ${PALANTARR_IGDB_INTEGRATION_CLIENT_SECRET:-}
+      PALANTARR_IGDB_INTEGRATION_AUTH_URL: ${PALANTARR_IGDB_INTEGRATION_AUTH_URL:-}
+      PALANTARR_IGDB_INTEGRATION_API_URL: ${PALANTARR_IGDB_INTEGRATION_API_URL:-}
+      PALANTARR_IGDB_INTEGRATION_IMAGE_BASE_URL: ${PALANTARR_IGDB_INTEGRATION_IMAGE_BASE_URL:-}
+      PALANTARR_IGDB_INTEGRATION_CACHE_TTL_HOURS: ${PALANTARR_IGDB_INTEGRATION_CACHE_TTL_HOURS:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: igdb-integration } }
+
+  plugin-inbox:
+    <<: *plugin
+    profiles: [inbox]
+    image: ghcr.io/palantarr/images/palantarr-plugin-inbox:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-inbox:8080
+      PALANTARR_INSTALL_NAME: plugin-inbox
+      PALANTARR_INBOX_FOLDER: ${PALANTARR_INBOX_FOLDER:-}
+      PALANTARR_INBOX_IMPORT_SETTLED: ${PALANTARR_INBOX_IMPORT_SETTLED:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: inbox } }
+
+  plugin-jellyfin-integration:
+    <<: *plugin
+    profiles: [jellyfin]
+    image: ghcr.io/palantarr/images/palantarr-plugin-jellyfin-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-jellyfin-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-jellyfin-integration
+      PALANTARR_JELLYFIN_INTEGRATION_URL: ${PALANTARR_JELLYFIN_INTEGRATION_URL:-}
+      PALANTARR_JELLYFIN_INTEGRATION_API_KEY: ${PALANTARR_JELLYFIN_INTEGRATION_API_KEY:-}
+      PALANTARR_JELLYFIN_INTEGRATION_PUBLIC_URL: ${PALANTARR_JELLYFIN_INTEGRATION_PUBLIC_URL:-}
+      PALANTARR_JELLYFIN_INTEGRATION_USER_ID: ${PALANTARR_JELLYFIN_INTEGRATION_USER_ID:-}
+      PALANTARR_JELLYFIN_INTEGRATION_MEDIA_ROOT: ${PALANTARR_JELLYFIN_INTEGRATION_MEDIA_ROOT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: jellyfin-integration } }
+
+  plugin-kapowarr-integration:
+    <<: *plugin
+    profiles: [kapowarr]
+    image: ghcr.io/palantarr/images/palantarr-plugin-kapowarr-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-kapowarr-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-kapowarr-integration
+      PALANTARR_KAPOWARR_INTEGRATION_URL: ${PALANTARR_KAPOWARR_INTEGRATION_URL:-}
+      PALANTARR_KAPOWARR_INTEGRATION_API_KEY: ${PALANTARR_KAPOWARR_INTEGRATION_API_KEY:-}
+      PALANTARR_KAPOWARR_INTEGRATION_PUBLIC_URL: ${PALANTARR_KAPOWARR_INTEGRATION_PUBLIC_URL:-}
+      PALANTARR_KAPOWARR_INTEGRATION_ROOT_FOLDER: ${PALANTARR_KAPOWARR_INTEGRATION_ROOT_FOLDER:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: kapowarr-integration } }
+
+  plugin-kavita-integration:
+    <<: *plugin
+    profiles: [kavita]
+    image: ghcr.io/palantarr/images/palantarr-plugin-kavita-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-kavita-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-kavita-integration
+      PALANTARR_KAVITA_INTEGRATION_URL: ${PALANTARR_KAVITA_INTEGRATION_URL:-}
+      PALANTARR_KAVITA_INTEGRATION_API_KEY: ${PALANTARR_KAVITA_INTEGRATION_API_KEY:-}
+      PALANTARR_KAVITA_INTEGRATION_PUBLIC_URL: ${PALANTARR_KAVITA_INTEGRATION_PUBLIC_URL:-}
+      PALANTARR_KAVITA_INTEGRATION_MEDIA_ROOT: ${PALANTARR_KAVITA_INTEGRATION_MEDIA_ROOT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: kavita-integration } }
+
+  plugin-komga-integration:
+    <<: *plugin
+    profiles: [komga]
+    image: ghcr.io/palantarr/images/palantarr-plugin-komga-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-komga-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-komga-integration
+      PALANTARR_KOMGA_INTEGRATION_URL: ${PALANTARR_KOMGA_INTEGRATION_URL:-}
+      PALANTARR_KOMGA_INTEGRATION_API_KEY: ${PALANTARR_KOMGA_INTEGRATION_API_KEY:-}
+      PALANTARR_KOMGA_INTEGRATION_USERNAME: ${PALANTARR_KOMGA_INTEGRATION_USERNAME:-}
+      PALANTARR_KOMGA_INTEGRATION_PASSWORD: ${PALANTARR_KOMGA_INTEGRATION_PASSWORD:-}
+      PALANTARR_KOMGA_INTEGRATION_PUBLIC_URL: ${PALANTARR_KOMGA_INTEGRATION_PUBLIC_URL:-}
+      PALANTARR_KOMGA_INTEGRATION_MEDIA_ROOT: ${PALANTARR_KOMGA_INTEGRATION_MEDIA_ROOT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: komga-integration } }
+
+  plugin-kubernetes-integration:
+    <<: *plugin
+    profiles: [kubernetes]
+    image: ghcr.io/palantarr/images/palantarr-plugin-kubernetes-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-kubernetes-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-kubernetes-integration
+      PALANTARR_KUBERNETES_INTEGRATION_IN_CLUSTER: ${PALANTARR_KUBERNETES_INTEGRATION_IN_CLUSTER:-}
+      PALANTARR_KUBERNETES_INTEGRATION_CLUSTER_NAME: ${PALANTARR_KUBERNETES_INTEGRATION_CLUSTER_NAME:-}
+      PALANTARR_KUBERNETES_INTEGRATION_API_URL: ${PALANTARR_KUBERNETES_INTEGRATION_API_URL:-}
+      PALANTARR_KUBERNETES_INTEGRATION_TOKEN: ${PALANTARR_KUBERNETES_INTEGRATION_TOKEN:-}
+      PALANTARR_KUBERNETES_INTEGRATION_CA_CERT: ${PALANTARR_KUBERNETES_INTEGRATION_CA_CERT:-}
+      PALANTARR_KUBERNETES_INTEGRATION_KUBECONFIG: ${PALANTARR_KUBERNETES_INTEGRATION_KUBECONFIG:-}
+      PALANTARR_KUBERNETES_INTEGRATION_PROMETHEUS_URL: ${PALANTARR_KUBERNETES_INTEGRATION_PROMETHEUS_URL:-}
+      PALANTARR_KUBERNETES_INTEGRATION_PROMETHEUS_TOKEN: ${PALANTARR_KUBERNETES_INTEGRATION_PROMETHEUS_TOKEN:-}
+      PALANTARR_KUBERNETES_INTEGRATION_SKIP_TLS_VERIFY: ${PALANTARR_KUBERNETES_INTEGRATION_SKIP_TLS_VERIFY:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: kubernetes-integration } }
+
+  plugin-library:
+    <<: *plugin
+    profiles: [library, defaults]
+    image: ghcr.io/palantarr/images/palantarr-plugin-library:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-library:8080
+      PALANTARR_INSTALL_NAME: plugin-library
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: library } }
+
+  plugin-librivox-integration:
+    <<: *plugin
+    profiles: [librivox]
+    image: ghcr.io/palantarr/images/palantarr-plugin-librivox-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-librivox-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-librivox-integration
+      PALANTARR_LIBRIVOX_INTEGRATION_URL: ${PALANTARR_LIBRIVOX_INTEGRATION_URL:-}
+      PALANTARR_LIBRIVOX_INTEGRATION_LANGUAGE: ${PALANTARR_LIBRIVOX_INTEGRATION_LANGUAGE:-}
+      PALANTARR_LIBRIVOX_INTEGRATION_USER_AGENT: ${PALANTARR_LIBRIVOX_INTEGRATION_USER_AGENT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: librivox-integration } }
+
+  plugin-lidarr-integration:
+    <<: *plugin
+    profiles: [lidarr]
+    image: ghcr.io/palantarr/images/palantarr-plugin-lidarr-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-lidarr-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-lidarr-integration
+      PALANTARR_LIDARR_INTEGRATION_URL: ${PALANTARR_LIDARR_INTEGRATION_URL:-}
+      PALANTARR_LIDARR_INTEGRATION_API_KEY: ${PALANTARR_LIDARR_INTEGRATION_API_KEY:-}
+      PALANTARR_LIDARR_INTEGRATION_PUBLIC_URL: ${PALANTARR_LIDARR_INTEGRATION_PUBLIC_URL:-}
+      PALANTARR_LIDARR_INTEGRATION_QUALITY_PROFILE: ${PALANTARR_LIDARR_INTEGRATION_QUALITY_PROFILE:-}
+      PALANTARR_LIDARR_INTEGRATION_METADATA_PROFILE: ${PALANTARR_LIDARR_INTEGRATION_METADATA_PROFILE:-}
+      PALANTARR_LIDARR_INTEGRATION_ROOT_FOLDER: ${PALANTARR_LIDARR_INTEGRATION_ROOT_FOLDER:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: lidarr-integration } }
+
+  plugin-llm:
+    <<: *plugin
+    profiles: [llm]
+    image: ghcr.io/palantarr/images/palantarr-plugin-llm:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-llm:8080
+      PALANTARR_INSTALL_NAME: plugin-llm
+      PALANTARR_LLM_CONNECTIONS: ${PALANTARR_LLM_CONNECTIONS:-}
+      PALANTARR_LLM_GROUPS: ${PALANTARR_LLM_GROUPS:-}
+      PALANTARR_LLM_USER_DAILY_ASKS: ${PALANTARR_LLM_USER_DAILY_ASKS:-}
+      PALANTARR_LLM_TASKS: ${PALANTARR_LLM_TASKS:-}
+      PALANTARR_LLM_DEVICE_MODEL: ${PALANTARR_LLM_DEVICE_MODEL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: llm } }
+
+  plugin-mangadex-integration:
+    <<: *plugin
+    profiles: [mangadex]
+    image: ghcr.io/palantarr/images/palantarr-plugin-mangadex-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-mangadex-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-mangadex-integration
+      PALANTARR_MANGADEX_INTEGRATION_API_URL: ${PALANTARR_MANGADEX_INTEGRATION_API_URL:-}
+      PALANTARR_MANGADEX_INTEGRATION_COVERS_URL: ${PALANTARR_MANGADEX_INTEGRATION_COVERS_URL:-}
+      PALANTARR_MANGADEX_INTEGRATION_USER_AGENT: ${PALANTARR_MANGADEX_INTEGRATION_USER_AGENT:-}
+      PALANTARR_MANGADEX_INTEGRATION_CONTENT_RATINGS: ${PALANTARR_MANGADEX_INTEGRATION_CONTENT_RATINGS:-}
+      PALANTARR_MANGADEX_INTEGRATION_CACHE_TTL_HOURS: ${PALANTARR_MANGADEX_INTEGRATION_CACHE_TTL_HOURS:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: mangadex-integration } }
+
+  plugin-metube-integration:
+    <<: *plugin
+    profiles: [metube]
+    image: ghcr.io/palantarr/images/palantarr-plugin-metube-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-metube-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-metube-integration
+      PALANTARR_METUBE_INTEGRATION_URL: ${PALANTARR_METUBE_INTEGRATION_URL:-}
+      PALANTARR_METUBE_INTEGRATION_PUBLIC_URL: ${PALANTARR_METUBE_INTEGRATION_PUBLIC_URL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: metube-integration } }
+
+  plugin-mylar3-integration:
+    <<: *plugin
+    profiles: [mylar3]
+    image: ghcr.io/palantarr/images/palantarr-plugin-mylar3-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-mylar3-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-mylar3-integration
+      PALANTARR_MYLAR3_INTEGRATION_URL: ${PALANTARR_MYLAR3_INTEGRATION_URL:-}
+      PALANTARR_MYLAR3_INTEGRATION_API_KEY: ${PALANTARR_MYLAR3_INTEGRATION_API_KEY:-}
+      PALANTARR_MYLAR3_INTEGRATION_PUBLIC_URL: ${PALANTARR_MYLAR3_INTEGRATION_PUBLIC_URL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: mylar3-integration } }
+
+  plugin-navidrome-integration:
+    <<: *plugin
+    profiles: [navidrome]
+    image: ghcr.io/palantarr/images/palantarr-plugin-navidrome-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-navidrome-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-navidrome-integration
+      PALANTARR_NAVIDROME_INTEGRATION_URL: ${PALANTARR_NAVIDROME_INTEGRATION_URL:-}
+      PALANTARR_NAVIDROME_INTEGRATION_USERNAME: ${PALANTARR_NAVIDROME_INTEGRATION_USERNAME:-}
+      PALANTARR_NAVIDROME_INTEGRATION_PASSWORD: ${PALANTARR_NAVIDROME_INTEGRATION_PASSWORD:-}
+      PALANTARR_NAVIDROME_INTEGRATION_PUBLIC_URL: ${PALANTARR_NAVIDROME_INTEGRATION_PUBLIC_URL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: navidrome-integration } }
+
+  plugin-newznab-integration:
+    <<: *plugin
+    profiles: [newznab]
+    image: ghcr.io/palantarr/images/palantarr-plugin-newznab-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-newznab-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-newznab-integration
+      PALANTARR_NEWZNAB_INTEGRATION_INDEXERS: ${PALANTARR_NEWZNAB_INTEGRATION_INDEXERS:-}
+      PALANTARR_NEWZNAB_INTEGRATION_USER_AGENT: ${PALANTARR_NEWZNAB_INTEGRATION_USER_AGENT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: newznab-integration } }
+
+  plugin-notifications:
+    <<: *plugin
+    profiles: [notifications]
+    image: ghcr.io/palantarr/images/palantarr-plugin-notifications:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-notifications:8080
+      PALANTARR_INSTALL_NAME: plugin-notifications
+      PALANTARR_NOTIFICATIONS_CHANNELS: ${PALANTARR_NOTIFICATIONS_CHANNELS:-}
+      PALANTARR_NOTIFICATIONS_DEFAULT_MODE: ${PALANTARR_NOTIFICATIONS_DEFAULT_MODE:-}
+      PALANTARR_NOTIFICATIONS_INSTANCE_NAME: ${PALANTARR_NOTIFICATIONS_INSTANCE_NAME:-}
+      PALANTARR_NOTIFICATIONS_SUMMARIZE_DIGESTS: ${PALANTARR_NOTIFICATIONS_SUMMARIZE_DIGESTS:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: notifications } }
+
+  plugin-openlibrary-integration:
+    <<: *plugin
+    profiles: [openlibrary]
+    image: ghcr.io/palantarr/images/palantarr-plugin-openlibrary-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-openlibrary-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-openlibrary-integration
+      PALANTARR_OPENLIBRARY_INTEGRATION_COVERS_URL: ${PALANTARR_OPENLIBRARY_INTEGRATION_COVERS_URL:-}
+      PALANTARR_OPENLIBRARY_INTEGRATION_USER_AGENT: ${PALANTARR_OPENLIBRARY_INTEGRATION_USER_AGENT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: openlibrary-integration } }
+
+  plugin-opensubtitles-integration:
+    <<: *plugin
+    profiles: [opensubtitles]
+    image: ghcr.io/palantarr/images/palantarr-plugin-opensubtitles-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-opensubtitles-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-opensubtitles-integration
+      PALANTARR_OPENSUBTITLES_INTEGRATION_API_KEY: ${PALANTARR_OPENSUBTITLES_INTEGRATION_API_KEY:-}
+      PALANTARR_OPENSUBTITLES_INTEGRATION_API_URL: ${PALANTARR_OPENSUBTITLES_INTEGRATION_API_URL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: opensubtitles-integration } }
+
+  plugin-palantarr-comics:
+    <<: *plugin
+    deploy: { resources: { limits: { memory: 256M } } }
+    profiles: [palantarr-comics]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-comics:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-comics:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-comics
+      PALANTARR_COMICS_LIBRARY_ROOT: ${PALANTARR_COMICS_LIBRARY_ROOT:-}
+      PALANTARR_COMICS_DOWNLOADS_ROOT: ${PALANTARR_COMICS_DOWNLOADS_ROOT:-}
+      PALANTARR_COMICS_RECYCLE_DIR: ${PALANTARR_COMICS_RECYCLE_DIR:-}
+      PALANTARR_COMICS_REMOTE_PATH_MAPPINGS: ${PALANTARR_COMICS_REMOTE_PATH_MAPPINGS:-}
+      PALANTARR_COMICS_SEED_RATIO: ${PALANTARR_COMICS_SEED_RATIO:-}
+      PALANTARR_COMICS_SEED_MINUTES: ${PALANTARR_COMICS_SEED_MINUTES:-}
+      PALANTARR_COMICS_VARIANT: ${PALANTARR_COMICS_VARIANT:-}
+      PALANTARR_COMICS_WHOLE_FILES: ${PALANTARR_COMICS_WHOLE_FILES:-}
+      PALANTARR_COMICS_RENAME_TEMPLATE: ${PALANTARR_COMICS_RENAME_TEMPLATE:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-comics } }
+
+  plugin-palantarr-fingerprinter:
+    <<: *plugin
+    profiles: [palantarr-fingerprinter]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-fingerprinter:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-fingerprinter:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-fingerprinter
+      PALANTARR_FINGERPRINTER_MEDIA_ROOT: ${PALANTARR_FINGERPRINTER_MEDIA_ROOT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-fingerprinter } }
+
+  plugin-palantarr-games:
+    <<: *plugin
+    deploy: { resources: { limits: { memory: 256M } } }
+    profiles: [palantarr-games]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-games:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-games:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-games
+      PALANTARR_GAMES_PLATFORMS: ${PALANTARR_GAMES_PLATFORMS:-}
+      PALANTARR_GAMES_LIBRARY_ROOT: ${PALANTARR_GAMES_LIBRARY_ROOT:-}
+      PALANTARR_GAMES_DOWNLOADS_ROOT: ${PALANTARR_GAMES_DOWNLOADS_ROOT:-}
+      PALANTARR_GAMES_RECYCLE_DIR: ${PALANTARR_GAMES_RECYCLE_DIR:-}
+      PALANTARR_GAMES_REMOTE_PATH_MAPPINGS: ${PALANTARR_GAMES_REMOTE_PATH_MAPPINGS:-}
+      PALANTARR_GAMES_SEED_RATIO: ${PALANTARR_GAMES_SEED_RATIO:-}
+      PALANTARR_GAMES_SEED_MINUTES: ${PALANTARR_GAMES_SEED_MINUTES:-}
+      PALANTARR_GAMES_VARIANT: ${PALANTARR_GAMES_VARIANT:-}
+      PALANTARR_GAMES_DAT_DIR: ${PALANTARR_GAMES_DAT_DIR:-}
+      PALANTARR_GAMES_WHOLE_FILES: ${PALANTARR_GAMES_WHOLE_FILES:-}
+      PALANTARR_GAMES_RENAME_TEMPLATE: ${PALANTARR_GAMES_RENAME_TEMPLATE:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-games } }
+
+  plugin-palantarr-http-directory:
+    <<: *plugin
+    profiles: [palantarr-http-directory]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-http-directory:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-http-directory:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-http-directory
+      PALANTARR_HTTP_DIRECTORY_SOURCES: ${PALANTARR_HTTP_DIRECTORY_SOURCES:-}
+      PALANTARR_HTTP_DIRECTORY_USER_AGENT: ${PALANTARR_HTTP_DIRECTORY_USER_AGENT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-http-directory } }
+
+  plugin-palantarr-http-download:
+    <<: *plugin
+    profiles: [palantarr-http-download]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-http-download:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-http-download:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-http-download
+      PALANTARR_HTTP_DOWNLOAD_DOWNLOAD_DIR: ${PALANTARR_HTTP_DOWNLOAD_DOWNLOAD_DIR:-}
+      PALANTARR_HTTP_DOWNLOAD_MAX_CONCURRENT: ${PALANTARR_HTTP_DOWNLOAD_MAX_CONCURRENT:-}
+      PALANTARR_HTTP_DOWNLOAD_MAX_BYTES: ${PALANTARR_HTTP_DOWNLOAD_MAX_BYTES:-}
+      PALANTARR_HTTP_DOWNLOAD_ALLOWED_HOSTS: ${PALANTARR_HTTP_DOWNLOAD_ALLOWED_HOSTS:-}
+      PALANTARR_HTTP_DOWNLOAD_USER_AGENT: ${PALANTARR_HTTP_DOWNLOAD_USER_AGENT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-http-download } }
+
+  plugin-palantarr-movies:
+    <<: *plugin
+    deploy: { resources: { limits: { memory: 256M } } }
+    profiles: [palantarr-movies]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-movies:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-movies:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-movies
+      PALANTARR_MOVIES_LIBRARY_ROOT: ${PALANTARR_MOVIES_LIBRARY_ROOT:-}
+      PALANTARR_MOVIES_DOWNLOADS_ROOT: ${PALANTARR_MOVIES_DOWNLOADS_ROOT:-}
+      PALANTARR_MOVIES_RECYCLE_DIR: ${PALANTARR_MOVIES_RECYCLE_DIR:-}
+      PALANTARR_MOVIES_REMOTE_PATH_MAPPINGS: ${PALANTARR_MOVIES_REMOTE_PATH_MAPPINGS:-}
+      PALANTARR_MOVIES_SEED_RATIO: ${PALANTARR_MOVIES_SEED_RATIO:-}
+      PALANTARR_MOVIES_SEED_MINUTES: ${PALANTARR_MOVIES_SEED_MINUTES:-}
+      PALANTARR_MOVIES_VARIANT: ${PALANTARR_MOVIES_VARIANT:-}
+      PALANTARR_MOVIES_RENAME_TEMPLATE: ${PALANTARR_MOVIES_RENAME_TEMPLATE:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-movies } }
+
+  plugin-palantarr-nfo:
+    <<: *plugin
+    profiles: [palantarr-nfo]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-nfo:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-nfo:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-nfo
+      PALANTARR_NFO_MEDIA_ROOT: ${PALANTARR_NFO_MEDIA_ROOT:-}
+      PALANTARR_NFO_OVERWRITE: ${PALANTARR_NFO_OVERWRITE:-}
+      PALANTARR_NFO_MAX_ARTWORK_BYTES: ${PALANTARR_NFO_MAX_ARTWORK_BYTES:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-nfo } }
+
+  plugin-palantarr-opds:
+    <<: *plugin
+    profiles: [palantarr-opds]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-opds:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-opds:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-opds
+      PALANTARR_OPDS_TITLE: ${PALANTARR_OPDS_TITLE:-}
+      PALANTARR_OPDS_MEDIA_TYPES: ${PALANTARR_OPDS_MEDIA_TYPES:-}
+      PALANTARR_OPDS_PAGE_SIZE: ${PALANTARR_OPDS_PAGE_SIZE:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-opds } }
+
+  plugin-palantarr-player:
+    <<: *plugin
+    profiles: [palantarr-player]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-player:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-player:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-player
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-player } }
+
+  plugin-palantarr-quality:
+    <<: *plugin
+    profiles: [palantarr-quality]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-quality:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-quality:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-quality
+      PALANTARR_QUALITY_PROFILES: ${PALANTARR_QUALITY_PROFILES:-}
+      PALANTARR_QUALITY_CUSTOM_FORMATS: ${PALANTARR_QUALITY_CUSTOM_FORMATS:-}
+      PALANTARR_QUALITY_REJECT_WORDS: ${PALANTARR_QUALITY_REJECT_WORDS:-}
+      PALANTARR_QUALITY_REQUIRED_WORDS: ${PALANTARR_QUALITY_REQUIRED_WORDS:-}
+      PALANTARR_QUALITY_FORMAT_SCORES: ${PALANTARR_QUALITY_FORMAT_SCORES:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-quality } }
+
+  plugin-palantarr-reader:
+    <<: *plugin
+    profiles: [palantarr-reader]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-reader:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-reader:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-reader
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-reader } }
+
+  plugin-palantarr-requests:
+    <<: *plugin
+    profiles: [palantarr-requests]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-requests:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-requests:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-requests
+      PALANTARR_REQUESTS_AUTO_APPROVE: ${PALANTARR_REQUESTS_AUTO_APPROVE:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-requests } }
+
+  plugin-palantarr-tv:
+    <<: *plugin
+    deploy: { resources: { limits: { memory: 256M } } }
+    profiles: [palantarr-tv]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-tv:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-tv:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-tv
+      PALANTARR_TV_LIBRARY_ROOT: ${PALANTARR_TV_LIBRARY_ROOT:-}
+      PALANTARR_TV_DOWNLOADS_ROOT: ${PALANTARR_TV_DOWNLOADS_ROOT:-}
+      PALANTARR_TV_RECYCLE_DIR: ${PALANTARR_TV_RECYCLE_DIR:-}
+      PALANTARR_TV_REMOTE_PATH_MAPPINGS: ${PALANTARR_TV_REMOTE_PATH_MAPPINGS:-}
+      PALANTARR_TV_SEED_RATIO: ${PALANTARR_TV_SEED_RATIO:-}
+      PALANTARR_TV_SEED_MINUTES: ${PALANTARR_TV_SEED_MINUTES:-}
+      PALANTARR_TV_VARIANT: ${PALANTARR_TV_VARIANT:-}
+      PALANTARR_TV_RENAME_TEMPLATE: ${PALANTARR_TV_RENAME_TEMPLATE:-}
+      PALANTARR_TV_RENAME_ASSIST: ${PALANTARR_TV_RENAME_ASSIST:-}
+      PALANTARR_TV_RENAME_ASSIST_CONFIDENCE: ${PALANTARR_TV_RENAME_ASSIST_CONFIDENCE:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-tv } }
+
+  plugin-palantarr-videos:
+    <<: *plugin
+    deploy: { resources: { limits: { memory: 256M } } }
+    profiles: [palantarr-videos]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-videos:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-videos:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-videos
+      PALANTARR_VIDEOS_LIBRARY_ROOT: ${PALANTARR_VIDEOS_LIBRARY_ROOT:-}
+      PALANTARR_VIDEOS_MEDIA_TYPE: ${PALANTARR_VIDEOS_MEDIA_TYPE:-}
+      PALANTARR_VIDEOS_MEDIA_TYPE_LABEL: ${PALANTARR_VIDEOS_MEDIA_TYPE_LABEL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-videos } }
+
+  plugin-palantarr-wanted:
+    <<: *plugin
+    profiles: [palantarr-wanted]
+    image: ghcr.io/palantarr/images/palantarr-plugin-palantarr-wanted:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-palantarr-wanted:8080
+      PALANTARR_INSTALL_NAME: plugin-palantarr-wanted
+      PALANTARR_WANTED_MEDIA_TYPES: ${PALANTARR_WANTED_MEDIA_TYPES:-}
+      PALANTARR_WANTED_SUBSCRIPTIONS: ${PALANTARR_WANTED_SUBSCRIPTIONS:-}
+      PALANTARR_WANTED_SEED_RATIO: ${PALANTARR_WANTED_SEED_RATIO:-}
+      PALANTARR_WANTED_SEED_MINUTES: ${PALANTARR_WANTED_SEED_MINUTES:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: palantarr-wanted } }
+
+  plugin-paperless-integration:
+    <<: *plugin
+    profiles: [paperless]
+    image: ghcr.io/palantarr/images/palantarr-plugin-paperless-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-paperless-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-paperless-integration
+      PALANTARR_PAPERLESS_INTEGRATION_URL: ${PALANTARR_PAPERLESS_INTEGRATION_URL:-}
+      PALANTARR_PAPERLESS_INTEGRATION_TOKEN: ${PALANTARR_PAPERLESS_INTEGRATION_TOKEN:-}
+      PALANTARR_PAPERLESS_INTEGRATION_PUBLIC_URL: ${PALANTARR_PAPERLESS_INTEGRATION_PUBLIC_URL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: paperless-integration } }
+
+  plugin-plex-integration:
+    <<: *plugin
+    profiles: [plex]
+    image: ghcr.io/palantarr/images/palantarr-plugin-plex-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-plex-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-plex-integration
+      PALANTARR_PLEX_INTEGRATION_URL: ${PALANTARR_PLEX_INTEGRATION_URL:-}
+      PALANTARR_PLEX_INTEGRATION_TOKEN: ${PALANTARR_PLEX_INTEGRATION_TOKEN:-}
+      PALANTARR_PLEX_INTEGRATION_PUBLIC_URL: ${PALANTARR_PLEX_INTEGRATION_PUBLIC_URL:-}
+      PALANTARR_PLEX_INTEGRATION_MEDIA_ROOT: ${PALANTARR_PLEX_INTEGRATION_MEDIA_ROOT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: plex-integration } }
+
+  plugin-prowlarr-integration:
+    <<: *plugin
+    profiles: [prowlarr]
+    image: ghcr.io/palantarr/images/palantarr-plugin-prowlarr-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-prowlarr-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-prowlarr-integration
+      PALANTARR_PROWLARR_INTEGRATION_URL: ${PALANTARR_PROWLARR_INTEGRATION_URL:-}
+      PALANTARR_PROWLARR_INTEGRATION_API_KEY: ${PALANTARR_PROWLARR_INTEGRATION_API_KEY:-}
+      PALANTARR_PROWLARR_INTEGRATION_PUBLIC_URL: ${PALANTARR_PROWLARR_INTEGRATION_PUBLIC_URL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: prowlarr-integration } }
+
+  plugin-qbittorrent-integration:
+    <<: *plugin
+    profiles: [qbittorrent]
+    image: ghcr.io/palantarr/images/palantarr-plugin-qbittorrent-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-qbittorrent-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-qbittorrent-integration
+      PALANTARR_QBITTORRENT_INTEGRATION_URL: ${PALANTARR_QBITTORRENT_INTEGRATION_URL:-}
+      PALANTARR_QBITTORRENT_INTEGRATION_USERNAME: ${PALANTARR_QBITTORRENT_INTEGRATION_USERNAME:-}
+      PALANTARR_QBITTORRENT_INTEGRATION_PASSWORD: ${PALANTARR_QBITTORRENT_INTEGRATION_PASSWORD:-}
+      PALANTARR_QBITTORRENT_INTEGRATION_PUBLIC_URL: ${PALANTARR_QBITTORRENT_INTEGRATION_PUBLIC_URL:-}
+      PALANTARR_QBITTORRENT_INTEGRATION_STALLED_MINUTES: ${PALANTARR_QBITTORRENT_INTEGRATION_STALLED_MINUTES:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: qbittorrent-integration } }
+
+  plugin-radarr-integration:
+    <<: *plugin
+    profiles: [radarr]
+    image: ghcr.io/palantarr/images/palantarr-plugin-radarr-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-radarr-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-radarr-integration
+      PALANTARR_RADARR_INTEGRATION_URL: ${PALANTARR_RADARR_INTEGRATION_URL:-}
+      PALANTARR_RADARR_INTEGRATION_API_KEY: ${PALANTARR_RADARR_INTEGRATION_API_KEY:-}
+      PALANTARR_RADARR_INTEGRATION_PUBLIC_URL: ${PALANTARR_RADARR_INTEGRATION_PUBLIC_URL:-}
+      PALANTARR_RADARR_INTEGRATION_QUALITY_PROFILE: ${PALANTARR_RADARR_INTEGRATION_QUALITY_PROFILE:-}
+      PALANTARR_RADARR_INTEGRATION_ROOT_FOLDER: ${PALANTARR_RADARR_INTEGRATION_ROOT_FOLDER:-}
+      PALANTARR_RADARR_INTEGRATION_VARIANT: ${PALANTARR_RADARR_INTEGRATION_VARIANT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: radarr-integration } }
+
+  plugin-rclone-integration:
+    <<: *plugin
+    deploy: { resources: { limits: { memory: 512M } } }
+    tmpfs: ["/tmp:size=256M,uid=65532,gid=65532,exec"]
+    profiles: [rclone]
+    image: ghcr.io/palantarr/images/palantarr-plugin-rclone-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-rclone-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-rclone-integration
+      PALANTARR_RCLONE_INTEGRATION_LOCAL_HOSTS: ${PALANTARR_RCLONE_INTEGRATION_LOCAL_HOSTS:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: rclone-integration } }
+
+  plugin-readarr-integration:
+    <<: *plugin
+    profiles: [readarr]
+    image: ghcr.io/palantarr/images/palantarr-plugin-readarr-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-readarr-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-readarr-integration
+      PALANTARR_READARR_INTEGRATION_URL: ${PALANTARR_READARR_INTEGRATION_URL:-}
+      PALANTARR_READARR_INTEGRATION_API_KEY: ${PALANTARR_READARR_INTEGRATION_API_KEY:-}
+      PALANTARR_READARR_INTEGRATION_PUBLIC_URL: ${PALANTARR_READARR_INTEGRATION_PUBLIC_URL:-}
+      PALANTARR_READARR_INTEGRATION_FLAVOUR: ${PALANTARR_READARR_INTEGRATION_FLAVOUR:-}
+      PALANTARR_READARR_INTEGRATION_MEDIA_TYPE: ${PALANTARR_READARR_INTEGRATION_MEDIA_TYPE:-}
+      PALANTARR_READARR_INTEGRATION_EBOOK_QUALITY_PROFILE: ${PALANTARR_READARR_INTEGRATION_EBOOK_QUALITY_PROFILE:-}
+      PALANTARR_READARR_INTEGRATION_AUDIOBOOK_QUALITY_PROFILE: ${PALANTARR_READARR_INTEGRATION_AUDIOBOOK_QUALITY_PROFILE:-}
+      PALANTARR_READARR_INTEGRATION_EBOOK_ROOT_FOLDER: ${PALANTARR_READARR_INTEGRATION_EBOOK_ROOT_FOLDER:-}
+      PALANTARR_READARR_INTEGRATION_AUDIOBOOK_ROOT_FOLDER: ${PALANTARR_READARR_INTEGRATION_AUDIOBOOK_ROOT_FOLDER:-}
+      PALANTARR_READARR_INTEGRATION_METADATA_PROFILE: ${PALANTARR_READARR_INTEGRATION_METADATA_PROFILE:-}
+      PALANTARR_READARR_INTEGRATION_CALENDAR_FROM_LIBRARY: ${PALANTARR_READARR_INTEGRATION_CALENDAR_FROM_LIBRARY:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: readarr-integration } }
+
+  plugin-reports:
+    <<: *plugin
+    profiles: [reports]
+    image: ghcr.io/palantarr/images/palantarr-plugin-reports:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-reports:8080
+      PALANTARR_INSTALL_NAME: plugin-reports
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: reports } }
+
+  plugin-romm-integration:
+    <<: *plugin
+    profiles: [romm]
+    image: ghcr.io/palantarr/images/palantarr-plugin-romm-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-romm-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-romm-integration
+      PALANTARR_ROMM_INTEGRATION_URL: ${PALANTARR_ROMM_INTEGRATION_URL:-}
+      PALANTARR_ROMM_INTEGRATION_USERNAME: ${PALANTARR_ROMM_INTEGRATION_USERNAME:-}
+      PALANTARR_ROMM_INTEGRATION_PASSWORD: ${PALANTARR_ROMM_INTEGRATION_PASSWORD:-}
+      PALANTARR_ROMM_INTEGRATION_PUBLIC_URL: ${PALANTARR_ROMM_INTEGRATION_PUBLIC_URL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: romm-integration } }
+
+  plugin-sabnzbd-integration:
+    <<: *plugin
+    profiles: [sabnzbd]
+    image: ghcr.io/palantarr/images/palantarr-plugin-sabnzbd-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-sabnzbd-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-sabnzbd-integration
+      PALANTARR_SABNZBD_INTEGRATION_URL: ${PALANTARR_SABNZBD_INTEGRATION_URL:-}
+      PALANTARR_SABNZBD_INTEGRATION_API_KEY: ${PALANTARR_SABNZBD_INTEGRATION_API_KEY:-}
+      PALANTARR_SABNZBD_INTEGRATION_PUBLIC_URL: ${PALANTARR_SABNZBD_INTEGRATION_PUBLIC_URL:-}
+      PALANTARR_SABNZBD_INTEGRATION_STALLED_MINUTES: ${PALANTARR_SABNZBD_INTEGRATION_STALLED_MINUTES:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: sabnzbd-integration } }
+
+  plugin-search:
+    <<: *plugin
+    profiles: [search, defaults]
+    image: ghcr.io/palantarr/images/palantarr-plugin-search:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-search:8080
+      PALANTARR_INSTALL_NAME: plugin-search
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: search } }
+
+  plugin-seerr-integration:
+    <<: *plugin
+    profiles: [seerr]
+    image: ghcr.io/palantarr/images/palantarr-plugin-seerr-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-seerr-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-seerr-integration
+      PALANTARR_SEERR_INTEGRATION_URL: ${PALANTARR_SEERR_INTEGRATION_URL:-}
+      PALANTARR_SEERR_INTEGRATION_API_KEY: ${PALANTARR_SEERR_INTEGRATION_API_KEY:-}
+      PALANTARR_SEERR_INTEGRATION_PUBLIC_URL: ${PALANTARR_SEERR_INTEGRATION_PUBLIC_URL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: seerr-integration } }
+
+  plugin-sonarr-integration:
+    <<: *plugin
+    profiles: [sonarr]
+    image: ghcr.io/palantarr/images/palantarr-plugin-sonarr-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-sonarr-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-sonarr-integration
+      PALANTARR_SONARR_INTEGRATION_URL: ${PALANTARR_SONARR_INTEGRATION_URL:-}
+      PALANTARR_SONARR_INTEGRATION_API_KEY: ${PALANTARR_SONARR_INTEGRATION_API_KEY:-}
+      PALANTARR_SONARR_INTEGRATION_PUBLIC_URL: ${PALANTARR_SONARR_INTEGRATION_PUBLIC_URL:-}
+      PALANTARR_SONARR_INTEGRATION_QUALITY_PROFILE: ${PALANTARR_SONARR_INTEGRATION_QUALITY_PROFILE:-}
+      PALANTARR_SONARR_INTEGRATION_ROOT_FOLDER: ${PALANTARR_SONARR_INTEGRATION_ROOT_FOLDER:-}
+      PALANTARR_SONARR_INTEGRATION_LANGUAGE_PROFILE: ${PALANTARR_SONARR_INTEGRATION_LANGUAGE_PROFILE:-}
+      PALANTARR_SONARR_INTEGRATION_VARIANT: ${PALANTARR_SONARR_INTEGRATION_VARIANT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: sonarr-integration } }
+
+  plugin-srrdb-integration:
+    <<: *plugin
+    profiles: [srrdb]
+    image: ghcr.io/palantarr/images/palantarr-plugin-srrdb-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-srrdb-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-srrdb-integration
+      PALANTARR_SRRDB_INTEGRATION_API_URL: ${PALANTARR_SRRDB_INTEGRATION_API_URL:-}
+      PALANTARR_SRRDB_INTEGRATION_USER_AGENT: ${PALANTARR_SRRDB_INTEGRATION_USER_AGENT:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: srrdb-integration } }
+
+  plugin-suwayomi-integration:
+    <<: *plugin
+    profiles: [suwayomi]
+    image: ghcr.io/palantarr/images/palantarr-plugin-suwayomi-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-suwayomi-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-suwayomi-integration
+      PALANTARR_SUWAYOMI_INTEGRATION_URL: ${PALANTARR_SUWAYOMI_INTEGRATION_URL:-}
+      PALANTARR_SUWAYOMI_INTEGRATION_USERNAME: ${PALANTARR_SUWAYOMI_INTEGRATION_USERNAME:-}
+      PALANTARR_SUWAYOMI_INTEGRATION_PASSWORD: ${PALANTARR_SUWAYOMI_INTEGRATION_PASSWORD:-}
+      PALANTARR_SUWAYOMI_INTEGRATION_SOURCE_ID: ${PALANTARR_SUWAYOMI_INTEGRATION_SOURCE_ID:-}
+      PALANTARR_SUWAYOMI_INTEGRATION_PUBLIC_URL: ${PALANTARR_SUWAYOMI_INTEGRATION_PUBLIC_URL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: suwayomi-integration } }
+
+  plugin-tmdb-integration:
+    <<: *plugin
+    profiles: [tmdb]
+    image: ghcr.io/palantarr/images/palantarr-plugin-tmdb-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-tmdb-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-tmdb-integration
+      PALANTARR_TMDB_INTEGRATION_API_TOKEN: ${PALANTARR_TMDB_INTEGRATION_API_TOKEN:-}
+      PALANTARR_TMDB_INTEGRATION_API_URL: ${PALANTARR_TMDB_INTEGRATION_API_URL:-}
+      PALANTARR_TMDB_INTEGRATION_IMAGE_BASE_URL: ${PALANTARR_TMDB_INTEGRATION_IMAGE_BASE_URL:-}
+      PALANTARR_TMDB_INTEGRATION_LANGUAGE: ${PALANTARR_TMDB_INTEGRATION_LANGUAGE:-}
+      PALANTARR_TMDB_INTEGRATION_REGION: ${PALANTARR_TMDB_INTEGRATION_REGION:-}
+      PALANTARR_TMDB_INTEGRATION_CACHE_TTL_HOURS: ${PALANTARR_TMDB_INTEGRATION_CACHE_TTL_HOURS:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: tmdb-integration } }
+
+  plugin-vlc-integration:
+    <<: *plugin
+    deploy: { resources: { limits: { memory: 1280M } } }
+    tmpfs: ["/tmp:size=256M,uid=65532,gid=65532"]
+    profiles: [vlc]
+    image: ghcr.io/palantarr/images/palantarr-plugin-vlc-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-vlc-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-vlc-integration
+      PALANTARR_VLC_INTEGRATION_MEDIA_ROOT: ${PALANTARR_VLC_INTEGRATION_MEDIA_ROOT:-}
+      PALANTARR_VLC_INTEGRATION_MAX_SESSIONS: ${PALANTARR_VLC_INTEGRATION_MAX_SESSIONS:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: vlc-integration } }
+
+  plugin-youtube-integration:
+    <<: *plugin
+    profiles: [youtube]
+    image: ghcr.io/palantarr/images/palantarr-plugin-youtube-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-youtube-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-youtube-integration
+      PALANTARR_YOUTUBE_INTEGRATION_CHANNELS: ${PALANTARR_YOUTUBE_INTEGRATION_CHANNELS:-}
+      PALANTARR_YOUTUBE_INTEGRATION_USER_AGENT: ${PALANTARR_YOUTUBE_INTEGRATION_USER_AGENT:-}
+      PALANTARR_YOUTUBE_INTEGRATION_API_KEY: ${PALANTARR_YOUTUBE_INTEGRATION_API_KEY:-}
+      PALANTARR_YOUTUBE_INTEGRATION_FEED_URL: ${PALANTARR_YOUTUBE_INTEGRATION_FEED_URL:-}
+      PALANTARR_YOUTUBE_INTEGRATION_API_URL: ${PALANTARR_YOUTUBE_INTEGRATION_API_URL:-}
+      PALANTARR_YOUTUBE_INTEGRATION_THUMBNAIL_URL: ${PALANTARR_YOUTUBE_INTEGRATION_THUMBNAIL_URL:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: youtube-integration } }
+
+  plugin-yt-dlp-integration:
+    <<: *plugin
+    deploy: { resources: { limits: { memory: 768M } } }
+    profiles: [yt-dlp]
+    image: ghcr.io/palantarr/images/palantarr-plugin-yt-dlp-integration:${PALANTARR_TAG:?set PALANTARR_TAG in .env}
+    environment:
+      <<: *plugin-env
+      PALANTARR_PLUGIN_URL: http://plugin-yt-dlp-integration:8080
+      PALANTARR_INSTALL_NAME: plugin-yt-dlp-integration
+      PALANTARR_YT_DLP_INTEGRATION_DOWNLOAD_DIR: ${PALANTARR_YT_DLP_INTEGRATION_DOWNLOAD_DIR:-}
+      PALANTARR_YT_DLP_INTEGRATION_YT_DLP_BIN: ${PALANTARR_YT_DLP_INTEGRATION_YT_DLP_BIN:-}
+      PALANTARR_YT_DLP_INTEGRATION_FORMAT: ${PALANTARR_YT_DLP_INTEGRATION_FORMAT:-}
+      PALANTARR_YT_DLP_INTEGRATION_MAX_CONCURRENT: ${PALANTARR_YT_DLP_INTEGRATION_MAX_CONCURRENT:-}
+      PALANTARR_YT_DLP_INTEGRATION_ALLOWED_HOSTS: ${PALANTARR_YT_DLP_INTEGRATION_ALLOWED_HOSTS:-}
+    volumes:
+      - { type: volume, source: plugin-tokens, target: /run/palantarr, read_only: true, volume: { subpath: yt-dlp-integration } }
+
+  # --- end generated ---
+
+# The UI's side (web, the login proxy) and the plugins' side meet only at
+# the server, each at its own port.
+networks:
+  ui: {}
+  plugins: {}
+
+volumes:
+  server-data:
+  plugin-tokens:
+  secret-key:

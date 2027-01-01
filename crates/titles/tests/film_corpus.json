@@ -1,0 +1,982 @@
+[
+  {
+    "name": "4k-remux-with-tmdb-and-imdb-tags",
+    "input": "Dune.Part.Two.2024.2160p.UHD.BluRay.Remux.HEVC.Atmos.{tmdb-693134}.{imdb-tt15239678}.mkv",
+    "title": "Dune Part Two",
+    "year": 2024,
+    "edition": null,
+    "quality_label": "Remux 2160p",
+    "codec": "HEVC",
+    "external_ids": {
+      "tmdb": "693134",
+      "imdb": "tt15239678"
+    }
+  },
+  {
+    "name": "directors-cut-1080p-bluray",
+    "input": "Kingdom of Heaven (2005) Director's Cut [1080p BluRay x264].mkv",
+    "title": "Kingdom of Heaven",
+    "year": 2005,
+    "edition": "Director's Cut",
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "web-dl-1080p-av1",
+    "input": "Spider-Man.Across.the.Spider-Verse.2023.1080p.WEB-DL.AV1.mkv",
+    "title": "Spider-Man Across the Spider-Verse",
+    "year": 2023,
+    "edition": null,
+    "quality_label": "WEB-DL 1080p",
+    "codec": "AV1",
+    "external_ids": {}
+  },
+  {
+    "name": "year-in-title-2001",
+    "input": "2001 A Space Odyssey (1968) 2160p Blu-Ray x265 [tmdb-62].mkv",
+    "title": "2001 A Space Odyssey",
+    "year": 1968,
+    "edition": null,
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {
+      "tmdb": "62"
+    }
+  },
+  {
+    "name": "year-in-title-blade-runner-2049",
+    "input": "Blade.Runner.2049.2017.IMAX.2160p.WEB-DL.H265.mp4",
+    "title": "Blade Runner 2049",
+    "year": 2017,
+    "edition": "IMAX",
+    "quality_label": "WEB-DL 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "extended-edition-720p-webrip",
+    "input": "The.Lord.of.the.Rings.The.Fellowship.of.the.Ring.2001.Extended.Edition.720p.WEBRip.x264.mkv",
+    "title": "The Lord of the Rings The Fellowship of the Ring",
+    "year": 2001,
+    "edition": "Extended",
+    "quality_label": "WEBRip 720p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "final-cut-with-bare-imdb",
+    "input": "Blade Runner (1982) Final Cut tt0083658 1080p Remux.mkv",
+    "title": "Blade Runner",
+    "year": 1982,
+    "edition": "Final Cut",
+    "quality_label": "Remux 1080p",
+    "codec": null,
+    "external_ids": {
+      "imdb": "tt0083658"
+    }
+  },
+  {
+    "name": "dvdrip-480p-xvid",
+    "input": "Office.Space.1999.480p.DVDRip.XviD.avi",
+    "title": "Office Space",
+    "year": 1999,
+    "edition": null,
+    "quality_label": "DVD 480p",
+    "codec": "XviD",
+    "external_ids": {}
+  },
+  {
+    "name": "hdtv-720p-no-codec",
+    "input": "The.Matrix.1999.720p.HDTV.mkv",
+    "title": "The Matrix",
+    "year": 1999,
+    "edition": null,
+    "quality_label": "HDTV 720p",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "bracketed-tmdbid-tag",
+    "input": "Arrival (2016) {tmdbid-329865} [BluRay-1080p].mkv",
+    "title": "Arrival",
+    "year": 2016,
+    "edition": null,
+    "quality_label": "Bluray 1080p",
+    "codec": null,
+    "external_ids": {
+      "tmdb": "329865"
+    }
+  },
+  {
+    "name": "feed-night-of-the-living-dead-1968-35mm-scan",
+    "input": "Night Of The Living Dead (1968) 35mm scan",
+    "title": "Night Of The Living Dead",
+    "year": 1968,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-1922-with-music-by-kuupuu",
+    "input": "Nosferatu (1922) with music by Kuupuu",
+    "title": "Nosferatu",
+    "year": 1922,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-1922",
+    "input": "Nosferatu ( 1922)",
+    "title": "Nosferatu",
+    "year": 1922,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-1922-dvd-versions",
+    "input": "Nosferatu 1922 dvd versions",
+    "title": "Nosferatu",
+    "year": 1922,
+    "quality_label": "DVD",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-1922-legendado-pt-br",
+    "input": "NOSFERATU 1922 LEGENDADO PT BR",
+    "title": "NOSFERATU",
+    "year": 1922,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-1922-versio-n-en-espan-ol",
+    "input": "Nosferatu (1922)[versión en español]",
+    "title": "Nosferatu",
+    "year": 1922,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-a-symphony-of-horror-1922",
+    "input": "Nosferatu: A Symphony of Horror (1922)",
+    "title": "Nosferatu: A Symphony of Horror",
+    "year": 1922,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-a-symphony-of-terror-1922",
+    "input": "Nosferatu - A Symphony of Terror (1922)",
+    "title": "Nosferatu - A Symphony of Terror",
+    "year": 1922,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-1922",
+    "input": "nosferatu_1922",
+    "title": "nosferatu",
+    "year": 1922,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-1922-hd",
+    "input": "Nosferatu (1922) HD",
+    "title": "Nosferatu",
+    "year": 1922,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-1922-original-score-mp3",
+    "input": "nosferatu 1922 original score.mp3",
+    "title": "nosferatu",
+    "year": 1922,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-the-general-1926-buster-keaton",
+    "input": "The General (1926) Buster Keaton",
+    "title": "The General",
+    "year": 1926,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-1922-black-and-white-restoration",
+    "input": "Nosferatu (1922; black and white restoration)",
+    "title": "Nosferatu",
+    "year": 1922,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-1922-mkv",
+    "input": "Nosferatu-1922.mkv",
+    "title": "Nosferatu",
+    "year": 1922,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-1922-mp4",
+    "input": "Nosferatu-1922.mp4",
+    "title": "Nosferatu",
+    "year": 1922,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-the-general-1926-starring-buster-keaton",
+    "input": "\"The General\" (1926) starring Buster Keaton",
+    "title": "The General",
+    "year": 1926,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-the-general-1926-buster-keaton-clyde-bruckman-us",
+    "input": "The General (1926, Buster Keaton, & Clyde Bruckman, USA)",
+    "title": "The General",
+    "year": 1926,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-f-w-murnau-ale-1922",
+    "input": "Nosferatu (F. W. Murnau, ALE, 1922)",
+    "title": "Nosferatu",
+    "year": 1922,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "feed-nosferatu-symfonia-grozy-niemcy-1922-rez-f-w-mur",
+    "input": "Nosferatu - symfonia grozy (Niemcy, 1922) - reż. F. W. Murnau",
+    "title": "Nosferatu - symfonia grozy",
+    "year": 1922,
+    "quality_label": "Unknown",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "a title that is a year, then its year",
+    "input": "1917.2019.1080p.BluRay.x264-WUTANG",
+    "title": "1917",
+    "year": 2019,
+    "edition": null,
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a title that is its own year",
+    "input": "1984.1984.DV.HDR.2160p.UHD.BluRay.H265-WOU",
+    "title": "1984",
+    "year": 1984,
+    "edition": null,
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a year-titled film rereleased: the release's year as said",
+    "input": "1917.2020.German.DL.2160p.UHD.BluRay.HEVC-HOVAC",
+    "title": "1917",
+    "year": 2020,
+    "edition": null,
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a year-titled film, a rerip with a dirfix",
+    "input": "1917.2019.iNTERNAL.RERiP.DiRFiX.HDR10Plus.2160p.UHD.BluRay.x265-JustWatch",
+    "title": "1917",
+    "year": 2019,
+    "edition": null,
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a title opening on a year, remastered",
+    "input": "2001.A.Space.Odyssey.1968.REMASTERED.1080p.BluRay.X264-AMIABLE",
+    "title": "2001 A Space Odyssey",
+    "year": 1968,
+    "edition": "Remastered",
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a title opening on a year, UHD",
+    "input": "2001.A.Space.Odyssey.1968.2160p.UHD.BluRay.H265-WOU",
+    "title": "2001 A Space Odyssey",
+    "year": 1968,
+    "edition": null,
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a title opening on a year, an XviD DVDRip",
+    "input": "2001.A.Space.Odyssey.1968.DVDrip.XviD.AC3.iNTERNAL-ANT",
+    "title": "2001 A Space Odyssey",
+    "year": 1968,
+    "edition": null,
+    "quality_label": "DVD",
+    "codec": "XviD",
+    "external_ids": {}
+  },
+  {
+    "name": "a title ending on a year, in 3D",
+    "input": "Blade.Runner.2049.2017.3D.1080p.BluRay.x264-PSYCHD",
+    "title": "Blade Runner 2049",
+    "year": 2017,
+    "edition": null,
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a title ending on a year, a full UHD disc",
+    "input": "Blade.Runner.2049.2017.COMPLETE.UHD.BLURAY-TERMiNAL",
+    "title": "Blade Runner 2049",
+    "year": 2017,
+    "edition": null,
+    "quality_label": "Bluray 2160p",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "a title ending on a year, dual German, HEVC",
+    "input": "Blade.Runner.2049.2017.German.DL.2160p.UHD.BluRay.HEVC-HOVAC",
+    "title": "Blade Runner 2049",
+    "year": 2017,
+    "edition": null,
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a title that is a number, then its year",
+    "input": "1408.2007.DiRECTORS.CUT.1080p.BluRay.H264-PRiSTiNE",
+    "title": "1408",
+    "year": 2007,
+    "edition": "Director's Cut",
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a numbered title, extended, UHD",
+    "input": "1776.1972.EXTENDED.2160p.UHD.BluRay.H265-MALUS",
+    "title": "1776",
+    "year": 1972,
+    "edition": "Extended",
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a year-shaped title, extended, a BDRip",
+    "input": "1941.1979.EXTENDED.BDRip.x264-ARCHiViST",
+    "title": "1941",
+    "year": 1979,
+    "edition": "Extended",
+    "quality_label": "Bluray",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a title a year before its own, silent era",
+    "input": "Coney.Island.1917.1080p.BluRay.x264-GHOULS",
+    "title": "Coney Island",
+    "year": 1917,
+    "edition": null,
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a silent film's tag after its year, AVC",
+    "input": "Hilde.Warren.und.der.Tod.1917.STUMMFILM.German.1080p.BluRay.AVC-SAViOURHD",
+    "title": "Hilde Warren und der Tod",
+    "year": 1917,
+    "edition": null,
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "the final cut, with The",
+    "input": "Blade.Runner.1982.The.Final.Cut.TrueHD.Atmos.AC3.MULTISUBS.2160p.UHD.HDR.BluRay.x265.HQ-TUSAHD",
+    "title": "Blade Runner",
+    "year": 1982,
+    "edition": "Final Cut",
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a director's cut after the year, HDR10+",
+    "input": "Alien.1979.Directors.Cut.German.DL.HDR10Plus.2160p.UHD.BluRay.x265.iNTERNAL-ENDSTATiON",
+    "title": "Alien",
+    "year": 1979,
+    "edition": "Director's Cut",
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a theatrical cut, its CUT in capitals",
+    "input": "Alien.1979.Theatrical.CUT.DTS-HD.DTS.MULTISUBS.2160p.UHD.HDR.BluRay.x265.HQ-TUSAHD",
+    "title": "Alien",
+    "year": 1979,
+    "edition": "Theatrical",
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "an edition after the resolution",
+    "input": "Alien.1979.1080p.Theatrical.BluRay.x264-TENEIGHTY",
+    "title": "Alien",
+    "year": 1979,
+    "edition": "Theatrical",
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "theatrical, internal, HDR10+",
+    "input": "Alien.1979.INTERNAL.Theatrical.HDR10Plus.2160p.UHD.BluRay.X265-IAMABLE",
+    "title": "Alien",
+    "year": 1979,
+    "edition": "Theatrical",
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "extended, HDR10+",
+    "input": "American.Gangster.2007.EXTENDED.HDR10Plus.2160p.UHD.BluRay.x265.iNTERNAL-JustWatch",
+    "title": "American Gangster",
+    "year": 2007,
+    "edition": "Extended",
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "theatrical in scene casing",
+    "input": "American.Gangster.2007.THEATRiCAL.German.DL.HDR10Plus.2160p.UHD.BluRay.x265-ENDSTATiON",
+    "title": "American Gangster",
+    "year": 2007,
+    "edition": "Theatrical",
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "theatrical cut, its title a number",
+    "input": "3.Days.to.Kill.2014.Theatrical.Cut.1080p.BluRay.x264-ROVERS",
+    "title": "3 Days to Kill",
+    "year": 2014,
+    "edition": "Theatrical",
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "an extended cut after the year",
+    "input": "A.Good.Day.to.Die.Hard.2013.Extended.Cut.1080p.BluRay.x264-VeDeTT",
+    "title": "A Good Day to Die Hard",
+    "year": 2013,
+    "edition": "Extended",
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a director's cut in scene casing, a BDRip",
+    "input": "Absolution.1978.DiRECTORS.CUT.BDRip.x264-SPOOKS",
+    "title": "Absolution",
+    "year": 1978,
+    "edition": "Director's Cut",
+    "quality_label": "Bluray",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "theatrical cut, AVC",
+    "input": "Abyss.Abgrund.des.Todes.1989.THEATRiCAL.CUT.German.DL.1080p.BluRay.AVC-UNTAVC",
+    "title": "Abyss Abgrund des Todes",
+    "year": 1989,
+    "edition": "Theatrical",
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "IMAX version",
+    "input": "A.Writers.Odyssey.2021.IMAX.Version.1080p.BluRay.x264-CiNEPHiLiA",
+    "title": "A Writers Odyssey",
+    "year": 2021,
+    "edition": "IMAX",
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "remastered, a full Blu-ray disc",
+    "input": "10.to.Midnight.1983.REMASTERED.COMPLETE.BLURAY-INCUBO",
+    "title": "10 to Midnight",
+    "year": 1983,
+    "edition": "Remastered",
+    "quality_label": "Bluray",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "remastered, two languages",
+    "input": "12.Monkeys.1995.REMASTERED.MULTi.TRUEFRENCH.1080p.BluRay.x264-UKDHD",
+    "title": "12 Monkeys",
+    "year": 1995,
+    "edition": "Remastered",
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "remastered, a WEBRip",
+    "input": "1492.Conquest.of.Paradise.1992.REMASTERED.WEBRip.x264-REGRET",
+    "title": "1492 Conquest of Paradise",
+    "year": 1992,
+    "edition": "Remastered",
+    "quality_label": "WEBRip",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "uncut after the year",
+    "input": "13.Eerie.2013.UNCUT.1080p.BluRay.x264-CREEPSHOW",
+    "title": "13 Eerie",
+    "year": 2013,
+    "edition": "Uncut",
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "uncut in mixed case",
+    "input": "A.Serbian.Film.2010.SERBIAN.UnCut.DTS-HD.DTS.NORDICSUBS.1080p.BluRay.x264.HQ-TUSAHD",
+    "title": "A Serbian Film",
+    "year": 2010,
+    "edition": "Uncut",
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "unrated, a sequel's number before the year",
+    "input": "American.Pie.2.2001.UNRATED.SPANiSH.MULTi.2160p.UHD.BluRay.x265-CEBRAY",
+    "title": "American Pie 2",
+    "year": 2001,
+    "edition": "Unrated",
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a remux, its source after the resolution",
+    "input": "News.of.the.World.2020.UHD.BluRay.2160p.TrueHD.Atmos.7.1.HEVC.REMUX-FraMeSToR",
+    "title": "News of the World",
+    "year": 2020,
+    "edition": null,
+    "quality_label": "Remux 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a remux among audio tags",
+    "input": "Backdraft.1991.RETAiL.2160p.UHD.BluRay.HDR.REMUX.DTS-X.7.1.HEVC.HUN-Legacy",
+    "title": "Backdraft",
+    "year": 1991,
+    "edition": null,
+    "quality_label": "Remux 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a remastered 4K remux",
+    "input": "The.Place.Beyond.the.Pines.2012.4K.Remastered.German.Dubbed.DTSHD.DL.2160p.SF.UHD.BluRay.DV.HDR10.HEVC.Remux-MAMA",
+    "title": "The Place Beyond the Pines",
+    "year": 2012,
+    "edition": "Remastered",
+    "quality_label": "Remux 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "Dolby Vision and HDR10+ before the group",
+    "input": "Back.to.the.Future.1985.2160p.UHD.BluRay.HEVC.DV.HDR10Plus-BTTF",
+    "title": "Back to the Future",
+    "year": 1985,
+    "edition": null,
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "upper-case resolution and source",
+    "input": "Come.And.See.1985.2160P.UHD.BLURAY.H265-UNDERTAKERS",
+    "title": "Come And See",
+    "year": 1985,
+    "edition": null,
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a foreign title, UHD",
+    "input": "Mon.Oncle.1958.2160p.UHD.BluRay.H265-GAZPROM",
+    "title": "Mon Oncle",
+    "year": 1958,
+    "edition": null,
+    "quality_label": "Bluray 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a BDRip with no resolution",
+    "input": "The.Itsy.Bitsy.Spider.1992.BDRip.x264-SNOW",
+    "title": "The Itsy Bitsy Spider",
+    "year": 1992,
+    "edition": null,
+    "quality_label": "Bluray",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a dirfix and subbed",
+    "input": "Taming.the.Garden.2021.DIRFIX.SUBBED.720p.BluRay.x264-BiPOLAR",
+    "title": "Taming the Garden",
+    "year": 2021,
+    "edition": null,
+    "quality_label": "Bluray 720p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a proper, subtitled in French",
+    "input": "The.Seventh.Continent.1989.PROPER.SUBFRENCH.1080p.BluRay.x264-UKDHD",
+    "title": "The Seventh Continent",
+    "year": 1989,
+    "edition": null,
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "an upper-case DVDRIP",
+    "input": "Die.Ledernacken.1987.GERMAN.DVDRIP.X264-WATCHABLE",
+    "title": "Die Ledernacken",
+    "year": 1987,
+    "edition": null,
+    "quality_label": "DVD",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "dubbed, a DVDRip",
+    "input": "Hells.Heroes.1987.DUBBED.DVDRIP.X264-WATCHABLE",
+    "title": "Hells Heroes",
+    "year": 1987,
+    "edition": null,
+    "quality_label": "DVD",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a full disc's title, the source in capitals",
+    "input": "1917.2019.MULTi.COMPLETE.UHD.BLURAY-GLiMMER",
+    "title": "1917",
+    "year": 2019,
+    "edition": null,
+    "quality_label": "Bluray 2160p",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "IMAX in lower-case i, Dolby Vision WEB",
+    "input": "Ant-Man.and.the.Wasp.Quantumania.2023.iMAX.MULTi.DV.2160p.WEB.H265-UKDHD",
+    "title": "Ant-Man and the Wasp Quantumania",
+    "year": 2023,
+    "edition": "IMAX",
+    "quality_label": "WEB-DL 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "IMAX after the languages",
+    "input": "Ant-Man.and.the.Wasp.Quantumania.2023.GERMAN.DL.IMAX.1080P.WEB.H264-WAYNE",
+    "title": "Ant-Man and the Wasp Quantumania",
+    "year": 2023,
+    "edition": "IMAX",
+    "quality_label": "WEB-DL 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a WEB with no resolution",
+    "input": "Avengers.Endgame.2019.IMAX.POLISH.WEB.H264-FLAME",
+    "title": "Avengers Endgame",
+    "year": 2019,
+    "edition": "IMAX",
+    "quality_label": "WEB-DL",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "HDR WEB, internal after the codec",
+    "input": "Spider.Man.Far.from.Home.2019.GERMAN.DL.HDR.2160p.WEB.H265.iNTERNAL-SunDry",
+    "title": "Spider Man Far from Home",
+    "year": 2019,
+    "edition": null,
+    "quality_label": "WEB-DL 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "an apostrophe's letter on its own",
+    "input": "If.I.Had.Legs.I.D.Kick.You.2025.MULTi.DV.HDR.2160p.WEB.H265-UKDHD",
+    "title": "If I Had Legs I D Kick You",
+    "year": 2025,
+    "edition": null,
+    "quality_label": "WEB-DL 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a number ending the title",
+    "input": "Session.9.2001.INTERNAL.POLISH.720p.WEB.H264-FLAME",
+    "title": "Session 9",
+    "year": 2001,
+    "edition": null,
+    "quality_label": "WEB-DL 720p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a hyphenated title, Dolby Vision",
+    "input": "Pee-Wees.Big.Holiday.2016.POLISH.DV.2160p.WEB.H265-FLAME",
+    "title": "Pee-Wees Big Holiday",
+    "year": 2016,
+    "edition": null,
+    "quality_label": "WEB-DL 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a hyphen inside a title's word",
+    "input": "Brugklas.Kerstbreak-up.2026.DUTCH.1080p.WEB.h264-NLKIDS",
+    "title": "Brugklas Kerstbreak-up",
+    "year": 2026,
+    "edition": null,
+    "quality_label": "WEB-DL 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a proper, then a language",
+    "input": "Anton.Og.Nino.2026.PROPER.DANISH.1080p.WEB.H264-BALLIN",
+    "title": "Anton Og Nino",
+    "year": 2026,
+    "edition": null,
+    "quality_label": "WEB-DL 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a plain scene WEB",
+    "input": "Stabby.Chic.2026.1080p.WEB.H264-AMORT",
+    "title": "Stabby Chic",
+    "year": 2026,
+    "edition": null,
+    "quality_label": "WEB-DL 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a 'Season' inside a film's title",
+    "input": "Squid.Game.Making.Season.2.2025.POLISH.2160p.WEB.H265-FLAME",
+    "title": "Squid Game Making Season 2",
+    "year": 2025,
+    "edition": null,
+    "quality_label": "WEB-DL 2160p",
+    "codec": "HEVC",
+    "external_ids": {}
+  },
+  {
+    "name": "a title ending on a year, a PAL DVDR",
+    "input": "Blade.Runner.2049.2017.PAL.DVDR-iGNiTiON",
+    "title": "Blade Runner 2049",
+    "year": 2017,
+    "edition": null,
+    "quality_label": "DVD",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "a full DVD9",
+    "input": "Top.Gun.1986.GERMAN.ML.COMPLETE.PAL.DVD9-iNRi",
+    "title": "Top Gun",
+    "year": 1986,
+    "edition": null,
+    "quality_label": "DVD",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "a roman numeral ending the title, DVD9",
+    "input": "Mission.Impossible.III.2006.GERMAN.ML.COMPLETE.PAL.DVD9-iNRi",
+    "title": "Mission Impossible III",
+    "year": 2006,
+    "edition": null,
+    "quality_label": "DVD",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "a numbered sequel, a PAL DVDR",
+    "input": "Highlander.3.The.Sorcerer.1994.PAL.NL.DVDR-UPRiSiNG",
+    "title": "Highlander 3 The Sorcerer",
+    "year": 1994,
+    "edition": null,
+    "quality_label": "DVD",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "the word Web in the title of a DVD",
+    "input": "Doctor.Who.The.Web.Planet.1963.COMPLETE.PAL.DVD9.DVDR-DARKFLiX",
+    "title": "Doctor Who The Web Planet",
+    "year": 1963,
+    "edition": null,
+    "quality_label": "DVD",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "an extended cut before the year",
+    "input": "96.Hours.Taken.2.Extended.Cut.2012.German.DL.1080p.BluRay.x264-ENCOUNTERS",
+    "title": "96 Hours Taken 2",
+    "year": 2012,
+    "edition": "Extended",
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a director's cut before the year",
+    "input": "Afro.Samurai.Resurrection.Directors.Cut.2009.MULTi.1080p.BluRay.x264-DEAL",
+    "title": "Afro Samurai Resurrection",
+    "year": 2009,
+    "edition": "Director's Cut",
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "uncut before the year and a language",
+    "input": "28.Days.Later.UNCUT.2002.German.AC3D.DL.1080p.BluRay.x264-XMF",
+    "title": "28 Days Later",
+    "year": 2002,
+    "edition": "Uncut",
+    "quality_label": "Bluray 1080p",
+    "codec": "H264",
+    "external_ids": {}
+  },
+  {
+    "name": "a one-word title, a language before the year",
+    "input": "BuyBust.GERMAN.2018.DL.PAL.DVDR-Goodboy",
+    "title": "BuyBust",
+    "year": 2018,
+    "edition": null,
+    "quality_label": "DVD",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "a language before an old year",
+    "input": "Raumkreuzer.Hydra.Duell.Im.All.GERMAN.1966.COMPLETE.PAL.DVD9-Goodboy",
+    "title": "Raumkreuzer Hydra Duell Im All",
+    "year": 1966,
+    "edition": null,
+    "quality_label": "DVD",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "a digit inside the title's word",
+    "input": "Rob1n.GERMAN.2025.DL.COMPLETE.PAL.DVD9-Goodboy",
+    "title": "Rob1n",
+    "year": 2025,
+    "edition": null,
+    "quality_label": "DVD",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "a language before the year",
+    "input": "Battleground.Der.letzte.Widerstand.GERMAN.2026.DL.COMPLETE.PAL.DVD9-Goodboy",
+    "title": "Battleground Der letzte Widerstand",
+    "year": 2026,
+    "edition": null,
+    "quality_label": "DVD",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "a language and a dual tag before the year",
+    "input": "Die.Bucht.German.DL.2009.DOKU.PAL.DVDR-CRiTiCAL",
+    "title": "Die Bucht",
+    "year": 2009,
+    "edition": null,
+    "quality_label": "DVD",
+    "codec": null,
+    "external_ids": {}
+  },
+  {
+    "name": "a resolution joined by a hyphen (Blender's own name for Sintel's trailer)",
+    "input": "sintel_trailer-1080p.mp4",
+    "title": "sintel trailer",
+    "year": null,
+    "edition": null,
+    "quality_label": "1080p",
+    "codec": null,
+    "external_ids": {}
+  }
+]

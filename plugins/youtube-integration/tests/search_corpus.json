@@ -1,0 +1,130 @@
+[
+  {
+    "name": "search_list_videos_among_channels_and_playlists",
+    "answer": {
+      "kind": "youtube#searchListResponse",
+      "etag": "made-up-etag-1",
+      "regionCode": "ZZ",
+      "pageInfo": { "totalResults": 3, "resultsPerPage": 15 },
+      "items": [
+        {
+          "kind": "youtube#searchResult",
+          "etag": "made-up-etag-2",
+          "id": { "kind": "youtube#video", "videoId": "Vid-Alpha_01" },
+          "snippet": {
+            "publishedAt": "2026-03-02T10:00:00Z",
+            "channelId": "UCmadeUpChannelAlpha00000",
+            "title": "Lantern Making &amp; the &quot;Night Market&quot;",
+            "description": "A demo upload&#39;s description.",
+            "thumbnails": {
+              "default": { "url": "https://i.ytimg.com/vi/Vid-Alpha_01/default.jpg", "width": 120, "height": 90 },
+              "high": { "url": "https://i.ytimg.com/vi/Vid-Alpha_01/hqdefault.jpg", "width": 480, "height": 360 }
+            },
+            "channelTitle": "Demo Workshop",
+            "liveBroadcastContent": "none",
+            "publishTime": "2026-03-02T10:00:00Z"
+          }
+        },
+        {
+          "kind": "youtube#searchResult",
+          "etag": "made-up-etag-3",
+          "id": { "kind": "youtube#channel", "channelId": "UCmadeUpChannelAlpha00000" },
+          "snippet": { "title": "Demo Workshop", "channelTitle": "Demo Workshop" }
+        },
+        {
+          "kind": "youtube#searchResult",
+          "etag": "made-up-etag-4",
+          "id": { "kind": "youtube#playlist", "playlistId": "PLmadeUpPlaylist" },
+          "snippet": { "title": "Demo playlist", "channelTitle": "Demo Workshop" }
+        },
+        {
+          "kind": "youtube#searchResult",
+          "etag": "made-up-etag-5",
+          "id": { "kind": "youtube#video", "videoId": "Vid-Beta-02" },
+          "snippet": {
+            "publishedAt": "2026-02-14T08:30:00Z",
+            "channelId": "UCmadeUpChannelBeta000000",
+            "title": "River Survey, Part 2",
+            "description": "",
+            "thumbnails": {},
+            "channelTitle": "Demo Field Notes"
+          }
+        }
+      ]
+    },
+    "expected": [
+      {
+        "video_id": "Vid-Alpha_01",
+        "title": "Lantern Making & the \"Night Market\"",
+        "channel": "Demo Workshop",
+        "published_at": "2026-03-02T10:00:00Z",
+        "url": "https://www.youtube.com/watch?v=Vid-Alpha_01",
+        "thumbnail": "https://i.ytimg.com/vi/Vid-Alpha_01/hqdefault.jpg",
+        "description": "A demo upload's description."
+      },
+      {
+        "video_id": "Vid-Beta-02",
+        "title": "River Survey, Part 2",
+        "channel": "Demo Field Notes",
+        "published_at": "2026-02-14T08:30:00Z",
+        "url": "https://www.youtube.com/watch?v=Vid-Beta-02"
+      }
+    ]
+  },
+  {
+    "name": "videos_list_names_a_video_by_its_id_alone",
+    "answer": {
+      "kind": "youtube#videoListResponse",
+      "etag": "made-up-etag-6",
+      "items": [
+        {
+          "kind": "youtube#video",
+          "etag": "made-up-etag-7",
+          "id": "Vid-Gamma03",
+          "snippet": {
+            "publishedAt": "2025-12-01T00:00:00Z",
+            "channelId": "UCmadeUpChannelGamma00000",
+            "title": "Tide Tables Explained",
+            "description": "Made up for the corpus.",
+            "thumbnails": { "medium": { "url": "https://i.ytimg.com/vi/Vid-Gamma03/mqdefault.jpg" } },
+            "channelTitle": "Demo Harbour"
+          }
+        }
+      ],
+      "pageInfo": { "totalResults": 1, "resultsPerPage": 1 }
+    },
+    "expected": [
+      {
+        "video_id": "Vid-Gamma03",
+        "title": "Tide Tables Explained",
+        "channel": "Demo Harbour",
+        "published_at": "2025-12-01T00:00:00Z",
+        "url": "https://www.youtube.com/watch?v=Vid-Gamma03",
+        "thumbnail": "https://i.ytimg.com/vi/Vid-Gamma03/mqdefault.jpg",
+        "description": "Made up for the corpus."
+      }
+    ]
+  },
+  {
+    "name": "an_id_that_is_not_a_video_id_or_a_snippet_without_a_title_is_skipped",
+    "answer": {
+      "kind": "youtube#searchListResponse",
+      "items": [
+        { "id": { "kind": "youtube#video", "videoId": "../etc" }, "snippet": { "title": "Odd id" } },
+        { "id": { "kind": "youtube#video", "videoId": "Vid-Delta04" }, "snippet": { "title": "  " } },
+        { "id": { "kind": "youtube#video", "videoId": "Vid-Eps05" } }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "name": "nothing_found",
+    "answer": { "kind": "youtube#searchListResponse", "pageInfo": { "totalResults": 0, "resultsPerPage": 15 }, "items": [] },
+    "expected": []
+  },
+  {
+    "name": "an_answer_without_items_is_not_a_list",
+    "answer": { "error": { "code": 403, "message": "made-up quota message", "errors": [{ "reason": "quotaExceeded" }] } },
+    "expect_error": true
+  }
+]

@@ -1,0 +1,335 @@
+{
+  "request": "GET /manga/ba7908db-5c9e-4f78-9fc1-3b3581f752e9?includes%5B%5D=artist&includes%5B%5D=author&includes%5B%5D=cover_art",
+  "status": 200,
+  "answer": {
+    "data": {
+      "attributes": {
+        "altTitles": [
+          {
+            "ja": "ルックバック"
+          },
+          {
+            "ne": "लूक ब्याक"
+          },
+          {
+            "zh": "蓦然回首"
+          },
+          {
+            "ja-ro": "Rukku Bakku"
+          },
+          {
+            "ru": "Оглянись"
+          },
+          {
+            "kk": "Артқара"
+          },
+          {
+            "kk": "Artqara"
+          },
+          {
+            "fr": "Look Back (Kazé)"
+          },
+          {
+            "hi": "लुक बैक"
+          },
+          {
+            "ka": "უკან მოხედვა"
+          },
+          {
+            "pt-br": "Olhe para trás"
+          },
+          {
+            "fa": "نگرشی به گذشته"
+          }
+        ],
+        "availableTranslatedLanguages": [
+          "ka",
+          "sr",
+          "vi",
+          "pt-br",
+          "ko",
+          "en",
+          "hi",
+          "kk",
+          "es-la",
+          "fr",
+          "ne"
+        ],
+        "chapterNumbersResetOnNewVolume": false,
+        "contentRating": "safe",
+        "createdAt": "2021-10-11T12:00:01+00:00",
+        "description": {
+          "en": "Fourth-grader Ayumu Fujino regularly draws 4Koma manga for her school newspaper and is lauded as having the best artwork in her class. One day, she is asked by her teacher to turn over one of her manga slots in the school newspaper to a truant student named Kyomoto. When Kyomoto's manga pops up alongside Fujino's, it receives high praises for its detailed artwork, making Fujino furiously jealous. Refusing to be beaten by someone who barely attends school, Fujino devotes herself to learning to create manga. As time goes on though, her goal of outshining Kyomoto seems to only get further and further away, and Fujino, now in sixth grade, eventually gives up and quits making manga. Graduation day arrives, and Fujino is asked to deliver Kyomoto's graduation certificate to her. Through chance, the two end up coming face to face, and their unexpected meeting will end up having consequences far beyond what either of them could ever predict.\n\n---\n**Link:**\n- Alternate Official English - [MANGA Plus](https://mangaplus.shueisha.co.jp/titles/100167) (MANGA Plus MAX required)",
+          "fr": "Fujino épate ses camarades en dessinant des mangas en quatre cases pour le journal de l'école, un talent qui fait sa fierté. Sa tranquillité est remise en question lorsque Kyomoto, une autre élève qui ne vient plus en classe, demande à publier elle aussi quelques cases. Fujino se trouve alors stupéfaite face au détail des croquis de sa camarade qui dépeint des environnements avec réalisme, tout son contraire. Cette claque va pousser Fujino à se surpasser en tant qu'artiste, malgré son jeune âge.",
+          "kk": "Кекірейген Фуджино мен тұйық Киомото бірін-біріне ұқсай бермегеннің өзінде, манга өнеріне деген сүйіспеншілік — кішентай қалалық қыздарды бауырластырып алды. Мұндай жүрекке батар, есейіп, алға жылжу турасындағы хикаяны тек «Шынжыр Араманның» аутыры, Фуджимото Татсуки ғана жаза алған сірә.",
+          "pt-br": "Fujino é uma estudante da quarta série que desenha mangás para o jornal de sua escola. Seus desenhos fazem com que ela se torne a estrela da turma, isto é, até que um dia ela descobre que Kyomoto, uma aluna que se recusa a ir para as aulas e nunca sai de casa, também pretende desenhar um mangá na mesma coluna que ela."
+        },
+        "isLocked": false,
+        "lastChapter": "",
+        "lastVolume": "",
+        "latestUploadedChapter": "c759cb31-5c24-44e5-b769-9b92a5d2c2f9",
+        "links": {
+          "al": "136807",
+          "ap": "look-back",
+          "kt": "60475",
+          "mal": "138673",
+          "mu": "spu8b56",
+          "raw": "https://shonenjumpplus.com/episode/3269754496401369355"
+        },
+        "officialLinks": null,
+        "originalLanguage": "ja",
+        "publicationDemographic": "shounen",
+        "state": "published",
+        "status": "completed",
+        "tags": [
+          {
+            "attributes": {
+              "description": {},
+              "group": "format",
+              "name": {
+                "en": "Oneshot"
+              },
+              "version": 1
+            },
+            "id": "0234a31e-a729-4e28-9d6a-3f87c4966b9e",
+            "relationships": [],
+            "type": "tag"
+          },
+          {
+            "attributes": {
+              "description": {},
+              "group": "genre",
+              "name": {
+                "en": "Thriller"
+              },
+              "version": 1
+            },
+            "id": "07251805-a27e-4d59-b488-f0bfbec15168",
+            "relationships": [],
+            "type": "tag"
+          },
+          {
+            "attributes": {
+              "description": {},
+              "group": "genre",
+              "name": {
+                "en": "Psychological"
+              },
+              "version": 1
+            },
+            "id": "3b60b75c-a2d7-4860-ab56-05f391bb889c",
+            "relationships": [],
+            "type": "tag"
+          },
+          {
+            "attributes": {
+              "description": {},
+              "group": "genre",
+              "name": {
+                "en": "Comedy"
+              },
+              "version": 1
+            },
+            "id": "4d32cc48-9f00-4cca-9b5a-a839f0764984",
+            "relationships": [],
+            "type": "tag"
+          },
+          {
+            "attributes": {
+              "description": {},
+              "group": "genre",
+              "name": {
+                "en": "Crime"
+              },
+              "version": 1
+            },
+            "id": "5ca48985-9a9d-4bd8-be29-80dc0303db72",
+            "relationships": [],
+            "type": "tag"
+          },
+          {
+            "attributes": {
+              "description": {},
+              "group": "genre",
+              "name": {
+                "en": "Philosophical"
+              },
+              "version": 1
+            },
+            "id": "b1e97889-25b4-4258-b28b-cd7f4d28ea9b",
+            "relationships": [],
+            "type": "tag"
+          },
+          {
+            "attributes": {
+              "description": {},
+              "group": "content",
+              "name": {
+                "en": "Gore"
+              },
+              "version": 1
+            },
+            "id": "b29d6a3d-1569-4e7a-8caf-7557bc92cd5d",
+            "relationships": [],
+            "type": "tag"
+          },
+          {
+            "attributes": {
+              "description": {},
+              "group": "genre",
+              "name": {
+                "en": "Drama"
+              },
+              "version": 1
+            },
+            "id": "b9af3a63-f058-46de-a9a0-e0c13906197a",
+            "relationships": [],
+            "type": "tag"
+          },
+          {
+            "attributes": {
+              "description": {},
+              "group": "theme",
+              "name": {
+                "en": "School Life"
+              },
+              "version": 1
+            },
+            "id": "caaa44eb-cd40-4177-b930-79d3ef2afe87",
+            "relationships": [],
+            "type": "tag"
+          },
+          {
+            "attributes": {
+              "description": {},
+              "group": "genre",
+              "name": {
+                "en": "Horror"
+              },
+              "version": 1
+            },
+            "id": "cdad7e68-1419-41dd-bdce-27753074a640",
+            "relationships": [],
+            "type": "tag"
+          },
+          {
+            "attributes": {
+              "description": {},
+              "group": "genre",
+              "name": {
+                "en": "Slice of Life"
+              },
+              "version": 1
+            },
+            "id": "e5301a23-ebd9-49dd-a0cb-2add944c7fe9",
+            "relationships": [],
+            "type": "tag"
+          },
+          {
+            "attributes": {
+              "description": {},
+              "group": "genre",
+              "name": {
+                "en": "Tragedy"
+              },
+              "version": 1
+            },
+            "id": "f8f62932-27da-4fe4-8ee1-6779a8c5edba",
+            "relationships": [],
+            "type": "tag"
+          }
+        ],
+        "title": {
+          "en": "Look Back"
+        },
+        "updatedAt": "2026-07-04T11:13:17+00:00",
+        "version": 48,
+        "year": 2021
+      },
+      "id": "ba7908db-5c9e-4f78-9fc1-3b3581f752e9",
+      "relationships": [
+        {
+          "attributes": {
+            "biography": {
+              "en": "**Name In Native Language:** 藤本タツキ\n\n**Other Languages:**\n藤本树\n\nFujimoto Tatsuki (born October 10, 1992 or 1993) is a Japanese manga artist, known for his works Fire Punch and Chainsaw Man.\n\nFujimoto published his first major and serialized work, Fire Punch, on Shueisha's Shounen Jump+ online magazine, where it ran from April 18, 2016, to January 1, 2018. The series spawned eight tankoubon volumes. Fujimoto also published on Shounen Jump+ the one-shot Me wo Sametara Onnanoko ni Natteita Byou (目が覚めたら女の子になっていた病) on April 24, 2017, and the one-shot Imouto no Ane (妹の姉) in the June 2018 issue of Jump Square on May 2, 2018.\n\nFujimoto's second major serialized work, Chainsaw Man, was published in Shueisha's Weekly Shounen Jump from December 3, 2018, to December 14, 2020. The series was collected in eleven tankoubon volumes. A sequel to the series is planned to start publishing in Shounen Jump+. Chainsaw Man topped Takarajimasha's Kono Manga ga Sugoi! list of best manga of 2021 for male readers and earned Fujimoto the 66th Shogakukan Manga Award for Best Shounen Manga. In 2021, the manga won the Harvey Awards for Best Manga.\n\nFujimoto claimed to be M. When he was in college, he was happy that a girl played tricks on him. In the self portrait, he claimed to be an 11-year-old girl.\n"
+            },
+            "booth": null,
+            "createdAt": "2021-04-19T21:59:45+00:00",
+            "fanBox": null,
+            "fantia": null,
+            "imageUrl": null,
+            "melonBook": null,
+            "name": "Fujimoto Tatsuki",
+            "namicomi": null,
+            "naver": null,
+            "nicoVideo": null,
+            "pixiv": null,
+            "skeb": null,
+            "tumblr": null,
+            "twitter": "https://twitter.com/nagayama_koharu",
+            "updatedAt": "2024-12-16T00:46:59+00:00",
+            "version": 5,
+            "website": null,
+            "weibo": null,
+            "youtube": null
+          },
+          "id": "f85a5b93-3c87-4c61-9032-07ceacbb9e64",
+          "type": "author"
+        },
+        {
+          "attributes": {
+            "biography": {
+              "en": "**Name In Native Language:** 藤本タツキ\n\n**Other Languages:**\n藤本树\n\nFujimoto Tatsuki (born October 10, 1992 or 1993) is a Japanese manga artist, known for his works Fire Punch and Chainsaw Man.\n\nFujimoto published his first major and serialized work, Fire Punch, on Shueisha's Shounen Jump+ online magazine, where it ran from April 18, 2016, to January 1, 2018. The series spawned eight tankoubon volumes. Fujimoto also published on Shounen Jump+ the one-shot Me wo Sametara Onnanoko ni Natteita Byou (目が覚めたら女の子になっていた病) on April 24, 2017, and the one-shot Imouto no Ane (妹の姉) in the June 2018 issue of Jump Square on May 2, 2018.\n\nFujimoto's second major serialized work, Chainsaw Man, was published in Shueisha's Weekly Shounen Jump from December 3, 2018, to December 14, 2020. The series was collected in eleven tankoubon volumes. A sequel to the series is planned to start publishing in Shounen Jump+. Chainsaw Man topped Takarajimasha's Kono Manga ga Sugoi! list of best manga of 2021 for male readers and earned Fujimoto the 66th Shogakukan Manga Award for Best Shounen Manga. In 2021, the manga won the Harvey Awards for Best Manga.\n\nFujimoto claimed to be M. When he was in college, he was happy that a girl played tricks on him. In the self portrait, he claimed to be an 11-year-old girl.\n"
+            },
+            "booth": null,
+            "createdAt": "2021-04-19T21:59:45+00:00",
+            "fanBox": null,
+            "fantia": null,
+            "imageUrl": null,
+            "melonBook": null,
+            "name": "Fujimoto Tatsuki",
+            "namicomi": null,
+            "naver": null,
+            "nicoVideo": null,
+            "pixiv": null,
+            "skeb": null,
+            "tumblr": null,
+            "twitter": "https://twitter.com/nagayama_koharu",
+            "updatedAt": "2024-12-16T00:46:59+00:00",
+            "version": 5,
+            "website": null,
+            "weibo": null,
+            "youtube": null
+          },
+          "id": "f85a5b93-3c87-4c61-9032-07ceacbb9e64",
+          "type": "artist"
+        },
+        {
+          "attributes": {
+            "createdAt": "2021-10-11T12:00:03+00:00",
+            "description": "Format: Shinshoban\nImprint: Jump Comics Plus\nPublisher: Shueisha\nYear: 2021",
+            "fileName": "896973e1-cbf0-46d0-ad39-1957b45bb6c9.jpg",
+            "locale": "ja",
+            "updatedAt": "2024-10-04T03:45:53+00:00",
+            "version": 2,
+            "volume": "1"
+          },
+          "id": "eceeed7e-738b-4f1d-ae42-03f744580a55",
+          "type": "cover_art"
+        },
+        {
+          "id": "6557280b-3ae6-404a-9534-4cd506b31bdc",
+          "related": "spin_off",
+          "type": "manga"
+        },
+        {
+          "id": "408b3014-fa2e-4dfa-a81c-4c70d5e4ede8",
+          "type": "creator"
+        }
+      ],
+      "type": "manga"
+    },
+    "response": "entity",
+    "result": "ok"
+  }
+}

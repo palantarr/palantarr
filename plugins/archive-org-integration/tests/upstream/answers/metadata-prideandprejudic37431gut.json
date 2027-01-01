@@ -1,0 +1,374 @@
+{
+  "request": "GET /metadata/prideandprejudic37431gut",
+  "status": 200,
+  "answer": {
+    "alternate_locations": {
+      "servers": [
+        {
+          "dir": "/0/items/prideandprejudic37431gut",
+          "server": "dn760109.eu.upstream.invalid"
+        },
+        {
+          "dir": "/0/items/prideandprejudic37431gut",
+          "server": "dn790002.ca.upstream.invalid"
+        }
+      ],
+      "workable": [
+        {
+          "dir": "/0/items/prideandprejudic37431gut",
+          "server": "dn760109.eu.upstream.invalid"
+        },
+        {
+          "dir": "/0/items/prideandprejudic37431gut",
+          "server": "dn790002.ca.upstream.invalid"
+        }
+      ]
+    },
+    "created": 1798496401,
+    "d1": "ia903108.us.upstream.invalid",
+    "d2": "ia803108.us.upstream.invalid",
+    "dir": "/5/items/prideandprejudic37431gut",
+    "files": [
+      {
+        "crc32": "b54809f7",
+        "format": "Text",
+        "md5": "90d9e1d6edb478d9e7cb6e449290dd37",
+        "mtime": "1532689716",
+        "name": "37431-8.txt",
+        "sha1": "1018d2980bf1b3ad5e9410309e5c0a94f5eb316a",
+        "size": "187669",
+        "source": "original"
+      },
+      {
+        "crc32": "3e7c351e",
+        "format": "ZIP",
+        "md5": "ad62618574bbda13805bcabda96871d4",
+        "mtime": "1532689723",
+        "name": "37431-8.zip",
+        "sha1": "167160994746ce3ace4a7b2b394fa7e96e760fd1",
+        "size": "66732",
+        "source": "original"
+      },
+      {
+        "crc32": "4609ec89",
+        "format": "ZIP",
+        "md5": "99c4b128758cbcb0b3c01bdae0c260ac",
+        "mtime": "1532689739",
+        "name": "37431-h.zip",
+        "sha1": "2fe47d820b5bb19d29127f6f90d787f5ec73bf03",
+        "size": "483431",
+        "source": "original"
+      },
+      {
+        "crc32": "e13786c7",
+        "format": "HTML",
+        "md5": "0e409e54d14c3b8d4c24818dfff7385e",
+        "mtime": "1532689758",
+        "name": "37431-h/37431-h.htm",
+        "sha1": "cb25bb3bc11265bb53292ac050f8e705e5be3a2e",
+        "size": "267146",
+        "source": "original"
+      },
+      {
+        "crc32": "841ce441",
+        "format": "PNG",
+        "md5": "7c555bd7fb0304490ab37c222aeb4cfe",
+        "mtime": "1532689767",
+        "name": "37431-h/images/colophon.png",
+        "sha1": "2c19bec0c93b470c2b4a285385f38d343c6226c2",
+        "size": "11275",
+        "source": "original"
+      },
+      {
+        "crc32": "cdb4de0a",
+        "format": "JPEG",
+        "md5": "a427718be6747fad52ba6390d4833bb4",
+        "mtime": "1532689763",
+        "name": "37431-h/images/cover.jpg",
+        "rotation": "0",
+        "sha1": "a97a765d07df568dc17ed21dc65b4bd47816493f",
+        "size": "50068",
+        "source": "original"
+      },
+      {
+        "crc32": "3e125146",
+        "format": "JPEG",
+        "md5": "5925c042cd39fac9d0e6fc74542e629c",
+        "mtime": "1532689761",
+        "name": "37431-h/images/cover_lg.jpg",
+        "rotation": "0",
+        "sha1": "350e619e1d07d43489c80da717efca952f81d768",
+        "size": "149070",
+        "source": "original"
+      },
+      {
+        "crc32": "bb630d66",
+        "format": "JPEG",
+        "md5": "eab5a8b2c337641c013fd54826252625",
+        "mtime": "1532689771",
+        "name": "37431-h/images/frontispiece_lg.jpg",
+        "rotation": "0",
+        "sha1": "f91f8333c45a95a3c016e4f72b4518de3c768ec9",
+        "size": "149858",
+        "source": "original"
+      },
+      {
+        "crc32": "a2393de8",
+        "format": "JPEG",
+        "md5": "88d9be38e420bbc5ce37ac0ece3b27a0",
+        "mtime": "1532689774",
+        "name": "37431-h/images/frontispiece_sml.jpg",
+        "rotation": "0",
+        "sha1": "be171dce6508fa9f03f259f237ec12ca2564a82a",
+        "size": "49791",
+        "source": "original"
+      },
+      {
+        "crc32": "9ae090d2",
+        "format": "Text",
+        "md5": "8254c8a75a0ea35b810c749f826e4b27",
+        "mtime": "1532689697",
+        "name": "37431.txt",
+        "sha1": "143bdfd0f0881611c1425278393773e2cfec2073",
+        "size": "187660",
+        "source": "original"
+      },
+      {
+        "crc32": "c27ff026",
+        "format": "ZIP",
+        "md5": "c90a3b591d07e04bc97536abf63d339f",
+        "mtime": "1532689706",
+        "name": "37431.zip",
+        "sha1": "8571e0b6cbe5ab48e936995542afd18b6264e319",
+        "size": "66709",
+        "source": "original"
+      },
+      {
+        "crc32": "530003cd",
+        "format": "Item Tile",
+        "md5": "4912d9eee079b96703853e93f995c757",
+        "mtime": "1535557621",
+        "name": "__ia_thumb.jpg",
+        "rotation": "0",
+        "sha1": "136c62bc541f8d51c7c1b47fae215af5c53638f5",
+        "size": "16694",
+        "source": "original"
+      },
+      {
+        "crc32": "5e8cee1e",
+        "format": "EPUB",
+        "md5": "3033560a378573f722b27496e88a1703",
+        "mtime": "1532689719",
+        "name": "pg37431-images.epub",
+        "sha1": "a66ce690134e9847bcbe48813a80616b68cda0da",
+        "size": "195333",
+        "source": "original"
+      },
+      {
+        "crc32": "b72faadf",
+        "format": "MOBI",
+        "md5": "4ff9f3823b811f1bd90508af857c8900",
+        "mtime": "1532689700",
+        "name": "pg37431-images.mobi",
+        "sha1": "a670d3061614aa8da22fcfd9d17a6daf7b03a91a",
+        "size": "641681",
+        "source": "original"
+      },
+      {
+        "crc32": "bfa12407",
+        "format": "Log",
+        "md5": "a91ba4e86ed137f90e6c1420c1b5e0d4",
+        "mtime": "1532689754",
+        "name": "pg37431.converter.log",
+        "sha1": "0345355b8cd53ec3706a421a69ff0dac4288e9d4",
+        "size": "858284",
+        "source": "original"
+      },
+      {
+        "crc32": "f4e4f45b",
+        "format": "JPEG",
+        "md5": "ccd05847d85fb89cb67b2b9a5c4666f3",
+        "mtime": "1532689685",
+        "name": "pg37431.cover.medium.jpg",
+        "rotation": "0",
+        "sha1": "3a467b812df058b9003abc85accb2dc2e95e29b4",
+        "size": "17506",
+        "source": "original"
+      },
+      {
+        "crc32": "73a1d017",
+        "format": "JPEG",
+        "md5": "85b58f268e8b218174a84be6ca02195c",
+        "mtime": "1532689689",
+        "name": "pg37431.cover.small.jpg",
+        "rotation": "0",
+        "sha1": "5adbda9e12b5a108756c92bbd2f7815c12873f40",
+        "size": "2573",
+        "source": "original"
+      },
+      {
+        "crc32": "3b05fbc3",
+        "format": "EPUB",
+        "md5": "710e43bc2506744ad9806ec8ac0e5279",
+        "mtime": "1532689692",
+        "name": "pg37431.epub",
+        "sha1": "95fd4dd68a3427e7de3207c7cd6bddffe6cb0eb1",
+        "size": "133671",
+        "source": "original"
+      },
+      {
+        "crc32": "4f91e8db",
+        "format": "MOBI",
+        "md5": "7041f6973c4fee97627915f00ef3a3e8",
+        "mtime": "1532689733",
+        "name": "pg37431.mobi",
+        "sha1": "697a80d71e529789fca5c1a387095a9fa3c924b7",
+        "size": "514059",
+        "source": "original"
+      },
+      {
+        "crc32": "5d32cdad",
+        "format": "PNG",
+        "md5": "182eff4a18a06f6d10194b81eff1b52f",
+        "mtime": "1532689735",
+        "name": "pg37431.qrcode.desktop.png",
+        "sha1": "dd31c485dbebed6ca1a33f8520f818c9b589254c",
+        "size": "414",
+        "source": "original"
+      },
+      {
+        "crc32": "e2a68dc6",
+        "format": "PNG",
+        "md5": "311c31330fc0b690274ca19a1180a3e6",
+        "mtime": "1532689671",
+        "name": "pg37431.qrcode.mobile.png",
+        "sha1": "7b6b7925bf64990403f90f8e386d8aa5959a6469",
+        "size": "425",
+        "source": "original"
+      },
+      {
+        "crc32": "0adfb1f4",
+        "format": "PNG",
+        "md5": "635ec1984d189ddd9c1fdf0158213dae",
+        "mtime": "1532689704",
+        "name": "pg37431.qrcode.png",
+        "sha1": "d8664f4d241f55040b1e3b780126b49ff792bdd0",
+        "size": "1258",
+        "source": "original"
+      },
+      {
+        "crc32": "251ae301",
+        "format": "Unknown",
+        "md5": "87fce59ade1d918bce7eeec90fa536a8",
+        "mtime": "1532689726",
+        "name": "pg37431.rdf",
+        "sha1": "267f9c687ede5b46ce85db672670290727024918",
+        "size": "17145",
+        "source": "original"
+      },
+      {
+        "crc32": "07eb021c",
+        "format": "Unknown",
+        "md5": "cc4e24140347439b4b745e4561fd24e5",
+        "mtime": "1532689710",
+        "name": "pg37431.txt.utf8",
+        "sha1": "f5c7ee692c0b9ef93d7ad6dd20857573586adbba",
+        "size": "187639",
+        "source": "original"
+      },
+      {
+        "crc32": "55a767d9",
+        "format": "Advanced Audio Coding",
+        "height": "0",
+        "length": "0.54",
+        "md5": "f201040ff2958721d743d49a1e8116e6",
+        "mtime": "1532689713",
+        "name": "pg37431.txt.utf8.gzip",
+        "sha1": "0296eb5eb0885e78b72c2e4d616a69fb6a579bc5",
+        "size": "66430",
+        "source": "original",
+        "width": "0"
+      },
+      {
+        "btih": "b9e216701bbe032164bf7128ba082e5df1e5ce8d",
+        "crc32": "d0f6296d",
+        "format": "Archive BitTorrent",
+        "md5": "e84c01802800492849d5fd01132f64a1",
+        "mtime": "1599852229",
+        "name": "prideandprejudic37431gut_archive.torrent",
+        "sha1": "435c89277a00ea9111bf5e9f0c45720423116e3e",
+        "size": "6058",
+        "source": "metadata"
+      },
+      {
+        "format": "Metadata",
+        "md5": "4e34ad064307f67506ea48d5bbc0b233",
+        "name": "prideandprejudic37431gut_files.xml",
+        "source": "original"
+      },
+      {
+        "crc32": "ef2cb64e",
+        "format": "Metadata",
+        "md5": "5f87d9f1e93d6ca923f93f37002dc880",
+        "mtime": "1532689777",
+        "name": "prideandprejudic37431gut_meta.sqlite",
+        "sha1": "52ab16cf1e91a01b48c1a87537425ef439597299",
+        "size": "64512",
+        "source": "original"
+      },
+      {
+        "crc32": "8101b4ba",
+        "format": "Metadata",
+        "md5": "6f8b523f50255bfeb63ea228a8463773",
+        "mtime": "1599852228",
+        "name": "prideandprejudic37431gut_meta.xml",
+        "sha1": "2829a8e043c7cc32a53e38daaee6d40530e1456d",
+        "size": "1560",
+        "source": "original"
+      }
+    ],
+    "files_count": 29,
+    "item_last_updated": 1599852229,
+    "item_size": 4394651,
+    "metadata": {
+      "addeddate": "2018-07-27 11:07:52",
+      "backup_location": "ia906709_29",
+      "call_number": "gutenberg etext# 37431",
+      "collection": "gutenberg",
+      "contributor": "Project Gutenberg",
+      "copyright-region": "US",
+      "creator": "<hidden>",
+      "description": "Book from Project Gutenberg: Pride and Prejudice, a play founded on Jane Austen's novel",
+      "external-identifier": "urn:gutenberg:37431",
+      "identifier": "prideandprejudic37431gut",
+      "language": "en",
+      "mediatype": "texts",
+      "possible-copyright-status": "NOT_IN_COPYRIGHT",
+      "publicdate": "2018-07-27 11:07:52",
+      "publisher": "Project Gutenberg",
+      "rights": "Public domain in the USA.",
+      "scanner": "Internet Archive Python library 1.7.0.dev2",
+      "source": "https://www.gutenberg.org/ebooks/37431",
+      "subject": [
+        "PR",
+        "Bennet, Elizabeth (Fictitious character) -- Drama",
+        "Social classes -- Drama",
+        "Domestic drama",
+        "Sisters -- Drama",
+        "Young women -- Drama",
+        "Courtship -- Drama",
+        "England -- Drama",
+        "Fairy tales -- United States"
+      ],
+      "title": "Pride and Prejudice, a play founded on Jane Austen's novel",
+      "uploader": "<hidden>",
+      "usl_hit": "auto"
+    },
+    "server": "ia803108.us.upstream.invalid",
+    "uniq": 96273905,
+    "workable_servers": [
+      "ia803108.us.upstream.invalid",
+      "ia903108.us.upstream.invalid"
+    ]
+  }
+}

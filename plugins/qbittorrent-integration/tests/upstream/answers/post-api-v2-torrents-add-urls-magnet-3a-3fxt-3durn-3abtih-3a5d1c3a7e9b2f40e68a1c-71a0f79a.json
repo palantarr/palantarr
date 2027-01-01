@@ -1,0 +1,12 @@
+{
+  "request": "POST /api/v2/torrents/add urls=magnet%3A%3Fxt%3Durn%3Abtih%3A5d1c3a7e9b2f40e68a1c7d3b9e5f2a4c6b8d0e1f%26dn%3DNight.of.the.Living.Dead.1968.1080p.BluRay.x264&category=movies&tags=palantarr%3Amovie%3A10331&paused=true&stopped=true",
+  "status": 200,
+  "answer": {
+    "added_torrent_ids": [
+      "5d1c3a7e9b2f40e68a1c7d3b9e5f2a4c6b8d0e1f"
+    ],
+    "failure_count": 0,
+    "pending_count": 0,
+    "success_count": 1
+  }
+}

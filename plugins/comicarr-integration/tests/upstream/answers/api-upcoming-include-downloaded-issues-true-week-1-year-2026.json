@@ -1,0 +1,5 @@
+{
+  "request": "GET /api/upcoming?include_downloaded_issues=true&week=1&year=2026",
+  "status": 200,
+  "answer": []
+}

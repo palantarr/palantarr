@@ -1,0 +1,1311 @@
+{
+  "connect": {},
+  "datasets": [],
+  "docs": [
+    {
+      "blurb": "View upcoming releases and air dates as a month grid or list.",
+      "id": "operating",
+      "label": "Calendar",
+      "path": "operating.md",
+      "plugin": "calendar",
+      "section": "operating"
+    },
+    {
+      "blurb": "Merged release and air-date calendar, plus the week-ahead Home widget.",
+      "id": "administering",
+      "label": "Calendar",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "calendar",
+      "section": "administering"
+    },
+    {
+      "blurb": "Explore sample books and the Book notes (demo) screen.",
+      "id": "operating",
+      "label": "Demo books",
+      "path": "operating.md",
+      "plugin": "demo-books",
+      "section": "operating"
+    },
+    {
+      "blurb": "Sample books with calendar, library, search, requests and notes.",
+      "id": "administering",
+      "label": "Demo books",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "demo-books",
+      "section": "administering"
+    },
+    {
+      "blurb": "Sample public-domain silent films, an open film and an early recording.",
+      "id": "operating",
+      "label": "Demo films & music",
+      "path": "operating.md",
+      "plugin": "demo-films-music",
+      "section": "operating"
+    },
+    {
+      "blurb": "Sample public-domain and open films and music from one plugin.",
+      "id": "administering",
+      "label": "Demo films & music",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "demo-films-music",
+      "section": "administering"
+    },
+    {
+      "blurb": "Open-source and homebrew games metadata with sidebar groups",
+      "id": "operating",
+      "label": "Demo games",
+      "path": "operating.md",
+      "plugin": "demo-games",
+      "section": "operating"
+    },
+    {
+      "blurb": "Sample games metadata with sidebar groups and a play log.",
+      "id": "administering",
+      "label": "Demo games",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "demo-games",
+      "section": "administering"
+    },
+    {
+      "blurb": "Sample public-domain and openly licensed comics and manga.",
+      "id": "operating",
+      "label": "Demo manga & comics",
+      "path": "operating.md",
+      "plugin": "demo-manga-comics",
+      "section": "operating"
+    },
+    {
+      "blurb": "Sample comics and manga from a single multi-type plugin.",
+      "id": "administering",
+      "label": "Demo manga & comics",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "demo-manga-comics",
+      "section": "administering"
+    },
+    {
+      "blurb": "A test picture and a page of text, opened as sessions",
+      "id": "operating",
+      "label": "Demo sessions",
+      "path": "operating.md",
+      "plugin": "demo-sessions",
+      "section": "operating"
+    },
+    {
+      "blurb": "A viewer that opens as a session, with nothing real behind it.",
+      "id": "administering",
+      "label": "Demo sessions",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "demo-sessions",
+      "section": "administering"
+    },
+    {
+      "blurb": "Launch retro game ROMs in the browser with per-user saves.",
+      "id": "operating",
+      "label": "EmulatorJS",
+      "path": "operating.md",
+      "plugin": "emulatorjs-integration",
+      "section": "operating"
+    },
+    {
+      "blurb": "Framed in-browser retro emulator powered by self-hosted EmulatorJS.",
+      "id": "administering",
+      "label": "EmulatorJS",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "emulatorjs-integration",
+      "section": "administering"
+    },
+    {
+      "blurb": "The Inbox identifies files of no known type and imports them where they belong once you say what they are.",
+      "id": "operating",
+      "label": "Inbox",
+      "path": "operating.md",
+      "plugin": "inbox",
+      "section": "operating"
+    },
+    {
+      "blurb": "Blind identification and manual import of an unsorted folder.",
+      "id": "administering",
+      "label": "Inbox",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "inbox",
+      "section": "administering"
+    },
+    {
+      "blurb": "Browse, filter, sort and group your media collections as covers, a list or a table.",
+      "id": "operating",
+      "label": "Library",
+      "path": "operating.md",
+      "plugin": "library",
+      "section": "operating"
+    },
+    {
+      "blurb": "Combined and per-type library views with filtering, sorting and grouping.",
+      "id": "administering",
+      "label": "Library",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "library",
+      "section": "administering"
+    },
+    {
+      "blurb": "Direct-play video and audio viewer with SRT subtitles and progress sync.",
+      "id": "operating",
+      "label": "Player",
+      "path": "operating.md",
+      "plugin": "palantarr-player",
+      "section": "operating"
+    },
+    {
+      "blurb": "Native direct-play video and audio viewer plugin.",
+      "id": "administering",
+      "label": "Player",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "palantarr-player",
+      "section": "administering"
+    },
+    {
+      "blurb": "Range-based CBZ comic reader, EPUB chapter reader, PDF viewer, and image gallery.",
+      "id": "operating",
+      "label": "Reader",
+      "path": "operating.md",
+      "plugin": "palantarr-reader",
+      "section": "operating"
+    },
+    {
+      "blurb": "Native browser reader plugin for CBZ, CBR, EPUB, PDF, and image sets.",
+      "id": "administering",
+      "label": "Reader",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "palantarr-reader",
+      "section": "administering"
+    },
+    {
+      "blurb": "Request new titles and track their status.",
+      "id": "operating",
+      "label": "Requests",
+      "needs": "request",
+      "path": "operating.md",
+      "plugin": "palantarr-requests",
+      "section": "operating"
+    },
+    {
+      "blurb": "User media requests with optional admin approval.",
+      "id": "administering",
+      "label": "Requests",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "palantarr-requests",
+      "section": "administering"
+    },
+    {
+      "blurb": "Radarr adds your Radarr films to palantarr as Movies.",
+      "id": "operating",
+      "label": "Radarr",
+      "path": "operating.md",
+      "plugin": "radarr-integration",
+      "section": "operating"
+    },
+    {
+      "blurb": "Movies in palantarr, from Radarr.",
+      "id": "administering",
+      "label": "Radarr",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "radarr-integration",
+      "section": "administering"
+    },
+    {
+      "blurb": "Plugin store is the Plugins page in the sidebar's admin section.",
+      "id": "operating",
+      "label": "Plugin store",
+      "path": "operating.md",
+      "plugin": "registry",
+      "section": "operating"
+    },
+    {
+      "blurb": "Browse, configure and manage installed and available plugins.",
+      "id": "administering",
+      "label": "Plugin store",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "registry",
+      "section": "administering"
+    },
+    {
+      "blurb": "Explore your library and calendar with charts, tables and CSV exports.",
+      "id": "operating",
+      "label": "Reports",
+      "path": "operating.md",
+      "plugin": "reports",
+      "section": "operating"
+    },
+    {
+      "blurb": "Custom queries, charts and CSV exports over your library and calendar.",
+      "id": "administering",
+      "label": "Reports",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "reports",
+      "section": "administering"
+    },
+    {
+      "blurb": "Find titles and jump to pages with quick search and full results.",
+      "id": "operating",
+      "label": "Search",
+      "path": "operating.md",
+      "plugin": "search",
+      "section": "operating"
+    },
+    {
+      "blurb": "Search across every search-capable plugin.",
+      "id": "administering",
+      "label": "Search",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "search",
+      "section": "administering"
+    },
+    {
+      "blurb": "A Blu-ray or DVD in your library, with its menus",
+      "id": "operating",
+      "label": "Playing discs",
+      "path": "operating.md",
+      "plugin": "vlc-integration",
+      "section": "operating"
+    },
+    {
+      "blurb": "Plays decrypted discs, menus and all, in a confined player.",
+      "id": "administering",
+      "label": "VLC integration",
+      "needs": "manage_plugins",
+      "path": "README.md",
+      "plugin": "vlc-integration",
+      "section": "administering"
+    }
+  ],
+  "fills": [
+    {
+      "content": {
+        "kind": "component",
+        "ui": {
+          "element": "palantarr-library-continue",
+          "module": "continue.js"
+        }
+      },
+      "id": "continue",
+      "label": "Continue",
+      "needs": "browse",
+      "order": -20,
+      "parameters": [
+        {
+          "description": "Optional media type id (e.g. movie, book). Leave blank for all.",
+          "id": "media_type",
+          "kind": "text",
+          "label": "Media type filter"
+        }
+      ],
+      "plugin": "library",
+      "size": {
+        "h": 5,
+        "min_h": 4,
+        "min_w": 4,
+        "w": 12
+      },
+      "slot": "home.widget"
+    },
+    {
+      "content": {
+        "kind": "stats"
+      },
+      "id": "sizes",
+      "label": "Library sizes",
+      "needs": "browse",
+      "order": -10,
+      "parameters": [
+        {
+          "description": "Optional media type id (e.g. movie, book). Leave blank for all.",
+          "id": "media_type",
+          "kind": "text",
+          "label": "Media type filter"
+        }
+      ],
+      "plugin": "library",
+      "size": {
+        "h": 2,
+        "min_h": 2,
+        "min_w": 3,
+        "w": 6
+      },
+      "slot": "home.widget"
+    },
+    {
+      "content": {
+        "kind": "list"
+      },
+      "id": "week",
+      "label": "Coming up",
+      "needs": "browse",
+      "order": 0,
+      "parameters": [
+        {
+          "default": "",
+          "id": "range",
+          "kind": "select",
+          "label": "Window",
+          "options": [
+            {
+              "label": "Use Home time range (default: 7 days)",
+              "value": ""
+            },
+            {
+              "label": "This week (7 days)",
+              "value": "7d"
+            },
+            {
+              "label": "Next 2 weeks (14 days)",
+              "value": "14d"
+            },
+            {
+              "label": "Next month (30 days)",
+              "value": "30d"
+            },
+            {
+              "label": "Next 3 months (90 days)",
+              "value": "90d"
+            }
+          ]
+        },
+        {
+          "description": "Optional media type id (e.g. movie, series, book). Leave blank for all.",
+          "id": "media_type",
+          "kind": "text",
+          "label": "Media type filter"
+        },
+        {
+          "default": 12,
+          "id": "limit",
+          "kind": "number",
+          "label": "Max items"
+        }
+      ],
+      "plugin": "calendar",
+      "size": {
+        "h": 4,
+        "min_h": 2,
+        "min_w": 3,
+        "w": 6
+      },
+      "slot": "home.widget",
+      "uses_time_range": true
+    },
+    {
+      "content": {
+        "kind": "stat"
+      },
+      "id": "open",
+      "label": "Open requests",
+      "needs": "request",
+      "order": 0,
+      "plugin": "palantarr-requests",
+      "size": {
+        "h": 2,
+        "min_h": 2,
+        "min_w": 2,
+        "w": 3
+      },
+      "slot": "home.widget"
+    },
+    {
+      "content": {
+        "kind": "stat"
+      },
+      "id": "waiting",
+      "label": "Waiting for approval",
+      "needs": "approve_requests",
+      "order": 1,
+      "plugin": "palantarr-requests",
+      "size": {
+        "h": 2,
+        "min_h": 2,
+        "min_w": 2,
+        "w": 3
+      },
+      "slot": "home.widget"
+    },
+    {
+      "content": {
+        "kind": "list"
+      },
+      "id": "latest",
+      "label": "Latest requests",
+      "needs": "request",
+      "order": 10,
+      "plugin": "palantarr-requests",
+      "size": {
+        "h": 4,
+        "min_h": 2,
+        "min_w": 3,
+        "w": 6
+      },
+      "slot": "home.widget"
+    },
+    {
+      "content": {
+        "kind": "component",
+        "ui": {
+          "element": "palantarr-report-widget",
+          "module": "report-widget.js"
+        }
+      },
+      "id": "report",
+      "label": "Report",
+      "needs": "browse",
+      "order": 20,
+      "parameters": [
+        {
+          "description": "Built-in, plugin, or saved report (or pin one from Reports).",
+          "id": "report",
+          "kind": "text",
+          "label": "Report",
+          "options_from": "report-options",
+          "required": true
+        },
+        {
+          "description": "Choose any chart, list, table, stat, or text view for this widget.",
+          "id": "render",
+          "kind": "select",
+          "label": "Output view / chart",
+          "options": [
+            {
+              "label": "Default (from report)",
+              "value": ""
+            },
+            {
+              "label": "Bar chart",
+              "value": "bar"
+            },
+            {
+              "label": "Column chart",
+              "value": "column"
+            },
+            {
+              "label": "Pie chart",
+              "value": "pie"
+            },
+            {
+              "label": "Donut chart",
+              "value": "donut"
+            },
+            {
+              "label": "Line chart",
+              "value": "line"
+            },
+            {
+              "label": "Area chart",
+              "value": "area"
+            },
+            {
+              "label": "List",
+              "value": "list"
+            },
+            {
+              "label": "Table",
+              "value": "table"
+            },
+            {
+              "label": "Stat / KPI",
+              "value": "stat"
+            },
+            {
+              "label": "Plain text",
+              "value": "plaintext"
+            }
+          ]
+        },
+        {
+          "description": "Optional maximum rows or buckets shown in this widget.",
+          "id": "limit",
+          "kind": "number",
+          "label": "Max items"
+        }
+      ],
+      "plugin": "reports",
+      "size": {
+        "h": 4,
+        "min_h": 3,
+        "min_w": 3,
+        "w": 6
+      },
+      "slot": "home.widget",
+      "uses_time_range": true
+    },
+    {
+      "content": {
+        "kind": "list"
+      },
+      "id": "recently-played",
+      "label": "Recently played (demo)",
+      "order": 45,
+      "plugin": "demo-games",
+      "slot": "home.widget"
+    },
+    {
+      "content": {
+        "kind": "stat"
+      },
+      "id": "wanted",
+      "label": "Books wanted (demo)",
+      "order": 50,
+      "plugin": "demo-books",
+      "size": {
+        "h": 2,
+        "min_h": 2,
+        "min_w": 2,
+        "w": 3
+      },
+      "slot": "home.widget"
+    },
+    {
+      "content": {
+        "kind": "component",
+        "ui": {
+          "element": "palantarr-request-button",
+          "module": "requests.js"
+        }
+      },
+      "id": "request",
+      "label": "Request",
+      "media_types": [
+        "*"
+      ],
+      "needs": "request",
+      "order": 0,
+      "plugin": "palantarr-requests",
+      "slot": "item.action"
+    },
+    {
+      "content": {
+        "kind": "list"
+      },
+      "id": "same-author",
+      "label": "By the same author (demo)",
+      "media_types": [
+        "book",
+        "audiobook"
+      ],
+      "order": 50,
+      "plugin": "demo-books",
+      "slot": "item.panel"
+    },
+    {
+      "content": {
+        "kind": "component",
+        "ui": {
+          "element": "palantarr-request-row",
+          "module": "requests.js"
+        }
+      },
+      "id": "request-row",
+      "label": "Request",
+      "media_types": [
+        "*"
+      ],
+      "needs": "request",
+      "order": 0,
+      "plugin": "palantarr-requests",
+      "slot": "item.row_action"
+    },
+    {
+      "content": {
+        "kind": "stat"
+      },
+      "id": "updates",
+      "label": "Plugin updates",
+      "needs": "manage_plugins",
+      "order": 0,
+      "plugin": "registry",
+      "slot": "plugins.badge"
+    },
+    {
+      "content": {
+        "kind": "component",
+        "ui": {
+          "element": "palantarr-follow-tag",
+          "module": "requests.js"
+        }
+      },
+      "id": "follow-tag",
+      "label": "Follow",
+      "needs": "request",
+      "order": 0,
+      "plugin": "palantarr-requests",
+      "slot": "tag.action"
+    }
+  ],
+  "in_app": [
+    "calendar",
+    "inbox",
+    "library",
+    "palantarr-player",
+    "palantarr-reader",
+    "palantarr-requests",
+    "registry",
+    "reports",
+    "search"
+  ],
+  "reports": [],
+  "sidebar_groups": [
+    {
+      "collapsible": true,
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='6' width='20' height='12' rx='4'/%3E%3Cpath d='M6 12h4M8 10v4M15 11h.01M18 13h.01'/%3E%3C/svg%3E",
+      "id": "demo-games:arcade",
+      "label": "Arcade (demo)",
+      "order": 60,
+      "plugin": "demo-games",
+      "section": "main",
+      "shareable": false
+    }
+  ],
+  "slots": [
+    {
+      "accepts": [
+        "stat",
+        "stats",
+        "list",
+        "component"
+      ],
+      "id": "home.widget",
+      "label": "home.widget",
+      "owner": "shell"
+    },
+    {
+      "accepts": [
+        "component"
+      ],
+      "id": "settings.section",
+      "label": "settings.section",
+      "owner": "shell"
+    },
+    {
+      "accepts": [
+        "list",
+        "component"
+      ],
+      "id": "item.panel",
+      "label": "item.panel",
+      "owner": "shell"
+    },
+    {
+      "accepts": [
+        "component"
+      ],
+      "id": "item.action",
+      "label": "item.action",
+      "owner": "shell"
+    },
+    {
+      "accepts": [
+        "component"
+      ],
+      "id": "item.row_action",
+      "label": "item.row_action",
+      "owner": "shell"
+    },
+    {
+      "accepts": [
+        "component"
+      ],
+      "id": "tag.action",
+      "label": "tag.action",
+      "owner": "shell"
+    },
+    {
+      "accepts": [
+        "stat"
+      ],
+      "id": "plugins.badge",
+      "label": "plugins.badge",
+      "owner": "shell"
+    },
+    {
+      "accepts": [
+        "component"
+      ],
+      "id": "doctor.panel",
+      "label": "doctor.panel",
+      "owner": "shell"
+    },
+    {
+      "accepts": [
+        "stylesheet"
+      ],
+      "id": "shell.theme",
+      "label": "shell.theme",
+      "owner": "shell"
+    },
+    {
+      "accepts": [
+        "stylesheet"
+      ],
+      "id": "shell.style",
+      "label": "shell.style",
+      "owner": "shell"
+    }
+  ],
+  "threads": [],
+  "view_groups": {
+    "demo-games:consoles": "demo-games:arcade",
+    "demo-games:play-log": "demo-games:arcade"
+  },
+  "viewers": [
+    {
+      "accepts": [
+        "application/vnd.comicbook+zip",
+        "application/vnd.comicbook-rar"
+      ],
+      "id": "comic",
+      "label": "Palantarr Reader (Comic)",
+      "open": {
+        "element": "palantarr-reader",
+        "kind": "component",
+        "module": "reader.js"
+      },
+      "plugin": "palantarr-reader",
+      "verb": "read"
+    },
+    {
+      "accepts": [
+        "application/epub+zip"
+      ],
+      "id": "epub",
+      "label": "Palantarr Reader (EPUB)",
+      "open": {
+        "element": "palantarr-reader",
+        "kind": "component",
+        "module": "reader.js"
+      },
+      "plugin": "palantarr-reader",
+      "verb": "read"
+    },
+    {
+      "accepts": [
+        "image/*"
+      ],
+      "id": "images",
+      "label": "Palantarr Reader (Images)",
+      "open": {
+        "element": "palantarr-reader",
+        "kind": "component",
+        "module": "reader.js"
+      },
+      "plugin": "palantarr-reader",
+      "verb": "read"
+    },
+    {
+      "accepts": [
+        "application/pdf"
+      ],
+      "id": "pdf",
+      "label": "Palantarr Reader (PDF)",
+      "open": {
+        "element": "palantarr-reader",
+        "kind": "component",
+        "module": "reader.js"
+      },
+      "plugin": "palantarr-reader",
+      "verb": "read"
+    },
+    {
+      "accepts": [
+        "application/x-video-disc"
+      ],
+      "check": "player",
+      "id": "disc",
+      "input": "captured",
+      "label": "Disc player",
+      "open": {
+        "kind": "session"
+      },
+      "plugin": "vlc-integration",
+      "verb": "play"
+    },
+    {
+      "accepts": [
+        "audio/*"
+      ],
+      "id": "audio",
+      "label": "Palantarr Player (Audio)",
+      "open": {
+        "element": "palantarr-player",
+        "kind": "component",
+        "module": "player.js"
+      },
+      "plugin": "palantarr-player",
+      "verb": "play"
+    },
+    {
+      "accepts": [
+        "video/*"
+      ],
+      "id": "video",
+      "label": "Palantarr Player (Video)",
+      "open": {
+        "element": "palantarr-player",
+        "kind": "component",
+        "module": "player.js"
+      },
+      "plugin": "palantarr-player",
+      "verb": "play"
+    },
+    {
+      "accepts": [
+        "application/x-demo-screen"
+      ],
+      "id": "screen",
+      "input": "captured",
+      "label": "Demo session",
+      "open": {
+        "kind": "session"
+      },
+      "plugin": "demo-sessions",
+      "verb": "launch"
+    },
+    {
+      "accepts": [
+        "platform:gb",
+        "platform:gbc",
+        "application/x-gameboy-rom",
+        "application/x-gameboy-color-rom",
+        "platform:gba",
+        "application/x-gba-rom",
+        "platform:nes",
+        "platform:fds",
+        "application/x-nes-rom",
+        "platform:snes",
+        "application/x-snes-rom",
+        "platform:n64",
+        "platform:nds",
+        "platform:virtualboy",
+        "platform:mastersystem",
+        "platform:gamegear",
+        "platform:sg1000",
+        "application/x-sms-rom",
+        "application/x-gamegear-rom",
+        "platform:megadrive",
+        "platform:segacd",
+        "platform:sega32x",
+        "platform:sega",
+        "platform:saturn",
+        "platform:ps1",
+        "platform:pcengine",
+        "platform:pcenginecd",
+        "platform:supergrafx",
+        "platform:pcfx",
+        "platform:ngp",
+        "platform:ngpc",
+        "platform:wonderswan",
+        "platform:wonderswancolor",
+        "platform:lynx",
+        "platform:atari2600",
+        "platform:atari5200",
+        "platform:atari7800",
+        "platform:jaguar",
+        "platform:colecovision",
+        "platform:3do",
+        "platform:arcade",
+        "platform:neogeo",
+        "platform:mame2003",
+        "platform:amiga",
+        "platform:c64",
+        "platform:c128",
+        "platform:pet",
+        "platform:plus4",
+        "platform:vic20"
+      ],
+      "check": "firmware",
+      "fits": {
+        "application/x-gameboy-color-rom": {
+          "is": "well"
+        },
+        "application/x-gameboy-rom": {
+          "is": "well"
+        },
+        "application/x-gamegear-rom": {
+          "is": "well"
+        },
+        "application/x-gba-rom": {
+          "is": "well"
+        },
+        "application/x-nes-rom": {
+          "is": "well"
+        },
+        "application/x-sms-rom": {
+          "is": "well"
+        },
+        "application/x-snes-rom": {
+          "is": "well"
+        },
+        "platform:3do": {
+          "is": "untried"
+        },
+        "platform:amiga": {
+          "is": "untried",
+          "why": "only small test programs have been"
+        },
+        "platform:arcade": {
+          "is": "untried"
+        },
+        "platform:atari2600": {
+          "is": "partly",
+          "why": "the largest cartridges don't start"
+        },
+        "platform:atari5200": {
+          "is": "partly",
+          "why": "the largest cartridges don't start"
+        },
+        "platform:atari7800": {
+          "is": "partly",
+          "why": "some games stay dark"
+        },
+        "platform:c128": {
+          "is": "untried",
+          "why": "only small test programs have been"
+        },
+        "platform:c64": {
+          "is": "untried",
+          "why": "only small test programs have been"
+        },
+        "platform:colecovision": {
+          "is": "untried"
+        },
+        "platform:fds": {
+          "is": "untried"
+        },
+        "platform:gamegear": {
+          "is": "well"
+        },
+        "platform:gb": {
+          "is": "well"
+        },
+        "platform:gba": {
+          "is": "well"
+        },
+        "platform:gbc": {
+          "is": "well"
+        },
+        "platform:jaguar": {
+          "is": "untried",
+          "why": "only small test programs have been"
+        },
+        "platform:lynx": {
+          "is": "well"
+        },
+        "platform:mame2003": {
+          "is": "untried"
+        },
+        "platform:mastersystem": {
+          "is": "well"
+        },
+        "platform:megadrive": {
+          "is": "well"
+        },
+        "platform:n64": {
+          "is": "partly",
+          "why": "some games don't start, or have a broken picture"
+        },
+        "platform:nds": {
+          "is": "partly",
+          "why": "some games stay white"
+        },
+        "platform:neogeo": {
+          "is": "untried"
+        },
+        "platform:nes": {
+          "is": "well"
+        },
+        "platform:ngp": {
+          "is": "well"
+        },
+        "platform:ngpc": {
+          "is": "untried"
+        },
+        "platform:pcengine": {
+          "is": "partly",
+          "why": "some games stay dark"
+        },
+        "platform:pcenginecd": {
+          "is": "untried"
+        },
+        "platform:pcfx": {
+          "is": "untried"
+        },
+        "platform:pet": {
+          "is": "untried",
+          "why": "only small test programs have been"
+        },
+        "platform:plus4": {
+          "is": "untried",
+          "why": "only small test programs have been"
+        },
+        "platform:ps1": {
+          "is": "well"
+        },
+        "platform:saturn": {
+          "is": "untried"
+        },
+        "platform:sega": {
+          "is": "untried"
+        },
+        "platform:sega32x": {
+          "is": "untried"
+        },
+        "platform:segacd": {
+          "is": "untried"
+        },
+        "platform:sg1000": {
+          "is": "untried"
+        },
+        "platform:snes": {
+          "is": "well"
+        },
+        "platform:supergrafx": {
+          "is": "untried"
+        },
+        "platform:vic20": {
+          "is": "untried",
+          "why": "only small test programs have been"
+        },
+        "platform:virtualboy": {
+          "is": "well"
+        },
+        "platform:wonderswan": {
+          "is": "well"
+        },
+        "platform:wonderswancolor": {
+          "is": "well"
+        }
+      },
+      "id": "play",
+      "input": "captured",
+      "label": "EmulatorJS",
+      "open": {
+        "element": "palantarr-emulator",
+        "kind": "component",
+        "module": "emulator.js"
+      },
+      "plugin": "emulatorjs-integration",
+      "verb": "launch"
+    },
+    {
+      "accepts": [
+        "platform:psp",
+        "platform:dos"
+      ],
+      "check": "firmware",
+      "fits": {
+        "platform:dos": {
+          "is": "partly",
+          "why": "the programs tried stopped as they started"
+        },
+        "platform:psp": {
+          "is": "well"
+        }
+      },
+      "id": "play-threads",
+      "input": "captured",
+      "label": "EmulatorJS, for PSP and DOS",
+      "open": {
+        "element": "palantarr-emulator",
+        "kind": "component",
+        "module": "emulator.js"
+      },
+      "plugin": "emulatorjs-integration",
+      "threads": true,
+      "verb": "launch"
+    }
+  ],
+  "views": [
+    {
+      "by_media_type": true,
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h4v16H4zM10 4h4v16h-4z'/%3E%3Cpath d='m16 5 3.5-1 3 15.5-3.5 1z'/%3E%3C/svg%3E",
+      "id": "library",
+      "label": "Library",
+      "needs": "browse",
+      "order": -30,
+      "plugin": "library",
+      "reads": [
+        "library"
+      ],
+      "section": "main",
+      "ui": {
+        "element": "palantarr-library",
+        "module": "library.js"
+      }
+    },
+    {
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E",
+      "id": "calendar",
+      "label": "Calendar",
+      "needs": "browse",
+      "order": -20,
+      "plugin": "calendar",
+      "reads": [
+        "calendar"
+      ],
+      "section": "main",
+      "ui": {
+        "element": "palantarr-calendar",
+        "module": "calendar.js"
+      }
+    },
+    {
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E",
+      "id": "search",
+      "label": "Search",
+      "needs": "browse",
+      "order": -10,
+      "plugin": "search",
+      "reads": [
+        "search"
+      ],
+      "search_results": true,
+      "section": "main",
+      "ui": {
+        "element": "palantarr-search",
+        "module": "search.js"
+      },
+      "unlisted": true
+    },
+    {
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3Cpath d='M11 8v6M8 11h6'/%3E%3C/svg%3E",
+      "id": "request",
+      "label": "Request media",
+      "needs": "request",
+      "order": 0,
+      "plugin": "palantarr-requests",
+      "section": "main",
+      "ui": {
+        "element": "palantarr-request-search",
+        "module": "request.js"
+      },
+      "unlisted": true
+    },
+    {
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l2.5-8h11L20 13v6H4z'/%3E%3Cpath d='M4 13h5l1 2h4l1-2h5'/%3E%3C/svg%3E",
+      "id": "requests",
+      "label": "Requests",
+      "needs": "request",
+      "order": 0,
+      "plugin": "palantarr-requests",
+      "section": "main",
+      "ui": {
+        "element": "palantarr-requests",
+        "module": "requests.js"
+      }
+    },
+    {
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l2.5-8h11L20 13v6H4z'/%3E%3Cpath d='M4 13h5l1 2h4l1-2h5'/%3E%3C/svg%3E",
+      "id": "mine",
+      "label": "My requests",
+      "needs": "request",
+      "order": 1,
+      "plugin": "palantarr-requests",
+      "section": "main",
+      "ui": {
+        "element": "palantarr-my-requests",
+        "module": "requests.js"
+      },
+      "unlisted": true
+    },
+    {
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='6' width='20' height='12' rx='4'/%3E%3Cpath d='M6 12h4M8 10v4M15 11h.01M18 13h.01'/%3E%3C/svg%3E",
+      "id": "consoles",
+      "label": "Consoles (demo)",
+      "order": 10,
+      "plugin": "demo-games",
+      "section": "main",
+      "ui": {
+        "element": "palantarr-demo-games-consoles",
+        "module": "demo-games.js"
+      }
+    },
+    {
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='6' width='20' height='12' rx='4'/%3E%3Cpath d='M6 12h4M8 10v4M15 11h.01M18 13h.01'/%3E%3C/svg%3E",
+      "id": "play-log",
+      "label": "Play log (demo)",
+      "order": 20,
+      "plugin": "demo-games",
+      "section": "main",
+      "ui": {
+        "element": "palantarr-demo-games-play-log",
+        "module": "demo-games.js"
+      }
+    },
+    {
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z'/%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/%3E%3C/svg%3E",
+      "id": "shelf",
+      "label": "Book notes (demo)",
+      "order": 50,
+      "plugin": "demo-books",
+      "section": "main",
+      "ui": {
+        "element": "palantarr-demo-shelf",
+        "module": "shelf.js"
+      }
+    },
+    {
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V10M10 20V4M16 20v-7M22 20H2'/%3E%3C/svg%3E",
+      "id": "reports",
+      "label": "Reports",
+      "needs": "browse",
+      "order": 10,
+      "plugin": "reports",
+      "reads": [
+        "datasets"
+      ],
+      "section": "activity",
+      "ui": {
+        "element": "palantarr-reports",
+        "module": "reports.js"
+      }
+    },
+    {
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9 5 4h14l2 5'/%3E%3Cpath d='M3 9h18v11H3z'/%3E%3Cpath d='M9 13h6'/%3E%3C/svg%3E",
+      "id": "store",
+      "label": "Plugins",
+      "needs": "manage_plugins",
+      "order": 10,
+      "plugin": "registry",
+      "plugins_page": true,
+      "section": "admin",
+      "ui": {
+        "element": "palantarr-store",
+        "module": "store.js"
+      },
+      "unlisted": true
+    },
+    {
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5h14l2 8v6H3v-6z'/%3E%3Cpath d='M3 13h5l1.5 3h5l1.5-3h5'/%3E%3C/svg%3E",
+      "id": "inbox",
+      "label": "Inbox",
+      "needs": "manage_plugins",
+      "order": 20,
+      "plugin": "inbox",
+      "section": "admin",
+      "ui": {
+        "element": "palantarr-inbox",
+        "module": "inbox.js"
+      }
+    }
+  ]
+}

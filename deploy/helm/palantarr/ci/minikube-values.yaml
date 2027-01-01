@@ -1,0 +1,53 @@
+# Local minikube stack, as `./palantarr.sh up` installs it: images built from
+# this checkout (loaded into minikube, never pulled), nginx ingress at
+# palantarr.localhost (Chrome and Edge resolve *.localhost to 127.0.0.1, and
+# palantarr.sh forwards the ingress there: no hosts-file edits), plain HTTP.
+image:
+  registry: ""
+  tag: dev
+  pullPolicy: IfNotPresent
+
+ingress:
+  enabled: true
+  className: nginx
+  host: palantarr.localhost
+
+# The local stack's admin; user@example.com and anyone else are users.
+server:
+  admins: [admin@example.com]
+  # The registry in this checkout, built into the server's and the plugin
+  # store's images, not palantarr's published one.
+  pluginIndexes: &indexes file:///usr/share/palantarr/registry/index.yaml
+
+plugins:
+  env:
+    registry: { PALANTARR_REGISTRY_INDEXES: *indexes }
+  resources:
+    requests: { cpu: 5m, memory: 16Mi }
+    limits: { memory: 256Mi }
+
+# Login through a bundled Dex with two local accounts, seeded with settings
+# from deploy/seed/ by palantarr.sh.
+auth:
+  enabled: true
+  # Bearer tokens: the CLI's login, checked by verify.
+  bearerTokens:
+    enabled: true
+  cookieSecure: false   # plain HTTP
+  # minikube's pod network, where its ingress-nginx and a gateway's proxies run.
+  oauth2Proxy:
+    trustedProxies: [10.244.0.0/16]
+  dex:
+    enabled: true
+    staticPasswords:
+      - { email: admin@example.com, username: admin, password: password }
+      - { email: user@example.com, username: user, password: password }
+  # E-readers sign in to the OPDS catalog, and what it links to (the demo
+  # plugins' artwork), with the admin login (verify checks it).
+  basicAuth:
+    paths:
+      - /api/v1/plugins/palantarr-opds/app
+      - /api/v1/downloads
+      - /api/v1/plugins/demo-books/images
+      - /api/v1/plugins/demo-manga-comics/images
+    htpasswd: "admin@example.com:$2y$05$mujZWWFSLV9pR7nR2WT0E.tRMvjxeWBewUumvljGolII2RGrIKpVy"

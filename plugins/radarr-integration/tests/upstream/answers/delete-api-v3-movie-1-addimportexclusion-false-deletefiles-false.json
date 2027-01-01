@@ -1,0 +1,5 @@
+{
+  "request": "DELETE /api/v3/movie/1?addImportExclusion=false&deleteFiles=false",
+  "status": 200,
+  "answer": ""
+}

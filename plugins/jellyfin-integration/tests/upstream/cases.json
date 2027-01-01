@@ -1,0 +1,74 @@
+[
+  {
+    "case": "a running Jellyfin reaches its check",
+    "call": "check.upstream",
+    "expect": { "ok": true }
+  },
+  {
+    "case": "what's been watched: The General, and what hasn't",
+    "call": "progress",
+    "input": {},
+    "expect": {
+      "items": [
+        {
+          "title": "The General",
+          "media_type": "movie",
+          "external_ids": { "tmdb": "961", "imdb": "tt0017925" },
+          "finished": true,
+          "count": 1
+        },
+        { "title": "Night of the Living Dead", "media_type": "movie", "external_ids": { "tmdb": "10331" }, "finished": false },
+        { "title": "The Twilight Zone", "media_type": "series", "external_ids": { "tvdb": "73587" }, "finished": false }
+      ]
+    }
+  },
+  {
+    "case": "progress: the films played, without the others; a series has no date to leave it out by",
+    "call": "progress",
+    "input": { "taken_up": true },
+    "expect": { "items": [{ "title": "The General", "finished": true, "count": 1 }] }
+  },
+  {
+    "case": "discover films: recently added",
+    "call": "discover",
+    "input": { "media_type": "movie" },
+    "expect": {
+      "lists": [
+        {
+          "id": "recent",
+          "items": [
+            {
+              "title": "The General",
+              "year": 1926,
+              "in_library": true,
+              "external_ids": { "tmdb": "961" },
+              "image": "plugin-image:96d6507d0dbb52a389569efa2e5ec383/Primary",
+              "link": "https://jellyfin.example/web/index.html#!/details?id=96d6507d0dbb52a389569efa2e5ec383"
+            },
+            { "title": "Night of the Living Dead", "year": 1968 }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "case": "discover.personal films: Jellyfin's own recommendations (because The General was watched)",
+    "call": "discover.personal",
+    "input": { "media_type": "movie" },
+    "expect": { "lists": [{ "id": "recommended", "items": [{ "title": "Night of the Living Dead" }] }] }
+  },
+  {
+    "case": "discover series: Jellyfin recommends films only, so no recommended list",
+    "call": "discover.personal",
+    "input": { "media_type": "series", "list": "recommended" },
+    "expect": { "lists": [] }
+  },
+  {
+    "case": "discover series, recent only",
+    "call": "discover",
+    "input": { "media_type": "series", "list": "recent" },
+    "expect": {
+      "lists": [{ "id": "recent", "items": [{ "title": "The Twilight Zone", "media_type": "series", "year": 1959 }] }]
+    }
+  }
+]

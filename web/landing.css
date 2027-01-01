@@ -1,0 +1,148 @@
+/* palantarr landing page. Standalone from the app's styles.css - this page is
+   pure static marketing served at `/` by any host (GitHub Pages, Cloudflare
+   Pages, or the instance itself). Theme-aware. */
+
+:root {
+  --bg-canvas: #f6f7f9;
+  --bg-surface: #ffffff;
+  --fg-primary: #1b2430;
+  --fg-muted: #5a6673;
+  --border: #e2e6ec;
+  --accent-primary: #5e6ad2;
+  --accent-2: #6a5cff;
+  --accent-ink: #ffffff;
+  --shadow: 0 1px 3px rgba(20,30,45,.08), 0 10px 30px rgba(20,30,45,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: #0f1012; --bg-surface: #141518; --fg-primary: #e7ecf2; --fg-muted: #9aa7b5;
+    --border: #24262b; --accent-primary: #7c85e8; --accent-2: #a78bfa;
+    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 12px 34px rgba(0,0,0,.3);
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg-canvas); color: var(--fg-primary);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent-primary); }
+
+/* ── Hero ─────────────────────────────────────────────────────────── */
+.hero {
+  background:
+    radial-gradient(1200px 400px at 50% -10%, color-mix(in srgb, var(--accent-primary) 18%, transparent), transparent),
+    var(--bg-canvas);
+  border-bottom: 1px solid var(--border);
+  padding: 72px 24px 56px;
+}
+.hero-inner { max-width: 780px; margin: 0 auto; text-align: center; }
+
+.hero-logo { width: auto; height: 150px; margin-bottom: 18px; }
+
+.wordmark { font-size: 60px; font-weight: 800; letter-spacing: 0.06em; line-height: 1; }
+.wordmark .po {
+  background: linear-gradient(120deg, var(--accent-primary), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.wordmark .rest { color: var(--fg-primary); }
+
+.tagline { font-size: 20px; font-weight: 600; margin: 18px 0 8px; color: var(--fg-primary); }
+.lede { font-size: 17px; color: var(--fg-muted); max-width: 640px; margin: 0 auto 26px; }
+
+.cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+.fineprint { font-size: 13px; color: var(--fg-muted); margin: 0; }
+
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px;
+  padding: 11px 20px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--bg-surface); color: var(--fg-primary); transition: transform .05s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--accent-primary); border-color: var(--accent-primary); color: var(--accent-ink); }
+.btn-ghost { background: transparent; }
+
+/* ── Features ─────────────────────────────────────────────────────── */
+main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+.features {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  margin: 48px 0;
+}
+@media (max-width: 800px) { .features { grid-template-columns: 1fr; } .wordmark { font-size: 46px; } }
+.feature {
+  background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px; box-shadow: var(--shadow);
+}
+.feature h3 { margin: 0 0 8px; font-size: 16px; }
+.feature p { margin: 0; color: var(--fg-muted); font-size: 14px; }
+
+/* ── What it's for ────────────────────────────────────────────────── */
+.uses { margin: 0 0 48px; }
+.uses h2 { font-size: 24px; text-align: center; margin: 0 0 24px; }
+.use { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; align-items: center; margin: 0 0 32px; }
+.use:nth-of-type(even) { grid-template-columns: 2fr 3fr; }
+.use:nth-of-type(even) img { order: 1; }
+.use img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top;
+  border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
+.use .use-phone { width: 60%; aspect-ratio: 3 / 4; justify-self: center; }
+.use h3 { margin: 0 0 8px; font-size: 20px; }
+.use p, .uses-note { margin: 0; color: var(--fg-muted); font-size: 15px; }
+.uses-note { text-align: center; }
+@media (max-width: 800px) { .use, .use:nth-of-type(even) { grid-template-columns: 1fr; gap: 14px; } .use:nth-of-type(even) img { order: 0; } }
+
+/* ── Download ─────────────────────────────────────────────────────── */
+.download { margin: 20px 0 60px; text-align: center; }
+.download h2 { font-size: 24px; margin-bottom: 6px; }
+.download-note { color: var(--fg-muted); font-size: 14px; max-width: 620px; margin: 0 auto 24px; }
+.download-note code { background: var(--bg-surface); border: 1px solid var(--border); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+.dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 800px) { .dl-grid { grid-template-columns: 1fr; } }
+.dl-card {
+  display: flex; flex-direction: column; gap: 4px; text-decoration: none;
+  background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 18px; text-align: left; box-shadow: var(--shadow); transition: transform .05s ease;
+}
+.dl-card:hover { transform: translateY(-2px); border-color: var(--accent-primary); }
+.dl-os { font-weight: 700; color: var(--fg-primary); }
+.dl-kind { font-size: 13px; color: var(--fg-muted); }
+
+/* Cards with a portable variant: the card is a wrapper, the installer link fills
+   it, and a ▾ toggle in the corner opens the portable option in a small menu. */
+.dl-card.has-alt { position: relative; padding: 0; }
+.dl-card.has-alt .dl-main {
+  display: flex; flex-direction: column; gap: 4px;
+  text-decoration: none; color: inherit;
+  padding: 16px 44px 16px 18px; border-radius: inherit;
+}
+.dl-alt-toggle {
+  position: absolute; top: 10px; right: 10px;
+  width: 28px; height: 28px; padding: 0; border-radius: 7px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 1px solid var(--border);
+  color: var(--fg-muted); font-size: 14px; line-height: 1; cursor: pointer;
+  transition: background .1s ease, color .1s ease, border-color .1s ease;
+}
+.dl-alt-toggle:hover,
+.dl-alt-toggle[aria-expanded="true"] {
+  background: var(--bg-canvas); border-color: var(--accent-primary); color: var(--fg-primary);
+}
+.dl-alt-menu {
+  position: absolute; top: 44px; right: 10px; z-index: 20;
+  min-width: 208px; padding: 6px; text-align: left;
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: 9px; box-shadow: var(--shadow);
+}
+.dl-alt-menu[hidden] { display: none; }
+.dl-alt-menu a {
+  display: block; padding: 8px 10px; border-radius: 6px;
+  text-decoration: none; color: var(--fg-primary); font-weight: 600; font-size: 14px;
+}
+.dl-alt-menu a:hover { background: color-mix(in srgb, var(--accent-primary) 14%, transparent); }
+.dl-alt-sub { display: block; margin-top: 1px; font-weight: 400; font-size: 12px; color: var(--fg-muted); }
+
+footer {
+  border-top: 1px solid var(--border); padding: 24px; font-size: 13px;
+  color: var(--fg-muted); display: flex; gap: 16px; align-items: center;
+  justify-content: space-between; flex-wrap: wrap;
+}
+footer .foot-mid { flex: 1 1 auto; text-align: center; min-width: 180px; }
+footer a { color: var(--fg-muted); display: inline-flex; align-items: center; }
+footer a:hover { filter: brightness(1.3); }

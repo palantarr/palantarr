@@ -1,0 +1,186 @@
+# Multi-user forward-auth overlay for Docker Compose.
+#
+# Run alongside compose.yaml:
+#   docker compose -f compose.yaml -f compose.auth.yaml up -d
+#
+# What this changes:
+# - Enables PALANTARR_REQUIRE_AUTH=true and PALANTARR_ADMINS on `server`.
+# - Unpublishes `web`'s host port (`ports: !reset []`) so browsers can ONLY
+#   reach palantarr through `auth-proxy` (nginx).
+# - Runs `auth-proxy` + `oauth2-proxy` + bundled `dex` (test accounts for
+#   trying it on this machine: admin@example.com / password, user@example.com /
+#   password; PALANTARR_ADMINS=admin@example.com to try it as admin).
+#   Before opening it to your network (PALANTARR_BIND), use your own OIDC
+#   provider and `--scale dex=0`: anyone could sign in as those.
+# - Trusts only verified emails (Dex's own accounts are).
+# - Locks each container down as compose.yaml does.
+# - Needs secrets of its own in .env: PALANTARR_AUTH_COOKIE_SECRET,
+#   PALANTARR_OIDC_CLIENT_SECRET and PALANTARR_LOGIN_SECRET (see
+#   .env.example), and PALANTARR_ADMINS. It won't start without.
+# - `web` sends PALANTARR_LOGIN_SECRET beside the user's headers, and
+#   `server` takes them only with it.
+# - Strips any client-supplied X-Auth-Request-* headers at `auth-proxy` and
+#   replaces them with the verified identity from `oauth2-proxy`.
+# - With PALANTARR_AUTH_BEARER_TOKENS=true, takes OIDC ID tokens as bearers
+#   (the command line's own login, the app's, scripts on /api/media/v1),
+#   issued to the login's client or one of PALANTARR_OIDC_EXTRA_AUDIENCES, as
+#   the chart's auth.bearerTokens does; the bundled Dex registers
+#   palantarr-cli and palantarr-app.
+# - On PALANTARR_BASIC_AUTH_PATHS, lets in a username and password from
+#   PALANTARR_BASIC_AUTH_USERS too, as the chart's auth.basicAuth does.
+#
+# To use an external OIDC provider (Authentik, Authelia, Keycloak, Pocket ID,
+# etc.), set PALANTARR_OIDC_* in .env (see .env.example and
+# docs/administering/docker.md).
+
+# The login's own network: `auth-proxy`, `oauth2-proxy` and `dex`. Fixed,
+# so oauth2-proxy can be told to take X-Forwarded-* from it alone. Another
+# range in PALANTARR_LOGIN_SUBNET if this one is taken here.
+x-login-subnet: &login-subnet "${PALANTARR_LOGIN_SUBNET:-172.31.255.0/28}"
+
+x-locked: &locked
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  deploy: { resources: { limits: { memory: 128M } } }
+
+services:
+  server:
+    environment:
+      PALANTARR_REQUIRE_AUTH: "true"
+      # Comma-separated emails that always hold the `admin` role: the server
+      # won't start behind a login without one.
+      PALANTARR_ADMINS: "${PALANTARR_ADMINS:?set PALANTARR_ADMINS in .env (see .env.example)}"
+      # The user's headers count only beside it, which `web` sends.
+      PALANTARR_LOGIN_SECRET: &login-secret "${PALANTARR_LOGIN_SECRET:?set PALANTARR_LOGIN_SECRET in .env (see .env.example)}"
+
+  # Never expose `web` directly on the host when auth is enabled: `server`
+  # trusts X-Auth-Request-Email arriving from `web`, so all browser traffic
+  # must pass through `auth-proxy`.
+  web:
+    ports: !reset []
+    environment:
+      PALANTARR_LOGIN_SECRET: *login-secret
+      # Told at /app-login, with bearer tokens on: where the app signs in,
+      # and as which client (one of PALANTARR_OIDC_EXTRA_AUDIENCES).
+      PALANTARR_APP_LOGIN: "${PALANTARR_AUTH_BEARER_TOKENS:-false}"
+      PALANTARR_APP_LOGIN_ISSUER: "${PALANTARR_OIDC_ISSUER_URL:-http://localhost:8080/dex}"
+      PALANTARR_APP_LOGIN_CLIENT_ID: "${PALANTARR_APP_LOGIN_CLIENT_ID:-palantarr-app}"
+      # The bundled Dex's: each sign-in as a client of its own, the token
+      # still for the one above. Not another provider's.
+      PALANTARR_APP_LOGIN_PER_DEVICE: "${PALANTARR_APP_LOGIN_PER_DEVICE:-${PALANTARR_OIDC_SKIP_DISCOVERY:-true}}"
+      PALANTARR_APP_LOGIN_SCOPE: "audience:server:client_id:${PALANTARR_APP_LOGIN_CLIENT_ID:-palantarr-app}"
+
+  # Edge reverse proxy: enforces forward-auth via oauth2-proxy, strips
+  # untrusted X-Auth-Request-* headers, and routes /oauth2 and /dex.
+  auth-proxy:
+    <<: *locked
+    # The web app's base: nginx as an unprivileged user, its pid and temp
+    # files in /tmp.
+    image: nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
+    # Its config, rendered from the template on start, and its pid and temp
+    # files.
+    tmpfs: ["/etc/nginx/conf.d:uid=101,gid=101", "/tmp:uid=101,gid=101"]
+    restart: unless-stopped
+    depends_on:
+      web: { condition: service_started }
+      oauth2-proxy: { condition: service_healthy }
+    # This machine only, unless PALANTARR_BIND says otherwise.
+    ports:
+      - "${PALANTARR_BIND:-127.0.0.1}:${PALANTARR_PORT:-8080}:8080"
+    environment:
+      # Paths for apps that sign in with a password (an e-reader), each a
+      # prefix, | between them: each plugin's guide names its own. The
+      # default matches nothing.
+      PALANTARR_BASIC_AUTH_PATHS: '${PALANTARR_BASIC_AUTH_PATHS:-(?!)}'
+    volumes:
+      - ./deploy/docker/auth/nginx.conf:/etc/nginx/templates/default.conf.template:ro
+      # Their accounts: an htpasswd file, each name a user's email.
+      - ${PALANTARR_BASIC_AUTH_USERS:-/dev/null}:/etc/palantarr/htpasswd:ro
+    networks: [ui, login]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/auth-healthz >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  # Signs users in against Dex (default) or any external OIDC provider and
+  # returns the user (X-Auth-Request-Email, -Preferred-Username, -Picture) to
+  # `auth-proxy` on /oauth2/auth subrequests.
+  oauth2-proxy:
+    <<: *locked
+    # The chart's version, its Alpine build: wget, to check its health with
+    # (the chart's probes need none). Its image runs as root: the chart's
+    # user instead.
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6-alpine@sha256:398b6e2ee5b8c9d61ae8f099236568b9eae9cdc28f5645542bb1e03d57d477ed
+    user: "65532:65532"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:4180/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    # The chart's alpha config: what it answers with, and the provider below.
+    command: ["--alpha-config=/etc/oauth2-proxy/alpha.yaml"]
+    volumes:
+      - ./deploy/helm/palantarr/files/oauth2-proxy.yaml:/etc/oauth2-proxy/alpha.yaml:ro
+    environment:
+      OAUTH2_PROXY_REVERSE_PROXY: "true"
+      # X-Forwarded-* only from the login's network: `auth-proxy`.
+      OAUTH2_PROXY_TRUSTED_PROXY_IPS: *login-subnet
+      OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
+      # Set PALANTARR_AUTH_COOKIE_SECURE=true in .env whenever served over HTTPS.
+      OAUTH2_PROXY_COOKIE_SECURE: ${PALANTARR_AUTH_COOKIE_SECURE:-false}
+      OAUTH2_PROXY_COOKIE_SAMESITE: "lax"
+      OAUTH2_PROXY_COOKIE_CSRF_PER_REQUEST: "true"
+      OAUTH2_PROXY_REDIRECT_URL: "${PALANTARR_PUBLIC_URL:-http://localhost:8080}/oauth2/callback"
+      # 16, 24 or 32 bytes (or base64url of 32): openssl rand -base64 32 | tr -- '+/' '-_'
+      OAUTH2_PROXY_COOKIE_SECRET: "${PALANTARR_AUTH_COOKIE_SECRET:?set PALANTARR_AUTH_COOKIE_SECRET in .env (see .env.example)}"
+      OAUTH2_PROXY_EMAIL_DOMAINS: "${PALANTARR_OIDC_EMAIL_DOMAINS:-*}"
+      # Non-browser clients (the CLI, the app, scripts): an ID token as a bearer,
+      # issued to the login's client or one of PALANTARR_OIDC_EXTRA_AUDIENCES.
+      OAUTH2_PROXY_SKIP_JWT_BEARER_TOKENS: "${PALANTARR_AUTH_BEARER_TOKENS:-false}"
+      # The provider, as the alpha config reads it. The defaults wire it to
+      # the bundled `dex` (the browser at the public /dex/auth, tokens and
+      # keys over the Compose network). For an external OIDC provider, set
+      # PALANTARR_OIDC_SKIP_DISCOVERY=false and LOGIN/REDEEM/JWKS to nothing.
+      PALANTARR_OIDC_PROVIDER: "${PALANTARR_OIDC_PROVIDER:-oidc}"
+      PALANTARR_OIDC_ISSUER_URL: "${PALANTARR_OIDC_ISSUER_URL:-http://localhost:8080/dex}"
+      PALANTARR_OIDC_CLIENT_ID: "${PALANTARR_OIDC_CLIENT_ID:-palantarr}"
+      PALANTARR_OIDC_CLIENT_SECRET: "${PALANTARR_OIDC_CLIENT_SECRET:?set PALANTARR_OIDC_CLIENT_SECRET in .env (see .env.example)}"
+      PALANTARR_OIDC_SKIP_DISCOVERY: "${PALANTARR_OIDC_SKIP_DISCOVERY:-true}"
+      # Unset, not empty: empty is no URL, for discovery to find.
+      PALANTARR_OIDC_LOGIN_URL: "${PALANTARR_OIDC_LOGIN_URL-http://localhost:8080/dex/auth}"
+      PALANTARR_OIDC_REDEEM_URL: "${PALANTARR_OIDC_REDEEM_URL-http://dex:5556/dex/token}"
+      PALANTARR_OIDC_JWKS_URL: "${PALANTARR_OIDC_JWKS_URL-http://dex:5556/dex/keys}"
+      PALANTARR_OIDC_ALLOW_UNVERIFIED_EMAIL: "${PALANTARR_OIDC_ALLOW_UNVERIFIED_EMAIL:-false}"
+      PALANTARR_OIDC_EXTRA_AUDIENCES: "${PALANTARR_OIDC_EXTRA_AUDIENCES:-palantarr-cli,palantarr-app}"
+    networks: [login]
+
+  # Bundled local OIDC provider (Dex) with static test accounts for trying
+  # multi-user mode locally. Unused when PALANTARR_OIDC_ISSUER_URL points at an
+  # external provider (you can skip starting it with `--scale dex=0`).
+  dex:
+    <<: *locked
+    image: ghcr.io/dexidp/dex:v2.41.1@sha256:bc7cfce7c17f52864e2bb2a4dc1d2f86a41e3019f6d42e81d92a301fad0c8a1d
+    restart: unless-stopped
+    command: ["dex", "serve", "/etc/dex/config.yaml"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:5556/dex/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    # It renders its config into /tmp on start.
+    tmpfs: ["/tmp:mode=1777"]
+    networks: [login]
+    environment:
+      DEX_CLIENT_SECRET: "${PALANTARR_OIDC_CLIENT_SECRET:?set PALANTARR_OIDC_CLIENT_SECRET in .env (see .env.example)}"
+      APP_CLIENT: "${PALANTARR_APP_LOGIN_CLIENT_ID:-palantarr-app}"
+    volumes:
+      - ./deploy/docker/auth/dex.yaml:/etc/dex/config.yaml:ro
+      - ./deploy/helm/palantarr/files/dex-app-clients.tmpl:/etc/dex/app-clients.tmpl:ro
+
+networks:
+  login:
+    ipam:
+      config: [{ subnet: *login-subnet }]

@@ -1,0 +1,115 @@
+[
+  {
+    "case": "reachable",
+    "call": "check.upstream",
+    "expect": { "ok": true }
+  },
+  {
+    "case": "a fresh Lidarr reports itself unhealthy (no indexer or download client)",
+    "call": "check.health",
+    "expect": { "ok": false }
+  },
+  {
+    "case": "its library: the artist, by MusicBrainz id, with album and track counts, one track on hand",
+    "call": "library",
+    "input": {},
+    "expect": [
+      {
+        "id": "056e4f3e-d505-4dad-8ec1-d04f521cbb56", "media_type": "music", "title": "Daft Punk",
+        "subtitle": "4 albums · 1 tracks", "available": true,
+        "link": "https://lidarr.example/artist/056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+        "external_ids": { "musicbrainz": "056e4f3e-d505-4dad-8ec1-d04f521cbb56" },
+        "fields": {
+          "artist": ["Daft Punk"], "albums": 4, "tracks_have": 1, "missing_tracks": 107, "release_status": "ended",
+          "rating": 9.3
+        }
+      }
+    ]
+  },
+  {
+    "case": "a month's album releases",
+    "call": "calendar",
+    "input": { "start": "2013-05-01", "end": "2013-05-31" },
+    "expect": [
+      {
+        "id": "album:4", "media_type": "music", "title": "Random Access Memories", "subtitle": "Daft Punk",
+        "label": "Album", "at": "2013-05-17T00:00:00Z", "all_day": true, "available": false,
+        "image": "plugin-image:Albums/4/cover.jpg",
+        "link": "https://lidarr.example/artist/056e4f3e-d505-4dad-8ec1-d04f521cbb56"
+      }
+    ]
+  },
+  {
+    "case": "search: the artist it has, as it has it, then others it hasn't",
+    "call": "search",
+    "input": { "q": "Daft Punk", "media_type": "music" },
+    "expect": [
+      { "id": "056e4f3e-d505-4dad-8ec1-d04f521cbb56", "title": "Daft Punk", "in_library": true, "available": true, "image": "plugin-image:1/poster.jpg", "link": "https://lidarr.example/artist/056e4f3e-d505-4dad-8ec1-d04f521cbb56" },
+      { "id": "80846e42-6bba-4fed-9d08-f095b15f28ec", "title": "Daft Punk NFT", "in_library": false, "link": null, "image": null },
+      "..."
+    ]
+  },
+  {
+    "case": "an artist it has by MusicBrainz id, from its library: on hand, with its track's file",
+    "call": "item",
+    "input": { "media_type": "music", "item_id": "056e4f3e-d505-4dad-8ec1-d04f521cbb56" },
+    "expect": {
+      "id": "056e4f3e-d505-4dad-8ec1-d04f521cbb56", "title": "Daft Punk", "available": true,
+      "link": "https://lidarr.example/artist/056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+      "files": [{ "name": "Discovery (2001)/01 - One More Time.flac", "size_bytes": 8875 }]
+    }
+  },
+  {
+    "case": "requesting an artist it has one track of 108: partially available",
+    "call": "request",
+    "input": { "media_type": "music", "item_id": "056e4f3e-d505-4dad-8ec1-d04f521cbb56" },
+    "expect": { "status": "partially_available", "message": "Already in Lidarr" }
+  },
+  {
+    "case": "request status: an artist it has one track of 108 is partially available, one it hasn't is left out",
+    "call": "request_status",
+    "input": [
+      { "media_type": "music", "item_id": "056e4f3e-d505-4dad-8ec1-d04f521cbb56" },
+      { "media_type": "music", "item_id": "a74b1b7f-71a5-4011-9441-d0b5e4122711" }
+    ],
+    "expect": [{ "media_type": "music", "item_id": "056e4f3e-d505-4dad-8ec1-d04f521cbb56", "status": "partially_available" }]
+  },
+  {
+    "case": "the artists dataset, one track on hand",
+    "call": "dataset",
+    "input": "artists",
+    "expect": {
+      "rows": [{ "title": "Daft Punk", "available": "yes", "albums": 4, "tracks_have": 1, "missing_tracks": 107, "size_bytes": 8875, "status": "ended" }]
+    }
+  },
+  {
+    "case": "an empty queue",
+    "call": "queue",
+    "input": {},
+    "expect": { "items": [] }
+  },
+  {
+    "case": "an empty history",
+    "call": "history",
+    "input": {},
+    "expect": { "items": [] }
+  },
+  {
+    "case": "a problem with a title it has: it searches for it again",
+    "call": "problem.report",
+    "input": { "media_type": "music", "item_id": "056e4f3e-d505-4dad-8ec1-d04f521cbb56", "message": "no sound" },
+    "expect": { "handled": true, "action": "search_triggered" }
+  },
+  {
+    "case": "a problem with a title it hasn't: not handled",
+    "call": "problem.report",
+    "input": { "media_type": "music", "item_id": "a74b1b7f-71a5-4011-9441-d0b5e4122711", "message": "no sound" },
+    "expect": { "handled": false, "message": "Item not in library" }
+  },
+  {
+    "case": "a removal not asking for the files keeps them (last: it takes the title out)",
+    "call": "media.remove",
+    "input": { "media_type": "music", "item_id": "056e4f3e-d505-4dad-8ec1-d04f521cbb56" },
+    "expect": { "item_id": "056e4f3e-d505-4dad-8ec1-d04f521cbb56", "title": "Daft Punk", "deleted_files": false }
+  }
+]

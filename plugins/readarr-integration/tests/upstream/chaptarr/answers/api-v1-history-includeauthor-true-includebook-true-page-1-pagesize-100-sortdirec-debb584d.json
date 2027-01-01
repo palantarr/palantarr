@@ -1,0 +1,309 @@
+{
+  "request": "GET /api/v1/history?includeAuthor=true&includeBook=true&page=1&pageSize=100&sortDirection=descending&sortKey=date",
+  "status": 200,
+  "answer": {
+    "page": 1,
+    "pageSize": 100,
+    "records": [
+      {
+        "author": {
+          "added": "2026-12-07T20:58:21Z",
+          "audiobookFolder": "/books/audiobooks/Bram Stoker",
+          "audiobookMetadataProfileId": 1,
+          "audiobookMonitorExisting": 2,
+          "audiobookMonitorFuture": false,
+          "audiobookMonitorNewItems": "none",
+          "audiobookMonitored": true,
+          "audiobookQualityProfileId": 2,
+          "audiobookRootFolderPath": "/books/audiobooks",
+          "audiobookTags": [],
+          "authorName": "Bram Stoker",
+          "authorNameLastFirst": "Stoker, Bram",
+          "born": "1847-11-08T00:00:00Z",
+          "cleanName": "bramstoker",
+          "died": "1912-04-20T00:00:00Z",
+          "ebookFolder": "/books/ebooks/Bram Stoker",
+          "ebookMetadataProfileId": 2,
+          "ebookMonitorExisting": 2,
+          "ebookMonitorFuture": false,
+          "ebookMonitorNewItems": "none",
+          "ebookMonitored": true,
+          "ebookQualityProfileId": 1,
+          "ebookRootFolderPath": "/books/ebooks",
+          "ebookTags": [],
+          "ended": true,
+          "foreignAuthorId": "hc:136218",
+          "genres": [],
+          "id": 1,
+          "images": [
+            {
+              "coverType": "poster",
+              "extension": ".jpg",
+              "hash": "809f47436047bd605db8875f61d00157aff97fcd",
+              "url": "https://assets.hardcover.app/authors/136218/6209517-L.jpg"
+            },
+            {
+              "coverType": "poster",
+              "extension": ".jpg",
+              "hash": "188fe0293cbcbffa8a7b08847cbbf8731a90aa42",
+              "url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/authors/1202438456i/6988.jpg"
+            },
+            {
+              "coverType": "poster",
+              "extension": ".jpg",
+              "hash": "897ddd418ab8b538fbfa41e00f6ef37d0f7ebaf3",
+              "url": "https://m.media-amazon.com/images/I/41oJLwbREmL.jpg"
+            }
+          ],
+          "initialScanPaths": [],
+          "lastSelectedMediaType": "audiobook",
+          "links": [
+            {
+              "name": "amazon",
+              "url": "https://www.amazon.com/stores/author/B000AQ3N1C/about"
+            },
+            {
+              "name": "goodreads",
+              "url": "https://www.goodreads.com/author/show/6988.Bram_Stoker"
+            },
+            {
+              "name": "hardcover",
+              "url": "https://hardcover.app/authors/bram-stoker"
+            }
+          ],
+          "monitored": true,
+          "overview": "Abraham \"Bram\" Stoker was an Irish author, best known today for his 1897 Gothic novel Dracula. During his lifetime, he was better known as the personal assistant of actor Henry Irving and business manager of the Lyceum Theatre in London, which Irving owned.",
+          "path": "/books/audiobooks/Bram Stoker",
+          "pseudonyms": [
+            "Stoker, Bram"
+          ],
+          "ratings": {
+            "popularity": 0,
+            "value": 0,
+            "votes": 0
+          },
+          "sortName": "Bram Stoker",
+          "sortNameLastFirst": "stoker, bram",
+          "statistics": {
+            "availableBookCount": 0,
+            "bookCount": 0,
+            "bookFileCount": 0,
+            "percentOfBooks": 0,
+            "sizeOnDisk": 0,
+            "totalBookCount": 0
+          },
+          "status": "ended",
+          "tags": []
+        },
+        "authorId": 1,
+        "book": {
+          "addOptions": {
+            "addType": "manual",
+            "monitorBook": true,
+            "searchForNewBook": false
+          },
+          "added": "2026-12-07T20:58:21Z",
+          "anyEditionOk": false,
+          "asin": "B0BY7DGWRV",
+          "audibleASIN": "B0BY7DGWRV",
+          "audiobookMonitored": false,
+          "author": {
+            "added": "2026-12-07T20:58:21Z",
+            "audiobookFolder": "/books/audiobooks/Bram Stoker",
+            "audiobookMetadataProfileId": 1,
+            "audiobookMonitorExisting": 2,
+            "audiobookMonitorFuture": false,
+            "audiobookMonitorNewItems": "none",
+            "audiobookMonitored": true,
+            "audiobookQualityProfileId": 2,
+            "audiobookRootFolderPath": "/books/audiobooks",
+            "audiobookTags": [],
+            "authorName": "Bram Stoker",
+            "authorNameLastFirst": "Stoker, Bram",
+            "born": "1847-11-08T00:00:00Z",
+            "cleanName": "bramstoker",
+            "died": "1912-04-20T00:00:00Z",
+            "ebookFolder": "/books/ebooks/Bram Stoker",
+            "ebookMetadataProfileId": 2,
+            "ebookMonitorExisting": 2,
+            "ebookMonitorFuture": false,
+            "ebookMonitorNewItems": "none",
+            "ebookMonitored": true,
+            "ebookQualityProfileId": 1,
+            "ebookRootFolderPath": "/books/ebooks",
+            "ebookTags": [],
+            "ended": true,
+            "foreignAuthorId": "hc:136218",
+            "genres": [],
+            "id": 1,
+            "images": [
+              {
+                "coverType": "poster",
+                "extension": ".jpg",
+                "hash": "809f47436047bd605db8875f61d00157aff97fcd",
+                "url": "https://assets.hardcover.app/authors/136218/6209517-L.jpg"
+              },
+              {
+                "coverType": "poster",
+                "extension": ".jpg",
+                "hash": "188fe0293cbcbffa8a7b08847cbbf8731a90aa42",
+                "url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/authors/1202438456i/6988.jpg"
+              },
+              {
+                "coverType": "poster",
+                "extension": ".jpg",
+                "hash": "897ddd418ab8b538fbfa41e00f6ef37d0f7ebaf3",
+                "url": "https://m.media-amazon.com/images/I/41oJLwbREmL.jpg"
+              }
+            ],
+            "initialScanPaths": [],
+            "lastSelectedMediaType": "audiobook",
+            "links": [
+              {
+                "name": "amazon",
+                "url": "https://www.amazon.com/stores/author/B000AQ3N1C/about"
+              },
+              {
+                "name": "goodreads",
+                "url": "https://www.goodreads.com/author/show/6988.Bram_Stoker"
+              },
+              {
+                "name": "hardcover",
+                "url": "https://hardcover.app/authors/bram-stoker"
+              }
+            ],
+            "monitored": true,
+            "overview": "Abraham \"Bram\" Stoker was an Irish author, best known today for his 1897 Gothic novel Dracula. During his lifetime, he was better known as the personal assistant of actor Henry Irving and business manager of the Lyceum Theatre in London, which Irving owned.",
+            "path": "/books/audiobooks/Bram Stoker",
+            "pseudonyms": [
+              "Stoker, Bram"
+            ],
+            "ratings": {
+              "popularity": 0,
+              "value": 0,
+              "votes": 0
+            },
+            "sortName": "Bram Stoker",
+            "sortNameLastFirst": "stoker, bram",
+            "statistics": {
+              "availableBookCount": 0,
+              "bookCount": 0,
+              "bookFileCount": 0,
+              "percentOfBooks": 0,
+              "sizeOnDisk": 0,
+              "totalBookCount": 0
+            },
+            "status": "ended",
+            "tags": []
+          },
+          "authorId": 1,
+          "authorTitle": "stoker, bram Dracula",
+          "availableNarratorCredits": [],
+          "availableNarrators": [],
+          "baseBookId": "hc:58472",
+          "ebookMonitored": true,
+          "foreignBookId": "hc:58472",
+          "foreignEditionId": "gr:40771027-ebook",
+          "genres": [
+            "Adventure",
+            "Audiobook",
+            "Book Club",
+            "Children",
+            "Classics",
+            "Comics",
+            "English",
+            "Fantasy",
+            "Fiction",
+            "Gothic",
+            "History",
+            "Horror",
+            "Horror tales",
+            "Literature",
+            "Mystery",
+            "Paranormal",
+            "Science fiction",
+            "Suspense",
+            "Thriller",
+            "Transylvania (Romania)",
+            "Vampires",
+            "Young Adult"
+          ],
+          "goodreadsWorkId": "gr:109103605",
+          "hardcoverBookId": "hc:58472",
+          "hasFiles": true,
+          "id": 1,
+          "images": [
+            {
+              "coverType": "cover",
+              "extension": ".jpg",
+              "url": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1531184550i/40771027.jpg"
+            }
+          ],
+          "isOmnibus": true,
+          "links": [
+            {
+              "name": "hardcover",
+              "url": "https://hardcover.app/books/dracula-09a1d659-a61a-47aa-8387-39ce0359e0ac"
+            },
+            {
+              "name": "goodreads",
+              "url": "https://www.goodreads.com/book/show/40771027"
+            }
+          ],
+          "localBookId": "1",
+          "mediaType": "ebook",
+          "monitored": true,
+          "narratorNames": [],
+          "narrators": [],
+          "overview": "",
+          "pageCount": 238,
+          "ratings": {
+            "popularity": 6204559.79,
+            "value": 4.03,
+            "votes": 1539593
+          },
+          "releaseDate": "2012-05-17T00:00:00Z",
+          "remoteCover": "",
+          "seriesLabels": [],
+          "seriesTitle": "",
+          "title": "Dracula",
+          "titleSlug": "dracula-09a1d659-a61a-47aa-8387-39ce0359e0ac"
+        },
+        "bookId": 1,
+        "customFormatScore": 0,
+        "customFormats": [],
+        "data": {
+          "customFormatScore": null,
+          "downloadClient": null,
+          "downloadClientName": null,
+          "droppedPath": "/books/ebooks/Bram Stoker/Dracula/Dracula - Bram Stoker.epub",
+          "fileId": "1",
+          "importedPath": "/books/ebooks/Bram Stoker/Dracula/Dracula - Bram Stoker.epub",
+          "indexerFlags": "0",
+          "releaseGroup": null,
+          "size": "1247"
+        },
+        "date": "2026-12-07T20:58:56Z",
+        "eventType": "bookFileImported",
+        "id": 1,
+        "quality": {
+          "quality": {
+            "id": 3,
+            "isConversionTarget": false,
+            "name": "EPUB"
+          },
+          "revision": {
+            "isRepack": false,
+            "real": 0,
+            "version": 1
+          }
+        },
+        "qualityCutoffNotMet": false,
+        "sourceTitle": "Dracula - Bram Stoker"
+      }
+    ],
+    "sortDirection": "descending",
+    "sortKey": "date",
+    "totalRecords": 1
+  }
+}

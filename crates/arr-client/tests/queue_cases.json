@@ -1,0 +1,37 @@
+{
+  "status": [
+    { "case": "downloading normally", "status": "downloading", "tracked_status": "ok", "tracked_state": "downloading", "error": null, "expect": "downloading" },
+    { "case": "download client reports a stall", "status": "downloading", "tracked_status": "warning", "tracked_state": "downloading", "error": "The download is stalled with no connections", "expect": "stalled" },
+    { "case": "downloading but tracked as an error", "status": "downloading", "tracked_status": "error", "tracked_state": "downloading", "error": null, "expect": "failed" },
+    { "case": "a warning without an error", "status": "warning", "tracked_status": "warning", "tracked_state": "downloading", "error": null, "expect": "stalled" },
+    { "case": "a warning tracked as an error", "status": "warning", "tracked_status": "error", "tracked_state": "downloading", "error": null, "expect": "failed" },
+    { "case": "waiting for its turn", "status": "queued", "tracked_status": "ok", "tracked_state": "downloading", "error": null, "expect": "queued" },
+    { "case": "held by a delay profile", "status": "delay", "tracked_status": "ok", "tracked_state": "downloading", "error": null, "expect": "queued" },
+    { "case": "paused in the client", "status": "paused", "tracked_status": "ok", "tracked_state": "downloading", "error": null, "expect": "paused" },
+    { "case": "downloaded, waiting to import", "status": "completed", "tracked_status": "ok", "tracked_state": "importPending", "error": null, "expect": "importing" },
+    { "case": "import blocked", "status": "completed", "tracked_status": "warning", "tracked_state": "importBlocked", "error": "No files found are eligible for import", "expect": "importing" },
+    { "case": "importing", "status": "completed", "tracked_status": "ok", "tracked_state": "importing", "error": null, "expect": "importing" },
+    { "case": "imported", "status": "completed", "tracked_status": "ok", "tracked_state": "imported", "error": null, "expect": "completed" },
+    { "case": "failed, waiting to be handled", "status": "failed", "tracked_status": "error", "tracked_state": "failedPending", "error": null, "expect": "failed" },
+    { "case": "failed", "status": "completed", "tracked_status": "error", "tracked_state": "failed", "error": null, "expect": "failed" },
+    { "case": "a status from a newer version", "status": "fetchingMetadata", "tracked_status": "ok", "tracked_state": "downloading", "error": null, "expect": "downloading" },
+    { "case": "nothing said at all", "status": null, "tracked_status": null, "tracked_state": null, "error": null, "expect": "downloading" }
+  ],
+  "timeleft": [
+    { "raw": "01:02:03", "expect": 3723 },
+    { "raw": "1.02:00:05", "expect": 93605 },
+    { "raw": "00:00:07.1234567", "expect": 7 },
+    { "raw": "", "expect": null },
+    { "raw": "soon", "expect": null },
+    { "raw": "-01:00:00", "expect": null }
+  ],
+  "history": [
+    { "raw": "grabbed", "expect": "grabbed" },
+    { "raw": "downloadFolderImported", "expect": "imported" },
+    { "raw": "trackFileImported", "expect": "imported" },
+    { "raw": "bookFileImported", "expect": "imported" },
+    { "raw": "downloadFailed", "expect": "failed" },
+    { "raw": "movieFileDeleted", "expect": "deleted" },
+    { "raw": "episodeFileRenamed", "expect": null }
+  ]
+}
