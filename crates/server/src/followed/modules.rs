@@ -131,9 +131,17 @@ impl Modules {
         true
     }
 
-    /// Once what's under way is done.
+    /// Once what's under way is done: one asked for too, which is said to be
+    /// under way before it has its turn.
     pub async fn settled(&self) {
-        let _done = self.turn.lock().await;
+        loop {
+            let done = self.turn.lock().await;
+            if !self.said.locked().taking.values().any(|t| t.failed.is_none() && t.progress.error.is_none()) {
+                return;
+            }
+            drop(done);
+            tokio::time::sleep(Duration::from_millis(10)).await;
+        }
     }
 
     /// Those that failed are tried on the next pass that gets through,
@@ -527,6 +535,18 @@ mod tests {
         cut_off(async move { assert!(theirs.ask(&s, &f, "slow")) }).await;
         assert_eq!(why(&modules, "slow").as_deref(), Some(CUT_OFF));
         assert!(modules.failed_lately(&slow), "tried again after its wait");
+    }
+
+    /// Asked for, it's under way at once, though its turn comes later.
+    #[tokio::test]
+    async fn one_just_asked_for_is_waited_for() {
+        let app = Router::new().route("/api/v1/modules/short", get(|| async { vec![b'x'; 8] }));
+        let (s, f, modules) = following(app).await;
+        let (modules, short) = (Arc::new(modules), module("short", 10));
+        modules.said.locked().offered.insert("short".into(), short);
+        assert!(modules.ask(&s, &f, "short"));
+        modules.settled().await;
+        assert!(why(&modules, "short").is_some(), "it has ended");
     }
 
     #[tokio::test]
