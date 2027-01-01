@@ -41,10 +41,9 @@ docker compose pull
 docker compose up -d
 ```
 
-**Nothing is published yet:** until it is, use Git and build the images in
-place of the pull (bash and Docker; the first build is slow). The Plugin
-store has nothing to install either, so the default plugins run as
-containers. In `.env`:
+To run images you build yourself, use Git and build them in place of the
+pull (bash and Docker; the first build is slow). The Plugin store has nothing
+of yours to install, so the default plugins run as containers. In `.env`:
 
 ```dotenv
 PALANTARR_DEFAULT_PLUGINS=

@@ -9,9 +9,6 @@ compares them.
 
 ## Install palantarr
 
-**Nothing is published yet:** until it is, the only way to run it is a local
-cluster with images you build ([The dev loop](../developing/palantarr/dev-loop.md)).
-
 Every release publishes two charts to `oci://ghcr.io/palantarr/charts/`
 (source in `deploy/helm/`):
 
