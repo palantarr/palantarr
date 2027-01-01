@@ -10544,6 +10544,18 @@ its place; a behaviour fix starts as a failing test (principle 8).
      - Decided (owner, 2026-12-31): an open port is fine to begin with. The
        guide says the other ways too (a private network, a relay on a rented
        server) and what each shows of the home network; that can wait.
+     - Decided (owner, 2027-01-01): no public authority is needed. The apps are
+       told its certificate's SHA-256 and trust that one there; a browser goes
+       by what its device trusts.
+     - **Done** (720204f9, 613d59cb, 7ee50d45,
+       [Kubernetes](administering/kubernetes.md#large-media-by-an-address-of-its-own)),
+       its proof `./palantarr.sh media-address` (7834afb5).
+     - Left:
+       - [ ] The guide's other ways in, and what each shows of the home
+         network.
+       - [ ] Proof in a cluster, by its Ingress, and of a session's stream.
+       - [ ] The app's own window on a server, keeping no copy, goes by what
+         its device trusts, as a browser does.
 
 285. **A plugin installed from the store on Kubernetes reads the library**
      (from 283): the chart's own are given `plugins.media` and `plugins.env`,
