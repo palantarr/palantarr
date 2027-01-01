@@ -92,6 +92,8 @@ jobs:
           PALANTARR_COMMIT: ${{ github.sha }}
           TAGS: ${{ steps.meta.outputs.tags }}
           CACHE_FROM: gha
+          # The signing step reads the digest from what it says; its provenance is the image's.
+          BUILDX_METADATA_PROVENANCE: disabled
         with:
           source: .
           files: |

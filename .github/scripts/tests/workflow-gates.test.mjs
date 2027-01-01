@@ -209,6 +209,27 @@ test("a job's right to write is its own, or its workflow's, or its caller's", ()
   assert.equal(may("on:\n  workflow_call:\npermissions:\n  contents: read\n"), false, "its caller's, but for no more than it says");
 });
 
+test("a push to main skips nothing because something before it was skipped", () => {
+  const all = jobs(read("ci.yml"));
+  assert.ok(all.images.needs.includes("workspace"), "what the images are built from is compiled once for them all");
+  const condition = (name) => all[name].text.match(/^    if: ?(.*\n(?:      .*\n)*)/m)?.[1] ?? "";
+  // A release's own, and what waits for one, run only with all before them done.
+  const released = (name) => (/refs\/tags\/v/.test(condition(name)) && !/\|\|/.test(condition(name))) || (!condition(name) && all[name].needs.some(released));
+  for (const name of Object.keys(all)) {
+    if (released(name)) continue;
+    const before = [...upstream(all, name)].filter((n) => n !== name && /outputs|github\./.test(condition(n)));
+    if (before.length) assert.match(condition(name), /!failure\(\) && !cancelled\(\)/, `${name} is skipped with any of ${before.join(", ")}`);
+  }
+});
+
+test("what a build says of itself reaches the signing step short enough for an environment variable", () => {
+  for (const [name, job] of Object.entries(jobs(read("images.yml")))) {
+    if (!/outputs\.metadata/.test(code(job))) continue;
+    // A plugin's provenance, pushed beside its image, is over the 128 KiB one may hold.
+    assert.match(code(job), /BUILDX_METADATA_PROVENANCE: disabled/, name);
+  }
+});
+
 /** What needs a right to write: pushing to the registry, and signing. */
 const NEEDS = { packages: /registry: ghcr\.io[\s\S]*(push: |docker push|helm push|oras push)/, "id-token": /cosign sign/ };
 

@@ -149,7 +149,7 @@ jobs:
   # scope of its own (binary-<image>), so an image job pulls only its own.
   workspace:
     needs: [changes, rust]
-    if: needs.changes.outputs.code == 'true'
+    if: ${{ !failure() && !cancelled() && needs.changes.outputs.code == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -195,7 +195,7 @@ jobs:
   # store's): a release's names the release's plugins by the digests the
   # images job pushed.
   indexed-images:
-    if: github.event_name != 'pull_request' && needs.changes.outputs.code == 'true'
+    if: ${{ !failure() && !cancelled() && github.event_name != 'pull_request' && needs.changes.outputs.code == 'true' }}
     needs: [changes, components, images]
     permissions:
       contents: read
