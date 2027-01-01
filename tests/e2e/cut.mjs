@@ -100,6 +100,13 @@ export const SIZES = [{ width: 1920, height: 1080 }, { width: 1024, height: 768 
 const AGAIN_MS = 500;
 const TRIES = 20;
 
+/** Resolves once what moves on `page` has come to rest (a menu sliding
+ *  away): a slow browser draws it at one place for longer than AGAIN_MS. What
+ *  moves without end is left to. */
+const atRest = (page) => page.evaluate(() => Promise.allSettled(document.getAnimations()
+  .filter((a) => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime))
+  .map((a) => a.finished)).then(() => {}));
+
 /** What's cut off on `page` at each of `sizes`, as `<width>x<height>: …`,
  *  once it's the same twice running; left at the first. */
 export async function cutAtSizes(page, sizes = SIZES) {
@@ -110,6 +117,7 @@ export async function cutAtSizes(page, sizes = SIZES) {
     for (let n = 0; n < TRIES && cut.join() !== before; n++) {
       before = n ? cut.join() : null;
       await page.waitForTimeout(AGAIN_MS);
+      await atRest(page);
       cut = await cutOff(page);
     }
     found.push(...cut.map((what) => `${size.width}x${size.height}: ${what}`));

@@ -78,6 +78,13 @@ test('what is cut off is found, and what only looks it is not', async ({ page })
   ]);
 });
 
+test('what is still on its way out is not cut off', async ({ page }) => {
+  // Longer on its way than two looks are apart, as in a browser slow to draw.
+  await page.setContent(`<style>nav { position: fixed; left: 0; width: 250px; transition: left 3s steps(1, jump-both) }
+    @media (max-width: 500px) { nav { left: -300px } }</style><nav><button style="width:100%">a menu sliding away</button></nav>`);
+  expect(await cutAtSizes(page, [SIZES[2], SIZES[0]])).toEqual([]);
+});
+
 test("Home's tiles grow to be whole, and are as laid out again once wide", async ({ page }) => {
   const places = () => page.locator('.home-grid .grid-stack-item').evaluateAll((items) => items.map(({ gridstackNode: { x, y, w, h } }) => [x, y, w, h].join()));
   await page.setViewportSize(SIZES[0]);
