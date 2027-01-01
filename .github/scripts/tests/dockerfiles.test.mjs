@@ -78,7 +78,7 @@ test("the dependencies compile in the workspace build's file, under its ignore f
   const block = (name) => bake.match(new RegExp(`^target "${name}" \\{\n(?:.*\n)*?\\}`, "m"))?.[0] ?? "";
   assert.match(block("workspace-deps"), /dockerfile = "deploy\/docker\/workspace-build.Dockerfile"\n\s*target\s*= "deps"/);
   assert.match(block("workspace-build"), /rust-builder = "target:rust-builder"/);
-  assert.match(block("workspace-build"), /cache-from = cache_from\("workspace-deps"\)/);
+  assert.match(block("workspace-build"), /cache-from = .*cache_from\("workspace-deps"\)/);
 });
 
 test("a module carrying files that aren't in the repository is built with them, in its image and released", () => {
@@ -92,6 +92,21 @@ test("a module carrying files that aren't in the repository is built with them, 
   const fetched = released.indexOf("bake -f docker-bake.hcl module-files");
   assert.ok(fetched > 0 && fetched < released.indexOf("cargo build --release --locked --target wasm32-wasip2"));
   assert.match(released, /PALANTARR_MODULE_FILES: \$\{\{ github\.workspace \}\}\/target\/module-files/);
+});
+
+// A target others are built from is built before their caches are looked at:
+// without a cache of its own, each image's job compiles it again.
+test("what compiles the workspace has a cache of its own, which CI fills and every image's job reads", () => {
+  const targets = [...read("docker-bake.hcl").matchAll(/^target "([^"]+)" \{\n(?:.*\n)*?\}/gm)];
+  const compiles = (block) => /workspace-build\.Dockerfile"|inherits\s*= \["workspace-build"\]/.test(block);
+  const scopes = targets.filter(([block]) => compiles(block)).map(([block, name]) => {
+    const scope = block.match(/cache-to\s*= cache_to\("([^"]+)"/)?.[1];
+    assert.ok(scope, `${name} writes none`);
+    assert.ok(block.includes(`cache_from("${scope}")`), `${name} doesn't read its own`);
+    return scope;
+  });
+  assert.ok(scopes.length >= 4, `${scopes}`);
+  assert.equal(new Set(scopes).size, scopes.length, `one each: ${scopes}`);
 });
 
 test("each Rust image builds from its own binary alone, not the layer with every one", () => {

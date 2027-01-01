@@ -74,17 +74,22 @@ target "workspace-deps" {
   cache-to   = cache_to("workspace-deps", "max")
 }
 
+# Every binary. It and the two below have a cache of their own: an image's
+# build makes them before it looks at its binary's.
 target "workspace-build" {
   context    = "."
   dockerfile = "deploy/docker/workspace-build.Dockerfile"
   contexts   = { rust-builder = "target:rust-builder" }
-  cache-from = cache_from("workspace-deps")
+  cache-from = concat(cache_from("workspace-deps"), cache_from("workspace-build"))
+  cache-to   = cache_to("workspace-build", "min")
 }
 
 # The server with the WebAssembly plugin host, on workspace-build's compile.
 target "workspace-build-plugin-host" {
-  inherits = ["workspace-build"]
-  target   = "plugin-host"
+  inherits   = ["workspace-build"]
+  target     = "plugin-host"
+  cache-from = concat(cache_from("workspace-deps"), cache_from("workspace-plugin-host"))
+  cache-to   = cache_to("workspace-plugin-host", "min")
 }
 
 # The files a plugin's module carries that aren't in the repository: the
