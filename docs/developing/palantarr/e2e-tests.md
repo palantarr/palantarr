@@ -253,6 +253,30 @@ real catalogue, a held comic the catalogue can't be matched to, a PDF, a
 series of several books, audiobooks, other book servers, the device's own
 containers made again, and an update to another version.
 
+## Large media by an address of its own
+
+```sh
+./palantarr.sh media-address                       # this checkout's images, built first
+./palantarr.sh media-address --keep                # both stacks left up, to look at
+```
+
+The app at one address and its media at another, behind TLS with a
+certificate made for the run that nobody public signed. An open film is
+played and downloaded, by `tests/e2e/media-address/run.sh`'s steps:
+
+1. `untrusted`: a browser that doesn't trust the certificate is told so by the
+   player, a download and the Settings card, and uses the app's address once
+   an admin has it so.
+2. `trusted`: one that does gets every byte from the media address, which
+   answers nothing else and is sent nobody's login.
+3. `device`: a server following this one (as the app runs it), told the
+   certificate's fingerprint, plays and keeps the film from there.
+4. `away`, with the media address gone: the kept film plays, and a browser
+   says what's out of reach.
+
+Not covered: a session's stream, the app's own window, and a cluster's
+Ingress.
+
 ## In CI
 
 The `e2e-integration` workflow runs the suite by hand (a `--test` filter,

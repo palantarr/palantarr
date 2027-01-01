@@ -1,0 +1,43 @@
+# On top of compose.yaml and compose.media.yaml, for the server of the media
+# address's scenario (run.sh): the app by one name, large media by another,
+# and the browser the specs run in, which has the library's files, the
+# device's and the media address's log to check.
+services:
+  server:
+    environment:
+      PALANTARR_PUBLISHED_ON: server.test
+      PALANTARR_MEDIA_ADDRESS: https://media.test:8443
+      PALANTARR_MEDIA_CERT_SHA256: ${E2E_FINGERPRINT:?run.sh makes it}
+  web:
+    ports: !reset []
+    environment: { PALANTARR_MEDIA_ADDRESS: "https://media.test:8443" }
+    networks: { ui: {}, home: { aliases: [server.test] } }
+  front:
+    image: ${E2E_NGINX:?run.sh sets it}
+    depends_on: { web: { condition: service_started } }
+    networks: { home: { aliases: [media.test] } }
+    volumes:
+      - ./tests/e2e/media-address/front.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./tests/e2e/results/media-address/cert:/cert:ro
+      - served:/served
+  browser:
+    image: ${E2E_IMAGE:?scenario.sh sets it}
+    command: [sleep, infinity]
+    init: true
+    ipc: host
+    networks: [home]
+    volumes:
+      - .:/w
+      - e2e-npm:/root/.npm
+      - media:/media
+      - served:/served
+      - device:/device
+
+networks:
+  home: { name: "${E2E_HOME:?scenario.sh sets it}" }
+
+volumes:
+  media:
+  served:
+  device: { name: "${E2E_HOME}-device" }
+  e2e-npm: { name: palantarr-e2e-npm, external: true }

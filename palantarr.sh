@@ -31,6 +31,8 @@
 #   ./palantarr.sh family-reading [--keep] [--pictures]
 #                                   a family's books and comics, read on a phone, online and away
 #                                   (each of these four: --pictures takes the plugin listings' pictures, and stops)
+#   ./palantarr.sh media-address [--keep]
+#                                   large media by an address of its own, its certificate self-signed: in browsers and on a device
 #   ./palantarr.sh listings [--keep] [<folder>...]
 #                                   the listings' pictures of the plugins no scenario or the demo shows (or of those named)
 #   ./palantarr.sh linux            build the Linux app (an AppImage), in a container, and check it starts
@@ -2236,7 +2238,7 @@ case "${1:-}" in
   android-run) android_run ;;
   android-e2e) shift; android_e2e "$@" ;;
   windows-e2e) shift; windows_e2e "$@" ;;
-  second-device|films-and-tv|own-managers|family-reading|listings) scenario "$@" ;;
+  second-device|films-and-tv|own-managers|family-reading|media-address|listings) scenario "$@" ;;
   linux)  linux ;;
   apps)   shift; apps "$@" ;;
   sweep)  sweep ;;
