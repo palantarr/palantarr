@@ -182,7 +182,11 @@ logFormat: {{ $root.Values.observability.logFormat | quote }}
 logLevel: {{ $root.Values.plugins.logLevel | quote }}
 env:
   {{- range $k, $v := index ($root.Values.plugins.env | default dict) $as | default dict }}
+  {{- if kindIs "map" $v }}
+  - {{ merge (dict "name" $k) $v | toJson }}
+  {{- else }}
   - { name: {{ $k }}, value: {{ $v | quote }} }
+  {{- end }}
   {{- end }}
 {{- $needs := index (include "palantarr.pluginNeeds" $root | fromYaml) $as | default dict }}
 resources:

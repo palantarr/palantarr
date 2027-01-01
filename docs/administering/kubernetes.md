@@ -233,7 +233,8 @@ server:
   own, at the chart's version.
 
 `plugins.resources` sets the resources of the plugins' pods, and
-`plugins.env` their environment by id (a setting, say). A plugin that runs
+`plugins.env` their environment by id (a setting, say): a value, or
+`valueFrom` a Secret of the namespace, as Kubernetes takes it. A plugin that runs
 programs, or needs more memory than most, has what its own values file asks
 for; `plugins.pods` gives it, by id, to a plugin of your own, or changes it:
 

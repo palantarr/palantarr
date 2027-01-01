@@ -8,6 +8,9 @@ Newest first.
 - **A sign-in provider with a certificate of your own authority's**: name a
   ConfigMap holding it in the chart's `auth.oidc.caConfigMap`
   ([Users and login](docs/administering/users-and-login.md)).
+- **A plugin's key from a Secret the cluster holds**: the chart's
+  `plugins.env` takes `valueFrom`
+  ([Kubernetes](docs/administering/kubernetes.md#plugin-configuration)).
 
 ## 0.1.0 (2027-01-01)
 

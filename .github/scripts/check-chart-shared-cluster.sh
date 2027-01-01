@@ -34,6 +34,14 @@ has "$movies" 'runAsGroup: 1000' "media files aren't written as the other apps' 
 has "$movies" 'value: /data/media/movies' "a plugin's environment is lost"
 lacks "$(doc "$out" Deployment p-palantarr-plugin-registry)" 'claimName: media' "a plugin not named for it gets the media volume"
 
+# A plugin's key from a Secret the cluster holds already, beside a plain value.
+keyed="$(helm template p "$CHART" -n media -f "$CHART/ci/shared-cluster-values.yaml" --set-json \
+  'plugins.env.registry={"PALANTARR_A_KEY":{"valueFrom":{"secretKeyRef":{"name":"apps","key":"a"}}},"PALANTARR_A_URL":"http://a.example"}')" \
+  || { echo "FAIL rendering a key from a Secret"; exit 1; }
+keyed="$(doc "$keyed" Deployment p-palantarr-plugin-registry | tr -d '"' | tr -s ' \n' ' ')"
+has "$keyed" 'name: PALANTARR_A_KEY valueFrom: secretKeyRef: key: a name: apps' "a plugin's environment can't come from a Secret"
+has "$keyed" 'name: PALANTARR_A_URL value: http://a.example' "a plain value beside one from a Secret is lost"
+
 # Hosted in-process, the plugins write the media volume as the server.
 hosted="$(helm template p "$CHART" -n media -f "$CHART/ci/shared-cluster-values.yaml" --set global.pluginMode=in-process)" \
   || { echo "FAIL rendering in-process"; exit 1; }

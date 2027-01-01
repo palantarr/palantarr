@@ -128,7 +128,9 @@ plugins:
   # Their log filter (RUST_LOG). Empty: info.
   logLevel: ""
   # Environment by plugin id, a setting's above all:
-  # { <id>: { PALANTARR_<ID>_<SETTING>: value } }.
+  # { <id>: { PALANTARR_<ID>_<SETTING>: value } }. One kept in a Secret, as
+  # Kubernetes takes it:
+  # { valueFrom: { secretKeyRef: { name: apps, key: api-key } } }.
   env: {}
   # What a plugin's pod needs besides the others', by id: the `runs` and
   # `resources` of the palantarr-plugin chart, over what palantarr's own
