@@ -43,6 +43,23 @@ has "$server" 'runAsUser: 1000' "the in-process server's media files aren't the 
 has "$server" 'runAsGroup: 1000' "the in-process server's media files aren't the other apps' group"
 has "$server" 'fsGroup: 1000' "the in-process server's volumes aren't the other apps' group"
 
+# palantarr's own login at a provider on the LAN, its certificate by an
+# authority of the cluster's own.
+lan="$(helm template p "$CHART" -n media --set auth.enabled=true --set auth.oidc.issuerUrl=https://dex.example/dex --set auth.oidc.existingSecret=dex-client \
+  --set 'server.admins={admin@example.com}' \
+  --set auth.oidc.caConfigMap=lab-ca --set 'auth.oauth2Proxy.trustedProxies={10.244.0.0/16}' \
+  --set 'networkPolicy.upstreams[0].ipBlock.cidr=192.168.1.20/32')" || { echo "FAIL rendering a provider on the LAN"; exit 1; }
+login="$(doc "$lan" Deployment p-palantarr-oauth2-proxy)"
+has "$login" 'name: lab-ca' "the provider's authority isn't mounted in the login"
+has "$login" 'mountPath: /etc/oauth2-proxy/ca' "the provider's authority isn't where the login reads it"
+has "$(doc "$lan" ConfigMap p-palantarr-oauth2-proxy)" '"caFiles":["/etc/oauth2-proxy/ca/ca.crt"]' "the login doesn't trust the provider's authority"
+has "$(doc "$lan" NetworkPolicy p-palantarr-oauth2-proxy)" '192.168.1.20/32' "the login can't reach a provider on the LAN"
+public="$(helm template p "$CHART" -n media --set auth.enabled=true --set auth.oidc.issuerUrl=https://dex.example/dex --set auth.oidc.existingSecret=dex-client \
+  --set 'server.admins={admin@example.com}' \
+  --set 'auth.oauth2Proxy.trustedProxies={10.244.0.0/16}')" || { echo "FAIL rendering a public provider"; exit 1; }
+lacks "$public" 'caFiles' "a public provider's authority is asked for"
+lacks "$public" '/etc/oauth2-proxy/ca' "a public provider's authority is mounted"
+
 pods=0
 while IFS= read -r -d $'\x1e' d; do
   grep -qE '^kind: (Deployment|Job)$' <<<"$d" || continue

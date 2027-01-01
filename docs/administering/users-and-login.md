@@ -33,7 +33,10 @@ On Kubernetes, one of:
    that config's provider fields. `auth.oauth2Proxy.trustedProxies` is
    required: the CIDRs the ingress controller or the gateway's proxies
    connect from (their pods' range), the only addresses it takes
-   `X-Forwarded-*` from.
+   `X-Forwarded-*` from. A provider whose certificate is by an authority of
+   your own: put its certificate in a ConfigMap under `ca.crt` and name that
+   in `auth.oidc.caConfigMap`. One on the LAN also needs its address in
+   `networkPolicy.upstreams`.
 2. **Bundled Dex** (`auth.enabled=true`, `auth.dex.enabled=true`): local test
    accounts for trying palantarr out. `deploy/helm/palantarr/ci/minikube-values.yaml`
    is a working example.

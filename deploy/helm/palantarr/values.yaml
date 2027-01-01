@@ -270,6 +270,11 @@ auth:
     clientSecret: ""
     # Or both from a Secret with keys client-id and client-secret.
     existingSecret: ""
+    # A ConfigMap in the release's namespace whose ca.crt signed the
+    # provider's certificate, when no public authority did: the login trusts
+    # it beside the public ones. A provider on the LAN also needs its address
+    # in networkPolicy.upstreams.
+    caConfigMap: ""
 
   oauth2Proxy:
     image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6@sha256:c3415e8660af553f5e18f5d90db050614c02493c0ac6260ac59442f6d9b12048

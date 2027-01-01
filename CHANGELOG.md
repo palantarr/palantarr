@@ -2,6 +2,13 @@
 
 Newest first.
 
+## Unreleased
+
+### Added
+- **A sign-in provider with a certificate of your own authority's**: name a
+  ConfigMap holding it in the chart's `auth.oidc.caConfigMap`
+  ([Users and login](docs/administering/users-and-login.md)).
+
 ## 0.1.0 (2027-01-01)
 
 The first release.

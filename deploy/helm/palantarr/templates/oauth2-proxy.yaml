@@ -12,6 +12,10 @@
 {{- $provider := pick (first $alpha.providers) "id" "clientID" "additionalClaims" }}
 {{- $_ := set $provider "provider" "oidc" }}
 {{- $_ := set $provider "clientSecretFile" "/etc/oauth2-proxy/client/client-secret" }}
+{{- if .Values.auth.oidc.caConfigMap }}
+{{- $_ := set $provider "caFiles" (list "/etc/oauth2-proxy/ca/ca.crt") }}
+{{- $_ := set $provider "useSystemTrustStore" true }}
+{{- end }}
 {{- if eq ($override.provider | default "oidc") "oidc" }}
 {{- $oidc := dict "issuerURL" (include "palantarr.issuerUrl" .) }}
 {{- if .Values.auth.bearerTokens.enabled }}
@@ -86,6 +90,12 @@ spec:
           secret:
             secretName: {{ include "palantarr.authSecret" . }}
             items: [{ key: client-secret, path: client-secret }]
+        {{- with .Values.auth.oidc.caConfigMap }}
+        - name: ca
+          configMap:
+            name: {{ . }}
+            items: [{ key: ca.crt, path: ca.crt }]
+        {{- end }}
       containers:
         - name: oauth2-proxy
           image: {{ .Values.auth.oauth2Proxy.image }}
@@ -117,6 +127,11 @@ spec:
           volumeMounts:
             - { name: config, mountPath: /etc/oauth2-proxy/config, readOnly: true }
             - { name: client, mountPath: /etc/oauth2-proxy/client, readOnly: true }
+            {{- if .Values.auth.oidc.caConfigMap }}
+            - name: ca
+              mountPath: /etc/oauth2-proxy/ca
+              readOnly: true
+            {{- end }}
           env:
             - name: PALANTARR_OIDC_CLIENT_ID
               valueFrom: { secretKeyRef: { name: {{ include "palantarr.authSecret" . }}, key: client-id } }
