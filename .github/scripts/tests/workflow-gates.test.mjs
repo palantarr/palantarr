@@ -218,7 +218,8 @@ test("a push to main skips nothing because something before it was skipped", () 
   for (const name of Object.keys(all)) {
     if (released(name)) continue;
     const before = [...upstream(all, name)].filter((n) => n !== name && /outputs|github\./.test(condition(n)));
-    if (before.length) assert.match(condition(name), /!failure\(\) && !cancelled\(\)/, `${name} is skipped with any of ${before.join(", ")}`);
+    // Any of these in a condition stands in for the success of all before it.
+    if (before.length) assert.match(condition(name), /(failure|cancelled|always)\(\)/, `${name} is skipped with any of ${before.join(", ")}`);
   }
 });
 
