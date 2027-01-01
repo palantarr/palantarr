@@ -283,7 +283,7 @@ test("a job that pushes or signs may, and so may each that calls its workflow", 
 
 test("a release's apps are built without its token, and attached by a job that only hands them on", () => {
   const all = jobs(read("ci.yml"));
-  for (const name of ["linux-app", "desktop-apps"]) {
+  for (const name of ["android", "linux-app", "desktop-apps"]) {
     const { text } = all[name];
     assert.match(text, /^    permissions:\n      contents: read\n    [a-z]/m, name);
     assert.match(text, /actions\/checkout@.*\n\s+with:\n\s+persist-credentials: false\n/, `${name}: no token in .git/config`);
@@ -291,7 +291,10 @@ test("a release's apps are built without its token, and attached by a job that o
     assert.match(text, /actions\/upload-artifact@[\s\S]*if-no-files-found: error/, name);
   }
   const attach = all["release-apps"];
-  assert.deepEqual(attach.needs, ["release", "linux-app", "desktop-apps"]);
+  assert.deepEqual(attach.needs, ["release", "android", "linux-app", "desktop-apps"]);
+  // What it takes is by the artifact's name: each of them gives one.
+  const [, pattern] = /pattern: (\S+)\*/.exec(attach.text);
+  for (const name of attach.needs.slice(1)) assert.match(all[name].text, new RegExp(`name: ${pattern}`), `${name}'s is attached`);
   assert.deepEqual([...code(attach).matchAll(/uses: ([^@]+)@/g)].map((m) => m[1]), ["actions/download-artifact"], "not even a checkout");
 });
 

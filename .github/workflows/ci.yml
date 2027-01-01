@@ -431,17 +431,22 @@ jobs:
           done
 
   # The Android app, as `./palantarr.sh android` builds it (its build image
-  # cached here): a debug APK, kept with the run. Release signing is to come.
-  # On a tag, or a change to the app or its toolchain.
+  # cached here), signed with the key Android's tools make themselves. On a
+  # tag the phone's, which release-apps attaches; on a change to the app or
+  # its toolchain a debug APK, kept with the run.
   android:
     needs: [changes]
     if: startsWith(github.ref, 'refs/tags/v') || needs.changes.outputs.mobile == 'true'
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       # The SDK, NDK and toolchain image need the room.
       - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup && df -h /
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
       - run: echo "RUST_IMAGE=$(sed -n 's/^# image = //p' rust-toolchain.toml)" >> "$GITHUB_ENV"
       # The Android SDK's license, accepted by the project for its builds.
@@ -456,11 +461,22 @@ jobs:
           load: true
           cache-from: type=gha,scope=android
           cache-to: type=gha,scope=android
-      - run: ./palantarr.sh android
+      - run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then ./palantarr.sh android --release; else ./palantarr.sh android; fi
         env:
           ANDROID_ACCEPT_LICENSES: "yes"
           PALANTARR_ANDROID_IMAGE: palantarr-android-build
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: cp desktop/gen/android/app/build/outputs/apk/arm64/release/app-arm64-release.apk "palantarr_${GITHUB_REF_NAME#v}_arm64.apk"
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: app-android
+          path: palantarr_*_arm64.apk
+          if-no-files-found: error
+          retention-days: 1
+      - if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: palantarr-android-debug
           path: desktop/gen/android/app/build/outputs/apk/**/*.apk
@@ -589,7 +605,7 @@ jobs:
   # of theirs. One that couldn't be built holds back none of the others.
   release-apps:
     if: ${{ !cancelled() && needs.release.result == 'success' }}
-    needs: [release, linux-app, desktop-apps]
+    needs: [release, android, linux-app, desktop-apps]
     permissions:
       contents: write
     runs-on: ubuntu-latest
