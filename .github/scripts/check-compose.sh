@@ -32,9 +32,11 @@ check "its project is palantarr, wherever it's unpacked"   '[ "$(docker compose 
 rm -rf "$(dirname "$elsewhere")"
 check "web listens on 127.0.0.1" '[[ "$(ports "$plain" web)" == *"host_ip:127.0.0.1"* ]]'
 
-no_secrets="$(config -f compose.yaml -f compose.auth.yaml)"
+# Each missing alone: of several, Compose names any one.
+no_cookie_secret="$(PALANTARR_OIDC_CLIENT_SECRET=s PALANTARR_LOGIN_SECRET=0123456789abcdef0123456789abcdef \
+  PALANTARR_ADMINS=you@example.org config -f compose.yaml -f compose.auth.yaml)"
 check "the login overlay refuses to start without its cookie secret" \
-  '[[ "$no_secrets" == *PALANTARR_AUTH_COOKIE_SECRET* ]]'
+  '[[ "$no_cookie_secret" == *PALANTARR_AUTH_COOKIE_SECRET* ]]'
 no_admins="$(PALANTARR_AUTH_COOKIE_SECRET=0123456789abcdef0123456789abcdef PALANTARR_OIDC_CLIENT_SECRET=s \
   PALANTARR_LOGIN_SECRET=0123456789abcdef0123456789abcdef config -f compose.yaml -f compose.auth.yaml)"
 check "the login overlay refuses to start without its admins" '[[ "$no_admins" == *"set PALANTARR_ADMINS"* ]]'
