@@ -4,7 +4,7 @@
 # ci.yml installs the tools; elsewhere crap.sh brings its own in a
 # container, and the rest are the dev loop's.
 #
-#   bash .github/scripts/ci.sh <rust|rust-windows|desktop|supply-chain|web|charts>...
+#   bash .github/scripts/ci.sh <rust|rust-lints|rust-hosted|rust-tests|rust-windows|desktop|supply-chain|web|charts>...
 #
 # The stack jobs (chart-stack, compose-stack) need images: `./palantarr.sh
 # verify` and check-compose-stack.sh run them.
@@ -18,7 +18,14 @@ cd "$REPO"
 # shellcheck source=.github/scripts/lib/step.sh
 . "$HERE/lib/step.sh"
 
+# CI runs its parts side by side, each on a machine of its own.
 rust() {
+  rust_lints
+  rust_hosted
+  rust_tests
+}
+
+rust_lints() {
   step bash .github/scripts/fmt.sh
   # The services (the workspace's default members); the desktop app needs a
   # webview toolkit and builds on its own.
@@ -38,19 +45,25 @@ rust() {
   # And those of plugins hosted as components, off by default.
   # shellcheck disable=SC2046
   step cargo clippy --locked $(hosted_tests) --all-targets --features plugin-host -- -D warnings
-  # Every WASI 0.2 plugin component and its lints.
+  # And those of every WASI 0.2 plugin component.
+  # shellcheck disable=SC2046
+  step cargo clippy --locked --target wasm32-wasip2 --lib $(wasm_plugins) -- -D warnings
+}
+
+# The in-process host, running every WASI 0.2 plugin component.
+rust_hosted() {
   # shellcheck disable=SC2046
   step cargo build --locked --target wasm32-wasip2 --lib $(wasm_plugins)
   # shellcheck disable=SC2046
-  step cargo clippy --locked --target wasm32-wasip2 --lib $(wasm_plugins) -- -D warnings
-  # From here one build serves the tests (doc tests too), their coverage and
-  # every binary the checks run: cargo-llvm-cov's environment instruments
+  step cargo test --locked $(hosted_tests) --features plugin-host $(hosted_only)
+}
+
+rust_tests() {
+  # One build serves the tests (doc tests too), their coverage and every
+  # binary the checks run: cargo-llvm-cov's environment instruments
   # palantarr's own crates in an ordinary build. Elsewhere crap.sh measures
   # in a container of its own.
   if [ -n "${CI:-}" ]; then eval "$(cargo llvm-cov show-env --sh)"; fi
-  # The in-process host, running those components.
-  # shellcheck disable=SC2046
-  step cargo test --locked $(hosted_tests) --features plugin-host $(hosted_only)
   # The tests, measured: no function's CRAP score rises.
   step bash .github/scripts/crap.sh --check
   other_case
@@ -200,6 +213,9 @@ charts() {
 for job in "$@"; do
   case "$job" in
     rust) rust ;;
+    rust-lints) rust_lints ;;
+    rust-hosted) rust_hosted ;;
+    rust-tests) rust_tests ;;
     rust-windows) rust_windows ;;
     desktop) desktop ;;
     supply-chain) supply_chain ;;

@@ -42,6 +42,10 @@ jobs:
     needs: [changes]
     if: needs.changes.outputs.rust == 'true'
     runs-on: ubuntu-latest
+    # Side by side: one after another they took an hour, and a release waited.
+    strategy:
+      matrix:
+        part: [rust-lints, rust-hosted, rust-tests]
     # The workspace's test and plugin binaries outgrew the runner's disk with
     # full debug info; line tables keep backtraces' line numbers.
     env:
@@ -55,17 +59,24 @@ jobs:
       - run: rustup toolchain install
       - run: rustup target add wasm32-wasip2
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.part }}
       # crap.sh's tools (elsewhere it runs them in a container).
-      - run: rustup component add llvm-tools-preview
-      - uses: taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519 # v2.90.5
+      - if: matrix.part == 'rust-tests'
+        run: rustup component add llvm-tools-preview
+      - if: matrix.part == 'rust-tests'
+        uses: taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519 # v2.90.5
         with:
           tool: cargo-llvm-cov@0.9.3
-      - run: |
+      - if: matrix.part == 'rust-tests'
+        run: |
           curl -fsSLo /tmp/rca.tar.gz https://github.com/mozilla/rust-code-analysis/releases/download/v0.0.25/rust-code-analysis-linux-cli-x86_64.tar.gz
           echo "9ec2a217b8ff191e02dab5d5f2eee6158b63fd975c532b2c5d67c2e6c7249894  /tmp/rca.tar.gz" | sha256sum -c
           tar -xzf /tmp/rca.tar.gz -C ~/.cargo/bin rust-code-analysis-cli
       # Every check is ci.sh's, run the same by `./palantarr.sh check`.
-      - run: bash .github/scripts/ci.sh rust
+      - env:
+          PART: ${{ matrix.part }}
+        run: bash .github/scripts/ci.sh "$PART"
 
   # A Windows checkout (core.autocrlf) builds and tests the same as Linux:
   # before a release's images, not on every push (a Windows runner's minutes

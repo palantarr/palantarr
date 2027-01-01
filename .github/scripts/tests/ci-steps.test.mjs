@@ -1,5 +1,5 @@
-// CI's checks (ci.sh): one instrumented build serves the Rust tests, and
-// each step says how long it took.
+// CI's checks (ci.sh): what builds for what, and each step says how long
+// it took.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -9,13 +9,13 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ci = readFileSync(new URL("../ci.sh", import.meta.url), "utf8");
-const rust = ci.slice(ci.indexOf("\nrust() {"), ci.indexOf("\n}\n", ci.indexOf("\nrust() {")));
+const part = (name) => ci.slice(ci.indexOf(`\n${name}() {`), ci.indexOf("\n}\n", ci.indexOf(`\n${name}() {`)));
 
-test("the in-process host's test builds in the coverage build, not one of its own", () => {
-  const env = rust.indexOf("cargo llvm-cov show-env");
-  const wasmHost = rust.indexOf("$(hosted_only)");
-  assert.ok(env > 0 && wasmHost > 0, "both in the rust job");
-  assert.ok(wasmHost > env, "after show-env");
+test("the in-process host's tests are a part of their own, and the coverage build makes nothing twice", () => {
+  assert.match(part("rust_hosted"), /\$\(hosted_only\)/);
+  const measured = part("rust_tests");
+  assert.ok(measured.indexOf("cargo llvm-cov show-env") > 0);
+  assert.doesNotMatch(measured.slice(0, measured.indexOf("crap.sh")), /step cargo/, "crap.sh begins by clearing what's built");
 });
 
 test("every step is timed", () => {
@@ -50,5 +50,5 @@ test("what a lifted repository builds of palantarr's alone is built alone here t
   const lifted = readFileSync(new URL("../lifted.sh", import.meta.url), "utf8");
   const tools = [...lifted.matchAll(/palantarr_tools -p (\S+)/g)].map((m) => m[1]);
   assert.ok(tools.length > 0);
-  for (const tool of tools) assert.ok(rust.includes(`cargo clippy --locked -p ${tool} --bins `), tool);
+  for (const tool of tools) assert.ok(part("rust_lints").includes(`cargo clippy --locked -p ${tool} --bins `), tool);
 });
