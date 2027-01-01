@@ -28,3 +28,5 @@ jobs:
         env:
           PALANTARR_IMAGES_FROM: ghcr.io/${{ github.repository_owner }}/images
           PALANTARR_OBSERVABILITY: "false"
+          # A runner's user may not listen on port 80.
+          PALANTARR_HTTP_PORT: "8090"

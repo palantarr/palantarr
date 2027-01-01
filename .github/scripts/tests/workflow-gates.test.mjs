@@ -86,13 +86,21 @@ test("every job that pushes, signs or releases waits for every check", () => {
   assert.deepEqual(missing, []);
 });
 
+test("a chart that can't be pushed says why, and none is left unsigned", () => {
+  const { text } = jobs(read("ci.yml"))["publish-charts"];
+  assert.match(text, /helm push .*\|\| \{ echo "\$out"; exit 1; \}/);
+  assert.match(text, /\[ -n "\$digest" \] \|\| \{ .*exit 1; \}/);
+});
+
 test("the stack check runs alone, on images already published, as a release runs it", () => {
   const { stack } = jobs(read("stack.yml"));
   assert.match(read("stack.yml"), /^on:\n  workflow_dispatch:/m);
   assert.deepEqual(stack.writes, []);
   assert.match(stack.text, /\[\[ "\$TAG" =~ \^\[/, "the tag is checked, and no script of its own");
   assert.match(stack.text, /\.\/palantarr\.sh verify$/m);
-  assert.match(jobs(read("ci.yml"))["chart-stack"].text, /\.\/palantarr\.sh verify$/m);
+  const release = jobs(read("ci.yml"))["chart-stack"];
+  assert.match(release.text, /\.\/palantarr\.sh verify$/m);
+  for (const { text } of [stack, release]) assert.match(text, /PALANTARR_HTTP_PORT: "\d{4}"/, "a port a runner's user may listen on");
 });
 
 test("the images' compile runs beside the tests, not after them", () => {

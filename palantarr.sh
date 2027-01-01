@@ -541,6 +541,16 @@ load_image() {
   rm -f "$tar"
 }
 
+# The build published images say they are, into BUILD_STAMP and BUILD_COMMIT:
+# what the running stack is then held to. `published_stamp image`.
+published_stamp() {
+  local env
+  env="$(docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$1")"
+  BUILD_STAMP="$(sed -n 's/^PALANTARR_VERSION=//p' <<<"$env")"
+  BUILD_COMMIT="$(sed -n 's/^PALANTARR_COMMIT=//p' <<<"$env")"
+  [ -n "$BUILD_STAMP" ] || die "$1 doesn't say which build it is (PALANTARR_VERSION)"
+}
+
 # Builds every image from this checkout and loads it into minikube.
 build_and_load() {
   local i
@@ -553,6 +563,7 @@ build_and_load() {
       docker pull -q "$PALANTARR_IMAGES_FROM/palantarr-$i:${PALANTARR_IMAGES_TAG:?with PALANTARR_IMAGES_FROM}" >/dev/null
       docker tag "$PALANTARR_IMAGES_FROM/palantarr-$i:$PALANTARR_IMAGES_TAG" "palantarr-$i:$TAG"
     done
+    published_stamp "palantarr-server:$TAG"
   else
     # The stamp goes to the pods by the chart (image.version), not into the
     # images: one whose code didn't change comes out the same image.
@@ -622,9 +633,10 @@ deploy() {
   require docker minikube helm kubectl curl
   ensure_cluster
   build_and_load
-  # The build the server and web app say they are (the images don't carry it).
+  # The build the server and web app say they are (images built here don't
+  # carry it; published ones do, and are checked for it).
   STAMP_ARGS=()
-  [ -z "${BUILD_STAMP:-}" ] || STAMP_ARGS=(--set "image.version=$BUILD_STAMP" --set "image.commit=$BUILD_COMMIT")
+  [ -n "${PALANTARR_IMAGES_FROM:-}" ] || [ -z "${BUILD_STAMP:-}" ] || STAMP_ARGS=(--set "image.version=$BUILD_STAMP" --set "image.commit=$BUILD_COMMIT")
   deploy_lgtm
   info "installing palantarr (namespace $NS)"
   obs_args
