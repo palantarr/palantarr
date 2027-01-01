@@ -25,7 +25,7 @@ use std::{
 use axum::{
     Json,
     body::Body,
-    extract::{Path, Request, State},
+    extract::{Path, Query, Request, State},
     http::{HeaderMap, HeaderName, Method, StatusCode, header},
     response::{IntoResponse, Response},
 };
@@ -43,6 +43,7 @@ use crate::{
     downloads::authorize_item,
     grants::{Lease, token},
     media::{self, PLUGIN_TIMEOUT, Who},
+    media_address::{self, ByQuery},
     registry::Plugin,
     sent::Sent,
     users::{Can, Needs, ToPlay},
@@ -155,6 +156,7 @@ pub async fn start(
     Can(user, _): Can<ToPlay>,
     State(s): State<AppState>,
     Path((plugin, viewer)): Path<(String, String)>,
+    Query(ByQuery { by }): Query<ByQuery>,
     Sent(asked): Sent<OpenSession>,
 ) -> Response {
     let (p, declared) = match viewer_for(&s, &user, &plugin, &viewer) {
@@ -176,6 +178,11 @@ pub async fn start(
     if let Err(refused) = authorize_item(&s, &user, &owner, &asked.item.item).await {
         return refused;
     }
+    // A stream has no size: it's large.
+    let address = match media_address::for_file(&s, &asked.item.item.media_type, None, by).await {
+        Ok(address) => address,
+        Err(refused) => return refused,
+    };
     let request = SessionRequest {
         viewer: viewer.clone(),
         item: asked.item,
@@ -192,7 +199,12 @@ pub async fn start(
         }
         Err(e) => return error(StatusCode::BAD_GATEWAY, format!("{plugin}: {e}")),
     };
-    Json(started(&s, &user, request, (plugin, theirs), inputs)).into_response()
+    let mut opened = started(&s, &user, request, (plugin, theirs), inputs);
+    if let (SessionOpened::Started { url, .. }, Some(address)) = (&mut opened, address) {
+        // The address as a WebSocket's: http is ws, and https wss.
+        *url = format!("{}{url}", address.replacen("http", "ws", 1));
+    }
+    Json(opened).into_response()
 }
 
 /// Keeps the session `theirs` of `plugin`, started as `request` asked.

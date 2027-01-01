@@ -38,6 +38,7 @@ use crate::{
 
 pub(crate) mod files;
 pub(crate) mod history;
+pub(crate) mod media;
 mod modules;
 mod pass;
 pub(crate) mod passed;

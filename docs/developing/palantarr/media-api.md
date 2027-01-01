@@ -34,8 +34,8 @@ app:
 | `GET /api/media/v1/search` | Merged search (`?q=...&media_types=...`) |
 | `GET /api/media/v1/calendar` | Merged calendar (`?start=YYYY-MM-DD&end=YYYY-MM-DD&media_types=...`) |
 | `GET /api/media/v1/downloads/{plugin}/{media_type}/{item_id}/assets` | Downloadable assets for an item (this and the two below require `download_media`) |
-| `GET /api/media/v1/downloads/{plugin}/{media_type}/{item_id}/file/{asset_id}` | Range-resumable single-file download |
-| `GET /api/media/v1/downloads/{plugin}/{media_type}/{item_id}/bundle` | Streaming `.zip` bundle (`?roles=...`) |
+| `GET /api/media/v1/downloads/{plugin}/{media_type}/{item_id}/file/{asset_id}` | Range-resumable single-file download; where the server has [an address of its own for large media](../../administering/configuration.md#large-medias-address), a `307` to it |
+| `GET /api/media/v1/downloads/{plugin}/{media_type}/{item_id}/bundle` | Streaming `.zip` bundle (`?roles=...`); a `307`, as a file's |
 | `GET /api/media/v1/progress/{plugin}/{media_type}/{item_id}` | The user's playback and reading progress for an item, merged with the plugins' on their account |
 | `PUT /api/media/v1/progress/{plugin}/{media_type}/{item_id}` | Saves the user's progress, and to every plugin that keeps it on their account |
 | `GET /api/media/v1/events` | Server-Sent Events stream of policy-filtered `PluginEvent` updates |

@@ -22,11 +22,13 @@ use tokio::sync::mpsc;
 use super::{
     ItemPath, Purpose, ZipStream, authorized_assets, dedupe_filename, files,
     plugin_file::{PluginFile, Source},
-    sanitize_filename,
+    sanitize_filename, sent_on, size_of,
 };
 use crate::{
     api::{AppState, error},
     auth::User,
+    grants::{AssetGrant, Granted},
+    media_address::By,
     offline,
     registry::Plugin,
     users::{Can, ToDownloadMedia},
@@ -36,6 +38,8 @@ use crate::{
 pub struct BundleQuery {
     #[serde(default)]
     pub roles: Option<String>,
+    #[serde(default)]
+    pub by: By,
 }
 
 /// `GET /api/v1/downloads/{plugin}/{media_type}/{item_id}/bundle`
@@ -45,23 +49,35 @@ pub struct BundleQuery {
 pub async fn download_bundle(
     Can(user, _): Can<ToDownloadMedia>,
     State(s): State<AppState>,
-    Path((plugin_id, media_type, item_id)): ItemPath,
+    item: ItemPath,
     Query(q): Query<BundleQuery>,
 ) -> Response {
+    bundled(&s, user, item, q.roles.as_deref(), Some(q.by)).await
+}
+
+/// The item's files of `roles` as a `.zip` for `user`: asked for `by` the
+/// app's address, which may send it on, or here and nowhere else.
+pub(super) async fn bundled(
+    s: &AppState,
+    user: User,
+    Path((plugin_id, media_type, item_id)): ItemPath,
+    roles: Option<&str>,
+    by: Option<By>,
+) -> Response {
     let item = (plugin_id.as_str(), media_type.as_str(), item_id.as_str());
-    let (from, assets) = if let Some(kept) = offline::kept_assets(&s, item.0, item.1, item.2) {
-        if let Some(refused) = offline::refused(&s, Purpose::Download) {
+    let (from, assets) = if let Some(kept) = offline::kept_assets(s, item.0, item.1, item.2) {
+        if let Some(refused) = offline::refused(s, Purpose::Download) {
             return refused;
         }
         (From::Kept { plugin: plugin_id.clone(), media_type: media_type.clone(), item_id: item_id.clone() }, kept)
     } else {
-        match authorized_assets(&s, &user, item.0, item.1, item.2).await {
+        match authorized_assets(s, &user, item.0, item.1, item.2).await {
             Ok((plugin, assets)) => (From::Plugin(plugin), assets),
             Err(r) => return r,
         }
     };
     let mut assets = files(assets);
-    if let Some(raw_roles) = q.roles.as_deref() {
+    if let Some(raw_roles) = roles {
         let wanted: HashSet<String> =
             raw_roles.split(',').map(|r| r.trim().to_ascii_lowercase()).filter(|r| !r.is_empty()).collect();
         if !wanted.is_empty() {
@@ -70,6 +86,15 @@ pub async fn download_bundle(
     }
     if assets.is_empty() {
         return error(StatusCode::NOT_FOUND, "no matching downloadable assets for this item");
+    }
+    if let (Some(by), From::Plugin(_)) = (by, &from) {
+        let size = assets.iter().map(size_of).sum();
+        let (plugin, media_type, item_id) = (plugin_id.clone(), media_type.clone(), item_id.clone());
+        let what = Granted::Bundle { roles: roles.map(str::to_owned) };
+        match sent_on(s, size, by, AssetGrant { user: user.clone(), plugin, media_type, item_id, what }).await {
+            Ok(Some(answer)) | Err(answer) => return answer,
+            Ok(None) => {}
+        }
     }
 
     let bundle_name = format!("{}.zip", sanitize_filename(&format!("{media_type}-{item_id}"), "bundle"));
@@ -82,6 +107,7 @@ pub async fn download_bundle(
     );
 
     let (tx, rx) = mpsc::channel(4);
+    let s = s.clone();
     tokio::spawn(async move {
         // Ended with no more said, it would be taken for whole.
         if let Err(why) = to_its_end(send_bundle(&tx, assets, from, s, user)).await {

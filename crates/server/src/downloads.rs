@@ -13,17 +13,20 @@
 //! (`download_media`), `.../keep/` fetches it for a device's copy
 //! (`keep_offline`, see [`crate::offline`]), one that's `keepable` a part at
 //! a time (`?part=`), and `.../grant/` opens it in a
-//! viewer (either). Whoever has the bytes has them: the routes hold the app
+//! viewer (either). What the rule sends by the media address
+//! ([`crate::media_address`]) is answered with where: a redirect to a grant
+//! for that and no more, its permission asked again as it's spent. Whoever has the bytes has them: the routes hold the app
 //! to what an admin chose, and aren't copy protection.
 
 use std::{collections::HashMap, sync::Arc, time::Duration};
 
 use axum::{
-    Json,
+    Json, Router,
     body::{Body, Bytes},
     extract::{Path, Query, State},
     http::{HeaderMap, HeaderValue, StatusCode, header},
     response::{IntoResponse, Response},
+    routing::get,
 };
 use palantarr_api::{AssetGrantResponse, ItemAssetsView};
 use palantarr_sdk::{API_VERSION, AssetParts, AssetsResponse, ItemRef, MediaAsset, service};
@@ -33,7 +36,9 @@ use crate::{
     api::{AppState, error},
     auth::User,
     broker::Types,
+    grants::{AssetGrant, Granted},
     media::{self, Seen, Unchecked, Who},
+    media_address::{self, By, ByQuery},
     registry::Plugin,
     users::{Can, Permission, ToDownloadMedia, ToKeepOffline, ToPlay},
 };
@@ -334,11 +339,13 @@ async fn assets_answer(
 
 /// `POST /api/v1/downloads/{plugin}/{media_type}/{item_id}/grant/{*asset_id}`:
 /// mints a short-lived, single-asset grant URL for a viewer, for who may
-/// download or keep offline, after fail-closed `policy` checks.
+/// download or keep offline, after fail-closed `policy` checks: whole, on
+/// the media address, when that's what the file comes by.
 pub async fn mint_asset_grant(
     Can(user, _): Can<ToPlay>,
     State(s): State<AppState>,
     Path((plugin_id, media_type, item_id, asset_id)): AssetPath,
+    Query(ByQuery { by }): Query<ByQuery>,
 ) -> Response {
     let assets = match listed_assets(&s, &user, &plugin_id, &media_type, &item_id).await {
         Ok(found) => found,
@@ -352,16 +359,52 @@ pub async fn mint_asset_grant(
         let what = format!("{plugin_id}:{media_type}:{item_id}:{asset_id}");
         crate::telemetry::audit(&user.id, Purpose::Play.audited(), "asset", &what, "converted");
     }
-    let token =
-        s.grants.issue_asset(crate::grants::AssetGrant { user, plugin: plugin_id, media_type, item_id, asset_id });
-    Json(AssetGrantResponse { url: format!("{GRANTS}{token}"), expires_in: crate::grants::ASSET_GRANT_TTL.as_secs() })
-        .into_response()
+    let address = match media_address::for_file(&s, &media_type, size_of(asset), by).await {
+        Ok(address) => address,
+        Err(r) => return r,
+    };
+    let what = Granted::View(asset_id);
+    Json(granted(&s, address, AssetGrant { user, plugin: plugin_id, media_type, item_id, what })).into_response()
+}
+
+/// `asset`'s size, if it has one: one converted as it plays has none.
+fn size_of(asset: &MediaAsset) -> Option<u64> {
+    asset.size_bytes.filter(|_| asset.converts.is_none())
+}
+
+/// `grant`, minted: its URL, on `address` when there's one.
+fn granted(s: &AppState, address: Option<String>, grant: AssetGrant) -> AssetGrantResponse {
+    let expires_in = grant.what.lasts().as_secs();
+    let token = s.grants.issue_asset(grant);
+    AssetGrantResponse { url: format!("{}{GRANTS}{token}", address.unwrap_or_default()), expires_in }
+}
+
+/// Where else what `grant` is for comes by, when it isn't this answer:
+/// asked for so (`by`), or as the rule has it for its `size`. A redirect,
+/// so whoever follows one needs to know nothing of it.
+#[allow(clippy::result_large_err)]
+async fn sent_on(s: &AppState, size: Option<u64>, by: By, grant: AssetGrant) -> Result<Option<Response>, Response> {
+    let address = media_address::for_file(s, &grant.media_type, size, by).await?;
+    if by == By::Grant {
+        return Ok(Some(Json(granted(s, address, grant)).into_response()));
+    }
+    let Some(address) = address else { return Ok(None) };
+    let to = granted(s, Some(address), grant).url;
+    let headers = [(header::LOCATION, to), (header::CACHE_CONTROL, "no-store".into())];
+    Ok(Some((StatusCode::TEMPORARY_REDIRECT, headers).into_response()))
+}
+
+/// The routes that need no login: a grant is the permission.
+pub fn grant_routes() -> Router<AppState> {
+    Router::new()
+        .route("/api/v1/asset-grants/{token}", get(download_by_grant).options(grant_preflight))
+        .route("/api/v1/asset-grants/{token}/{*part}", get(download_part_by_grant).options(grant_preflight))
 }
 
 /// `OPTIONS /api/v1/asset-grants/{token}`: CORS preflight for Range requests
 /// from sandboxed viewer frames (whose opaque `null` origin triggers preflight
 /// whenever a `Range` header is sent).
-pub async fn grant_preflight() -> Response {
+async fn grant_preflight() -> Response {
     Response::builder()
         .status(StatusCode::NO_CONTENT)
         .header(header::ACCESS_CONTROL_ALLOW_ORIGIN, HeaderValue::from_static("*"))
@@ -372,16 +415,15 @@ pub async fn grant_preflight() -> Response {
         .unwrap_or_else(|_| StatusCode::NO_CONTENT.into_response())
 }
 
-/// `GET /api/v1/asset-grants/{token}`: streams one asset authorized by a
-/// short-lived grant token, without requiring session cookies (for sandboxed
-/// viewer frames).
-pub async fn download_by_grant(State(s): State<AppState>, Path(token): Path<String>, headers: HeaderMap) -> Response {
+/// `GET /api/v1/asset-grants/{token}`: what a short-lived grant is for,
+/// without the login: a viewer's file, or one to take away.
+async fn download_by_grant(State(s): State<AppState>, Path(token): Path<String>, headers: HeaderMap) -> Response {
     by_grant(&s, &token, None, &headers).await
 }
 
 /// `GET /api/v1/asset-grants/{token}/{*part}`: the same, one part of an
 /// asset converted as it plays ([`MediaAsset::converts`]).
-pub async fn download_part_by_grant(
+async fn download_part_by_grant(
     State(s): State<AppState>,
     Path((token, part)): Path<(String, String)>,
     headers: HeaderMap,
@@ -391,17 +433,41 @@ pub async fn download_part_by_grant(
 
 async fn by_grant(s: &AppState, token: &str, part: Option<&str>, headers: &HeaderMap) -> Response {
     let mut resp = match s.grants.check_asset(token) {
-        Some(grant) => {
-            let asset = Path((grant.plugin, grant.media_type, grant.item_id, grant.asset_id));
-            stream_asset(s, &grant.user, asset, part, headers, Purpose::Play).await
-        }
+        Some(grant) => spent(s, grant, part, headers).await,
         None => error(StatusCode::NOT_FOUND, "unknown or expired asset grant"),
     };
     // Sandboxed viewer frames have an opaque `null` origin; ensure even error
     // responses carry ACAO so the viewer sees the real HTTP status/error body
     // instead of a browser-masked "Failed to fetch".
     resp.headers_mut().entry(header::ACCESS_CONTROL_ALLOW_ORIGIN).or_insert(HeaderValue::from_static("*"));
+    // A page on another origin reads a file's name from it.
+    resp.headers_mut().entry(header::ACCESS_CONTROL_EXPOSE_HEADERS).or_insert(HeaderValue::from_static(
+        "Content-Disposition, Content-Length, Content-Range, Accept-Ranges, Content-Type",
+    ));
     resp
+}
+
+/// What `grant` is for, or the `part` of it asked for under its address.
+/// One to take files away is held to its user's permission as it is now.
+async fn spent(s: &AppState, grant: AssetGrant, part: Option<&str>, headers: &HeaderMap) -> Response {
+    let AssetGrant { user, plugin, media_type, item_id, what } = grant;
+    let (asset_id, part, purpose) = match &what {
+        Granted::View(asset_id) => (asset_id.clone(), part, Purpose::Play),
+        _ if part.is_some() => return error(StatusCode::NOT_FOUND, "this grant is for one file, which has no parts"),
+        Granted::File(asset_id) => (asset_id.clone(), None, Purpose::Download),
+        Granted::Keep { asset_id, part } => (asset_id.clone(), part.as_deref(), Purpose::Keep),
+        Granted::Bundle { .. } => (String::new(), None, Purpose::Download),
+    };
+    if let Some(needed) = purpose.needs()
+        && !crate::users::known(s, &user.id).await.is_some_and(|now| now.can(needed))
+    {
+        return error(StatusCode::FORBIDDEN, format!("your group may not do this ({})", needed.name()));
+    }
+    if let Granted::Bundle { roles } = &what {
+        return bundle::bundled(s, user, Path((plugin, media_type, item_id)), roles.as_deref(), None).await;
+    }
+    let asked = Asked { part, headers, purpose, by: None };
+    stream_asset(s, &user, Path((plugin, media_type, item_id, asset_id)), asked).await
 }
 
 /// `GET /api/v1/downloads/{plugin}/{media_type}/{item_id}/file/{*asset_id}`
@@ -409,9 +475,11 @@ pub async fn download_file(
     Can(user, _): Can<ToDownloadMedia>,
     State(s): State<AppState>,
     asset: AssetPath,
+    Query(ByQuery { by }): Query<ByQuery>,
     headers: HeaderMap,
 ) -> Response {
-    stream_asset(&s, &user, asset, None, &headers, Purpose::Download).await
+    let asked = Asked { part: None, headers: &headers, purpose: Purpose::Download, by: Some(by) };
+    stream_asset(&s, &user, asset, asked).await
 }
 
 /// Which part of one converted as it plays is asked for.
@@ -419,6 +487,8 @@ pub async fn download_file(
 pub struct PartQuery {
     #[serde(default)]
     part: Option<String>,
+    #[serde(default)]
+    by: By,
 }
 
 /// `GET /api/v1/downloads/{plugin}/{media_type}/{item_id}/keep/{*asset_id}`:
@@ -430,7 +500,8 @@ pub async fn keep_file(
     Query(q): Query<PartQuery>,
     headers: HeaderMap,
 ) -> Response {
-    stream_asset(&s, &user, asset, q.part.as_deref(), &headers, Purpose::Keep).await
+    let asked = Asked { part: q.part.as_deref(), headers: &headers, purpose: Purpose::Keep, by: Some(q.by) };
+    stream_asset(&s, &user, asset, asked).await
 }
 
 /// A file's answer, `status` and its type: `inline`, as a viewer's frame
@@ -483,13 +554,22 @@ fn files(mut assets: Vec<MediaAsset>) -> Vec<MediaAsset> {
     assets
 }
 
+/// How a file is asked for.
+#[derive(Clone, Copy)]
+struct Asked<'a> {
+    part: Option<&'a str>,
+    headers: &'a HeaderMap,
+    purpose: Purpose,
+    /// By the app's address, which may send it on to the other; none, here
+    /// and nowhere else (a grant spent, a plugin's read).
+    by: Option<By>,
+}
+
 async fn stream_asset(
     s: &AppState,
     user: &User,
     Path((plugin_id, media_type, item_id, asset_id)): AssetPath,
-    part: Option<&str>,
-    headers: &HeaderMap,
-    purpose: Purpose,
+    Asked { part, headers, purpose, by }: Asked<'_>,
 ) -> Response {
     let item = (plugin_id.as_str(), media_type.as_str(), item_id.as_str());
     if let Some(kept) = crate::offline::kept_file(s, user, item, (&asset_id, part), headers, purpose).await {
@@ -504,6 +584,18 @@ async fn stream_asset(
     };
     if let Some(refused) = misused(&meta, part, purpose) {
         return refused;
+    }
+    if let Some(by) = by {
+        let what = match purpose {
+            Purpose::Keep => Granted::Keep { asset_id: asset_id.clone(), part: part.map(str::to_owned) },
+            _ => Granted::File(asset_id.clone()),
+        };
+        let (plugin, media_type, item_id) = (plugin_id.clone(), media_type.clone(), item_id.clone());
+        let grant = AssetGrant { user: user.clone(), plugin, media_type, item_id, what };
+        match sent_on(s, size_of(&meta), by, grant).await {
+            Ok(Some(answer)) | Err(answer) => return answer,
+            Ok(None) => {}
+        }
     }
 
     let source = Source {

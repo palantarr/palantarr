@@ -46,6 +46,19 @@ Compose's `.env` and the chart's values set them (each one's under
 | `PALANTARR_K8S_PLUGIN_POD` | *(the chart sets it)* | | The plugin pods the installer makes: the chart's, as JSON with placeholders (`any`, `by_id` those given more in `plugins.pods`, `plugins.media`, `plugins.env` or by the plugin's own values, and `needs` whose own values are met). |
 | `PALANTARR_K8S_API_URL` | from `KUBERNETES_SERVICE_HOST` | | The Kubernetes API, when not in the usual place. |
 
+### Large media's address
+
+With `PALANTARR_MEDIA_ADDRESS` unset, everything comes by the app's own
+address. What else is unset, an admin sets in Settings, **Media address**.
+
+| Variable | Default | Helm value | Purpose |
+|---|---|---|---|
+| `PALANTARR_MEDIA_ADDRESS` | *(unset)* | `ingress.media.host`, `.port` | The address large media comes by: `https://media.example.com`, with its port if not 443 (plain `http` for this machine alone). Set on the server and the web app. Only grants are answered there. |
+| `PALANTARR_MEDIA_CERT_SHA256` | *(unset)* | `ingress.media.certificates` | SHA-256 fingerprints of its certificate, comma-separated: the apps trust these there and no others. Unset, what the device trusts. |
+| `PALANTARR_MEDIA_FROM_MB` | `0` | `ingress.media.fromMb` | The size from which a file goes by it, in MB; `0` is every file. What's converted as it plays, and a session's stream, count as large. |
+| `PALANTARR_MEDIA_TYPES` | *(unset)* | `ingress.media.types` | A media type's own rule, comma-separated: `<type>=size`, `<type>=app` (always the app's address) or `<type>=media` (always the media address). |
+| `PALANTARR_MEDIA_OUT_OF_REACH` | `say` | `ingress.media.outOfReach` | Where a device can't reach it: `say` so, or use the `app`'s address. |
+
 ### Plugins & in-process host
 
 | Variable | Default | Chart value | Purpose |
@@ -94,6 +107,7 @@ the chart, the `server` service's in Compose.
 | Variable | Default | Purpose |
 |---|---|---|
 | `PALANTARR_SERVER_URL` | `http://palantarr-server:8080` | Upstream `palantarr-server` app API URL proxied under `/api`. |
+| `PALANTARR_MEDIA_ADDRESS` | *(unset)* | The server's own ([above](#large-medias-address)): its pages may load media from there. |
 | `PALANTARR_APP_LOGIN` | `false` | `true` tells the app where to sign in, at `/app-login` ([The app's sign-in](users-and-login.md#the-apps-sign-in)). Set by the chart with `auth.bearerTokens` on, by Compose with `PALANTARR_AUTH_BEARER_TOKENS`. |
 | `PALANTARR_APP_LOGIN_ISSUER` | *(unset)* | The issuer it tells: the login's own provider. |
 | `PALANTARR_APP_LOGIN_CLIENT_ID` | *(unset)* | The app's client there it tells (the chart: `auth.bearerTokens.appClientId`). |

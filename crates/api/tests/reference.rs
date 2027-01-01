@@ -25,6 +25,8 @@ fn the_server_api_page_matches_the_types() {
         CustomFrontend,
         CustomFrontendUpdate,
         GroupFrontendLock,
+        MediaAddressView,
+        MediaAddressUpdate,
         FollowedServer,
         FrontendBootstrap,
         JobsOverview,

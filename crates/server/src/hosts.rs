@@ -14,7 +14,10 @@ use axum::{
     response::{IntoResponse, Response},
 };
 
-use crate::api::{AppState, error};
+use crate::{
+    api::{AppState, error},
+    media_address,
+};
 
 /// `PALANTARR_PUBLISHED_ON`: comma-separated names or addresses, any case.
 pub fn parse(published_on: Option<&str>) -> Vec<String> {
@@ -53,12 +56,19 @@ pub fn answers(host: Option<&str>, published_on: &[String]) -> bool {
     localhost(&name) || ip(&name).is_some() || published_on.contains(&name)
 }
 
-/// Refuses, without login, a request by a name the UI isn't published on.
+/// Refuses, without login, a request by a name the UI isn't published on;
+/// and one by the media address for anything but a grant, login or not.
 pub async fn guard(State(s): State<AppState>, req: Request, next: Next) -> Response {
+    let host = req.headers().get(header::HOST).and_then(|h| h.to_str().ok());
+    if media_address::came_by(s.media_address.address.as_deref(), host) {
+        if media_address::serves(req.uri().path()) {
+            return next.run(req).await;
+        }
+        return error(StatusCode::NOT_FOUND, "this address serves media alone");
+    }
     if s.require_auth {
         return next.run(req).await;
     }
-    let host = req.headers().get(header::HOST).and_then(|h| h.to_str().ok());
     if answers(host, &s.published_on) {
         return next.run(req).await;
     }

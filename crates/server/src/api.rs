@@ -78,6 +78,8 @@ pub struct AppState {
     pub scheduler: crate::jobs::JobScheduler,
     /// Optional deployment overrides for instance branding (`PALANTARR_APP_NAME`, `PALANTARR_APP_LOGO`).
     pub branding_overrides: crate::branding::BrandingOverrides,
+    /// What the deployment says of the address large media comes by.
+    pub media_address: crate::media_address::Deployed,
     /// Refuse the UI's API to requests no login proxy vouched for.
     pub require_auth: bool,
     /// What the login proxy shows with every user it passes on
@@ -160,6 +162,7 @@ impl AppState {
             events: Default::default(),
             scheduler: Default::default(),
             branding_overrides: Default::default(),
+            media_address: Default::default(),
             require_auth,
             login_secret: None,
             published_on: Vec::new(),
@@ -382,14 +385,8 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/api/v1/downloads/{plugin}/{media_type}/{item_id}/keep", get(crate::downloads::list_to_keep))
         .route("/api/v1/downloads/{plugin}/{media_type}/{item_id}/keep/{*asset_id}", get(crate::downloads::keep_file))
-        .route(
-            "/api/v1/asset-grants/{token}",
-            get(crate::downloads::download_by_grant).options(crate::downloads::grant_preflight),
-        )
-        .route(
-            "/api/v1/asset-grants/{token}/{*part}",
-            get(crate::downloads::download_part_by_grant).options(crate::downloads::grant_preflight),
-        )
+        .merge(crate::media_address::routes())
+        .merge(crate::downloads::grant_routes())
         .route("/api/v1/downloads/{plugin}/{media_type}/{item_id}/bundle", get(crate::downloads::download_bundle))
         .route("/api/v1/viewers/{plugin}/{viewer}/open", get(crate::viewers::open_viewer))
         .route("/api/v1/viewers/{plugin}/{viewer}/available", get(crate::viewers::viewer_available))

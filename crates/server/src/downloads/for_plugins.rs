@@ -23,7 +23,10 @@ use palantarr_api::ItemAssetsView;
 use palantarr_sdk::{http::byte_range, service, sync::Locked as _};
 use serde::Deserialize;
 
-use super::{AssetPath, ItemPath, Purpose, file_answer, files, listed_assets, plugin_file::PluginFile, stream_asset};
+use super::{
+    self as downloads, AssetPath, ItemPath, Purpose, file_answer, files, listed_assets, plugin_file::PluginFile,
+    stream_asset,
+};
 use crate::{
     api::{AppState, error, refused},
     auth::{PluginCaller, User},
@@ -113,7 +116,10 @@ pub async fn file(
     };
     let (plugin, media_type, item_id, asset_id) = &asset.0;
     let what = format!("{plugin}:{media_type}:{item_id}:{asset_id}");
-    let answer = stream_asset(&s, &user, asset, None, &headers, Purpose::Read).await;
+    let answer = {
+        let asked = downloads::Asked { part: None, headers: &headers, purpose: Purpose::Read, by: None };
+        stream_asset(&s, &user, asset, asked).await
+    };
     let tag = answer.headers().get(header::ETAG).and_then(|v| v.to_str().ok()).unwrap_or_default().to_owned();
     s.read_by_plugins.audit(&answer, (&caller.plugin, &user.id), Purpose::Read, ("asset", &what, tag));
     answer

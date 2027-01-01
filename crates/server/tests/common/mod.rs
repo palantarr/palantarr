@@ -141,6 +141,18 @@ impl Server {
         Server { ui: spawn(api::router(state.clone())).await, plugins: spawn(api::plugin_router(state)).await }
     }
 
+    /// Serves `state` by two addresses, as one with a media address is: its
+    /// own, and that one (this machine's other name), which `set` goes with.
+    /// The server, and the media address.
+    pub async fn serve_with_media(state: api::AppState, set: palantarr_api::MediaAddressUpdate) -> (Server, String) {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = format!("http://localhost:{}", listener.local_addr().unwrap().port());
+        let deployed = palantarr_server::media_address::Deployed { address: Some(address.clone()), set };
+        let state = state.with_media_address(deployed);
+        let ui = spawn_on(listener, api::router(state.clone())).await;
+        (Server { ui, plugins: spawn(api::plugin_router(state)).await }, address)
+    }
+
     /// Serves `plugin` and registers it on the plugin port. Like a plugin
     /// the SDK serves, it answers only calls showing the key it was issued:
     /// so every test here also says the server always shows it.

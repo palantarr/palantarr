@@ -42,6 +42,7 @@ lzma-rust2.workspace = true
 chacha20poly1305.workspace = true
 reqwest = { workspace = true, features = ["stream"] }
 ring.workspace = true
+rustls.workspace = true
 serde.workspace = true
 serde_json = { workspace = true, features = ["raw_value"] }
 serde_ignored.workspace = true
@@ -72,6 +73,8 @@ windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Securit
 palantarr-server = { path = ".", features = ["testing"] }
 palantarr-sdk = { workspace = true, features = ["plugin", "testing"] }
 tower.workspace = true
+rcgen.workspace = true
+tokio-rustls.workspace = true
 # Tests build their own .tar.xz.
 lzma-rust2 = { workspace = true, features = ["encoder"] }
 tokio = { workspace = true, features = ["test-util"] }

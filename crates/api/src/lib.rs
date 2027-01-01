@@ -3,6 +3,8 @@
 //! plugin contract (that's `palantarr-sdk`): plugins never see these, so
 //! changing an admin screen isn't a contract change.
 
+use std::collections::BTreeMap;
+
 use chrono::{DateTime, Utc};
 use palantarr_sdk::{
     Failure, Fill, FromPlugin, FrontendViewRef, FrontendWidgetRef, ItemRef, MediaAsset, MediaTypeView, OnDevices,
@@ -284,6 +286,73 @@ pub struct BrandingUpdate {
     /// `Some("")` clears to default.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub default_theme: Option<String>,
+}
+
+/// Which address a media type's files come by, given a media address.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum FilesGo {
+    /// The media address from `from_mb` up, the app's below.
+    #[default]
+    BySize,
+    /// Always the app's own address.
+    App,
+    /// Always the media address.
+    Media,
+}
+
+/// What's done when the media address can't be reached.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum OutOfReach {
+    /// It's said, and nothing is played or fetched.
+    #[default]
+    Say,
+    /// The app's own address is used.
+    App,
+}
+
+/// The address large media comes by (`GET /api/v1/media-address`), and when
+/// it does. With no `address`, everything comes by the app's.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct MediaAddressView {
+    /// Its origin, from the deployment alone (`PALANTARR_MEDIA_ADDRESS`).
+    #[serde(default)]
+    pub address: Option<String>,
+    /// The SHA-256 of each certificate it may show, in hex: an app trusts
+    /// those there and no other. None, whatever the device trusts.
+    #[serde(default)]
+    pub certificates: Vec<String>,
+    /// From what size a file comes by it, in MB; 0, every file.
+    #[serde(default)]
+    pub from_mb: u64,
+    /// The media types that don't go by size.
+    #[serde(default)]
+    pub types: BTreeMap<String, FilesGo>,
+    #[serde(default)]
+    pub out_of_reach: OutOfReach,
+    /// Which of these the deployment set: what an admin keeps gives way.
+    #[serde(default)]
+    pub set_by_deployment: Vec<String>,
+}
+
+/// What an admin keeps of it (`PUT /api/v1/media-address`), whole: a field
+/// left out goes back to its default.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(default)]
+pub struct MediaAddressUpdate {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub certificates: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from_mb: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub types: Option<BTreeMap<String, FilesGo>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_of_reach: Option<OutOfReach>,
 }
 
 /// Optional per-frontend branding and theme overrides (inherits instance branding when omitted).

@@ -31,6 +31,10 @@ pub const GRANT_TTL: Duration = Duration::from_secs(10 * 60);
 /// How long a short-lived single-asset viewer grant URL lasts.
 pub const ASSET_GRANT_TTL: Duration = Duration::from_secs(5 * 60);
 
+/// How long one to take a file away lasts from its last use: one cut off
+/// part way is asked for the rest of with the same.
+pub const TAKEN_GRANT_TTL: Duration = Duration::from_secs(60 * 60);
+
 /// 32 random bytes, as hex: a plugin key or a grant.
 pub fn token() -> String {
     let mut bytes = [0u8; 32];
@@ -48,15 +52,39 @@ struct Grant {
     expires: Instant,
 }
 
-/// A short-lived, single-asset grant allowing a sandboxed viewer frame to
-/// stream one already-authorized media asset without holding the user's session.
+/// What an asset grant is spent on.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Granted {
+    /// The asset of that id, and its parts, in a viewer.
+    View(String),
+    /// The asset of that id, as a file to save.
+    File(String),
+    /// The asset of that id, or a part of it, for a device to keep.
+    Keep { asset_id: String, part: Option<String> },
+    /// All of the item's files of those roles, as one `.zip`.
+    Bundle { roles: Option<String> },
+}
+
+impl Granted {
+    /// How long its grant lasts, unused.
+    pub fn lasts(&self) -> Duration {
+        match self {
+            Granted::View(_) => ASSET_GRANT_TTL,
+            _ => TAKEN_GRANT_TTL,
+        }
+    }
+}
+
+/// A short-lived grant for one item's file (or files), already authorized,
+/// for who has no session of the user's: a sandboxed viewer frame, or
+/// whoever fetches from the media address ([`crate::media_address`]).
 #[derive(Clone, Debug)]
 pub struct AssetGrant {
     pub user: User,
     pub plugin: String,
     pub media_type: String,
     pub item_id: String,
-    pub asset_id: String,
+    pub what: Granted,
 }
 
 /// How long something lent for a while is: a film's file is asked for all
@@ -148,13 +176,13 @@ impl Grants {
             .then(|| User { via: Some(plugin.to_owned()), ..g.user.clone() })
     }
 
-    /// Issues a short-lived token scoped to one user, item, and asset.
+    /// Issues a short-lived token scoped to one user, item, and use.
     pub fn issue_asset(&self, grant: AssetGrant) -> String {
         let now = Instant::now();
         let t = token();
         let mut map = self.assets_by_token.locked();
         map.retain(|_, g| g.lease.runs(now));
-        map.insert(t.clone(), StoredAssetGrant { grant, lease: Lease::new(now, ASSET_GRANT_TTL) });
+        map.insert(t.clone(), StoredAssetGrant { lease: Lease::new(now, grant.what.lasts()), grant });
         t
     }
 

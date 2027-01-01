@@ -424,6 +424,15 @@ approve no viewer's threads for people who run it so.
   It never reads the clipboard: a session gets what the user pastes, and only
   if it said it takes it, and what it gives to copy is copied only when the
   user has just asked.
+- **The media address** (`PALANTARR_MEDIA_ADDRESS`, if set) answers those two
+  routes and refuses every other path, in the web pod and in the server, and
+  takes no login. A download or a file to keep gets a grant too, good for an
+  hour after its last use; each use checks that its user still may. The
+  address, and so where your home is on the internet, is seen by whoever
+  resolves its name. An app keeping a copy trusts there only the certificates
+  the signed-in server named, by their SHA-256, whatever name or dates they
+  carry, and sends it nothing of the user's. The pages' policies allow that
+  address and no other.
 - **Grants in logs:** the web pod's log and Compose's auth proxy's leave a
   grant's token out. An Ingress controller or any other proxy in front logs
   paths too, tokens included: have it leave out what follows

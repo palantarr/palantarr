@@ -117,6 +117,12 @@ same-file = "1"
 # A key file's access list on Windows (MIT OR Apache-2.0; already in the tree).
 windows-sys = "0.61"
 reqwest = { version = "0.13", default-features = false, features = ["json", "query", "rustls"] }
+# What reqwest speaks TLS with (Apache-2.0 OR ISC OR MIT; already in the tree):
+# trusting one certificate by its SHA-256 (crates/server/src/pinned.rs).
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "aws_lc_rs"] }
+# Tests' own TLS: a certificate made on the spot, and a server showing it.
+rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs"] }
+tokio-rustls = { version = "0.26", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # What a body said that wasn't read, so a write says so.

@@ -113,6 +113,13 @@ fn shown(mut c: Contributions) -> Contributions {
     c
 }
 
+/// A file grant minted there.
+struct Grant {
+    lease: Lease,
+    /// Where it's spent, if that's the server's media address.
+    at: Option<reqwest::Url>,
+}
+
 /// What's seen of the server followed, and the grants its viewers were
 /// given through here.
 #[derive(Default)]
@@ -124,7 +131,7 @@ pub(crate) struct Screens {
     /// each pass after.
     asked: tokio::sync::Mutex<bool>,
     /// The file grants minted there through here, until they lapse.
-    grants: Mutex<HashMap<String, Lease>>,
+    grants: Mutex<HashMap<String, Grant>>,
 }
 
 impl Screens {
@@ -209,18 +216,24 @@ impl Screens {
         Ok(())
     }
 
-    /// Notes a file grant minted there through here, for `lasts`.
-    pub fn granted(&self, token: &str, lasts: Duration) {
+    /// Notes a file grant minted there through here, for `lasts`, spent
+    /// there or `at` its media address.
+    pub fn granted(&self, token: &str, at: Option<reqwest::Url>, lasts: Duration) {
         let now = Instant::now();
         let mut grants = self.grants.locked();
-        grants.retain(|_, lease| lease.runs(now));
-        grants.insert(token.to_owned(), Lease::new(now, lasts));
+        grants.retain(|_, grant| grant.lease.runs(now));
+        grants.insert(token.to_owned(), Grant { lease: Lease::new(now, lasts), at });
+    }
+
+    /// Where `token` is spent, if that's the server's media address.
+    pub fn spent_at(&self, token: &str) -> Option<reqwest::Url> {
+        self.grants.locked().get(token)?.at.clone()
     }
 
     /// Whether `token` is a file grant minted there through here, renewed
     /// as it is there.
     pub fn holds(&self, token: &str) -> bool {
-        self.grants.locked().get_mut(token).is_some_and(|lease| lease.renew(Instant::now()))
+        self.grants.locked().get_mut(token).is_some_and(|grant| grant.lease.renew(Instant::now()))
     }
 }
 

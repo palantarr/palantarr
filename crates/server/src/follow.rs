@@ -79,7 +79,7 @@ use crate::{
         Sent,
         files::{self, Moved},
         history::{self, Met},
-        passed, said, send, waits,
+        media, passed, said, send, waits,
     },
     my_data::UNMATCHED,
     places::{PLACES, Place},
@@ -145,6 +145,8 @@ pub struct Follow {
     elsewhere: reqwest::Client,
     /// The copy kept of it, given a folder (see [`crate::offline`]).
     offline: Option<Arc<crate::offline::Offline>>,
+    /// Its media address, as it last told of it.
+    pub(crate) media: Arc<crate::followed::media::Media>,
     /// Its plugins' screens, shown here (see `followed`).
     screens: Arc<crate::followed::Screens>,
     /// Whether this device hides other programs' files from its server.
@@ -189,6 +191,7 @@ impl Follow {
             files,
             elsewhere,
             offline: None,
+            media: Arc::default(),
             screens: Arc::default(),
             hides_others_files: false,
             modules: Arc::default(),
@@ -352,8 +355,32 @@ impl Follow {
         self.ask(req).await.map_err(|e| e.said(&self.server))
     }
 
-    /// [`Follow::send`], saying why there's no answer.
+    /// [`Follow::send`], saying why there's no answer. What it sends on to
+    /// its media address is fetched from there (see `followed::media`), or
+    /// by its own, if it can't be and the server lets it.
     pub(crate) async fn ask(&self, req: reqwest::RequestBuilder) -> Result<reqwest::Response, NoAnswer> {
+        let (client, req) = req.build_split();
+        let req = req.map_err(NoAnswer::unreached)?;
+        let asked = reqwest::RequestBuilder::from_parts;
+        let (url, method) = (req.url().clone(), req.method().clone());
+        // Of what's asked, only which part goes on.
+        let headers: header::HeaderMap = [header::RANGE, header::IF_RANGE]
+            .into_iter()
+            .filter_map(|name| req.headers().get(&name).cloned().map(|value| (name, value)))
+            .collect();
+        let r = self.ask_there(asked(client.clone(), req)).await?;
+        let Some(at) = media::sent_on(&r) else { return Ok(r) };
+        let failed = match self.by_grant(&at, &headers).await {
+            Ok(r) => return Ok(r),
+            Err(e) => e,
+        };
+        let again = client.request(method, media::by_app(url)).headers(headers);
+        let r = self.ask_there(again).await?;
+        if media::sent_on(&r).is_some() { Err(failed) } else { Ok(r) }
+    }
+
+    /// [`Follow::ask`], of the server itself: a redirect is the answer.
+    pub(crate) async fn ask_there(&self, req: reqwest::RequestBuilder) -> Result<reqwest::Response, NoAnswer> {
         let token = match &self.login {
             Some(login) => login.token().await.map_err(NoAnswer::Login)?,
             None => None,
@@ -364,7 +391,7 @@ impl Follow {
             None => req,
         };
         let r = req.send().await.map_err(NoAnswer::unreached)?;
-        let signed_out = wants_login(&r);
+        let signed_out = wants_login(&r) && media::sent_on(&r).is_none();
         self.signed_out.store(signed_out, Ordering::Relaxed);
         if signed_out {
             return Err(NoAnswer::SignIn(r.status().as_u16()));
@@ -418,6 +445,8 @@ pub(crate) enum NoAnswer {
     SignIn(u16),
     /// The user's login there couldn't be renewed now: nothing was sent.
     Login(String),
+    /// Its media address couldn't be reached from here.
+    Media { address: String, why: String },
 }
 
 impl NoAnswer {
@@ -441,6 +470,9 @@ impl NoAnswer {
             NoAnswer::Unreached { why, .. } => format!("{server} unreachable: {why}"),
             NoAnswer::SignIn(status) => format!("{server} wants a login: sign in again (HTTP {status})"),
             NoAnswer::Login(e) => e.clone(),
+            NoAnswer::Media { address, why } => {
+                format!("{address}, where {server} has its media, can't be reached: {why}")
+            }
         }
     }
 }

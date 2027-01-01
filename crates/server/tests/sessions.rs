@@ -23,7 +23,7 @@ use palantarr_sdk::{
     runtime::{KeptSessions, Plugin, PluginError, SessionStream, caller},
     service,
 };
-use palantarr_server::{api, auth, registry::Registry, sessions};
+use palantarr_server::{api, auth, media_address, registry::Registry, sessions};
 use serde_json::{Value, json};
 use tokio_tungstenite::{
     MaybeTlsStream, WebSocketStream,
@@ -136,8 +136,15 @@ struct Setup {
 }
 
 async fn setup() -> Setup {
+    setup_at(None).await
+}
+
+/// The same, large media coming by `media`.
+async fn setup_at(media: Option<&str>) -> Setup {
+    let media = media_address::Deployed { address: media.map(str::to_owned), ..Default::default() };
     let state = api::AppState::new(Registry::new(), palantarr_store::Store::in_memory().await.unwrap(), None, true)
         .with_login_secret(common::LOGIN_SECRET)
+        .with_media_address(media)
         .with_admins(["ada@example.com".into()]);
     let server = common::Server::serve(state.clone()).await;
     let (running, last) = (Arc::new(KeptSessions::new(1)), Arc::<Mutex<String>>::default());
@@ -194,6 +201,19 @@ impl Setup {
         self.server.register(Rules { says: says.clone() }, None).await;
         says
     }
+}
+
+#[tokio::test]
+async fn a_stream_comes_by_the_media_address_as_a_websocket() {
+    let s = setup_at(Some("https://media.example.com")).await;
+    let r = s.ask("ada@example.com", reqwest::Method::POST, "play/sessions", Some(TAPE)).await;
+    let started: Value = r.json().await.unwrap();
+    let url = started["url"].as_str().unwrap();
+    let path = url.strip_prefix("wss://media.example.com").unwrap();
+    assert!(path.starts_with("/api/v1/session-grants/"), "{url}");
+    let mut socket = s.stream(path).await.unwrap();
+    let said = FromPlayer::Refresh;
+    assert_eq!(echoed(&mut socket, &said).await, said);
 }
 
 /// `said`, through the server to the plugin and back.

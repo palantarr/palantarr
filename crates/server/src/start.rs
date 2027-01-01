@@ -149,7 +149,8 @@ pub struct Given {
 
 /// The server's state: its store, its plugin host and installer, and
 /// `PALANTARR_LIBRARY_CACHE_MB`, `PALANTARR_ADMINS`, `PALANTARR_TRUSTED_SIGNERS` (and the signer of the
-/// registry this build came with), the branding overrides and
+/// registry this build came with), the branding overrides, the media
+/// address ([`crate::media_address`]) and
 /// `PALANTARR_PUBLISHED_ON`, and the server it follows (given, else
 /// `PALANTARR_FOLLOWS`: see [`crate::follow::Follow::from_env`]). Plugin ids are bound to where
 /// they last registered from. With `PALANTARR_PLUGIN_TOKEN_DIR`, each of
@@ -211,6 +212,7 @@ pub async fn state(given: Given) -> Result<api::AppState, StartError> {
         .with_host(host)
         .with_k8s_installer(k8s)
         .with_branding_overrides(crate::branding::BrandingOverrides::from_env())
+        .with_media_address(crate::media_address::Deployed::from_env(var)?)
         .with_published_on(var("PALANTARR_PUBLISHED_ON").as_deref())
         .with_library_cache(usize::try_from(libraries).unwrap_or(usize::MAX));
     if let Some(dir) = &given.data_dir {

@@ -32,6 +32,7 @@ use crate::{
     body::PLUGIN_ANSWER_MAX,
     downloads::GRANTS,
     follow::{Follow, NoAnswer},
+    media_address::carries_media,
     offline::ItemKey,
     plugin_ui::{DOCS, Files, UI},
     users::Permission,
@@ -197,7 +198,12 @@ async fn forward(f: &Follow, passed: Passed, parts: &Parts, body: Body) -> Respo
     if !body.is_empty() {
         req = req.header(header::CONTENT_TYPE, "application/json").body(body);
     }
-    let asked = f.ask(req);
+    let asked = async {
+        match at_media(f, passed, parts) {
+            Some((url, headers)) => f.by_grant(&url, &headers).await,
+            None => f.ask(req).await,
+        }
+    };
     let answer = if passed.streams() {
         tokio::time::timeout(FILE_WAIT, asked).await.unwrap_or_else(|_| Err(NoAnswer::late()))
     } else {
@@ -207,6 +213,20 @@ async fn forward(f: &Follow, passed: Passed, parts: &Parts, body: Body) -> Respo
         Ok(r) => answered(f, passed, parts, r).await,
         Err(e) => needs(f, &parts.method, &e),
     }
+}
+
+/// Where the call `parts` is spent, if it's a grant on the server's media
+/// address, and the headers that go.
+fn at_media(f: &Follow, passed: Passed, parts: &Parts) -> Option<(reqwest::Url, HeaderMap)> {
+    let of = parts.uri.path().strip_prefix(GRANTS).filter(|_| matches!(passed, Passed::Granted))?;
+    let (token, part) = of.split_once('/').unwrap_or((of, ""));
+    let mut url = f.screens().spent_at(token)?;
+    if !part.is_empty() {
+        url.set_path(&format!("{GRANTS}{token}/{part}"));
+    }
+    url.set_query(parts.uri.query());
+    let sent = |name: &HeaderName| Some((name.clone(), parts.headers.get(name)?.clone()));
+    Some((url, passed.asked_with().iter().filter_map(sent).collect()))
 }
 
 /// The server's answer `r`, as this one gives it.
@@ -235,7 +255,7 @@ async fn answered(f: &Follow, passed: Passed, parts: &Parts, r: reqwest::Respons
             refused.headers_mut().insert(header::ACCESS_CONTROL_ALLOW_ORIGIN, any);
             refused
         }
-        Passed::Grant if fine => grant(f, r).await,
+        Passed::Grant if fine => grant(f, parts, r).await,
         _ => json(f, &parts.method, r).await,
     }
 }
@@ -252,17 +272,54 @@ pub(super) async fn json(f: &Follow, method: &Method, r: reqwest::Response) -> R
 }
 
 /// A grant minted there: noted, so what it's for is passed on when a
-/// viewer spends it here.
-async fn grant(f: &Follow, r: reqwest::Response) -> Response {
-    let granted = match crate::body::json::<AssetGrantResponse>(r, crate::body::PLUGIN_ERROR_MAX).await {
-        Ok(granted) => granted,
-        Err(e) => return error(StatusCode::BAD_GATEWAY, format!("{}: {e}", f.host())),
+/// viewer spends it here, wherever it's spent there. One for its media
+/// address, which can't be reached, is asked for by the server's own.
+async fn grant(f: &Follow, parts: &Parts, r: reqwest::Response) -> Response {
+    let mut minted = match read_grant(f, r).await {
+        Ok(minted) => minted,
+        Err(refused) => return refused,
     };
-    let Some(token) = granted.url.strip_prefix(GRANTS).filter(|t| !t.is_empty() && !t.contains('/')) else {
-        return error(StatusCode::BAD_GATEWAY, format!("{} granted something else than a file", f.host()));
-    };
-    f.screens().granted(token, Duration::from_secs(granted.expires_in));
-    Json(granted).into_response()
+    if let Some(at) = &minted.at
+        && let Err(unreached) = f.reaches(at).await
+    {
+        let path = path_of(&parts.uri);
+        let again = f.call(Method::POST, path).query(&[("by", "app")]);
+        minted = match f.ask(again).await {
+            Ok(r) if r.status().is_success() => match read_grant(f, r).await {
+                Ok(minted) => minted,
+                Err(refused) => return refused,
+            },
+            Ok(r) => return json(f, &Method::GET, r).await,
+            Err(e) => return needs(f, &Method::GET, &e),
+        };
+        if minted.at.is_some() {
+            return needs(f, &Method::GET, &unreached);
+        }
+        tracing::warn!(error = %unreached.said(&f.server), "its media comes by the server's own address");
+    }
+    f.screens().granted(&minted.token, minted.at, Duration::from_secs(minted.expires_in));
+    Json(AssetGrantResponse { url: format!("{GRANTS}{}", minted.token), expires_in: minted.expires_in }).into_response()
+}
+
+/// A file grant the server gave.
+struct Minted {
+    token: String,
+    /// Where it's spent, if that's the server's media address.
+    at: Option<reqwest::Url>,
+    expires_in: u64,
+}
+
+#[allow(clippy::result_large_err)]
+async fn read_grant(f: &Follow, r: reqwest::Response) -> Result<Minted, Response> {
+    let granted = crate::body::json::<AssetGrantResponse>(r, crate::body::PLUGIN_ERROR_MAX)
+        .await
+        .map_err(|e| error(StatusCode::BAD_GATEWAY, format!("{}: {e}", f.host())))?;
+    let at = reqwest::Url::parse(&granted.url).ok().filter(carries_media);
+    let path = at.as_ref().map_or(granted.url.as_str(), reqwest::Url::path);
+    match path.strip_prefix(GRANTS).filter(|t| !t.is_empty() && !t.contains('/')) {
+        Some(token) => Ok(Minted { token: token.to_owned(), expires_in: granted.expires_in, at }),
+        None => Err(error(StatusCode::BAD_GATEWAY, format!("{} granted something else than a file", f.host()))),
+    }
 }
 
 /// A media file as it comes: for a viewer's frame (`inline`), or to save
@@ -301,6 +358,9 @@ pub(super) fn needs(f: &Follow, method: &Method, e: &NoAnswer) -> Response {
     let host = f.host();
     let sends = *method != Method::GET;
     let words = match e {
+        NoAnswer::Media { address, why } => {
+            format!("{address}, where {host} has its media, can't be reached from here: {why}. Try again once it is")
+        }
         NoAnswer::SignIn(_) if sends => {
             format!("{host} wants you to sign in again (Settings, This device), so nothing was sent")
         }

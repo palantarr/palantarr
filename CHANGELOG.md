@@ -5,6 +5,11 @@ Newest first.
 ## Unreleased
 
 ### Added
+- **Large media by an address of its own**: where a tunnel or proxy won't
+  carry video, films, downloads and streams come by another name, for which
+  files and media types an admin sets. Its certificate may be your own; the
+  apps are told which to trust
+  ([Configuration](docs/administering/configuration.md#large-medias-address)).
 - **A sign-in provider with a certificate of your own authority's**: name a
   ConfigMap holding it in the chart's `auth.oidc.caConfigMap`
   ([Users and login](docs/administering/users-and-login.md)).

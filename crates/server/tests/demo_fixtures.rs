@@ -218,6 +218,7 @@ async fn the_demo_fixtures_have_every_field_the_server_answers_with() {
         ("frontends-requests-bootstrap", "frontends/desk/bootstrap"),
         ("frontends-reading-demo-bootstrap", "frontends/desk/bootstrap"),
         ("home-default", "home/default"),
+        ("media-address", "media-address"),
         ("jobs", "jobs"),
         ("tags", "tags"),
         ("sync-status", "sync/status"),

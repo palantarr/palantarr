@@ -12,7 +12,7 @@ naming it.
 Don't edit this page: change the types, then run
 `PALANTARR_UPDATE_REFERENCE=1 cargo test -p palantarr-api --features schema --test reference`.
 
-[BrandingUpdate](#brandingupdate) · [BrandingView](#brandingview) · [BringCopy](#bringcopy) · [BringLine](#bringline) · [BrokerGrantsView](#brokergrantsview) · [Brought](#brought) · [CellFrom](#cellfrom) · [ChangeStorage](#changestorage) · [CopyFailure](#copyfailure) · [CopyForm](#copyform) · [CopyOptions](#copyoptions) · [CopyStep](#copystep) · [CopyWhen](#copywhen) · [CustomFrontend](#customfrontend) · [CustomFrontendUpdate](#customfrontendupdate) · [DataPart](#datapart) · [DeviceModule](#devicemodule) · [DeviceModules](#devicemodules) · [DispatchMode](#dispatchmode) · [FailingStorage](#failingstorage) · [Failure](#failure) · [FailureKind](#failurekind) · [Field](#field) · [FieldKind](#fieldkind) · [FieldOption](#fieldoption) · [FileSetView](#filesetview) · [FillContent](#fillcontent) · [FillFromPlugin](#fillfromplugin) · [Fit](#fit) · [FollowedServer](#followedserver) · [FollowedUser](#followeduser) · [FrontendBootstrap](#frontendbootstrap) · [FrontendBrandingOverride](#frontendbrandingoverride) · [FrontendViewRef](#frontendviewref) · [FrontendWidgetRef](#frontendwidgetref) · [GroupFrontendLock](#groupfrontendlock) · [ItemFromPlugin](#itemfromplugin) · [JobRunDetails](#jobrundetails) · [JobRunView](#jobrunview) · [JobsOverview](#jobsoverview) · [KeepProgress](#keepprogress) · [KeepRules](#keeprules) · [KeptCopies](#keptcopies) · [KeptCopy](#keptcopy) · [KeptItem](#keptitem) · [KeptItems](#keptitems) · [LeftOut](#leftout) · [LinkStorage](#linkstorage) · [LinkedStorage](#linkedstorage) · [LogoAnimation](#logoanimation) · [MediaTypeView](#mediatypeview) · [MyData](#mydata) · [MyDataUpload](#mydataupload) · [NeedsServer](#needsserver) · [OnDevices](#ondevices) · [OpenSession](#opensession) · [OwnStorages](#ownstorages) · [ParamKind](#paramkind) · [ParamOption](#paramoption) · [PassedOver](#passedover) · [PassedPlace](#passedplace) · [PluginGrantView](#plugingrantview) · [PluginSwitch](#pluginswitch) · [ProgramSource](#programsource) · [ProgressItem](#progressitem) · [ProviderPref](#providerpref) · [ProviderView](#providerview) · [RefusedPlace](#refusedplace) · [ReplacedPlugin](#replacedplugin) · [ReplacedPlugins](#replacedplugins) · [RequestedItems](#requesteditems) · [RuleAct](#ruleact) · [ScheduledJobView](#scheduledjobview) · [Section](#section) · [ServerCopy](#servercopy) · [SessionInputs](#sessioninputs) · [SessionOpened](#sessionopened) · [SessionPlace](#sessionplace) · [SessionSize](#sessionsize) · [Setting](#setting) · [SettingKind](#settingkind) · [SidebarGroupView](#sidebargroupview) · [StorageKind](#storagekind) · [StorageOffer](#storageoffer) · [StorageTrouble](#storagetrouble) · [SyncChange](#syncchange) · [SyncChanges](#syncchanges) · [SyncRun](#syncrun) · [SyncStatus](#syncstatus) · [SyncWrite](#syncwrite) · [SyncedSettings](#syncedsettings) · [TableColumn](#tablecolumn) · [TableRows](#tablerows) · [TaggedItem](#taggeditem) · [TakenPlugin](#takenplugin) · [TakenPlugins](#takenplugins) · [Ui](#ui) · [UserTable](#usertable) · [UserTags](#usertags) · [Variant](#variant) · [ViewFromPlugin](#viewfromplugin) · [ViewerFit](#viewerfit) · [ViewerInput](#viewerinput) · [ViewerOpen](#vieweropen) · [ViewerVerb](#viewerverb) · [WaitingFor](#waitingfor) · [WidgetParam](#widgetparam) · [WidgetSize](#widgetsize)
+[BrandingUpdate](#brandingupdate) · [BrandingView](#brandingview) · [BringCopy](#bringcopy) · [BringLine](#bringline) · [BrokerGrantsView](#brokergrantsview) · [Brought](#brought) · [CellFrom](#cellfrom) · [ChangeStorage](#changestorage) · [CopyFailure](#copyfailure) · [CopyForm](#copyform) · [CopyOptions](#copyoptions) · [CopyStep](#copystep) · [CopyWhen](#copywhen) · [CustomFrontend](#customfrontend) · [CustomFrontendUpdate](#customfrontendupdate) · [DataPart](#datapart) · [DeviceModule](#devicemodule) · [DeviceModules](#devicemodules) · [DispatchMode](#dispatchmode) · [FailingStorage](#failingstorage) · [Failure](#failure) · [FailureKind](#failurekind) · [Field](#field) · [FieldKind](#fieldkind) · [FieldOption](#fieldoption) · [FileSetView](#filesetview) · [FilesGo](#filesgo) · [FillContent](#fillcontent) · [FillFromPlugin](#fillfromplugin) · [Fit](#fit) · [FollowedServer](#followedserver) · [FollowedUser](#followeduser) · [FrontendBootstrap](#frontendbootstrap) · [FrontendBrandingOverride](#frontendbrandingoverride) · [FrontendViewRef](#frontendviewref) · [FrontendWidgetRef](#frontendwidgetref) · [GroupFrontendLock](#groupfrontendlock) · [ItemFromPlugin](#itemfromplugin) · [JobRunDetails](#jobrundetails) · [JobRunView](#jobrunview) · [JobsOverview](#jobsoverview) · [KeepProgress](#keepprogress) · [KeepRules](#keeprules) · [KeptCopies](#keptcopies) · [KeptCopy](#keptcopy) · [KeptItem](#keptitem) · [KeptItems](#keptitems) · [LeftOut](#leftout) · [LinkStorage](#linkstorage) · [LinkedStorage](#linkedstorage) · [LogoAnimation](#logoanimation) · [MediaAddressUpdate](#mediaaddressupdate) · [MediaAddressView](#mediaaddressview) · [MediaTypeView](#mediatypeview) · [MyData](#mydata) · [MyDataUpload](#mydataupload) · [NeedsServer](#needsserver) · [OnDevices](#ondevices) · [OpenSession](#opensession) · [OutOfReach](#outofreach) · [OwnStorages](#ownstorages) · [ParamKind](#paramkind) · [ParamOption](#paramoption) · [PassedOver](#passedover) · [PassedPlace](#passedplace) · [PluginGrantView](#plugingrantview) · [PluginSwitch](#pluginswitch) · [ProgramSource](#programsource) · [ProgressItem](#progressitem) · [ProviderPref](#providerpref) · [ProviderView](#providerview) · [RefusedPlace](#refusedplace) · [ReplacedPlugin](#replacedplugin) · [ReplacedPlugins](#replacedplugins) · [RequestedItems](#requesteditems) · [RuleAct](#ruleact) · [ScheduledJobView](#scheduledjobview) · [Section](#section) · [ServerCopy](#servercopy) · [SessionInputs](#sessioninputs) · [SessionOpened](#sessionopened) · [SessionPlace](#sessionplace) · [SessionSize](#sessionsize) · [Setting](#setting) · [SettingKind](#settingkind) · [SidebarGroupView](#sidebargroupview) · [StorageKind](#storagekind) · [StorageOffer](#storageoffer) · [StorageTrouble](#storagetrouble) · [SyncChange](#syncchange) · [SyncChanges](#syncchanges) · [SyncRun](#syncrun) · [SyncStatus](#syncstatus) · [SyncWrite](#syncwrite) · [SyncedSettings](#syncedsettings) · [TableColumn](#tablecolumn) · [TableRows](#tablerows) · [TaggedItem](#taggeditem) · [TakenPlugin](#takenplugin) · [TakenPlugins](#takenplugins) · [Ui](#ui) · [UserTable](#usertable) · [UserTags](#usertags) · [Variant](#variant) · [ViewFromPlugin](#viewfromplugin) · [ViewerFit](#viewerfit) · [ViewerInput](#viewerinput) · [ViewerOpen](#vieweropen) · [ViewerVerb](#viewerverb) · [WaitingFor](#waitingfor) · [WidgetParam](#widgetparam) · [WidgetSize](#widgetsize)
 
 ## BrandingUpdate
 
@@ -340,6 +340,16 @@ The files of a plugin's set, as the admin approving them is shown.
 | `from` | list of string | required | The hosts they're fetched from. |
 | `size` | integer (uint64) | required | Together, in bytes. |
 
+## FilesGo
+
+Which address a media type's files come by, given a media address.
+
+| Value | Description |
+|---|---|
+| `"by_size"` | The media address from `from_mb` up, the app's below. |
+| `"app"` | Always the app's own address. |
+| `"media"` | Always the media address. |
+
 ## FillContent
 
 What a fill is.
@@ -650,6 +660,32 @@ Ignored (forced to `Off`) whenever a custom logo is configured.
 | `"click"` |  |
 | `"off"` |  |
 
+## MediaAddressUpdate
+
+What an admin keeps of it (`PUT /api/v1/media-address`), whole: a field
+left out goes back to its default.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `certificates` | list of string (or null) |  |  |
+| `from_mb` | integer (uint64) (or null) |  |  |
+| `out_of_reach` | [OutOfReach](#outofreach) (or null) |  |  |
+| `types` | map of [FilesGo](#filesgo) (or null) |  |  |
+
+## MediaAddressView
+
+The address large media comes by (`GET /api/v1/media-address`), and when
+it does. With no `address`, everything comes by the app's.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `address` | string (or null) |  | Its origin, from the deployment alone (`PALANTARR_MEDIA_ADDRESS`). |
+| `certificates` | list of string |  | The SHA-256 of each certificate it may show, in hex: an app trusts those there and no other. None, whatever the device trusts. |
+| `from_mb` | integer (uint64) |  | From what size a file comes by it, in MB; 0, every file. |
+| `out_of_reach` | [OutOfReach](#outofreach) |  |  |
+| `set_by_deployment` | list of string |  | Which of these the deployment set: what an admin keeps gives way. |
+| `types` | map of [FilesGo](#filesgo) |  | The media types that don't go by size. |
+
 ## MediaTypeView
 
 A media type as the live plugins offer it, merged (`GET /api/v1/media-types`).
@@ -726,6 +762,15 @@ Opens an item in a session viewer
 | `item` | [ItemFromPlugin](#itemfromplugin) | required | The item, and the plugin it's from. |
 | `place` | [SessionPlace](#sessionplace) (or null) |  | Where the user last got to in it, as their progress has it: handed to the plugin. |
 | `size` | [SessionSize](#sessionsize) (or null) |  | The screen's size, in its own pixels. |
+
+## OutOfReach
+
+What's done when the media address can't be reached.
+
+| Value | Description |
+|---|---|
+| `"say"` | It's said, and nothing is played or fetched. |
+| `"app"` | The app's own address is used. |
 
 ## OwnStorages
 
