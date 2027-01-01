@@ -2,7 +2,9 @@
 
 Newest first.
 
-## Unreleased
+## 0.1.0 (2027-01-01)
+
+The first release.
 
 ### Added
 - **Large media by an address of its own**: where a tunnel or proxy won't
@@ -17,12 +19,6 @@ Newest first.
 - **A plugin's key from a Secret the cluster holds**: the chart's
   `plugins.env` takes `valueFrom`
   ([Kubernetes](docs/administering/kubernetes.md#plugin-configuration)).
-
-## 0.1.0 (2027-01-01)
-
-The first release.
-
-### Added
 - **A title's extras are its own**: trailers, featurettes, samples and the
   like in a film's, series' or video's folder are listed and played from its
   page, and no longer kept as titles or waiting in the Inbox

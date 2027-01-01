@@ -125,6 +125,9 @@ test("a release's charts are the ones its stack check installed", () => {
   assert.ok(all["chart-stack"].needs.includes("package-charts"), "the stack check waits for the packages");
   assert.match(all["chart-stack"].text, /PALANTARR_CHART=/, "verify installs the packaged chart");
   const publish = all["publish-charts"];
+  assert.ok(publish.needs.includes("public"), "nothing is released that only its owner can pull");
+  assert.match(all.public.text, /check-public\.mjs/);
+  assert.doesNotMatch(all.public.text, /login/, "asked signed out");
   assert.ok(publish.needs.includes("chart-stack"));
   assert.doesNotMatch(publish.text, /helm package|pin-digests/, "what's pushed isn't packaged again");
 });

@@ -8,7 +8,7 @@
 //   node .github/scripts/check-chart-installer.mjs [app chart]
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,6 +22,15 @@ function helm(values) {
   const file = join(scratch, "values.json");
   writeFileSync(file, JSON.stringify(values));
   return spawnSync("helm", ["template", "p", chart, "-f", file], { encoding: "utf8", maxBuffer: 1 << 26 });
+}
+
+/** A file of the chart's, a folder or packaged. */
+function shipped(file) {
+  if (statSync(chart).isDirectory()) return readFileSync(join(chart, file), "utf8");
+  // Read from stdin: some tars take `C:` in a path for a host.
+  const r = spawnSync("tar", ["-xzOf", "-", `palantarr/${file}`], { input: readFileSync(chart), encoding: "utf8", maxBuffer: 1 << 26 });
+  assert.equal(r.status, 0, r.stderr);
+  return r.stdout;
 }
 
 /** The chart's objects with `values`. */
@@ -54,7 +63,7 @@ function asDefaults(ids, plugins = {}) {
 }
 
 try {
-  const [[known]] = readYaml([readFileSync(join(chart, "files", "plugin-pods.yaml"), "utf8")], scratch);
+  const [[known]] = readYaml([shipped("files/plugin-pods.yaml")], scratch);
   const ids = Object.keys(known).sort();
   assert.ok(ids.length, "plugin-pods.yaml names no plugin");
 

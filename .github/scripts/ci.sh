@@ -186,6 +186,8 @@ charts() {
   step bash .github/scripts/check-chart-ingress.sh
   step bash .github/scripts/check-chart-media.sh
   step bash .github/scripts/check-chart-shared-cluster.sh
+  # Packed as a release's are, they pass the release's own checks.
+  step bash .github/scripts/check-chart-packaged.sh
   step helm lint "$chart" -n media -f "$chart/ci/shared-cluster-values.yaml"
   step helm lint "$chart" -f "$chart/ci/minikube-values.yaml" --set ingress.controller=traefik
   step helm lint "$chart" -f "$chart/ci/minikube-values.yaml" -f "$chart/ci/gateway-values.yaml"

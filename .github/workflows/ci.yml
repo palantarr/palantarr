@@ -207,6 +207,22 @@ jobs:
       wasm: false
       pin-index: ${{ startsWith(github.ref, 'refs/tags/v') }}
 
+  # Anyone can pull what was just pushed, signed out: a private package's
+  # push succeeds, and nobody could install it.
+  public:
+    if: ${{ !failure() && !cancelled() && github.event_name != 'pull_request' && needs.changes.outputs.code == 'true' }}
+    needs: [changes, images, indexed-images]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - run: |
+          names="$(bash .github/scripts/plugins.sh matrix | tr -d '[]"' | tr , '\n' | sed 's/^/palantarr-/'
+            bash .github/scripts/plugins.sh wasm | sed 's/.*/palantarr-plugin-&-wasm/')"
+          # shellcheck disable=SC2086
+          node .github/scripts/check-public.mjs "ghcr.io/${GITHUB_REPOSITORY_OWNER}/images" "${GITHUB_REF_NAME#v}" $names
+
   # The registry index a release's apps carry: its plugins, each by the
   # digest its version tag has. After the images that carry one of their own,
   # so the store's is among them.
@@ -380,7 +396,7 @@ jobs:
   # cosign: the packages chart-stack installed.
   publish-charts:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [charts, images, indexed-images, package-charts, chart-stack, compose-stack]
+    needs: [charts, images, indexed-images, public, package-charts, chart-stack, compose-stack]
     runs-on: ubuntu-latest
     permissions:
       contents: read
