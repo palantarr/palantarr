@@ -9,7 +9,8 @@ image="$(sed -n 's/^FROM //p' web/Dockerfile | head -1)"
 net="palantarr-grant-logs-$$"
 trap 'docker rm -fv "$net-server" "$net-web" "$net-proxy" >/dev/null 2>&1; docker network rm "$net" >/dev/null 2>&1' EXIT
 # The server's own list of them, so a new one is asked for too.
-mapfile -t paths < <(grep -oE '"/api/v1/[^"]*\{token\}' crates/server/src/api.rs | tr -d '"' | sed 's/{token}$//' | sort -u)
+# Whichever file of the server's routes them.
+mapfile -t paths < <(git grep -hoE 'route\("/api/v1/[^"]*\{token\}' -- 'crates/server/src/*.rs' | sed 's/^route(//' | tr -d '"' | sed 's/{token}$//' | sort -u)
 [ "${#paths[@]}" -ge 2 ] || { echo "FAIL the server's paths with a token aren't found: ${paths[*]}"; exit 1; }
 
 docker network create "$net" >/dev/null || exit 1
