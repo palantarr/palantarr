@@ -169,8 +169,31 @@ debug = "line-tables-only"
 [profile.dev.package."*"]
 debug = false
 
+# What compiles a hosted plugin's module: unoptimized it took the tests five
+# times the processor time, minutes each on a few cores.
+[profile.dev.package.cranelift-bforest]
+opt-level = 2
+[profile.dev.package.cranelift-bitset]
+opt-level = 2
+[profile.dev.package.cranelift-codegen]
+opt-level = 2
+[profile.dev.package.cranelift-entity]
+opt-level = 2
+[profile.dev.package.cranelift-frontend]
+opt-level = 2
+[profile.dev.package.regalloc2]
+opt-level = 2
+[profile.dev.package.wasmparser]
+opt-level = 2
+[profile.dev.package.wasmtime-environ]
+opt-level = 2
+[profile.dev.package.wasmtime-internal-cranelift]
+opt-level = 2
+
 # Small binaries for small images.
 [profile.release]
 opt-level = "z"
-lto = "thin"
+# Not across crates: done again for each of the binaries, it was most of a
+# release's compile, for 5% of their size.
+lto = false
 strip = true
