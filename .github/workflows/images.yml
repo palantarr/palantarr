@@ -21,8 +21,7 @@ on:
         type: boolean
         default: false
 
-permissions:
-  contents: read
+# No `permissions` here: they'd be a limit on what the calling job grants.
 
 jobs:
   # One image per component, each from its own folder's Dockerfile on the

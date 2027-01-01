@@ -139,12 +139,11 @@ test("the stack checks run on a pull request that changes what deploys, and no o
 });
 
 /** Whether a job of `yaml` may hold `right` (any, by default) to write: its
- *  own grant, or with none, the workflow's; a reusable workflow's job
- *  without its own holds whatever its caller grants. A workflow that says
- *  nothing has the repository's default, which may be to write. */
+ *  own grant, or with none, the workflow's. A reusable workflow that says
+ *  nothing holds whatever its caller grants, and never more; any other that
+ *  says nothing has the repository's default, which may be to write. */
 function mayWrite(yaml, job, right = "[a-z-]+") {
   const granted = job.text.match(/^    permissions:.*\n(?:      .*\n)*/m)?.[0];
-  if (!granted && /^\s+workflow_call:/m.test(yaml)) return true;
   const said = granted ?? yaml.match(/^permissions:.*\n(?:  .*\n)*/m)?.[0] ?? "write-all";
   return new RegExp(`write-all|^\\s+${right}:\\s*write`, "m").test(said);
 }
@@ -206,7 +205,31 @@ test("a job's right to write is its own, or its workflow's, or its caller's", ()
   assert.equal(may("permissions:\n  pages: write\n", "    permissions:\n      contents: read\n"), false);
   assert.equal(may("permissions: write-all\n"), true);
   assert.equal(may(""), true, "nothing said: the repository's default");
-  assert.equal(may("on:\n  workflow_call:\npermissions:\n  contents: read\n"), true);
+  assert.equal(may("on:\n  workflow_call:\n"), true, "its caller's");
+  assert.equal(may("on:\n  workflow_call:\npermissions:\n  contents: read\n"), false, "its caller's, but for no more than it says");
+});
+
+/** What needs a right to write: pushing to the registry, and signing. */
+const NEEDS = { packages: /registry: ghcr\.io[\s\S]*(push: |docker push|helm push|oras push)/, "id-token": /cosign sign/ };
+
+test("a job that pushes or signs may, and so may each that calls its workflow", () => {
+  let found = 0;
+  const all = Object.fromEntries(fs.readdirSync(".github/workflows").filter((f) => /\.ya?ml$/.test(f)).map((f) => [f, read(f)]));
+  for (const [f, yaml] of Object.entries(all)) {
+    for (const [name, job] of Object.entries(jobs(yaml))) {
+      for (const [right, needs] of Object.entries(NEEDS)) {
+        if (!needs.test(code(job))) continue;
+        found++;
+        assert.ok(mayWrite(yaml, job, right), `${f}: ${name} has no ${right}: write`);
+        if (!/^\s+workflow_call:/m.test(yaml)) continue;
+        for (const [by, caller] of Object.entries(all)) for (const [n, j] of Object.entries(jobs(caller))) {
+          if (!code(j).includes(`uses: ./.github/workflows/${f}`) || /github\.event_name == 'pull_request'/.test(code(j))) continue;
+          assert.ok(mayWrite(caller, j, right), `${by}: ${n} calls ${f} without ${right}: write`);
+        }
+      }
+    }
+  }
+  assert.ok(found >= 4, `${found} found`);
 });
 
 test("a release's apps are built without its token, and attached by a job that only hands them on", () => {
