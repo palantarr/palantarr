@@ -274,7 +274,7 @@ reuse them. The result is a debug-signed APK, for phones (arm64) and the
 emulator (x86_64), under `desktop/gen/android/app/build/outputs/apk/`.
 Install it with `adb install`. `./palantarr.sh android --release` builds the app
 as it would ship, smaller and for phones only, signed with the same debug key:
-`arm64/release/app-arm64-release.apk` in the same folder. A release carries that one (`palantarr_<version>_arm64.apk`), signed with a key made for that build: Android installs it over another release's only once that is removed. CI keeps the debug APK with a run that built it (`palantarr-android-debug`). iOS needs macOS to build;
+`arm64/release/app-arm64-release.apk` in the same folder. A release carries that one (`palantarr_<version>_arm64.apk`), signed with the same key each time, so a release installs over the last. CI keeps the debug APK with a run that built it (`palantarr-android-debug`). iOS needs macOS to build;
 CI builds the app's Rust for iOS there.
 
 ## Running the server natively

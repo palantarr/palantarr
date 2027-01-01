@@ -291,11 +291,21 @@ test("a release's apps are built without its token, and attached by a job that o
     assert.match(text, /actions\/upload-artifact@[\s\S]*if-no-files-found: error/, name);
   }
   const attach = all["release-apps"];
-  assert.deepEqual(attach.needs, ["release", "android", "linux-app", "desktop-apps"]);
+  assert.deepEqual(attach.needs, ["release", "android-sign", "linux-app", "desktop-apps"]);
   // What it takes is by the artifact's name: each of them gives one.
   const [, pattern] = /pattern: (\S+)\*/.exec(attach.text);
   for (const name of attach.needs.slice(1)) assert.match(all[name].text, new RegExp(`name: ${pattern}`), `${name}'s is attached`);
   assert.deepEqual([...code(attach).matchAll(/uses: ([^@]+)@/g)].map((m) => m[1]), ["actions/download-artifact"], "not even a checkout");
+});
+
+test("the phone app's every release has the one key, which nothing built can read", () => {
+  const all = jobs(read("ci.yml"));
+  const sign = all["android-sign"];
+  const held = Object.entries(all).filter(([, job]) => /ANDROID_KEYSTORE/.test(code(job))).map(([name]) => name);
+  assert.deepEqual(held, ["android-sign"]);
+  assert.deepEqual([...code(sign).matchAll(/uses: ([^@]+)@/g)].map((m) => m[1]), ["actions/download-artifact", "actions/upload-artifact"], "no checkout");
+  assert.match(sign.text, /KEY: [0-9a-f]{64}$/m);
+  assert.match(sign.text, /grep -q "certificate SHA-256 digest: \$KEY" certs \|\| \{ .*exit 1; \}/, "another key is refused");
 });
 
 test("images.yml signs only palantarr's own repository's builds, whoever calls it", () => {
