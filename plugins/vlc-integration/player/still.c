@@ -128,8 +128,9 @@ static int is_jpeg(const char *name)
     return dot && (strcasecmp(dot, ".jpg") == 0 || strcasecmp(dot, ".jpeg") == 0);
 }
 
-/* The JPEG `bytes`, decoded in place of `best` when it's larger. */
-static void larger(tjhandle decoder, const uint8_t *bytes, size_t size, struct pixels *best)
+/* The JPEG `bytes`, decoded by `decoder` in place of `best` when it's
+ * larger. */
+static void decoded(tjhandle decoder, const uint8_t *bytes, size_t size, struct pixels *best)
 {
     int width, height, sampling, colours;
     if (tjDecompressHeader3(decoder, bytes, size, &width, &height, &sampling, &colours) != 0) return;
@@ -144,6 +145,16 @@ static void larger(tjhandle decoder, const uint8_t *bytes, size_t size, struct p
     }
 }
 
+/* As `decoded`, by a decoder of its own: one that's met a broken picture
+ * refuses the whole ones after it. */
+static void larger(const uint8_t *bytes, size_t size, struct pixels *best)
+{
+    tjhandle decoder = tjInitDecompress();
+    if (!decoder) return;
+    decoded(decoder, bytes, size, best);
+    tjDestroy(decoder);
+}
+
 /* The largest of the pictures a Blu-ray has of itself, for a player to list
  * it by; none when it has none. */
 static struct pixels disc_picture(const char *path)
@@ -152,19 +163,17 @@ static struct pixels disc_picture(const char *path)
     struct pixels best = { 0 };
     BLURAY *bluray = bd_open(path, NULL);
     struct bd_dir_s *folder = bluray ? bd_open_dir(bluray, FOLDER) : NULL;
-    tjhandle decoder = tjInitDecompress();
     BD_DIRENT entry;
-    while (folder && decoder && folder->read(folder, &entry) == 0) {
+    while (folder && folder->read(folder, &entry) == 0) {
         char name[sizeof FOLDER + sizeof entry.d_name + 1];
         void *bytes = NULL;
         int64_t size = 0;
         if (!is_jpeg(entry.d_name)) continue;
         snprintf(name, sizeof name, "%s/%s", FOLDER, entry.d_name);
         if (bd_read_file(bluray, name, &bytes, &size) && size > 0 && size <= PICTURE_BYTES_MAX)
-            larger(decoder, bytes, (size_t)size, &best);
+            larger(bytes, (size_t)size, &best);
         free(bytes);
     }
-    if (decoder) tjDestroy(decoder);
     if (folder) folder->close(folder);
     if (bluray) bd_close(bluray);
     return best;

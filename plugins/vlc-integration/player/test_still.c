@@ -221,6 +221,16 @@ static void put_picture(const char *path, unsigned width, unsigned height, int l
     free(picture.at);
 }
 
+static void put_broken(const char *path)
+{
+    FILE *broken = fopen(path, "wb");
+    if (!broken) abort();
+    fputs("\xff\xd8\xff not a picture", broken);
+    fclose(broken);
+}
+
+/* Broken pictures before and after the whole ones: a folder is listed in
+ * the order made, its reverse, or another, as its disk has it. */
 static void of_a_disc(const char *disc)
 {
     char path[256];
@@ -229,17 +239,17 @@ static void of_a_disc(const char *disc)
     strcat(path, "/DL");
     mkdir(path, 0700);
     char *name = path + strlen(path);
+    strcpy(name, "/first.jpg");
+    put_broken(path);
     strcpy(name, "/small.jpg");
     put_picture(path, 416, 240, 60);
     strcpy(name, "/LARGE.JPG");
     put_picture(path, 1280, 720, 180);
-    strcpy(name, "/broken.jpg");
-    FILE *broken = fopen(path, "wb");
-    fputs("\xff\xd8\xff not a picture", broken);
-    fclose(broken);
+    strcpy(name, "/last.jpg");
+    put_broken(path);
     int made = makes(disc);
     struct pixels picture = cover();
-    check(made && picture.width == 1000 && picture.height == 563, "a disc's own picture, its largest, is its cover");
+    check(made && picture.width == 1000 && picture.height == 563, "a disc's own picture, its largest, is its cover, whatever broken ones it has");
     free(picture.at);
 }
 
