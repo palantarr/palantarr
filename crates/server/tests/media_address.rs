@@ -10,7 +10,12 @@ use common::{
     followed::{FILM, Film, Vault},
 };
 use palantarr_api::{FilesGo, MediaAddressUpdate, OutOfReach};
-use palantarr_server::{api::AppState, auth, registry::Registry};
+use palantarr_server::{
+    api::{self, AppState},
+    auth,
+    media_address::Deployed,
+    registry::Registry,
+};
 use palantarr_store::Store;
 use reqwest::{Client, Method, Response, StatusCode, header};
 use serde_json::{Value, json};
@@ -25,13 +30,24 @@ struct Setup {
     http: Client,
 }
 
+/// Serves `state` by two addresses, as one with a media address is: its own,
+/// and that one (this machine's other name), which `set` goes with. The
+/// server, and the media address.
+async fn serve_with_media(state: AppState, set: MediaAddressUpdate) -> (Server, String) {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = format!("http://localhost:{}", listener.local_addr().unwrap().port());
+    let state = state.with_media_address(Deployed { address: Some(address.clone()), set });
+    let ui = common::spawn_on(listener, api::router(state.clone())).await;
+    (Server { ui, plugins: common::spawn(api::plugin_router(state)).await }, address)
+}
+
 /// A server behind a login or not, `set` so, with a small film (`1`) and
 /// one said to be of 50 MB (`2`).
 async fn setup(login: bool, set: MediaAddressUpdate) -> Setup {
     let state = AppState::new(Registry::new(), Store::in_memory().await.unwrap(), None, login)
         .with_login_secret(common::LOGIN_SECRET)
         .with_admins(["ada@example.com".into()]);
-    let (server, media) = Server::serve_with_media(state, set).await;
+    let (server, media) = serve_with_media(state, set).await;
     let vault = Vault::of(vec![Film::new("1", "Small"), Film::new("2", "Big")]);
     vault.change("2", |f| f.files[0].0.size_bytes = Some(50 * MB));
     server.register(vault, None).await;
