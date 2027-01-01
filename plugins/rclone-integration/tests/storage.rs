@@ -168,8 +168,9 @@ async fn rclone_that_ended_is_started_again() {
     let first = opened(&there, &json!({})).await.unwrap();
     let (password, ..) = there.said();
     there.ends().await;
-    // Its end is seen as soon as it's asked after.
-    let shut = async || there.storage().files(&first, None, None).await.unwrap_err().to_string();
+    // Its end is seen as soon as it's asked after; until it has ended, it may answer.
+    let shut =
+        async || there.storage().files(&first, None, None).await.err().map(|e| e.to_string()).unwrap_or_default();
     let said = palantarr_sdk::testing::eventually(shut, |said| said.contains("isn't open")).await;
     assert!(said.contains("isn't open: open it again"), "{said}");
     let again = opened(&there, &json!({})).await.unwrap();
