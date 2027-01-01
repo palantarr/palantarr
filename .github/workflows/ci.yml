@@ -147,8 +147,9 @@ jobs:
   # The workspace, compiled once for every image (docker-bake.hcl's
   # workspace-build), into the cache the image jobs read: each binary in a
   # scope of its own (binary-<image>), so an image job pulls only its own.
+  # Beside the tests: each takes most of an hour, and it publishes nothing.
   workspace:
-    needs: [changes, rust]
+    needs: [changes]
     if: ${{ !failure() && !cancelled() && needs.changes.outputs.code == 'true' }}
     runs-on: ubuntu-latest
     permissions:
@@ -170,7 +171,7 @@ jobs:
   # with no right to push or sign; main and version tags push and sign.
   build:
     if: ${{ !failure() && !cancelled() && github.event_name == 'pull_request' }}
-    needs: [changes, components, workspace]
+    needs: [changes, components, rust, workspace]
     permissions:
       contents: read
     uses: ./.github/workflows/images.yml
@@ -181,7 +182,7 @@ jobs:
   # Published only once every check has passed.
   images:
     if: ${{ !failure() && !cancelled() && github.event_name != 'pull_request' }}
-    needs: [changes, components, workspace, supply-chain, web, charts, rust-windows]
+    needs: [changes, components, rust, workspace, supply-chain, web, charts, rust-windows]
     permissions:
       contents: read
       packages: write

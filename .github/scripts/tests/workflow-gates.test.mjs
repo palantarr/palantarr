@@ -86,6 +86,13 @@ test("every job that pushes, signs or releases waits for every check", () => {
   assert.deepEqual(missing, []);
 });
 
+test("the images' compile runs beside the tests, not after them", () => {
+  const { workspace, images, build } = jobs(read("ci.yml"));
+  assert.deepEqual(workspace.needs, ["changes"], "it fills a cache, and publishes nothing");
+  assert.deepEqual(workspace.writes, []);
+  for (const job of [images, build]) assert.ok(job.needs.includes("rust"), "what comes of it waits for the tests");
+});
+
 test("only a pull request's run is cancelled by a newer one: main's signs what it pushed", () => {
   const ci = read("ci.yml");
   assert.match(ci, /^\s*cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}\s*$/m);
