@@ -186,7 +186,7 @@ chart's `ingress.publicUrl`).
 | `PALANTARR_NAMESPACE` | `palantarr` | `up`'s namespace (`verify` uses `palantarr-verify`) |
 | `PALANTARR_HOST` | `palantarr.localhost` | `up`'s host (`verify` uses `palantarr-verify.localhost`) |
 | `PALANTARR_HTTP_PORT` | `80` (`8090` for `verify --gateway`) | Where the ingress (or Gateway) is forwarded on 127.0.0.1 |
-| `PALANTARR_MINIKUBE_CPUS`, `PALANTARR_MINIKUBE_MEMORY`, `PALANTARR_MINIKUBE_PODS` | `4`, `16384`, `250` | A new profile's size (MB) and how many pods it runs |
+| `PALANTARR_MINIKUBE_CPUS`, `PALANTARR_MINIKUBE_MEMORY`, `PALANTARR_MINIKUBE_PODS` | `4`, `16384`, `250` | A new profile's size (MB; less where Docker has less) and how many pods it runs |
 | `PALANTARR_MINIKUBE_CNI` | `calico` | A new profile's network plugin |
 | `PALANTARR_INGRESS` | `nginx` | The ingress controller: `nginx` (minikube's addon) or `traefik` |
 | `PALANTARR_OBSERVABILITY` | `true` | Deploy the LGTM stack, and check telemetry reaches it |

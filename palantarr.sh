@@ -99,7 +99,14 @@ HTTP_PORT="${PALANTARR_HTTP_PORT:-80}"
 MK_CPUS="${PALANTARR_MINIKUBE_CPUS:-4}"
 # The stack and verify's copy of it, each with its LGTM stack, need more
 # than 4 GiB at once: past that the node stalls and takes the API with it.
-MK_MEMORY="${PALANTARR_MINIKUBE_MEMORY:-16384}"
+# Less where Docker has less (ensure_cluster): minikube refuses to ask for more.
+cluster_memory() {
+  local want="${PALANTARR_MINIKUBE_MEMORY:-}" has
+  [ -z "$want" ] || { echo "$want"; return; }
+  has="$(docker info -f '{{.MemTotal}}' 2>/dev/null || echo 0)"
+  has=$((${has:-0} / 1048576 - 512))
+  if [ "$has" -gt 0 ] && [ "$has" -lt 16384 ]; then echo "$has"; else echo 16384; fi
+}
 # Pods the node runs: the stack and verify's copy, a pod a plugin each, are
 # past the kubelet's 110.
 MK_PODS="${PALANTARR_MINIKUBE_PODS:-250}"
@@ -275,6 +282,8 @@ cluster_running() {
 }
 
 ensure_cluster() {
+  local MK_MEMORY
+  MK_MEMORY="$(cluster_memory)"
   if ! cluster_running; then
     info "starting minikube profile '$PROFILE' ($MK_CPUS CPU, $MK_MEMORY MB${MK_CNI:+, $MK_CNI})"
     # --keep-context: add the context, but leave your current one alone.

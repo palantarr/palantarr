@@ -86,6 +86,15 @@ test("every job that pushes, signs or releases waits for every check", () => {
   assert.deepEqual(missing, []);
 });
 
+test("the stack check runs alone, on images already published, as a release runs it", () => {
+  const { stack } = jobs(read("stack.yml"));
+  assert.match(read("stack.yml"), /^on:\n  workflow_dispatch:/m);
+  assert.deepEqual(stack.writes, []);
+  assert.match(stack.text, /\[\[ "\$TAG" =~ \^\[/, "the tag is checked, and no script of its own");
+  assert.match(stack.text, /\.\/palantarr\.sh verify$/m);
+  assert.match(jobs(read("ci.yml"))["chart-stack"].text, /\.\/palantarr\.sh verify$/m);
+});
+
 test("the images' compile runs beside the tests, not after them", () => {
   const { workspace, images, build } = jobs(read("ci.yml"));
   assert.deepEqual(workspace.needs, ["changes"], "it fills a cache, and publishes nothing");
