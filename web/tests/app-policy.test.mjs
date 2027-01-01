@@ -4,9 +4,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
+/** A policy of nginx's as it is with no address of its own for media. */
+const unset = (policy) => policy.replaceAll(/\$media_(from|connect)/g, '');
+
 const policies = () => {
   const nginx = readFileSync(new URL('../nginx.conf.template', import.meta.url), 'utf8');
-  const found = [...nginx.matchAll(/add_header Content-Security-Policy "([^"]+)"/g)].map((m) => m[1]);
+  const found = [...nginx.matchAll(/add_header Content-Security-Policy "([^"]+)"/g)].map((m) => unset(m[1]));
   const tauri = JSON.parse(readFileSync(new URL('../../desktop/tauri.conf.json', import.meta.url), 'utf8'));
   return [...found, tauri.app.security.csp];
 };
@@ -73,7 +76,7 @@ const directive = (p, name) => p.split(';').map((x) => x.trim()).find((x) => x.s
 test("the app's connect-src, and the frame document's", () => {
   const nginx = readFileSync(new URL('../nginx.conf.template', import.meta.url), 'utf8');
   const at = nginx.indexOf('/frame(-threads)?');
-  const policy = (text) => text.match(/add_header Content-Security-Policy "([^"]+)"/)[1];
+  const policy = (text) => unset(text.match(/add_header Content-Security-Policy "([^"]+)"/)[1]);
   assert.equal(directive(policy(nginx.slice(0, at)), 'connect-src'), "connect-src 'self' https:");
   assert.equal(directive(policy(nginx.slice(at)), 'connect-src'), "connect-src 'self' https: blob: data:");
 });
@@ -111,4 +114,16 @@ test('a frame with threads differs from any other by one header', () => {
   assert.match(nginx, /map \$request_uri \$frame_isolation \{\s+~\^\[\^\?\]\*\/frame-threads\\\.html\(\\\?\|\$\) "isolate-and-require-corp";\s+default "";\s+\}/);
   assert.equal(nginx.match(/\$frame_isolation/g).length, 2, 'set once, used once');
   assert.equal(nginx.match(/Document-Isolation-Policy/g).length, 1);
+});
+
+// Large media may come by an address of its own: each page of the app, and
+// the framed viewers, may load it from there, and from nowhere else more.
+test('every page may load media from the media address, as the deployment set it', () => {
+  const nginx = readFileSync(new URL('../nginx.conf.template', import.meta.url), 'utf8');
+  const found = [...nginx.matchAll(/add_header Content-Security-Policy "([^"]+)"/g)].map((m) => m[1]);
+  for (const p of found) {
+    assert.match(directive(p, 'media-src'), /^media-src 'self' blob:\$media_from$/, p);
+    assert.match(directive(p, 'connect-src'), /\$media_connect$/, p);
+    assert.equal(p.match(/\$/g).length, 2, 'nothing else is');
+  }
 });

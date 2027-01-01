@@ -4,6 +4,7 @@
 // the address of the stream.
 
 import { api, apiOrigin, isDemo } from './api.js';
+import { usable } from './media-address.js';
 
 /** What the player may call, beside the host API. */
 export const SESSION_CALLS = ['startSession', 'keepSession', 'endSession'];
@@ -35,7 +36,24 @@ export function sessionHost(host, viewer, item, page = window) {
       if (got.state !== 'started') return got;
       running = got.id;
       page.addEventListener('pagehide', leave);
-      return { ...got, url: new URL(got.url, streamOrigin()).href };
+      const stop = () => {
+        page.removeEventListener('pagehide', leave);
+        return api.endSession(viewer.plugin, viewer.id, running);
+      };
+      try {
+        return await usable(got, async () => {
+          // The one begun gives way first: a plugin may run one at a time.
+          await stop();
+          const again = await api.startSession(viewer.plugin, viewer.id, item, size, place, 'app');
+          if (again.state !== 'started') throw new Error(again.message);
+          running = again.id;
+          page.addEventListener('pagehide', leave);
+          return again;
+        }, streamOrigin());
+      } catch (e) {
+        await stop().catch((why) => console.error('The session could not be ended:', why));
+        throw e;
+      }
     },
     keepSession: (id) => api.keepSession(viewer.plugin, viewer.id, id),
     endSession: async (id) => {

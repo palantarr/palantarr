@@ -344,13 +344,27 @@ export function downloadBundleUrl(plugin, mediaType, itemId, roles) {
   return list.length ? `${base}?roles=${encodeURIComponent(list.join(','))}` : base;
 }
 
+/** A download's URL (downloadFileUrl, downloadBundleUrl) asked otherwise. */
+export const itemDownload = {
+  /** By the app's address, whatever the media address's rule. */
+  byApp: (url) => asked(url, 'app'),
+  /** { url, expires_in }: where it's fetched from, by a grant. */
+  grant: async (url) => {
+    const res = await fetchServer(asked(url, 'grant'), { headers: { ...frontendHeaders(), traceparent: newTraceContext().traceparent } });
+    if (!res.ok) throw await refusal(res);
+    return res.json();
+  },
+};
+const asked = (url, by) => `${url}${url.includes('?') ? '&' : '?'}by=${by}`;
+
 /** Fetches a protected download endpoint with active dev/frontend headers and
  *  triggers a browser or desktop (Tauri) file save dialog; `onBytes(got)`,
  *  when given, as it comes. */
 export async function triggerDownload(url, fallbackFilename = 'download', onBytes = null) {
-  const trace = newTraceContext();
-  const headers = { ...frontendHeaders(), traceparent: trace.traceparent };
-  const res = await fetchServer(url, { headers });
+  // Elsewhere (the media address) a grant is all it takes: nothing else goes.
+  const elsewhere = new URL(url, location.href).origin !== apiOrigin();
+  const headers = elsewhere ? {} : { ...frontendHeaders(), traceparent: newTraceContext().traceparent };
+  const res = await fetchServer(url, { headers, ...(elsewhere ? { credentials: 'omit', referrerPolicy: 'no-referrer' } : {}) });
   if (!res.ok) throw await refusal(res);
   const cd = res.headers.get('content-disposition') || '';
   const utf8Match = cd.match(/filename\*=UTF-8''([^;\s]+)/i);
@@ -692,8 +706,8 @@ export const api = {
   itemAssets: (plugin, mediaType, itemId) =>
     request(`/downloads/${encodeURIComponent(plugin)}/${encodeURIComponent(mediaType)}/${encodeURIComponent(itemId)}/assets`),
   /** { url, expires_in }: short-lived single-asset grant URL for a sandboxed component viewer. */
-  assetGrant: (plugin, mediaType, itemId, assetId) =>
-    request(`/downloads/${encodeURIComponent(plugin)}/${encodeURIComponent(mediaType)}/${encodeURIComponent(itemId)}/grant/${segments(assetId)}`, { method: 'POST' }),
+  assetGrant: (plugin, mediaType, itemId, assetId, by = null) =>
+    request(`/downloads/${encodeURIComponent(plugin)}/${encodeURIComponent(mediaType)}/${encodeURIComponent(itemId)}/grant/${segments(assetId)}`, { method: 'POST', query: { by } }),
   /** { url }: resolved launch URL for a Link viewer, for its own plugin's
    *  item `itemId`. */
   openViewer: (plugin, viewerId, itemId, mediaType) =>
@@ -709,7 +723,7 @@ export const api = {
    *  (a recording of one, and what a real one takes): `item` (`{ plugin, media_type, item_id }`) opened in a
    *  session viewer, on a screen of `size` ({ width, height }), from `place`
    *  ({ position, cursor, finished }) if the user got anywhere. */
-  startSession: (plugin, viewerId, item, size, place) => request(viewerSessions(plugin, viewerId), { method: 'POST', body: { item, size, place } }),
+  startSession: (plugin, viewerId, item, size, place, by = null) => request(viewerSessions(plugin, viewerId), { method: 'POST', query: { by }, body: { item, size, place } }),
   /** { state: 'running' } or { state: 'ended', message }: it's open still. */
   keepSession: (plugin, viewerId, id) =>
     request(`${viewerSessions(plugin, viewerId)}/${encodeURIComponent(id)}/alive`, { method: 'POST' }),
@@ -728,6 +742,11 @@ export const api = {
   patchSettings: (patch) => request('/settings', { method: 'PATCH', body: patch }),
   /** Instance-wide admin default Home layout, or null when unset. */
   homeDefault: () => request('/home/default'),
+  /** { address, certificates[], from_mb, types{}, out_of_reach,
+   *  set_by_deployment[] }: the address large media comes by, if it has one. */
+  mediaAddress: () => request('/media-address'),
+  /** Keeps what of it is an admin's to set; answers the whole. */
+  saveMediaAddress: (rule) => request('/media-address', { method: 'PUT', body: rule }),
   /** Replace (or clear with null) the instance-wide default Home layout (admins). */
   saveHomeDefault: (layout) => request('/home/default', { method: 'PUT', body: layout }),
   /** Their settings as an export file (an object, to download as JSON). */

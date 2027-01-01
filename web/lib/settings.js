@@ -12,6 +12,7 @@ import { frontendsCard } from './frontends.js';
 import { keptPanel } from './keep.js';
 import { takenPanel } from './taken.js';
 import { chooseLarge } from './large.js';
+import { mediaAddressCard } from './media-address-card.js';
 import { el, failed, permissionLabel, refill, toast } from './dom.js';
 import { notSaved } from './failures.js';
 import {
@@ -163,7 +164,7 @@ export function showSettings() {
     location.reload();
   };
   const adminCards = () => (!isDemo() && can('manage_plugins')
-    ? [brandingCard(settingsCard), frontendsCard(settingsCard), afterAppRead(['plugins'], () => [providersCard(settingsCard)]), interPluginGrantsCard(settingsCard)]
+    ? [brandingCard(settingsCard), frontendsCard(settingsCard), afterAppRead(['media types'], () => [mediaAddressCard(settingsCard, cache.mediaTypes)]), afterAppRead(['plugins'], () => [providersCard(settingsCard)]), interPluginGrantsCard(settingsCard)]
     : []);
   modal('Settings', (close) => [
     shellHome() ? shellServerCard() : settingsCard('Server',

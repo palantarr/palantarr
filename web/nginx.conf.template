@@ -1,5 +1,5 @@
 # The web app's files, and its API passed through to the server: one origin
-# for both. ${PALANTARR_SERVER_URL}, ${PALANTARR_VERSION},
+# for both. ${PALANTARR_SERVER_URL}, ${PALANTARR_VERSION}, ${PALANTARR_MEDIA_ADDRESS},
 # ${PALANTARR_LOGIN_SECRET} and the ${PALANTARR_APP_LOGIN}s are filled in
 # when the container starts.
 # What's logged of a path: all of it, but a grant's token (the whole
@@ -45,6 +45,28 @@ map $request_uri $frame_isolation {
     default "";
 }
 
+# The address large media comes by, if it has one of its own: where the
+# app's pages may load media from besides here, and a session's stream.
+map "${PALANTARR_MEDIA_ADDRESS}" $media_from {
+    "" "";
+    default " ${PALANTARR_MEDIA_ADDRESS}";
+}
+map "${PALANTARR_MEDIA_ADDRESS}" $media_connect {
+    "~^http(?<media_rest>s?://.+)$" " http$media_rest ws$media_rest";
+    default "";
+}
+# That address serves grants alone: whether this came in by it, and for
+# anything else.
+map "${PALANTARR_MEDIA_ADDRESS}=$http_host" $by_media {
+    "~*^https?://(.+)=\1$" "media";
+    default "app";
+}
+map "$by_media:$uri" $media_refuses {
+    "~^media:/api/v1/(asset|session)-grants/." "";
+    "~^media:" "1";
+    default "";
+}
+
 server {
     listen 8080;
     access_log /dev/stdout palantarr_json;
@@ -78,13 +100,17 @@ server {
     add_header X-Frame-Options "DENY" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
     add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
-    add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https:; script-src 'self' blob:; frame-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" always;
+    add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:$media_from; connect-src 'self' https:$media_connect; script-src 'self' blob:; frame-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" always;
 
     # A path with a dot segment (`..`, `.`, raw or %2e) is refused: the
     # Ingress chose its route, and its login, by the path resolved, and the
     # server would route it as written.
     if ($request_uri ~* "^[^?]*/(\.|%2e){1,2}(/|\?|$)") {
         return 400;
+    }
+
+    if ($media_refuses) {
+        return 404 "This address serves media alone.";
     }
 
     location = /healthz {
@@ -229,7 +255,7 @@ server {
         add_header X-Frame-Options "SAMEORIGIN" always;
         add_header Referrer-Policy "no-referrer" always;
         add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
-        add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https: blob: data:; worker-src 'self' blob:; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-l+cQoSwKuZemrkm3DDPSuiTVV3bcPzEgerCBTCs5lps='; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" always;
+        add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:$media_from; connect-src 'self' https: blob: data:$media_connect; worker-src 'self' blob:; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-l+cQoSwKuZemrkm3DDPSuiTVV3bcPzEgerCBTCs5lps='; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" always;
         add_header Document-Isolation-Policy $frame_isolation always;
         add_header Cache-Control "no-cache";
         try_files /frame.html =404;

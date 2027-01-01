@@ -17,6 +17,7 @@ import { onZoomChange } from './large.js';
 import { randomHex } from './random.js';
 import { PLAYER, SESSION_CALLS, recordingOrigin, streamOrigin } from './sessions.js';
 import { DIRECTIONS, leaveFrame, wentInto } from './spatial.js';
+import { mediaRule } from './media-address.js';
 import { frameZoom, pageZoom } from './zoom.js';
 
 /** Keys a frame passes on to the shell: Escape, and Back. */
@@ -169,11 +170,11 @@ export function framed(plugin, ui, host, { title, minHeight = 0, focus = false, 
     style: minHeight ? `min-height:${minHeight}px` : null,
   });
   const box = el('div', { class: 'plugin-frame-box' });
-  loading(box, () => Promise.all([session ? source(ui.module) : moduleSource(plugin, ui.module), source('el.js'), source('spatial.js')]).then(([module, kitText, nav]) => {
+  loading(box, () => Promise.all([session ? source(ui.module) : moduleSource(plugin, ui.module), source('el.js'), source('spatial.js'), mediaOrigin || session ? mediaRule() : {}]).then(([module, kitText, nav, { address: mediaAddress = null }]) => {
     const nonce = randomHex(16);
     const mine = framedHost(host, plugin);
     const calls = session ? [...HOST_CALLS, ...SESSION_CALLS] : HOST_CALLS;
-    const csp = session ? sessionPolicy(session, { mediaOrigin }) : cspFor(plugin, { mediaOrigin });
+    const csp = session ? sessionPolicy(session, { mediaOrigin, mediaAddress }) : cspFor(plugin, { mediaOrigin, mediaAddress });
     const screen = screenFor({ module, kit: kitText, nav, element: ui.element, host: mine, calls, csp, nonce, captures: !!captures });
     // Sent once, to the document it loaded; it's opaque, so '*' is the only
     // target that reaches it.

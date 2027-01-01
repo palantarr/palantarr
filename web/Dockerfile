@@ -11,6 +11,9 @@ ENV PALANTARR_VERSION=${PALANTARR_VERSION} PALANTARR_COMMIT=${PALANTARR_COMMIT}
 ENV PALANTARR_SERVER_URL=http://palantarr-server:8080
 # Set behind a login (the server's PALANTARR_LOGIN_SECRET); blank sends none.
 ENV PALANTARR_LOGIN_SECRET=
+# The address large media comes by, if not this one (the server's
+# PALANTARR_MEDIA_ADDRESS): its pages may load media from there.
+ENV PALANTARR_MEDIA_ADDRESS=
 # Behind a login that takes the app's tokens: `true`, its provider's issuer
 # and the app's client there, told at /app-login. _PER_DEVICE `true`: a
 # provider that keeps one login a user at a client, where each sign-in is

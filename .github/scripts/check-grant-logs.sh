@@ -16,7 +16,7 @@ docker network create "$net" >/dev/null || exit 1
 # It outlives its nginx, so that once stopped it refuses at once. The login
 # is never asked here; its name has to be known.
 MSYS_NO_PATHCONV=1 docker run -d --name "$net-web" --network "$net" --network-alias web --network-alias oauth2-proxy \
-  -e PALANTARR_SERVER_URL=http://127.0.0.1:8091 -e PALANTARR_VERSION=check -e PALANTARR_LOGIN_SECRET= \
+  -e PALANTARR_SERVER_URL=http://127.0.0.1:8091 -e PALANTARR_VERSION=check -e PALANTARR_LOGIN_SECRET= -e PALANTARR_MEDIA_ADDRESS= \
   -e PALANTARR_APP_LOGIN=false -e PALANTARR_APP_LOGIN_ISSUER= -e PALANTARR_APP_LOGIN_CLIENT_ID= \
   -e PALANTARR_APP_LOGIN_PER_DEVICE=false -e PALANTARR_APP_LOGIN_SCOPE= \
   -v "$PWD/web/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro" "$image" \

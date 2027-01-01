@@ -16,7 +16,7 @@ chmod -R a+rX "$apps"
 from="$apps"; command -v cygpath >/dev/null && from="$(cygpath -m "$apps")"
 # The server's stand-in echoes what reached it (beside nginx, port 8091).
 MSYS_NO_PATHCONV=1 docker run -d --rm --name "$name" -p 127.0.0.1::8080 \
-  -e PALANTARR_SERVER_URL=http://127.0.0.1:8091 -e PALANTARR_VERSION=check -e PALANTARR_LOGIN_SECRET= \
+  -e PALANTARR_SERVER_URL=http://127.0.0.1:8091 -e PALANTARR_VERSION=check -e PALANTARR_LOGIN_SECRET= -e PALANTARR_MEDIA_ADDRESS= \
   -e PALANTARR_APP_LOGIN=true -e PALANTARR_APP_LOGIN_ISSUER=https://login.example/dex -e PALANTARR_APP_LOGIN_CLIENT_ID=an-app \
   -e PALANTARR_APP_LOGIN_PER_DEVICE=false -e PALANTARR_APP_LOGIN_SCOPE= \
   -v "$PWD/web/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro" \
@@ -132,15 +132,36 @@ said="$(curl -fs "http://127.0.0.1:$port/app-login")"
 # sign-in, and the scope that goes with it.
 MSYS_NO_PATHCONV=1 docker run -d --rm --name "$name-each" -p 127.0.0.1::8080 -e PALANTARR_SERVER_URL=http://127.0.0.1:8091 \
   -e PALANTARR_APP_LOGIN=true -e PALANTARR_APP_LOGIN_ISSUER=https://login.example -e PALANTARR_APP_LOGIN_CLIENT_ID=an-app \
-  -e PALANTARR_APP_LOGIN_PER_DEVICE=true -e PALANTARR_APP_LOGIN_SCOPE=for-an-app -e PALANTARR_VERSION=check -e PALANTARR_LOGIN_SECRET= \
-  -v "$PWD/web/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro" "$image" >/dev/null || exit 1
+  -e PALANTARR_APP_LOGIN_PER_DEVICE=true -e PALANTARR_APP_LOGIN_SCOPE=for-an-app -e PALANTARR_VERSION=check -e PALANTARR_LOGIN_SECRET= -e PALANTARR_MEDIA_ADDRESS=https://media.example.com:8443 \
+  -v "$PWD/web/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro" -v "$PWD/web:/usr/share/nginx/html:ro" "$image" >/dev/null || exit 1
 each="$(docker port "$name-each" 8080 | head -1 | sed 's/.*://')"
 for _ in $(seq 1 20); do curl -fs -o /dev/null "http://127.0.0.1:$each/healthz" && break; sleep 0.5; done
 told="$(for _ in $(seq 1 8); do curl -fs "http://127.0.0.1:$each/app-login"; echo; done)"
 [ "$(grep -cxE '\{"issuer":"https://login.example","client_id":"an-app-[0-9a-f]{3}","scope":"for-an-app"\}' <<<"$told")" = 8 ] \
   && [ "$(sort -u <<<"$told" | wc -l)" -gt 4 ] || { echo "FAIL /app-login doesn't draw a client for each sign-in: $told"; fail=1; }
+# The same one has an address of its own for media: its pages load media
+# from there and nowhere else more, and there only grants are answered.
+for page in / /frame.html; do
+  headers="$(curl -fsSI "http://127.0.0.1:$each$page" | tr -d '\r')"
+  for want in "media-src 'self' blob: https://media.example.com:8443;" " https://media.example.com:8443 wss://media.example.com:8443;"; do
+    [[ "$headers" == *"$want"* ]] || { echo "FAIL $page may not load from the media address: no $want"; fail=1; }
+  done
+done
+by_media() { curl -s -o /dev/null -w '%{http_code}' -H "Host: ${2:-media.example.com:8443}" "http://127.0.0.1:$each$1"; }
+for path in / /app.js /env.js /app-login /get/ /healthz /api/v1/plugins /api/v1/asset-grants/; do
+  got="$(by_media "$path")"
+  [ "$got" = 404 ] || { echo "FAIL the media address answered $path with $got, not 404"; fail=1; }
+done
+# No server is beside this one: a grant gets as far as asking it.
+for path in /api/v1/asset-grants/t /api/v1/session-grants/t; do
+  got="$(by_media "$path")"
+  [ "$got" = 502 ] || { echo "FAIL the media address answered a grant, $path, with $got, not 502"; fail=1; }
+done
+got="$(by_media /app.js media.example.com)"
+[ "$got" = 200 ] || { echo "FAIL another port's address is taken for the media address"; fail=1; }
+[ "$fail" = 0 ] && echo "ok   the media address serves grants alone, and the pages may load from it"
 MSYS_NO_PATHCONV=1 docker run -d --rm --name "$name-none" -p 127.0.0.1::8080 -e PALANTARR_SERVER_URL=http://127.0.0.1:8091 \
-  -e PALANTARR_VERSION=check -e PALANTARR_LOGIN_SECRET= -e PALANTARR_APP_LOGIN=false \
+  -e PALANTARR_VERSION=check -e PALANTARR_LOGIN_SECRET= -e PALANTARR_MEDIA_ADDRESS= -e PALANTARR_APP_LOGIN=false \
   -e PALANTARR_APP_LOGIN_ISSUER= -e PALANTARR_APP_LOGIN_CLIENT_ID= \
   -e PALANTARR_APP_LOGIN_PER_DEVICE=false -e PALANTARR_APP_LOGIN_SCOPE= \
   -v "$PWD/web/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro" "$image" >/dev/null || exit 1

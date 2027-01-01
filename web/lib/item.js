@@ -16,6 +16,7 @@ import { createHost } from './host.js';
 import { OWN, ownTags, tagLink } from './item-tags.js';
 import { threadsMissing } from './threads.js';
 import { openViewerOverlay } from './viewer-overlay.js';
+import { downloadFrom } from './media-address.js';
 import { sessionHost } from './sessions.js';
 import { contextOf } from './slots.js';
 import { syncNow } from './sync.js';
@@ -53,7 +54,7 @@ async function runDownload(btn, url, filename) {
   btn.disabled = true;
   btn.textContent = 'Downloading…';
   try {
-    await triggerDownload(url, filename);
+    await triggerDownload(await downloadFrom(url), filename);
   } catch (err) {
     toast('Download failed: ' + (err.message || err), true);
   } finally {

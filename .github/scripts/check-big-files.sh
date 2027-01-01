@@ -17,7 +17,7 @@ MSYS_NO_PATHCONV=1 docker run -d --name "$net-server" --network "$net" --network
 # Each with the memory and the temporary folder the chart and Compose give it.
 limits=(--memory 64m --memory-swap 64m --tmpfs /tmp:uid=101,gid=101 -p 127.0.0.1::8080)
 MSYS_NO_PATHCONV=1 docker run -d --name "$net-web" --network "$net" --network-alias web --network-alias oauth2-proxy "${limits[@]}" \
-  -e PALANTARR_SERVER_URL=http://server:8090 -e PALANTARR_VERSION=check -e PALANTARR_LOGIN_SECRET= \
+  -e PALANTARR_SERVER_URL=http://server:8090 -e PALANTARR_VERSION=check -e PALANTARR_LOGIN_SECRET= -e PALANTARR_MEDIA_ADDRESS= \
   -e PALANTARR_APP_LOGIN=false -e PALANTARR_APP_LOGIN_ISSUER= -e PALANTARR_APP_LOGIN_CLIENT_ID= \
   -e PALANTARR_APP_LOGIN_PER_DEVICE=false -e PALANTARR_APP_LOGIN_SCOPE= \
   -v "$PWD/web/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro" "$image" >/dev/null || exit 1

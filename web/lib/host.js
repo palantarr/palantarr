@@ -110,6 +110,7 @@ import { api, apiOrigin, pluginImage } from './api.js';
 import { askToSave, confirmDialog, promptDialog, saveFile } from './dialogs.js';
 import { unanswered, toast, HOST_HELPERS } from './dom.js';
 import { pluginImagePath } from './el.js';
+import { usable } from './media-address.js';
 import { userStorage } from './user-storage.js';
 
 // A plugin's own modules, imported once each: 'plugin/path' -> Promise.
@@ -278,8 +279,8 @@ export function createHost({ plugin, user, mediaType = null, placeOf = null, doc
     assetGrantUrl: async (assetId) => {
       const item = await itemFor('assetGrantUrl');
       if (!assetId) throw new Error('assetGrantUrl requires an asset id');
-      const res = await api.assetGrant(...item, String(assetId));
-      return { url: new URL(res.url, apiOrigin()).href, expires_in: res.expires_in };
+      const { url, expires_in } = await usable(await api.assetGrant(...item, String(assetId)), () => api.assetGrant(...item, String(assetId), 'app'));
+      return { url, expires_in };
     },
     itemProgress: async () => api.itemProgress(...await placeFor('itemProgress')),
     saveItemProgress: async (update) => api.saveItemProgress(...await placeFor('saveItemProgress'), update && typeof update === 'object' ? update : {}),

@@ -22,8 +22,9 @@ const MEDIA_ORIGIN = /^https?:\/\/[a-z0-9]([a-z0-9.-]*[a-z0-9])?(:\d{1,5})?$/i;
  *  signed plugins) are the one exception: its screens may fetch from those,
  *  and only those. Viewer frames may additionally pass `mediaOrigin` (the
  *  app's own origin) so `<video>`, `<audio>` and Range fetches can stream
- *  short-lived asset grant URLs. */
-export function framePolicy(origins, { mediaOrigin = null } = {}) {
+ *  short-lived asset grant URLs, and `mediaAddress`, the server's own for
+ *  those, if it has one. */
+export function framePolicy(origins, { mediaOrigin = null, mediaAddress = null } = {}) {
   const isViewer = viewer(mediaOrigin);
   const parts = [
     "default-src 'none'",
@@ -34,9 +35,10 @@ export function framePolicy(origins, { mediaOrigin = null } = {}) {
   ];
   const connect = (Array.isArray(origins) ? origins : []).filter((o) => typeof o === 'string' && ORIGIN.test(o));
   if (isViewer) {
-    parts.push(`media-src blob: ${mediaOrigin}`);
+    const media = [mediaOrigin, ...another(mediaAddress)];
+    parts.push(`media-src blob: ${media.join(' ')}`);
     parts.push('worker-src blob:');
-    for (const src of ['blob:', 'data:', mediaOrigin]) {
+    for (const src of ['blob:', 'data:', ...media]) {
       if (!connect.includes(src)) connect.push(src);
     }
   }
@@ -46,11 +48,12 @@ export function framePolicy(origins, { mediaOrigin = null } = {}) {
 
 /** The policy of the player a session viewer opens in: palantarr's own
  *  module, and the app's address by WebSocket (`streamOrigin`), nothing else;
- *  in the demo, the recordings at `mediaOrigin` too. */
-export function sessionPolicy(streamOrigin, { mediaOrigin = null } = {}) {
+ *  the server's address for media (`mediaAddress`) the same way, if it has
+ *  one; in the demo, the recordings at `mediaOrigin` too. */
+export function sessionPolicy(streamOrigin, { mediaOrigin = null, mediaAddress = null } = {}) {
   if (!STREAM_ORIGIN.test(streamOrigin)) throw new Error(`not an address for a stream: ${streamOrigin}`);
   if (mediaOrigin !== null && !viewer(mediaOrigin)) throw new Error(`not an address for a recording: ${mediaOrigin}`);
-  const policy = `default-src 'none'; script-src blob:; style-src 'unsafe-inline'; connect-src ${streamOrigin}`;
+  const policy = `default-src 'none'; script-src blob:; style-src 'unsafe-inline'; connect-src ${[streamOrigin, ...another(mediaAddress).map((at) => at.replace(/^http/, 'ws'))].join(' ')}`;
   return mediaOrigin ? `${policy}; media-src ${mediaOrigin}` : policy;
 }
 
@@ -59,6 +62,13 @@ export function sessionPolicy(streamOrigin, { mediaOrigin = null } = {}) {
  *  frame, nothing. */
 export function frameAllow({ mediaOrigin = null, streamOrigin = null } = {}) {
   return viewer(mediaOrigin) || STREAM_ORIGIN.test(streamOrigin) ? 'fullscreen; autoplay; gamepad' : null;
+}
+
+/** The server's address for media, if it has one: an origin, or refused. */
+function another(mediaAddress) {
+  if (mediaAddress === null) return [];
+  if (!viewer(mediaAddress)) throw new Error(`not an address for media: ${mediaAddress}`);
+  return [mediaAddress];
 }
 
 /** Whether `mediaOrigin` makes a frame a viewer's. */
