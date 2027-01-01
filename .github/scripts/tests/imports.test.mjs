@@ -13,7 +13,7 @@ const FROM = /^(?:import|export)\s+(?:([\w*\s{},$]+?)\s+from\s+)?['"](\.{1,2}\/[
 const names = (clause) => (clause?.match(/\{([^}]*)\}/)?.[1] ?? '').split(',').map((n) => n.trim().split(/\s+as\s+/)[0]).filter(Boolean);
 const exported = (source, name) => /^export \*(?! as )/m.test(source)
   || new RegExp(`^export\\s+(?:default\\s+)?(?:async\\s+)?(?:const|let|var|function\\*?|class)\\s+${name.replace('$', '\\$')}\\b`, 'm').test(source)
-  || [...source.matchAll(/^export\s+(?:const|let|var)\s+([^;]*)/gm)].some(([, list]) => new RegExp(`(?:^|[,{]\\s*)${name.replace('$', '\\$')}\\s*(?:[=,}]|$)`).test(list))
+  || [...source.matchAll(/^export\s+(?:const|let|var)\s+([^;]*)/gm)].some(([, list]) => new RegExp(`(?:^|[,{:]\\s*)${name.replace('$', '\\$')}\\s*(?:[=,}]|$)`).test(list))
   || [...source.matchAll(/^export\s*\{([^}]*)\}/gm)].some(([, list]) => list.split(',').some((n) => n.trim().split(/\s+as\s+/).pop() === name));
 
 test('a module imports only files that are there, and what they export', () => {
