@@ -2,6 +2,7 @@
 //! that run them in a plugin host (here, and the desktop app's).
 
 use std::path::{Path, PathBuf};
+use std::process::Command;
 
 /// The root of the repository whose test this is, this one or one lifted out
 /// of it: the nearest folder over the test's own that holds plugins.
@@ -10,12 +11,22 @@ pub fn repo() -> PathBuf {
     here.ancestors().find(|d| d.join("plugins").is_dir()).expect("a folder of plugins over the test's").to_owned()
 }
 
+/// Cargo, for a component. In a run being `measured`, without cargo-llvm-cov's
+/// wrapper of rustc: a component has no profiler to link.
+fn cargo(measured: bool) -> Command {
+    let mut cargo = Command::new(env!("CARGO"));
+    if measured {
+        cargo.env_remove("RUSTC_WRAPPER");
+    }
+    cargo
+}
+
 /// Builds `plugins` (their ids) for `wasm32-wasip2` in one cargo run; the
 /// folder their components are in. A caller builds once per test run, so a
 /// test never loads a missing or stale one.
 pub fn build(plugins: &[&str]) -> Result<PathBuf, String> {
     let root = repo();
-    let mut cargo = std::process::Command::new(env!("CARGO"));
+    let mut cargo = cargo(std::env::var_os("CARGO_LLVM_COV").is_some());
     cargo.current_dir(&root).args(["build", "--locked", "--target", "wasm32-wasip2", "--lib"]);
     for p in plugins {
         cargo.args(["-p", &format!("palantarr-plugin-{p}")]);
@@ -56,5 +67,17 @@ pub fn component(all: &[&str], plugin: &str) -> PathBuf {
     match BUILT.get_or_init(|| build(all)) {
         Ok(dir) => path(dir, plugin),
         Err(e) => panic!("{e}"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_component_is_never_built_for_coverage() {
+        let wrapper = |measured| cargo(measured).get_envs().any(|(k, v)| k == "RUSTC_WRAPPER" && v.is_none());
+        assert!(wrapper(true));
+        assert!(!wrapper(false), "a wrapper of the machine's own stays");
     }
 }
