@@ -2,6 +2,13 @@
 
 Newest first.
 
+## Unreleased
+
+### Fixed
+- **The Android app trusts the authorities you installed on the device**, so it
+  connects to a server whose certificate is signed by your own
+  ([The app](docs/administering/desktop.md#a-server-with-its-own-certificate)).
+
 ## 0.1.0 (2027-01-01)
 
 The first release.

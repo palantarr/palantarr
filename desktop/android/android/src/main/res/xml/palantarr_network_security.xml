@@ -3,12 +3,14 @@
   Plain http is allowed: the page talks to this device's server on loopback,
   and a client opens a server on the home network by its address or local
   name, which no list here can name; the certificate verifier fetches CAs'
-  revocation lists over http. Certificates: the system's only.
+  revocation lists over http. Certificates: the system's authorities, and those
+  the device's owner installed on it, which Android leaves out unless asked.
 -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />
+            <certificates src="user" />
         </trust-anchors>
     </base-config>
 </network-security-config>

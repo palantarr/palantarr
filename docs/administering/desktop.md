@@ -246,6 +246,18 @@ Giving someone the Linux file comes with the terms of what's in it
 ([above](#linux-and-the-steam-deck)). An Android update installs over the last
 only if both were signed with the same key.
 
+## A server with its own certificate
+
+One signed by an authority of your own is trusted where the device trusts that
+authority: install the authority's certificate on it, not the server's, which
+changes as it's renewed.
+
+- **Android**: Settings, *Security*, *Encryption & credentials*, *Install a
+  certificate*, *CA certificate*.
+- **Windows**: open the file, *Install Certificate*, into *Trusted Root
+  Certification Authorities*.
+- **macOS**: add it in Keychain Access, then set it to *Always Trust*.
+
 ## Android
 
 The same app runs on Android, embedding the server too, with the same
