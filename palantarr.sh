@@ -623,8 +623,7 @@ deploy() {
   if [ "$INGRESS" = traefik ]; then
     ingress_args=(--set ingress.controller=traefik --set ingress.className=traefik
       --set "networkPolicy.ingressNamespaceSelector.matchLabels.kubernetes\.io/metadata\.name=traefik"
-      --set "networkPolicy.ingressPodSelector.matchLabels.app\.kubernetes\.io/name=traefik"
-      --set "networkPolicy.ingressPodSelector.matchLabels.app\.kubernetes\.io/component=null")
+      --set "networkPolicy.ingressPodSelector.matchLabels.app\.kubernetes\.io/name=traefik")
   fi
   [ "$GATEWAY" = 0 ] || ingress_args=(-f "$HERE/deploy/helm/palantarr/ci/gateway-values.yaml" --set ingress.gateway.loginPolicy=true)
   # A plugin given settings below is released with them.

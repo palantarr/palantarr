@@ -366,17 +366,14 @@ auth:
 # enforce NetworkPolicy (it's then on you to keep the server unexposed).
 networkPolicy:
   enabled: true
-  # The ingress controller's namespace (or a Gateway's proxies'). ingress-nginx
-  # by default; Traefik on k3s runs in kube-system.
-  ingressNamespaceSelector:
-    matchLabels:
-      kubernetes.io/metadata.name: ingress-nginx
+  # The ingress controller's namespace (or a Gateway's proxies'). Empty:
+  # ingress-nginx. Traefik on k3s runs in kube-system:
+  # { matchLabels: { kubernetes.io/metadata.name: kube-system } }.
+  ingressNamespaceSelector: {}
   # The controller's pods in that namespace (whatever else runs there, as
-  # kube-system does, is kept out). Traefik's: app.kubernetes.io/name: traefik.
-  ingressPodSelector:
-    matchLabels:
-      app.kubernetes.io/name: ingress-nginx
-      app.kubernetes.io/component: controller
+  # kube-system does, is kept out). Empty: ingress-nginx's controller.
+  # Traefik's: { matchLabels: { app.kubernetes.io/name: traefik } }.
+  ingressPodSelector: {}
   # Plugins in other namespaces: a selector for those namespaces. Empty: only
   # plugins in this release's namespace.
   pluginNamespaceSelector: {}

@@ -618,8 +618,9 @@ release's namespace is refused both ways unless one of these allows it:
 Set `networkPolicy.ingressNamespaceSelector` to your ingress controller's
 namespace (`ingress-nginx` by default; `kube-system` for Traefik on k3s; a
 Gateway's proxies' namespace), and `networkPolicy.ingressPodSelector` to its
-pods (ingress-nginx's controller by default; Helm merges a selector with
-the default's labels, so set those to `null`), so nothing else in that namespace reaches the web app or the login. If
+pods (ingress-nginx's controller by default), so nothing else in that
+namespace reaches the web app or the login. Pages that hang once signed in
+are these naming no pod of the controller's. If
 plugins run in other namespaces, set `networkPolicy.pluginNamespaceSelector` on
 the server chart and `networkPolicy.serverNamespaceSelector` on each plugin.
 

@@ -1,7 +1,12 @@
 {{- if .Values.networkPolicy.enabled }}
 {{- $fullname := include "palantarr.fullname" . -}}
 {{- $release := .Release.Name -}}
-{{- $fromIngress := dict "namespaceSelector" .Values.networkPolicy.ingressNamespaceSelector "podSelector" .Values.networkPolicy.ingressPodSelector -}}
+{{- /* Defaults here, not in the values: Helm would merge a selector given with
+them, and no pod has the labels of both. */ -}}
+{{- $nginxNamespace := dict "matchLabels" (dict "kubernetes.io/metadata.name" "ingress-nginx") -}}
+{{- $nginxPods := dict "matchLabels" (dict "app.kubernetes.io/name" "ingress-nginx" "app.kubernetes.io/component" "controller") -}}
+{{- $fromIngress := dict "namespaceSelector" (.Values.networkPolicy.ingressNamespaceSelector | default $nginxNamespace)
+  "podSelector" (.Values.networkPolicy.ingressPodSelector | default $nginxPods) -}}
 {{- $out := dict "dns" .Values.networkPolicy.dns "upstreams" .Values.networkPolicy.upstreams -}}
 # Nothing of this release reaches or is reached by anything, either way,
 # unless a policy below (or a plugin's own) allows it. The release's pods

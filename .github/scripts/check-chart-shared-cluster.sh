@@ -26,6 +26,16 @@ deny="$(doc "$out" NetworkPolicy p-palantarr-default-deny)"
 has "$deny" 'app.kubernetes.io/instance: p' "the default deny isn't the release's own"
 lacks "$deny" 'podSelector: {}' "the default deny cuts off the namespace's other apps"
 
+# The selectors given are the selectors used: a default's label left beside
+# them matches no pod, and every signed-in page hangs.
+web="$(doc "$out" NetworkPolicy p-palantarr-web)"
+has "$web" 'from: [{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"app.kubernetes.io/name":"traefik"}}}]' \
+  "the web app isn't open to the ingress controller named, and it alone"
+own="$(helm template p "$CHART" --set-json 'networkPolicy.ingressPodSelector={"matchLabels":{"app":"own"}}')" || { echo "FAIL rendering a selector"; exit 1; }
+own="$(doc "$own" NetworkPolicy p-palantarr-web)"
+has "$own" '"podSelector":{"matchLabels":{"app":"own"}}' "a selector given keeps the default's labels"
+has "$own" '"kubernetes.io/metadata.name":"ingress-nginx"' "a selector not given loses its default"
+
 movies="$(doc "$out" Deployment p-palantarr-plugin-palantarr-movies)"
 has "$movies" 'claimName: media' "a media plugin has no media volume"
 has "$movies" 'mountPath: "/data"' "the media volume isn't where the other apps have it"
