@@ -83,6 +83,15 @@ test('a frame has its height with nothing told by a ResizeObserver, also once an
     image.src = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="90"/>')}`;
   });
   await expect.poll(async () => (await shown.boundingBox()).height).toBeGreaterThanOrEqual(before + 90);
+
+  // Nor when only its load tells of it: a rule put in a sheet changes no node.
+  await shown.contentFrame().locator('body').evaluate((body) => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync('body { padding-bottom: 200px !important }');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    body.querySelector('img').dispatchEvent(new Event('load'));
+  });
+  await expect.poll(async () => (await shown.boundingBox()).height).toBeGreaterThanOrEqual(before + 90 + 150);
 });
 
 /** `page`'s frame `at` (an expression) given what it waited for once another

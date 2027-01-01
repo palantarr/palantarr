@@ -229,7 +229,7 @@ server {
         add_header X-Frame-Options "SAMEORIGIN" always;
         add_header Referrer-Policy "no-referrer" always;
         add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
-        add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https: blob: data:; worker-src 'self' blob:; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-y3u7gN3KmIDVAeCbunEXmNOlTxtDTiwo/tDdv35hI3E='; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" always;
+        add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https: blob: data:; worker-src 'self' blob:; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-l+cQoSwKuZemrkm3DDPSuiTVV3bcPzEgerCBTCs5lps='; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" always;
         add_header Document-Isolation-Policy $frame_isolation always;
         add_header Cache-Control "no-cache";
         try_files /frame.html =404;

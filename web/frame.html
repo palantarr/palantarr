@@ -96,7 +96,8 @@
     let measuring = null;
     const changed = () => { measuring ??= setTimeout(() => { measuring = null; if (height() !== told) report(); }); };
     new MutationObserver(changed).observe(document, { subtree: true, childList: true, characterData: true, attributes: true });
-    for (const settled of ['load', 'error', 'toggle']) addEventListener(settled, changed, true);
+    // On the document: what loads in it is never told to the window.
+    for (const settled of ['load', 'error', 'toggle']) document.addEventListener(settled, changed, true);
     document.addEventListener('visibilitychange', report);
     // Escape is the shell's (it closes a full viewer, the inspector): a key
     // pressed in a frame never reaches the shell's page, so it's passed on,
