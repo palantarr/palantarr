@@ -78,6 +78,13 @@ services:
       # by besides addresses and localhost, and beyond this machine the
       # Doctor warns.
       PALANTARR_PUBLISHED_ON: ${PALANTARR_PUBLISHED_ON:-${PALANTARR_BIND:-127.0.0.1}}
+      # The address large media comes by, if not the UI's (docs/administering/
+      # docker.md). What's left blank of its rule, an admin sets in Settings.
+      PALANTARR_MEDIA_ADDRESS: ${PALANTARR_MEDIA_ADDRESS:-}
+      PALANTARR_MEDIA_CERT_SHA256: ${PALANTARR_MEDIA_CERT_SHA256:-}
+      PALANTARR_MEDIA_FROM_MB: ${PALANTARR_MEDIA_FROM_MB:-}
+      PALANTARR_MEDIA_TYPES: ${PALANTARR_MEDIA_TYPES:-}
+      PALANTARR_MEDIA_OUT_OF_REACH: ${PALANTARR_MEDIA_OUT_OF_REACH:-}
       # In-process WebAssembly plugin host (default: enabled in Docker Compose).
       # Set PALANTARR_PLUGIN_HOST=false and PALANTARR_SERVER_IMAGE=ghcr.io/palantarr/images/palantarr-server
       # to run the lean server with container plugins only.
@@ -136,6 +143,7 @@ services:
       server: { condition: service_healthy }
     environment:
       PALANTARR_SERVER_URL: http://server-ui:8080
+      PALANTARR_MEDIA_ADDRESS: ${PALANTARR_MEDIA_ADDRESS:-}
     # The app files people get at /get/: a folder of yours.
     volumes: ["${PALANTARR_APPS:-/dev/null}:/srv/palantarr/apps:ro"]
     ports:

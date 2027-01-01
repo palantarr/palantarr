@@ -1,0 +1,88 @@
+{{- if include "palantarr.mediaAddress" . }}
+{{- $fullname := include "palantarr.fullname" . -}}
+{{- $media := .Values.ingress.media -}}
+{{- $controller := include "palantarr.controller" (list "ingress.media.controller" ($media.controller | default (include "palantarr.ingressController" .))) -}}
+{{- if eq $media.host .Values.ingress.host }}
+{{- fail "ingress.media.host is ingress.host: large media needs a name of its own, as nothing but media is answered there" }}
+{{- end }}
+{{- $paths := list "/api/v1/asset-grants" "/api/v1/session-grants" -}}
+# The address large media comes by (ingress.media), where a proxy in front of
+# the app won't carry it: short-lived grants alone, each its own permission,
+# so no login, and the user's headers cleared. The web pod refuses anything
+# else there too. TLS ends at the controller, with `tls`'s certificate.
+{{- if eq $controller "gateway" }}
+{{- $gateway := $media.gateway | default dict }}
+{{- $parents := $gateway.parentRefs | default (.Values.ingress.gateway | default dict).parentRefs }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $fullname }}-media
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+  {{- with $media.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  parentRefs:
+    {{- range required "ingress.media.gateway.parentRefs: the Gateway (and listener) the media address attaches to" $parents }}
+    - {{ toJson . }}
+    {{- end }}
+  hostnames: [{{ $media.host | quote }}]
+  rules:
+    {{- include "palantarr.gatewayOpenRule" (dict "name" "media" "paths" $paths "https" false "timeouts" $gateway.timeouts
+      "backend" (dict "name" (printf "%s-web" $fullname) "port" 8080)) | nindent 4 }}
+{{- else }}
+{{- if eq $controller "traefik" }}
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ $fullname }}-media-strip-user
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+spec:
+  headers:
+    {{- include "palantarr.traefikStrip" . | nindent 4 }}
+---
+{{- end }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $fullname }}-media
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+  annotations:
+    {{- if eq $controller "traefik" }}
+    traefik.ingress.kubernetes.io/router.middlewares: {{ printf "%s-%s-media-strip-user@kubernetescrd" .Release.Namespace $fullname | quote }}
+    {{- with $media.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+    {{- else }}
+    {{- /* Passed on as it's read, and a session's stream may be silent an hour. */ -}}
+    {{- toYaml (merge (dict) ($media.annotations | default dict) (dict
+      "nginx.ingress.kubernetes.io/proxy-buffering" "off"
+      "nginx.ingress.kubernetes.io/proxy-read-timeout" "3600"
+      "nginx.ingress.kubernetes.io/proxy-send-timeout" "3600")) | nindent 4 }}
+    {{- end }}
+spec:
+  {{- with $media.className | default .Values.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- with $media.tls }}
+  tls:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    - host: {{ $media.host | quote }}
+      http:
+        paths:
+          {{- range $paths }}
+          - path: {{ . }}
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $fullname }}-web
+                port: { name: http }
+          {{- end }}
+{{- end }}
+{{- end }}

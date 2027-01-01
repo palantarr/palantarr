@@ -9,11 +9,38 @@
 {{- /* What routes to the release, and the login is wired for: nginx or
        traefik (Ingresses), or gateway (Gateway API HTTPRoutes). */ -}}
 {{- define "palantarr.ingressController" -}}
-{{- $c := .Values.ingress.controller | default "nginx" -}}
+{{- include "palantarr.controller" (list "ingress.controller" (.Values.ingress.controller | default "nginx")) -}}
+{{- end -}}
+
+{{- /* (list <the value's name> <what it says>), if it's one the chart knows. */ -}}
+{{- define "palantarr.controller" -}}
+{{- $c := last . -}}
 {{- if not (has $c (list "nginx" "traefik" "gateway")) -}}
-{{- fail (printf "ingress.controller is %q: nginx, traefik or gateway" $c) -}}
+{{- fail (printf "%s is %q: nginx, traefik or gateway" (first .) $c) -}}
 {{- end -}}
 {{- $c -}}
+{{- end -}}
+
+{{- /* The address large media comes by (ingress.media), if it has one. */ -}}
+{{- define "palantarr.mediaAddress" -}}
+{{- with .Values.ingress.media -}}
+{{- if .host -}}
+{{- $port := int (.port | default 443) -}}
+https://{{ .host }}{{ if ne $port 443 }}:{{ $port }}{{ end }}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+
+{{- /* The user's headers, as a Traefik Middleware removes them. */ -}}
+{{- define "palantarr.traefikStrip" -}}
+customRequestHeaders:
+  # An empty value removes the header.
+  X-Auth-Request-Email: ""
+  X-Auth-Request-Preferred-Username: ""
+  X-Auth-Request-Picture: ""
+  X-Auth-Request-User: ""
+  X-Auth-Request-Groups: ""
+  X-Auth-Request-Access-Token: ""
 {{- end -}}
 
 {{- define "palantarr.labels" -}}

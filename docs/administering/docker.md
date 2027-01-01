@@ -68,6 +68,23 @@ everyone is the one admin, who can install plugins, so the UI listens on
 on or on a network you trust. Reached by a name (`nas.lan`), add it:
 `PALANTARR_PUBLISHED_ON=0.0.0.0,nas.lan`.
 
+### Large media by an address of its own
+
+Where a tunnel or proxy in front of the UI won't carry video, films, downloads
+and streams can come by another name, pointing straight at your machine. In
+`.env`:
+
+```dotenv
+PALANTARR_MEDIA_ADDRESS=https://media.example.com
+```
+
+Behind it goes a proxy of yours that ends TLS and passes everything to `web`
+(or to the login's proxy) with the `Host` header, port included, as it came,
+and WebSockets passed on. palantarr answers nothing there but short-lived
+grants. The certificate, what trusts it, and the rest of the rule are as
+[on Kubernetes](kubernetes.md#large-media-by-an-address-of-its-own); each
+variable is in [Configuration](configuration.md#large-medias-address).
+
 ## Configuring `.env`
 
 `.env` holds your settings beside `compose.yaml`, which an upgrade replaces.

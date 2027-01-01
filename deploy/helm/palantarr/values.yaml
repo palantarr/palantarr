@@ -216,6 +216,38 @@ ingress:
   # server ignores them on those paths either way).
   publicRoutes:
     enabled: false
+  # An address of its own for large media (films, downloads, streams), where
+  # what's in front of `host` won't carry it: a name pointing straight at this
+  # cluster. Only short-lived grants are answered there. Works with
+  # `enabled: false` too.
+  media:
+    # e.g. media.example.com. Blank: everything by `host`.
+    host: ""
+    # The port people reach it on, if not 443.
+    port: 443
+    # Its certificate, as an Ingress's `tls` takes it; your own authority's,
+    # or self-signed, will do (the guide says what trusts it).
+    tls: []
+    #   - { hosts: [media.example.com], secretName: media-tls }
+    annotations: {}
+    # Blank: as the app's (`controller`, `className`).
+    controller: ""
+    className: ""
+    gateway:
+      # Empty: the app's Gateway.
+      parentRefs: []
+      # None unless set: a film takes as long as it takes.
+      timeouts: {}
+    # The rule. What's left unset here, an admin sets in Settings.
+    # SHA-256 fingerprints of its certificate, for the apps to trust that one
+    # alone; two while changing it.
+    certificates: []
+    # Files from this size up go there, in MB (0: every file).
+    fromMb: null
+    # A media type's own rule: size, app (never there) or media (always).
+    types: {}              # e.g. { film: media, book: app }
+    # Where a device can't reach it: say (an error), or app (use `host`).
+    outOfReach: ""
 
 # Login. palantarr doesn't do it itself: oauth2-proxy signs people in against
 # an OIDC provider, and the server takes the user from the headers the proxy

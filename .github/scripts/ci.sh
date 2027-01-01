@@ -184,6 +184,7 @@ charts() {
   step helm lint "$chart" --set server.kubernetesInstaller.enabled=true
   step bash .github/scripts/check-chart-urls.sh
   step bash .github/scripts/check-chart-ingress.sh
+  step bash .github/scripts/check-chart-media.sh
   step bash .github/scripts/check-chart-shared-cluster.sh
   step helm lint "$chart" -n media -f "$chart/ci/shared-cluster-values.yaml"
   step helm lint "$chart" -f "$chart/ci/minikube-values.yaml" --set ingress.controller=traefik

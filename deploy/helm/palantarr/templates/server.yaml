@@ -134,6 +134,27 @@ spec:
             - name: PALANTARR_PUBLISHED_ON
               value: {{ join "," . | quote }}
             {{- end }}
+            {{- with include "palantarr.mediaAddress" . }}
+            # The address large media comes by, and what of its rule the
+            # values set: the rest is an admin's.
+            - { name: PALANTARR_MEDIA_ADDRESS, value: {{ . | quote }} }
+            {{- with $.Values.ingress.media }}
+            {{- with .certificates }}
+            - { name: PALANTARR_MEDIA_CERT_SHA256, value: {{ join "," . | quote }} }
+            {{- end }}
+            {{- if not (kindIs "invalid" .fromMb) }}
+            - { name: PALANTARR_MEDIA_FROM_MB, value: {{ int64 .fromMb | quote }} }
+            {{- end }}
+            {{- if .types }}
+            {{- $types := list }}
+            {{- range $type, $how := .types }}{{ $types = append $types (printf "%s=%s" $type $how) }}{{ end }}
+            - { name: PALANTARR_MEDIA_TYPES, value: {{ join "," $types | quote }} }
+            {{- end }}
+            {{- with .outOfReach }}
+            - { name: PALANTARR_MEDIA_OUT_OF_REACH, value: {{ . | quote }} }
+            {{- end }}
+            {{- end }}
+            {{- end }}
             - name: PALANTARR_PLUGIN_ALLOWED_HOSTS
               value: {{ join "," (.Values.server.pluginAllowedHosts | default (list (printf ".%s.svc" .Release.Namespace))) | quote }}
             {{- with .Values.server.trustedSigners }}

@@ -33,6 +33,10 @@ spec:
             # nginx passes /api through to the server: one origin.
             - name: PALANTARR_SERVER_URL
               value: "http://{{ include "palantarr.fullname" . }}-server:8080"
+            {{- with include "palantarr.mediaAddress" . }}
+            # Where the pages may load large media from besides here.
+            - { name: PALANTARR_MEDIA_ADDRESS, value: {{ . | quote }} }
+            {{- end }}
             {{- include "palantarr.loginSecretEnv" . | nindent 12 }}
             {{- if include "palantarr.appLogin" . }}
             # Where the app signs in, told at /app-login.

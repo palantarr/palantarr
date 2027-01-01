@@ -190,6 +190,57 @@ ingress:
 and makes the login's redirects `https://` (unless `ingress.publicUrl` is
 set). Set it `false` only for a stack reached over plain HTTP.
 
+### Large media by an address of its own
+
+A tunnel or proxy in front of `ingress.host` may not carry video, or not much
+of it. Films, downloads and streams can come by a name that points straight
+at the cluster, the rest by `ingress.host` as before:
+
+```yaml
+ingress:
+  media:
+    host: media.example.com
+    port: 443                       # as people reach it
+    tls:
+      - hosts: [media.example.com]
+        secretName: media-tls
+    certificates: ["AB:CD:…"]       # its SHA-256, for the apps
+    fromMb: 0                       # every file; 200: those of 200 MB and up
+    types: { book: app }            # a media type's own: size, app or media
+    outOfReach: say                 # or app: use ingress.host there
+```
+
+- It's a route of its own (an Ingress, or an HTTPRoute on
+  `gateway.parentRefs`) for the paths of short-lived grants, with no login;
+  any other path there is refused. `controller`, `className` and `annotations`
+  are its own too; it works with `ingress.enabled: false`.
+- `certificates`, `fromMb`, `types` and `outOfReach` left out are an admin's
+  to set, in Settings, **Media address**, where **Try it from here** says
+  whether a device gets to it.
+- Open the port to the internet, or to your network alone. 443 is the
+  safest: some networks let out nothing else.
+- Whoever can resolve the name sees your home's address
+  ([Security](security.md#plugins)).
+
+**Its certificate** may be a public authority's, your own authority's, or
+signed by nobody:
+
+```sh
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
+  -days 825 -subj "/CN=media.example.com" \
+  -addext "subjectAltName=DNS:media.example.com" -keyout media.key -out media.crt
+kubectl create secret tls media-tls --cert=media.crt --key=media.key
+openssl x509 -in media.crt -noout -fingerprint -sha256
+```
+
+- **The apps** keeping a copy of your server trust exactly the certificates
+  `certificates` names there, and nothing else. They hear of them from the
+  server. With none named, they go by what the device trusts.
+- **A browser** uses the address only if its device trusts the certificate:
+  install your authority's on it. Otherwise `outOfReach` decides.
+- **To change it**, name the old and the new, then change the Secret, then
+  drop the old.
+
 ### Beside other apps
 
 A cluster that already runs its own login, media volume and registry, and
