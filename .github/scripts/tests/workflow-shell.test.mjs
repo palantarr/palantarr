@@ -5,7 +5,9 @@
 // sets: a value trusted today needn't stay so.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 const EXPRESSION = /\$\{\{/;
@@ -46,4 +48,20 @@ test("no workflow pastes an expression into a shell", () => {
     }
   }
   assert.deepEqual(bad, []);
+});
+
+test("a lifted repository's images are handed a login only where there is one", () => {
+  const script = runScripts(fs.readFileSync(".github/workflows/lifted.yml", "utf8")).find((s) => s.body.includes("check.sh images")).body.replace(/^\|/, "");
+  const at = fs.mkdtempSync(path.join(os.tmpdir(), "palantarr-login-"));
+  try {
+    fs.writeFileSync(path.join(at, "check.sh"), 'echo "$1 with ${PALANTARR_GITCONFIG:-none}"\n');
+    const home = at.replaceAll("\\", "/");
+    // No commit before it, as on a repository's first push.
+    const said = () => execFileSync("bash", ["-e", "-c", `export HOME="${home}"\ngit() { return 1; }\n${script}`], { cwd: at, encoding: "utf8", env: { ...process.env, BASE: "0".repeat(40), PALANTARR_GITCONFIG: "" } }).trim();
+    assert.equal(said(), "images with none");
+    fs.writeFileSync(path.join(at, ".gitconfig"), "");
+    assert.equal(said(), `images with ${home}/.gitconfig`);
+  } finally {
+    fs.rmSync(at, { recursive: true, force: true });
+  }
 });

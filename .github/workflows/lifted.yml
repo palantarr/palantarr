@@ -58,7 +58,9 @@ jobs:
         run: |
           made='(^|/)Dockerfile$|^deploy/docker/|^docker-bake\.hcl$|^rust-toolchain\.toml$'
           if ! git fetch -q --depth=1 origin "$BASE" || git diff --name-only "$BASE" HEAD | grep -Eq "$made"; then
-            PALANTARR_GITCONFIG="$HOME/.gitconfig" bash check.sh images
+            # There only with a login: a public repository is read without one.
+            if [ -f "$HOME/.gitconfig" ]; then export PALANTARR_GITCONFIG="$HOME/.gitconfig"; fi
+            bash check.sh images
           fi
       - if: github.event_name == 'schedule'
         run: PALANTARR_AT=release bash check.sh conformance
