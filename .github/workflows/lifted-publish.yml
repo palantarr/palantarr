@@ -1,0 +1,55 @@
+name: lifted-publish
+
+# What a plugin repository (tools/lift-plugin.mjs) says it published, once
+# images.yml has: everything can be pulled by anyone, and for a release's tag
+# its registry index, each plugin by digest, on its GitHub release. A release
+# of palantarr takes its plugins from there (pin-digests.mjs).
+on:
+  workflow_call:
+    inputs:
+      palantarr:
+        description: The commit of palantarr this is called at, whose scripts it runs.
+        type: string
+        required: true
+
+env:
+  PALANTARR_ROOT: .
+
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with: { repository: palantarr/palantarr, ref: "${{ inputs.palantarr }}", path: .palantarr }
+      - run: |
+          scripts=.palantarr/.github/scripts
+          tag="sha-${GITHUB_SHA::7}"
+          case "$GITHUB_REF" in refs/tags/v*) tag="${GITHUB_REF_NAME#v}" ;; esac
+          folder="$(node "$scripts/lib/repositories.mjs" "$GITHUB_REPOSITORY")"
+          names="$(bash "$scripts/plugins.sh" published)"
+          # shellcheck disable=SC2086
+          node "$scripts/check-public.mjs" "ghcr.io/palantarr/$folder" "$tag" $names
+
+  # Runs nothing it built: it may write.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [public]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with: { repository: palantarr/palantarr, ref: "${{ inputs.palantarr }}", path: .palantarr }
+      - name: Publish the registry index, by digest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          scripts=.palantarr/.github/scripts
+          bash "$scripts/install-oras.sh"
+          mkdir -p dist
+          node "$scripts/pin-digests.mjs" --index registry/index.yaml "${GITHUB_REF_NAME#v}" > dist/index.yaml
+          bash "$scripts/github-release.sh" dist/index.yaml

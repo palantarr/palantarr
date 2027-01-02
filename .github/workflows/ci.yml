@@ -240,21 +240,9 @@ jobs:
   workspace:
     needs: [changes, built-on-main]
     if: ${{ !failure() && !cancelled() && needs.changes.outputs.code == 'true' && needs.built-on-main.outputs.promote != 'true' }}
-    runs-on: ubuntu-latest
     permissions:
       contents: read
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
-      - run: echo "RUST_IMAGE=$(sed -n 's/^# image = //p' rust-toolchain.toml)" >> "$GITHUB_ENV"
-      - uses: docker/bake-action@5be5f02ff8819ecd3092ea6b2e6261c31774f2b4 # v6.10.0
-        env:
-          CACHE_FROM: gha
-          CACHE_TO: gha
-        with:
-          source: .
-          files: ./docker-bake.hcl
-          targets: rust-builder,workspace-deps,binaries
+    uses: ./.github/workflows/workspace.yml
 
   # Images and Wasm components (images.yml): a pull request builds them
   # with no right to push or sign; main pushes and signs every one.
@@ -313,8 +301,7 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - run: |
-          names="$(bash .github/scripts/plugins.sh matrix | tr -d '[]"' | tr , '\n' | sed 's/^/palantarr-/'
-            bash .github/scripts/plugins.sh wasm | sed 's/.*/palantarr-plugin-&-wasm/')"
+          names="$(bash .github/scripts/plugins.sh published)"
           # shellcheck disable=SC2086
           node .github/scripts/check-public.mjs "ghcr.io/${GITHUB_REPOSITORY_OWNER}/images" "$TAG" $names
         env:
@@ -671,13 +658,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          tag="${GITHUB_REF_NAME}"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" dist/palantarr-compose.tar.gz --clobber
-          else
-            gh release create "$tag" dist/palantarr-compose.tar.gz \
-              --title "$tag" --generate-notes
-          fi
+          bash .github/scripts/github-release.sh dist/palantarr-compose.tar.gz
 
   # The Linux app, as `./palantarr.sh linux` builds and checks it. Like the
   # other apps', its job holds no right to write: what compiles (any

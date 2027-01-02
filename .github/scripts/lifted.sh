@@ -63,12 +63,13 @@ rust() {
   step node "$HERE/fields-agree.mjs"
 }
 
-# ci.yml calls the workflow of the commit Cargo.toml takes the crates at.
+# ci.yml calls the workflows, and runs the scripts, of the commit Cargo.toml
+# takes the crates at.
 pinned_once() {
   local crates workflow
   crates="$(sed -nE 's/^palantarr-[a-z-]+ = \{ git = .* rev = "([^"]+)".*/\1/p' Cargo.toml | sort -u)"
   [ -n "$crates" ] || return 0
-  workflow="$(sed -nE 's/.*lifted\.yml@([^ ]+).*/\1/p' .github/workflows/ci.yml)"
+  workflow="$(sed -nE 's/.*\.github\/workflows\/[a-z-]+\.yml@([^ ]+).*/\1/p; s/^ +palantarr: ([^ $]+)$/\1/p' .github/workflows/ci.yml | sort -u)"
   [ "$crates" = "$workflow" ] || { echo "FAIL Cargo.toml and ci.yml name different commits of palantarr: $crates, $workflow"; return 1; }
 }
 

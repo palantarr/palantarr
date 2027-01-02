@@ -1,0 +1,26 @@
+name: workspace
+
+# The workspace's release build, in the cache every image copies its binary
+# from (docker-bake.hcl), so it compiles once. Called beside the checks, here
+# and in palantarr's plugin repositories (tools/lift/publish.yml).
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  binaries:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - run: echo "RUST_IMAGE=$(sed -n 's/^# image = //p' rust-toolchain.toml)" >> "$GITHUB_ENV"
+      - uses: docker/bake-action@5be5f02ff8819ecd3092ea6b2e6261c31774f2b4 # v6.10.0
+        env:
+          CACHE_FROM: gha
+          CACHE_TO: gha
+        with:
+          source: .
+          files: ./docker-bake.hcl
+          targets: rust-builder,workspace-deps,binaries

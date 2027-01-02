@@ -12,6 +12,7 @@
 #             version, or carries registry/), and the rest, which a release
 #             publishes as main built them: its index is pinned to their
 #             digests, so the stamped are built last
+#   published every package's name: each image's, each Wasm component's
 #   released  the plugins palantarr.sh's dev stack installs with releases of
 #             their own: their values.yaml's `# devStack: released`
 #   demos     the demo plugins verify asserts the stack through (released
@@ -49,7 +50,11 @@ listed() {
     }' palantarr.sh
 }
 base() { awk '/^  - id: /{id=$3} /^    (always|default): true$/{print id}' registry/index.yaml; }
-components() { printf '%s\n' server server-wasm web; images | sed 's/^/plugin-/'; }
+# A plugin repository has plugins alone.
+components() {
+  [ ! -f crates/server/Dockerfile ] || printf '%s\n' server server-wasm web
+  images | sed 's/^/plugin-/'
+}
 dockerfile() {
   case "$1" in
     server | server-wasm) echo crates/server/Dockerfile ;;
@@ -67,6 +72,7 @@ case "${1:-}" in
   released) marked released ;;
   demos) marked demo ;;
   matrix) components | json ;;
+  published) components | sed 's/^/palantarr-/'; wasm | sed 's/.*/palantarr-plugin-&-wasm/' ;;
   matrix-stamped) components | while read -r c; do if stamped "$c"; then echo "$c"; fi; done | json ;;
   matrix-rest) components | while read -r c; do if ! stamped "$c"; then echo "$c"; fi; done | json ;;
   check)
@@ -86,7 +92,7 @@ case "${1:-}" in
       echo "$named"
       exit 1
     fi ;;
-  *) echo "usage: $0 wasm|images|processes|matrix|matrix-stamped|matrix-rest|check|base|released|demos" >&2; exit 2 ;;
+  *) echo "usage: $0 wasm|images|processes|matrix|matrix-stamped|matrix-rest|published|check|base|released|demos" >&2; exit 2 ;;
 esac
 exit
 }

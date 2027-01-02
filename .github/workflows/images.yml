@@ -3,8 +3,9 @@ name: images
 # The images and Wasm components: built for a pull request, built, pushed
 # (`main`, `sha-<7 characters>`) and signed on main, and on a version tag
 # published from main's build of the commit (`promote`), or built there when
-# main has none. Called by ci.yml, whose calling job grants the rights: none
-# to write for a pull request, so its build can't push or sign.
+# main has none. Called by ci.yml, here and in palantarr's plugin repositories
+# (tools/lift/ci.yml), whose calling job grants the rights: none to write for
+# a pull request, so its build can't push or sign.
 on:
   workflow_call:
     inputs:
@@ -28,8 +29,27 @@ on:
           its images and Wasm by the digests their version tag has.
         type: boolean
         default: false
+      palantarr:
+        description: >-
+          From a plugin repository: the commit of palantarr this is called
+          at, whose scripts it runs.
+        type: string
+        default: ""
 
 # No `permissions` here: they'd be a limit on what the calling job grants.
+
+env:
+  # Whose builds this signs, and where under ghcr.io/palantarr each one's
+  # images go: palantarr's own, and its plugin repositories'. Those who
+  # trust the signer name the same (the chart's admissionPolicy.trusted).
+  IMAGES_OF: >-
+    { "palantarr/palantarr": "images",
+      "palantarr/palantarr-integrations": "integrations",
+      "palantarr/palantarr-managers": "managers",
+      "palantarr/palantarr-players": "players" }
+  # palantarr's scripts, and the repository whose plugins they're asked of.
+  SCRIPTS: ${{ inputs.palantarr != '' && '.palantarr/.github/scripts' || '.github/scripts' }}
+  PALANTARR_ROOT: .
 
 jobs:
   # One image per component, each from its own folder's Dockerfile on the
@@ -44,19 +64,22 @@ jobs:
       matrix:
         component: ${{ fromJSON(inputs.components) }}
     steps:
-      # The certificate names this workflow whoever calls it: only
-      # palantarr's own build signs as palantarr.
+      # The certificate names this workflow whoever calls it: only the
+      # repositories it names sign as palantarr.
       - name: Refuse to sign another repository's build
-        if: github.event_name != 'pull_request' && github.repository != 'palantarr/palantarr'
+        if: github.event_name != 'pull_request' && !fromJSON(env.IMAGES_OF)[github.repository]
         run: |
-          echo "::error::images.yml signs only palantarr/palantarr's builds, not ${GITHUB_REPOSITORY}'s"
+          echo "::error::images.yml signs only the builds of the repositories it names, not ${GITHUB_REPOSITORY}'s"
           exit 1
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        if: inputs.palantarr != ''
+        with: { repository: palantarr/palantarr, ref: "${{ inputs.palantarr }}", path: .palantarr }
       # What it would sign, checked before anything is pushed: main, or a
       # release tag on a commit main has (signed-version.sh).
       - name: Refuse to push what it wouldn't sign
         if: github.event_name != 'pull_request'
-        run: bash .github/scripts/signed-version.sh >/dev/null
+        run: bash "$SCRIPTS/signed-version.sh" >/dev/null
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
       - uses: sigstore/cosign-installer@7e8b541eb2e61bf99390e1afd4be13a184e9ebc5 # v3.10.1
         if: github.event_name != 'pull_request'
@@ -69,7 +92,7 @@ jobs:
       - id: meta
         uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
         with:
-          images: ghcr.io/${{ github.repository_owner }}/images/palantarr-${{ matrix.component }}
+          images: ghcr.io/palantarr/${{ fromJSON(env.IMAGES_OF)[github.repository] || 'images' }}/palantarr-${{ matrix.component }}
           tags: |
             type=sha,enable=${{ !startsWith(github.ref, 'refs/tags/') }}
             type=ref,event=branch
@@ -85,12 +108,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ACTOR: ${{ github.actor }}
         run: |
-          bash .github/scripts/install-oras.sh
+          bash "$SCRIPTS/install-oras.sh"
           echo "$GH_TOKEN" | oras login ghcr.io -u "$ACTOR" --password-stdin
           # Those that carry it aren't pushed yet: by their version.
-          later="$(bash .github/scripts/plugins.sh matrix-stamped | tr -d '[]"' | tr , ' ')"
+          later="$(bash "$SCRIPTS/plugins.sh" matrix-stamped | tr -d '[]"' | tr , ' ')"
           # shellcheck disable=SC2086
-          node .github/scripts/pin-digests.mjs --index registry/index.yaml "${GITHUB_REF_NAME#v}" $later > index.pinned
+          node "$SCRIPTS/pin-digests.mjs" --index registry/index.yaml "${GITHUB_REF_NAME#v}" $later > index.pinned
           mv index.pinned registry/index.yaml
       # Its binary from the workspace job's cache (docker-bake.hcl's
       # binary-<image>), and nothing else of the workspace build.
@@ -118,8 +141,9 @@ jobs:
         env:
           BAKE_METADATA: ${{ steps.bake.outputs.metadata }}
           TARGET: ${{ matrix.component }}
+          FOLDER: ${{ fromJSON(env.IMAGES_OF)[github.repository] }}
         run: |
-          image="ghcr.io/${GITHUB_REPOSITORY_OWNER}/images/palantarr-${TARGET}"
+          image="ghcr.io/palantarr/${FOLDER}/palantarr-${TARGET}"
           digest="$(printf '%s' "$BAKE_METADATA" | jq -r '.[env.TARGET]["containerimage.digest"] // (to_entries[] | select(.value | type == "object") | .value["containerimage.digest"] // empty)' | head -n 1)"
           if [ -z "$digest" ]; then
             echo "No containerimage.digest found in bake metadata" >&2
@@ -127,7 +151,7 @@ jobs:
           fi
           echo "Signing ${image}@${digest}"
           # It binds its version, which an install must state: main's is main-<commit>.
-          version="$(bash .github/scripts/signed-version.sh)"
+          version="$(bash "$SCRIPTS/signed-version.sh")"
           cosign sign --yes -a "org.opencontainers.image.version=${version}" "${image}@${digest}"
 
   # WebAssembly plugin components (.wasm), built with no right to sign: what
@@ -139,11 +163,15 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        if: inputs.palantarr != ''
+        with: { repository: palantarr/palantarr, ref: "${{ inputs.palantarr }}", path: .palantarr }
       - run: rustup toolchain install
       - run: rustup target add wasm32-wasip2
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Fetch the files a component carries
         run: |
+          grep -q '^target "module-files"' docker-bake.hcl || exit 0
           RUST_IMAGE="$(sed -n 's/^# image = //p' rust-toolchain.toml)" \
             docker buildx bake -f docker-bake.hcl module-files --set 'module-files.output=type=local,dest=target/module-files'
       - name: Build release WASI 0.2 plugin components
@@ -151,7 +179,7 @@ jobs:
           PALANTARR_MODULE_FILES: ${{ github.workspace }}/target/module-files
         run: |
           cargo build --release --locked --target wasm32-wasip2 --lib \
-            $(bash .github/scripts/plugins.sh wasm | sed 's/^/-p palantarr-plugin-/')
+            $(bash "$SCRIPTS/plugins.sh" wasm | sed 's/^/-p palantarr-plugin-/')
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: github.event_name != 'pull_request'
         with:
@@ -167,14 +195,17 @@ jobs:
     needs: [wasm-build]
     runs-on: ubuntu-latest
     steps:
-      # The certificate names this workflow whoever calls it: only
-      # palantarr's own build signs as palantarr.
+      # The certificate names this workflow whoever calls it: only the
+      # repositories it names sign as palantarr.
       - name: Refuse to sign another repository's build
-        if: github.repository != 'palantarr/palantarr'
+        if: ${{ !fromJSON(env.IMAGES_OF)[github.repository] }}
         run: |
-          echo "::error::images.yml signs only palantarr/palantarr's builds, not ${GITHUB_REPOSITORY}'s"
+          echo "::error::images.yml signs only the builds of the repositories it names, not ${GITHUB_REPOSITORY}'s"
           exit 1
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        if: inputs.palantarr != ''
+        with: { repository: palantarr/palantarr, ref: "${{ inputs.palantarr }}", path: .palantarr }
       - uses: sigstore/cosign-installer@7e8b541eb2e61bf99390e1afd4be13a184e9ebc5 # v3.10.1
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
@@ -183,18 +214,19 @@ jobs:
       - name: Push and sign Wasm OCI artifacts in GHCR
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FOLDER: ${{ fromJSON(env.IMAGES_OF)[github.repository] }}
         run: |
-          bash .github/scripts/install-oras.sh
+          bash "$SCRIPTS/install-oras.sh"
           echo "$GH_TOKEN" | oras login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           tag="main,sha-${GITHUB_SHA::7}"
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             tag="${GITHUB_REF_NAME#v}"
           fi
-          version="$(bash .github/scripts/signed-version.sh)"
-          for id in $(bash .github/scripts/plugins.sh wasm); do
+          version="$(bash "$SCRIPTS/signed-version.sh")"
+          for id in $(bash "$SCRIPTS/plugins.sh" wasm); do
             file="target/wasm32-wasip2/release/palantarr_plugin_${id//-/_}.wasm"
-            repo="ghcr.io/${GITHUB_REPOSITORY_OWNER}/images/palantarr-plugin-${id}-wasm"
+            repo="ghcr.io/palantarr/${FOLDER}/palantarr-plugin-${id}-wasm"
             oras push "${repo}:${tag}" \
               --artifact-type application/vnd.palantarr.plugin.wasm.v1 \
               "${file}:application/wasm"
@@ -210,14 +242,17 @@ jobs:
     if: inputs.promote
     runs-on: ubuntu-latest
     steps:
-      # The certificate names this workflow whoever calls it: only
-      # palantarr's own build signs as palantarr.
+      # The certificate names this workflow whoever calls it: only the
+      # repositories it names sign as palantarr.
       - name: Refuse to sign another repository's build
-        if: github.repository != 'palantarr/palantarr'
+        if: ${{ !fromJSON(env.IMAGES_OF)[github.repository] }}
         run: |
-          echo "::error::images.yml signs only palantarr/palantarr's builds, not ${GITHUB_REPOSITORY}'s"
+          echo "::error::images.yml signs only the builds of the repositories it names, not ${GITHUB_REPOSITORY}'s"
           exit 1
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        if: inputs.palantarr != ''
+        with: { repository: palantarr/palantarr, ref: "${{ inputs.palantarr }}", path: .palantarr }
       - uses: sigstore/cosign-installer@7e8b541eb2e61bf99390e1afd4be13a184e9ebc5 # v3.10.1
       - name: Publish main's build as the release's
         env:
@@ -225,11 +260,11 @@ jobs:
           COMPONENTS: ${{ inputs.components }}
           WASM: ${{ inputs.wasm }}
         run: |
-          version="$(bash .github/scripts/signed-version.sh)"
-          bash .github/scripts/install-oras.sh
+          version="$(bash "$SCRIPTS/signed-version.sh")"
+          bash "$SCRIPTS/install-oras.sh"
           echo "$GH_TOKEN" | oras login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           names="$(tr -d '[]"' <<<"$COMPONENTS" | tr , '\n' | sed 's/^/palantarr-/')"
-          [ "$WASM" != true ] || names+=" $(bash .github/scripts/plugins.sh wasm | sed 's/.*/palantarr-plugin-&-wasm/')"
+          [ "$WASM" != true ] || names+=" $(bash "$SCRIPTS/plugins.sh" wasm | sed 's/.*/palantarr-plugin-&-wasm/')"
           # shellcheck disable=SC2086
-          node .github/scripts/promote.mjs "ghcr.io/${GITHUB_REPOSITORY_OWNER}/images" "$GITHUB_SHA" "$version" $names
+          node "$SCRIPTS/promote.mjs" "ghcr.io/${GITHUB_REPOSITORY_OWNER}/images" "$GITHUB_SHA" "$version" $names

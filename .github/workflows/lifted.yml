@@ -10,6 +10,10 @@ on:
     secrets:
       palantarr:
         required: false
+    outputs:
+      components:
+        description: Its images' components, as a JSON list (images.yml's).
+        value: ${{ jobs.check.outputs.components }}
 
 permissions:
   contents: read
@@ -23,6 +27,8 @@ jobs:
     # Its own, whatever the caller grants: it compiles, so it can sign nothing.
     permissions:
       contents: read
+    outputs:
+      components: ${{ steps.components.outputs.list }}
     env:
       CARGO_PROFILE_DEV_DEBUG: line-tables-only
       CARGO_PROFILE_TEST_DEBUG: line-tables-only
@@ -50,6 +56,9 @@ jobs:
         run: bash check.sh web rust supply-chain
       - if: github.event_name != 'schedule'
         run: bash check.sh specs
+      - id: components
+        if: github.event_name != 'schedule'
+        run: echo "list=$(PALANTARR_ROOT=. bash .palantarr/.github/scripts/plugins.sh matrix)" >> "$GITHUB_OUTPUT"
       # Only when what makes an image changed (or it can't be told): its
       # binary is tested above.
       - if: github.event_name != 'schedule'

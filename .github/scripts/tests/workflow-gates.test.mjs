@@ -8,25 +8,11 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { PROOF } from "../built-on-main.mjs";
+import { repositories } from "../lib/repositories.mjs";
+import { jobs } from "../lib/workflow.mjs";
 import "../lib/own-git.mjs";
 
 const read = (f) => fs.readFileSync(`.github/workflows/${f}`, "utf8");
-
-/** Each job of a workflow: its `needs`, the rights it's granted to write,
- *  and its own text. */
-export function jobs(yaml) {
-  const body = yaml.slice(yaml.search(/^jobs:\s*$/m));
-  const out = {};
-  for (const block of body.split(/^(?=  [A-Za-z0-9_-]+:\s*$)/m).slice(1)) {
-    const name = block.match(/^  ([A-Za-z0-9_-]+):/)[1];
-    const needs = (block.match(/^    needs:\s*\[([^\]]*)\]/m) || [, ""])[1]
-      .split(",").map((n) => n.trim()).filter(Boolean);
-    const perms = block.match(/^    permissions:\s*\n((?:      .*\n)+)/m);
-    const writes = perms ? [...perms[1].matchAll(/^      ([a-z-]+):\s*write/gm)].map((m) => m[1]) : [];
-    out[name] = { needs, writes, text: block };
-  }
-  return out;
-}
 
 /** Every job `name` waits for, directly or through another. */
 function upstream(all, name, seen = new Set()) {
@@ -206,7 +192,7 @@ const BUILD_AND_WRITE = {
 };
 
 /** The scripts a job that writes may run: each builds nothing. */
-const WRITERS_RUN = ["compose-bundle.sh", "install-oras.sh", "pin-digests.mjs", "plugins.sh", "promote.mjs", "signed-version.sh"];
+const WRITERS_RUN = ["compose-bundle.sh", "github-release.sh", "install-oras.sh", "pin-digests.mjs", "plugins.sh", "promote.mjs", "signed-version.sh"];
 
 test("no job with a right to write builds: a dependency's code never holds a token that does", () => {
   const found = [];
@@ -312,14 +298,26 @@ test("the phone app's every release has the one key, which nothing built can rea
   assert.match(sign.text, /grep -q "certificate SHA-256 digest: \$KEY" certs \|\| \{ .*exit 1; \}/, "another key is refused");
 });
 
-test("images.yml signs only palantarr's own repository's builds, whoever calls it", () => {
+test("images.yml signs only the builds of the repositories it names, each to packages of its own, whoever calls it", () => {
   const signing = Object.entries(jobs(read("images.yml"))).filter(([, job]) => /cosign-installer@/.test(code(job)));
   assert.deepEqual(signing.map(([name]) => name), ["images", "wasm-plugins", "promote"]);
   for (const [name, job] of signing) {
-    const guard = code(job).search(/github\.repository != 'palantarr\/palantarr'/);
+    const guard = code(job).search(/!fromJSON\(env\.IMAGES_OF\)\[github\.repository\]/);
     assert.ok(guard > 0, `${name} refuses another repository's build`);
     assert.ok(guard < code(job).indexOf("actions/checkout@"), `${name} refuses before it checks anything out`);
   }
+  const named = repositories();
+  assert.equal(named["palantarr/palantarr"], "images");
+  assert.equal(new Set(Object.values(named)).size, Object.keys(named).length, "no two share packages");
+  const groups = Object.keys(JSON.parse(fs.readFileSync("tools/lift-groups.json", "utf8")).groups);
+  assert.deepEqual(Object.keys(named).slice(1), groups.map((g) => `palantarr/palantarr-${g}`), "its plugin repositories, no other");
+});
+
+test("a plugin repository's release is written by a job that builds nothing, once all of it can be pulled", () => {
+  const { public: pulled, release, ...others } = jobs(read("lifted-publish.yml"));
+  assert.deepEqual(Object.keys(others), []);
+  assert.deepEqual([pulled.writes, release.writes, release.needs], [[], ["contents"], ["public"]]);
+  assert.doesNotMatch(code(release), /cargo|npm|bake/);
 });
 
 test("every signature binds a version: a release's, or main-<commit>", () => {
@@ -330,7 +328,7 @@ test("every signature binds a version: a release's, or main-<commit>", () => {
     assert.match(sign, /cosign sign --yes -a "org\.opencontainers\.image\.version=\$\{version\}" /);
   }
   // The third is promote.mjs's, which signs with it (promote.test.mjs).
-  assert.equal(images.match(/version="\$\(bash \.github\/scripts\/signed-version\.sh\)"/g).length, 3);
+  assert.equal(images.match(/version="\$\(bash "\$SCRIPTS\/signed-version\.sh"\)"/g).length, 3);
 
   const sha = "0123456789abcdef0123456789abcdef01234567";
   assert.equal(signedVersion("refs/heads/main", sha), `main-${sha}`);
@@ -390,7 +388,7 @@ test("a release signs only a vX.Y.Z tag on a commit main has", () => {
 test("a tag off main pushes nothing: the images job refuses before it builds", () => {
   const { images } = jobs(read("images.yml"));
   const steps = code(images);
-  const guard = steps.search(/run: bash \.github\/scripts\/signed-version\.sh >\/dev\/null/);
+  const guard = steps.search(/run: bash "\$SCRIPTS\/signed-version\.sh" >\/dev\/null/);
   assert.ok(guard > 0, "the images job checks what it would sign first");
   assert.ok(guard < steps.indexOf("docker/bake-action@"), "before it builds and pushes");
 });
