@@ -9,15 +9,16 @@
 # without:<plugin>, what gives that plugin something was left out, its
 # settings not given: what the plugin then says it needs is let through.
 doctor_healthy() {
-  local d="$1" healthy='"health":"green"' w
+  # What's left of a check after its id: where it's resolved is a list of objects in it.
+  local d="$1" healthy='"health":"green"' w in='([^{}]|\{[^{}]*\})*'
   if [[ " ${2:-} " == *" every-plugin "* ]]; then
     healthy='"health":"(green|amber)"'
-    d="$(printf '%s' "$d" | sed -E 's/\{"id":"plugin-(check|config):[^{}]*"ok":false[^{}]*\}//g')"
+    d="$(printf '%s' "$d" | sed -E 's/\{"id":"plugin-(check|config):[^{}]*"ok":false'"$in"'\}//g')"
   fi
   for w in ${2:-}; do
     [[ "$w" == without:* ]] || continue
     healthy='"health":"(green|amber)"'
-    d="$(printf '%s' "$d" | sed -E "s/\{\"id\":\"need:${w#without:}:[^{}]*\"ok\":false[^{}]*\}//g")"
+    d="$(printf '%s' "$d" | sed -E "s/\{\"id\":\"needs:${w#without:}\"[^{}]*\"ok\":false$in\}//g")"
   done
   printf '%s' "$d" | grep -Eq "$healthy" && ! printf '%s' "$d" | grep -q '"ok":false' \
     && { [[ " ${2:-} " == *" no-demo "* ]] \

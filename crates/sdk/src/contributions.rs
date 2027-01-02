@@ -78,6 +78,7 @@ pub struct View {
     pub search_results: bool,
     /// It's the app's Plugins page: the sidebar's Plugins entry opens it.
     /// With no live view declaring it, the app shows its own plugin table.
+    /// Opened with a `capability` in its route's parameters, it shows what offers that.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub plugins_page: bool,
     /// The server's merged endpoints its screen reads (`library`,

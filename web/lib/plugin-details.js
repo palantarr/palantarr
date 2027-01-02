@@ -20,6 +20,23 @@ import { switchPanel } from './plugin-switch.js';
 import { showSettings } from './settings.js';
 import { confirmDialog } from './dialogs.js';
 
+/** The live view that is the Plugins page (`plugins_page`), if there's one. */
+export const storeView = () => cache.contributions.views.find((v) => v.plugins_page);
+
+/** Plugin `id`'s details, as `showPlugin`, or at its `permissions`: whether
+ *  it was there to show. One just installed may not be in the cache yet, so
+ *  it's read once more. */
+export async function openPlugin(id, { permissions = false, ...opts } = {}) {
+  const find = () => cache.plugins.find((x) => x.id === id);
+  if (!find()) await refreshMediaTypes();
+  const p = find();
+  if (!p) return false;
+  showPlugin(p, opts);
+  const asked = permissions && document.getElementById(`permissions-${id}`);
+  if (asked) asked.scrollIntoView({ block: 'start' });
+  return true;
+}
+
 // ── Plugins ───────────────────────────────────────────────────────────
 // The Plugins page: a live plugin's view that declares `plugins_page` (the
 // store, with what's installed), or, while none runs, this table of what's
@@ -28,7 +45,7 @@ import { confirmDialog } from './dialogs.js';
 // device whose plugins come from the server it follows.
 export async function renderPlugins(params) {
   await refreshMediaTypes();
-  const page = cache.contributions.views.find((v) => v.plugins_page);
+  const page = storeView();
   if (page) {
     const p = new URLSearchParams(params);
     p.set('plugin', page.plugin);

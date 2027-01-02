@@ -3,6 +3,9 @@
 import { api, isDemo, webLink } from './api.js';
 import { ago, el, failed, toast } from './dom.js';
 import { placeOf } from './doctor-order.js';
+import { placesOf } from './doctor-places.js';
+import { openingRow } from './opening-row.js';
+import { openPlugin, storeView } from './plugin-details.js';
 import { appScope, can, drawFill, pageHead, pluginName, route } from '../app.js';
 
 // ── Doctor ───────────────────────────────────────────────
@@ -80,24 +83,42 @@ function showJobs(at) {
   });
 }
 
-/** One check's row, with its fix for those who may run one. */
+/** One check's row, with its fix for those who may run one; opened, its
+ *  whole message and where it's resolved. */
 function checkRow(c) {
-  return el('div', { class: 'row static' }, [
-    el('span', { class: 'doctor-dot ' + (c.ok ? 'green' : c.severity === 'critical' ? 'red' : 'amber') }),
-    el('span', { class: 'row-title' }, c.label),
-    el('span', { class: 'row-sub' }, c.message),
-    webLink(c.link) ? el('a', { class: 'row-meta', href: webLink(c.link), target: '_blank', rel: 'noopener noreferrer' }, 'Details ↗') : null,
-    !c.ok && c.can_fix && !isDemo() && can('run_fixes')
-      ? el('span', { class: 'row-meta' }, el('button', { class: 'btn btn-xs', onclick: async (e) => {
-        e.currentTarget.disabled = true;
-        try {
-          const r = await api.doctorFix(c.id);
-          toast(r.message, !r.ok);
-        } catch (err) { toast('Not fixed: ' + (err.message || err), true); }
-        route();
-      } }, c.id.startsWith('plugin:') ? 'Forget' : 'Fix'))
-      : null,
-  ]);
+  const link = webLink(c.link);
+  return openingRow({
+    tone: c.ok ? 'green' : c.severity === 'critical' ? 'red' : 'amber',
+    title: c.label,
+    text: c.message,
+    more: !c.ok,
+    aside: [
+      link ? el('a', { class: 'row-meta', href: link, target: '_blank', rel: 'noopener noreferrer' }, 'Details ↗') : null,
+      !c.ok && c.can_fix && !isDemo() && can('run_fixes') ? el('span', { class: 'row-meta' }, fixButton(c)) : null,
+    ],
+    actions: () => placesOf(c, { manages: can('manage_plugins'), demo: isDemo(), store: !!storeView(), name: pluginName }).map(placeButton),
+  });
+}
+
+function fixButton(c) {
+  return el('button', { class: 'btn btn-xs', onclick: async (e) => {
+    e.currentTarget.disabled = true;
+    try {
+      const r = await api.doctorFix(c.id);
+      toast(r.message, !r.ok);
+    } catch (err) { toast('Not fixed: ' + (err.message || err), true); }
+    route();
+  } }, c.id.startsWith('plugin:') ? 'Forget' : 'Fix');
+}
+
+/** A place a check is resolved (`placesOf`), as the button that goes there. */
+function placeButton({ label, href, open }) {
+  if (href) return el('a', { class: 'btn btn-xs', href }, label);
+  return el('button', { class: 'btn btn-xs', type: 'button', onclick: async () => {
+    if (!await openPlugin(open.plugin, { settings: open.at === 'settings', permissions: open.at === 'permissions' })) {
+      toast(`${pluginName(open.plugin)} isn't running any more: check again.`, true);
+    }
+  } }, label);
 }
 
 /** What the run `r`'s message counts, a line each, read once opened. */
@@ -111,6 +132,17 @@ function runDetails(r) {
   };
   return el('details', { class: 'job-details', ontoggle: (e) => { if (e.target.open && !lines.firstChild) read(); } },
     [el('summary', {}, `Details (${r.details})`), lines]);
+}
+
+function runButton(j) {
+  return el('button', { class: 'btn btn-xs', type: 'button', onclick: async (e) => {
+    e.currentTarget.disabled = true;
+    try {
+      const r = await api.runJob(j.plugin, j.id);
+      toast(`${j.label}: ${r.message || (r.ok ? 'done' : 'failed')}`, !r.ok);
+    } catch (err) { toast('Run failed: ' + (err.message || err), true); }
+    route();
+  } }, 'Run now');
 }
 
 /** Scheduled jobs & recent run history, beside the Doctor. */
@@ -133,25 +165,13 @@ function jobsSection(jobsData) {
           sched,
           last ? `${last.ok ? 'OK' : 'Failed'} ${ago(last.finished_at)} (${last.duration_ms}ms): ${last.message}` : 'Not run yet',
         ].join(' · ');
-        jobRows.appendChild(el('div', { class: 'row static' }, [
-          el('span', { class: 'doctor-dot ' + (last ? (last.ok ? 'green' : 'amber') : 'unknown') }),
-          el('span', { class: 'row-title' }, j.label),
-          el('span', { class: 'row-sub' }, sub),
-          !isDemo() && can('run_fixes')
-            ? el('span', { class: 'row-meta' }, el('button', {
-              class: 'btn btn-xs',
-              type: 'button',
-              onclick: async (e) => {
-                e.currentTarget.disabled = true;
-                try {
-                  const r = await api.runJob(j.plugin, j.id);
-                  toast(`${j.label}: ${r.message || (r.ok ? 'done' : 'failed')}`, !r.ok);
-                } catch (err) { toast('Run failed: ' + (err.message || err), true); }
-                route();
-              },
-            }, 'Run now'))
-            : null,
-        ]));
+        jobRows.appendChild(openingRow({
+          tone: last ? (last.ok ? 'green' : 'amber') : 'unknown',
+          title: j.label,
+          text: sub,
+          more: !!last && !last.ok,
+          aside: [!isDemo() && can('run_fixes') ? el('span', { class: 'row-meta' }, runButton(j)) : null],
+        }));
         if (last && last.details && can('run_fixes')) jobRows.appendChild(runDetails(last));
       }
       body.appendChild(jobRows);
@@ -163,12 +183,13 @@ function jobsSection(jobsData) {
       ]));
       const runRows = el('div', { class: 'rows' });
       for (const r of runs.slice(0, 20)) {
-        runRows.appendChild(el('div', { class: 'row static' }, [
-          el('span', { class: 'doctor-dot ' + (r.ok ? 'green' : 'amber') }),
-          el('span', { class: 'row-title' }, `${pluginName(r.plugin)} · ${r.job_id}`),
-          el('span', { class: 'row-sub' }, r.message),
-          el('span', { class: 'row-meta muted text-xs' }, `${r.duration_ms}ms · ${ago(r.finished_at)}`),
-        ]));
+        runRows.appendChild(openingRow({
+          tone: r.ok ? 'green' : 'amber',
+          title: `${pluginName(r.plugin)} · ${r.job_id}`,
+          text: r.message,
+          more: !r.ok,
+          aside: [el('span', { class: 'row-meta muted text-xs' }, `${r.duration_ms}ms · ${ago(r.finished_at)}`)],
+        }));
       }
       body.appendChild(runRows);
     }

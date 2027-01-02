@@ -21,7 +21,7 @@ use axum::{
     response::{IntoResponse as _, Response},
 };
 use futures::StreamExt as _;
-use palantarr_doctor::{Check, CheckResult, Doctor, FixResult, Line, Severity};
+use palantarr_doctor::{Check, CheckResult, Doctor, FixResult, Line, Place, Severity};
 use palantarr_sdk::{API_VERSION, CheckOutcome, Manifest};
 
 use palantarr_store::{Store, known_plugins::KnownPlugin};
@@ -31,6 +31,14 @@ use crate::{
     users::Users,
 };
 use palantarr_sdk::sync::Locked as _;
+
+mod needs;
+
+/// Where plugin `p`'s own problem is resolved: its settings, if it has any.
+fn of_plugin(p: &Plugin) -> Vec<Place> {
+    let plugin = p.manifest.id.clone();
+    vec![if p.manifest.settings.is_empty() { Place::Plugin { plugin } } else { Place::Settings { plugin } }]
+}
 
 /// The deployment's default plugins: any not installed yet, and why.
 struct DefaultPlugins {
@@ -133,7 +141,7 @@ impl Check for PluginAnswers {
         let url = format!("{}/{API_VERSION}/manifest", self.plugin.url);
         let req = self.plugin.call(&self.http, reqwest::Method::GET, &url).timeout(Duration::from_secs(5));
         let answer = req.send().await.and_then(|r| r.error_for_status());
-        match answer {
+        let result = match answer {
             Err(e) => CheckResult::failed(format!(
                 "Not answering{}: {}",
                 self.addresses.at(&self.plugin.url),
@@ -147,7 +155,9 @@ impl Check for PluginAnswers {
                 )),
                 Ok(m) => CheckResult::ok(format!("v{}{}", m.version, self.addresses.at(&self.plugin.url))),
             },
-        }
+        };
+        let places = if result.ok { vec![] } else { vec![Place::Plugin { plugin: self.plugin.manifest.id.clone() }] };
+        result.resolved_at(places)
     }
 }
 
@@ -219,7 +229,7 @@ impl Check for PluginConfigured {
     }
     async fn run(&self) -> CheckResult {
         match self.plugin.unconfigured() {
-            Some(why) => CheckResult::failed(why),
+            Some(why) => CheckResult::failed(why).resolved_at(of_plugin(&self.plugin)),
             None => CheckResult::ok("Configured"),
         }
     }
@@ -244,6 +254,7 @@ impl Check for Waiting {
     }
     async fn run(&self) -> CheckResult {
         CheckResult::failed(self.why.clone())
+            .resolved_at(vec![Place::Plugin { plugin: self.plugin.manifest.id.clone() }])
     }
 }
 
@@ -552,7 +563,10 @@ impl Check for Declared {
         if let Some(kept) = self.answers.get(&id, &self.plugin) {
             return kept;
         }
-        let result = self.ask(&[]).await;
+        let mut result = self.ask(&[]).await;
+        if !result.ok {
+            result.resolves = of_plugin(&self.plugin);
+        }
         self.answers.put(id, &self.plugin, result.clone());
         result
     }
@@ -675,63 +689,7 @@ impl Check for UnsignedInAppCheck {
         CheckResult::failed(
             "Running in-app (same-origin access as the signed-in user) with no trusted signer. Switch it to Framed in Plugins -> Settings unless you trust this build.",
         )
-    }
-}
-
-/// A plugin's required need: for each of its media types (or for any, if
-/// it names none), some plugin serves it (`broker::serving`: offering it,
-/// set up and switched on).
-struct RequiredNeed {
-    plugin: Arc<Plugin>,
-    need: palantarr_sdk::NeededCapability,
-    state: crate::api::AppState,
-}
-
-#[async_trait]
-impl Check for RequiredNeed {
-    fn id(&self) -> String {
-        format!("need:{}:{}", self.plugin.manifest.id, self.need.capability)
-    }
-    fn label(&self) -> String {
-        format!("{} needs {}", self.plugin.manifest.name, self.need.capability)
-    }
-    fn severity(&self) -> Severity {
-        Severity::Warning
-    }
-    async fn run(&self) -> CheckResult {
-        use crate::broker::Types;
-        let (id, capability) = (self.plugin.manifest.id.as_str(), self.need.capability.as_str());
-        // Each media type it names is met on its own; with none, any is.
-        let each: Vec<(Types, &str)> = match self.need.media_types.as_slice() {
-            [] => vec![(Types::All, "")],
-            types => types.iter().map(|t| (Types::one(t), t.as_str())).collect(),
-        };
-        let mut providers: Vec<String> = vec![];
-        let mut unmet: Vec<&str> = vec![];
-        for (types, named) in &each {
-            let Ok(serving) = crate::broker::serving(&self.state, &[id], capability, types, None).await else {
-                return CheckResult::failed("The provider order can't be read: see the server log.");
-            };
-            if serving.ready.is_empty() {
-                unmet.push(named);
-            }
-            for p in serving.ready {
-                if !providers.contains(&p.manifest.id) {
-                    providers.push(p.manifest.id.clone());
-                }
-            }
-        }
-        if unmet.is_empty() {
-            return CheckResult::ok(format!("Offered by {}", providers.join(", ")));
-        }
-        let types = match unmet.as_slice() {
-            [""] => String::new(),
-            t => format!(" for {}", t.join(", ")),
-        };
-        CheckResult::failed(format!(
-            "No plugin set up and switched on offers {capability}{types}, and {} can't work without it: install one that does, set it up, or switch it on.",
-            self.plugin.manifest.name
-        ))
+        .resolved_at(vec![Place::Plugin { plugin: self.id.clone() }])
     }
 }
 
@@ -884,9 +842,7 @@ pub async fn doctor(s: &crate::api::AppState, addresses: Addresses) -> Doctor {
     }));
     checks.extend(waiting(s).await);
     for p in &live {
-        for need in p.manifest.needs.iter().filter(|n| n.required) {
-            checks.push(Arc::new(RequiredNeed { plugin: p.clone(), need: need.clone(), state: s.clone() }));
-        }
+        checks.extend(needs::Needs::of(p, s));
         let row = stored.of(&p.manifest.id);
         let in_app = trust.in_app(&p.manifest.id, row);
         if in_app && !trust.trusted_signer(row) {

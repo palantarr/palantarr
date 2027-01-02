@@ -49,7 +49,7 @@ import { filesHidden } from './lib/taken.js';
 import { openDocsModal } from './lib/docs.js';
 import { refreshDoctor, renderDoctor } from './lib/doctor.js';
 import { mayReadLog, renderLog } from './lib/log.js';
-import { renderPlugins, showPlugin } from './lib/plugin-details.js';
+import { openPlugin, renderPlugins } from './lib/plugin-details.js';
 import { portalChrome, renderPortal, renderPublicPortal } from './lib/portal.js';
 import { renderUserMenu } from './lib/menu.js';
 import { renderUsers, showYourSettings } from './lib/your-settings.js';
@@ -576,14 +576,7 @@ export const hostFor = (plugin, scope, { context = null, params = {} } = {}) => 
     read: async (type) => shelvesOf((await mySettings()).saved_library_filters, type || EVERY_TYPE),
     write: (type, list) => saveShelves(type || EVERY_TYPE, list),
   },
-  // A plugin just installed may not be in the cache yet: it's re-read once.
-  // Answers whether the plugin was there to show.
-  showPlugin: async (id, opts = {}) => {
-    let p = cache.plugins.find((x) => x.id === id);
-    if (!p) { await refreshMediaTypes(); p = cache.plugins.find((x) => x.id === id); }
-    if (p) showPlugin(p, opts);
-    return !!p;
-  },
+  showPlugin: openPlugin,
   // Home's layout is the shell's to edit: the screen gets back only what it pinned.
   pinToHome: (spec) => pinWidgetToHome({ spec, fills: appScope().fills('home.widget'), mySettings, updateMySettings }),
   slot: (id, ctx) => drawSlot(id, ctx, scope),

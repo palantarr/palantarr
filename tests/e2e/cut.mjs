@@ -1,12 +1,14 @@
 // What's cut off on a page: a button, link or field its container doesn't
-// show whole, in the app or in a plugin's frame.
+// show whole, or a list's words nothing opens to tell, in the app or in a
+// plugin's frame.
 //
 //   cutOff(page)     each, by name, as of now: [] when all are whole
 //   cutAtSizes(page) those still cut once it has settled at a desktop's, a
 //                    small window's and a phone's size, each with the size
 //
 // A real scroll area shows what's in it by scrolling, so only a control too
-// big for it is cut; text shortened on purpose (an ellipsis) isn't.
+// big for it is cut; text shortened on purpose (an ellipsis) isn't, but in a
+// row that only says something (`.row.static`) and doesn't open (`.row-open`).
 
 /** A line of controls: a scroll area under this high shows no control whole. */
 const LINE = 24;
@@ -71,6 +73,10 @@ function find({ line, sized }) {
     const away = r.right <= 0 || r.left >= window_.right || r.bottom <= 0;
     if (across && over.across > 1 && !away) say('the window', `${Math.round(over.across)}px across`);
     else if (sized && down && over.down > 1) say('its frame', `${Math.round(over.down)}px in height`);
+  }
+  for (const el of document.querySelectorAll('.row.static > :is(.row-title, .row-sub)')) {
+    const opens = el.parentElement.querySelector(':scope > .row-open');
+    if (!opens && el.checkVisibility() && el.scrollWidth > el.clientWidth + 1) found.push(`${name(el)} hides words, in a row that doesn't open`);
   }
   return found;
 }

@@ -354,10 +354,10 @@ async fn a_media_types_services_are_those_its_set_up_plugins_offer() {
 
 // --- The Doctor ---
 
-/// The Doctor's check of `needy`'s need of `thing.lookup`.
+/// The Doctor's check of what `needy` needs, `thing.lookup`.
 async fn need_met(s: &common::Server) -> bool {
     let lines = common::lines(reqwest::get(format!("{}/api/v1/doctor", s.ui)).await.unwrap()).await;
-    let need = lines.iter().find(|c| c["id"] == "need:needy:thing.lookup").unwrap();
+    let need = lines.iter().find(|c| c["id"] == "needs:needy").unwrap();
     need["ok"].as_bool().unwrap()
 }
 

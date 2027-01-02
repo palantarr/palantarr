@@ -114,7 +114,7 @@ class StoreView extends HTMLElement {
     ({ permissionLabel, installLabel } = this.palantarr);
     this.host = this.palantarr;
     this.busy = new Map();
-    this.state = { q: '', use: '', cap: '', state: '', kind: '', status: '', type: '', open: (this.host.params || {}).open ? `${this.host.params.open}:details` : '', closed: {} };
+    this.state = { q: '', use: '', cap: (this.host.params || {}).capability || '', state: '', kind: '', status: '', type: '', open: (this.host.params || {}).open ? `${this.host.params.open}:details` : '', closed: {} };
     this.replaceChildren(el('style', { text: STYLE }), el('div', { class: 'loading', text: 'Reading the registries…' }));
     await this.load(false);
   }
@@ -137,7 +137,9 @@ class StoreView extends HTMLElement {
     // Only the uses something listed has.
     const had = new Set(listings.flatMap((l) => l.uses || []));
     const useChoices = uses.filter((u) => had.has(u.id)).map((u) => [u.id, u.label]);
-    const capChoices = Object.entries(capabilities).sort((a, b) => a[1].localeCompare(b[1]));
+    // One asked for by a link stays chosen though nothing listed offers it.
+    const named = s.cap && !capabilities[s.cap] ? { ...capabilities, [s.cap]: s.cap } : capabilities;
+    const capChoices = Object.entries(named).sort((a, b) => a[1].localeCompare(b[1]));
 
     const set = (k) => (v) => { this.state[k] = v; this.render(); };
     const search = el('input', { class: 'field-input', type: 'search', placeholder: 'Find a plugin…', value: s.q, 'aria-label': 'Find a plugin',
@@ -192,7 +194,7 @@ class StoreView extends HTMLElement {
         el('summary', { text: `${g.label} (${g.items.length})` }),
         el('div', { class: 'store-grid' }, g.items.map((l) => this.card(l, grid))),
       ]))
-      : [el('div', { class: 'empty-state' }, [el('h3', { text: 'No plugins match' })])]));
+      : [el('div', { class: 'empty-state' }, [el('h3', { text: s.cap && !(this.data.capabilities || {})[s.cap] ? `No source lists a plugin offering ${s.cap}` : 'No plugins match' })])]));
     if (focus) focus.focus();
   }
 

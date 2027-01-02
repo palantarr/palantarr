@@ -1314,7 +1314,7 @@ One plugin's answer within a merged one, tagged with the plugin.
 | `needs` | string (or null) |  | A permission the user must have to see it (e.g. `request`): see `USER_PERMISSIONS_HEADER`. |
 | `order` | integer (int32) |  | Where in its section: lower comes first; ties go by label. |
 | `plugin` | string | required |  |
-| `plugins_page` | boolean |  | It's the app's Plugins page: the sidebar's Plugins entry opens it. With no live view declaring it, the app shows its own plugin table. |
+| `plugins_page` | boolean |  | It's the app's Plugins page: the sidebar's Plugins entry opens it. With no live view declaring it, the app shows its own plugin table. Opened with a `capability` in its route's parameters, it shows what offers that. |
 | `reads` | list of string |  | The server's merged endpoints its screen reads (`library`, `calendar`, `datasets`): a frontend showing it may reach them. |
 | `search_results` | boolean |  | It shows search results for `q` (and `type`) in its route: the app's search box opens it for "View all results". |
 | `section` | [Section](#section) |  | Which part of the sidebar it goes in. |

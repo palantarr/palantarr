@@ -78,6 +78,19 @@ test('what is cut off is found, and what only looks it is not', async ({ page })
   ]);
 });
 
+test('a row that only says something says all of it, and one that opens may shorten it', async ({ page }) => {
+  await page.goto('app.html?demo=1#doctor');
+  await expect(page.locator('main .row').first()).toBeVisible();
+  await page.locator('main').evaluate((main) => {
+    const row = (kind, title = '<span class="row-title">A long name of something, and more of it</span>') => `<div class="row ${kind}"><span class="tag">Allowed</span>${title}<span class="row-sub">${'Hand releases to whoever fetches them, and hear how each went. '.repeat(3)}</span><span class="row-meta"><button class="btn btn-xs">Approve</button></span></div>`;
+    main.innerHTML = `<div class="rows">${['static', 'static tight', 'static two-line', 'static tight kept-row'].map((kind) => row(kind)).join('')}${row('static', '<button class="row-title row-open">It opens</button>')}</div>`;
+  });
+  expect(await cutAtSizes(page)).toEqual([]);
+  await page.setViewportSize(SIZES[2]);
+  await page.addStyleTag({ content: '.row-sub { white-space: nowrap !important; }' });
+  await expect.poll(() => cutOff(page)).toEqual(['span "Hand releases to whoever fetches them, a" hides words, in a row that doesn\'t open']);
+});
+
 test('what is still on its way out is not cut off', async ({ page }) => {
   // Longer on its way than two looks are apart, as in a browser slow to draw.
   await page.setContent(`<style>nav { position: fixed; left: 0; width: 250px; transition: left 3s steps(1, jump-both) }

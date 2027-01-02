@@ -14,6 +14,29 @@ globalThis.HTMLElement = FakeElement;
 globalThis.customElements = { define: (_, cls) => { View = cls; } };
 await import("../ui/store.js");
 
+test("opened for a capability, it shows what offers that, or says that nothing listed does", async () => {
+  const open = async (capability) => {
+    const view = new View();
+    view.palantarr = {
+      params: { capability },
+      el: (tag, attrs, children = []) => new FakeElement(tag, attrs, children),
+      module: () => import("../ui/install.js"),
+      call: async () => ({
+        listings: [{ id: "a", name: "Asked", group: "x", offers: ["thing.lookup"] }, { id: "b", name: "Other", group: "x", offers: [] }],
+        uses: [{ id: "x", label: "X" }],
+        capabilities: { "thing.lookup": "Looks things up" },
+      }),
+    };
+    view.card = (l) => new FakeElement("div", { text: l.name });
+    await view.connectedCallback();
+    return view.textContent;
+  };
+  const offered = await open("thing.lookup");
+  assert.match(offered, /Asked/);
+  assert.doesNotMatch(offered, /Other/);
+  assert.match(await open("thing.send"), /No source lists a plugin offering thing\.send/);
+});
+
 test("a store whose own files can't be read says so with a Retry, and never stays blank", async () => {
   let away = true;
   let retry;

@@ -280,7 +280,9 @@ button.foot-item { font-size: 13px; font-weight: 500; }
   display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 4px 10px;
   border-radius: 6px; cursor: pointer; color: var(--fg-primary);
 }
-/* A list's row is one line, at its height: never wrapped, never squeezed. */
+/* A list's row is one line, at its height: never wrapped, never squeezed.
+   One that opens (`.row-open`) tells the rest there; a static one that
+   doesn't takes the lines its words need, as there's nowhere else to read them. */
 .rows > .row { flex-wrap: nowrap; flex-shrink: 0; }
 .rows > .row > .row-sub { flex: 1 1 0; }
 .row:hover { background: var(--hover); }
@@ -322,6 +324,9 @@ button.foot-item { font-size: 13px; font-weight: 500; }
 }
 .row-title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .row-sub { color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.rows > .row.static:not(:has(> .row-open)) { flex-wrap: wrap; row-gap: 4px; }
+.rows > .row.static:not(:has(> .row-open)) > :is(.row-title, .row-sub) { white-space: normal; overflow-wrap: break-word; max-width: 100%; }
+.rows > .row.static:not(:has(> .row-open)) > .row-sub { flex: 1 1 12rem; }
 .row-meta { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
 /* A row opened by its title, a real button whose click covers the row;
    the row's own controls stay above it. */
@@ -330,6 +335,25 @@ button.foot-item { font-size: 13px; font-weight: 500; }
 .row-open::after { content: ''; position: absolute; inset: 0; }
 .row:has(> .row-open) > .row-meta { position: relative; z-index: 1; }
 .row:has(> .row-open:focus-visible) { background: var(--hover); }
+/* One that opens where it stands (lib/opening-row.js): what it says, whole
+   and to be selected, and what can be done about it, under its title. */
+.row.opening, .row.opening:hover { cursor: pointer; }
+.row.opening:hover { background: var(--hover); }
+.row.opening .row-more { flex: none; color: var(--fg-muted); font-size: 11px; white-space: nowrap; }
+.rows > .row.opening.open { flex-wrap: wrap; row-gap: 6px; }
+.row.opening.open > .row-title { flex: 1 1 0; white-space: normal; overflow-wrap: anywhere; }
+.rows > .row.opening.open > .row-sub {
+  order: 1; flex: 1 0 100%; padding-left: 20px; white-space: pre-line; overflow-wrap: anywhere;
+  position: relative; z-index: 1; cursor: text; user-select: text;
+}
+.row-actions { order: 2; flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 6px 20px; position: relative; z-index: 1; }
+.row-actions[hidden] { display: none; }
+@media (max-width: 640px) {
+  /* Its words have a line of their own under its title. */
+  .rows > .row.opening { flex-wrap: wrap; row-gap: 2px; }
+  .rows > .row.opening > .row-title { flex: 1 1 0; }
+  .rows > .row.opening > .row-sub { order: 1; flex: 1 0 100%; padding-left: 20px; }
+}
 /* A table row opened the same way, by its first cell; a sortable header's
    label is a button too. */
 tr:has(> td > .row-open) { position: relative; }

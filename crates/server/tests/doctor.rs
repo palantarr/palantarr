@@ -9,7 +9,7 @@ use std::{sync::Arc, time::Duration};
 
 use async_trait::async_trait;
 use palantarr_sdk::{
-    CheckOutcome, Manifest, NeededCapability, OfferedCapability, PluginCheck,
+    CheckOutcome, Manifest, NeededCapability, OfferedCapability, PluginCheck, Setting, SettingKind,
     runtime::{self, Plugin, PluginError},
 };
 use palantarr_server::{api, registry::Registry};
@@ -125,7 +125,7 @@ async fn no_sign_in_is_a_warning_once_published_beyond_this_machine() {
     }
 }
 
-/// Needs one capability nobody offers yet, and another it can do without.
+/// Needs two capabilities nobody offers yet, and another it can do without.
 struct Needy;
 
 #[async_trait]
@@ -136,7 +136,8 @@ impl Plugin for Needy {
             name: "Needy".into(),
             version: "0".into(),
             needs: vec![
-                NeededCapability::new("thing.lookup").media_type("widget").required(),
+                NeededCapability::new("thing.lookup").media_type("widget").reason("Find a widget's details").required(),
+                NeededCapability::new("thing.send").required(),
                 NeededCapability::new("thing.extra"),
             ],
             ..Default::default()
@@ -144,7 +145,7 @@ impl Plugin for Needy {
     }
 }
 
-/// Offers `thing.lookup` for widgets.
+/// Offers `thing.lookup` for widgets, and `thing.send`.
 struct Offers;
 
 #[async_trait]
@@ -154,26 +155,94 @@ impl Plugin for Offers {
             id: "offers".into(),
             name: "Offers".into(),
             version: "0".into(),
-            offers: vec![OfferedCapability::new("thing.lookup").media_type("widget")],
+            offers: vec![
+                OfferedCapability::new("thing.lookup").media_type("widget"),
+                OfferedCapability::new("thing.send"),
+            ],
             ..Default::default()
         }
     }
 }
 
 #[tokio::test]
-async fn a_required_need_nobody_offers_is_a_warning() {
+async fn a_plugins_required_needs_are_one_warning_saying_what_is_missing_what_for_and_where_its_found() {
     let s = common::Server::start(None, false).await;
     as_user(reqwest::Method::GET, format!("{}/api/v1/me", s.ui), "ada@example.com").send().await.unwrap();
     assert!(s.register(Needy, None).await.status().is_success());
 
     let d = doctor(&s.ui).await;
-    let need = check(&d, "need:needy:thing.lookup").unwrap();
+    let need = check(&d, "needs:needy").unwrap();
     assert_eq!((need["ok"].as_bool(), need["severity"].as_str()), (Some(false), Some("warning")));
-    assert!(need["message"].as_str().unwrap().contains("thing.lookup"), "{need}");
-    assert!(check(&d, "need:needy:thing.extra").is_none(), "an optional need isn't a check");
+    let said = need["message"].as_str().unwrap();
+    for part in ["thing.lookup for widget (Find a widget's details): no plugin here offers it", "thing.send"] {
+        assert!(said.contains(part), "{part}: {said}");
+    }
+    assert!(!said.contains("thing.extra"), "an optional need isn't missed: {said}");
+    assert!(!said.contains("can't work"), "what needs none of these still does: {said}");
+    assert_eq!(d.iter().filter(|c| c["id"].as_str().is_some_and(|id| id.starts_with("need"))).count(), 1, "one row");
+    assert_eq!(
+        need["resolves"],
+        serde_json::json!([
+            { "at": "store", "capability": "thing.lookup" },
+            { "at": "store", "capability": "thing.send" },
+            { "at": "permissions", "plugin": "needy" },
+        ])
+    );
 
+    // Offered: what's left is an admin's approval, which it says and doesn't
+    // warn of.
     assert!(s.register(Offers, None).await.status().is_success());
-    assert_eq!(check(&doctor(&s.ui).await, "need:needy:thing.lookup").unwrap()["ok"], true);
+    let d = doctor(&s.ui).await;
+    let met = check(&d, "needs:needy").unwrap();
+    assert_eq!(met["ok"], true);
+    assert!(met["message"].as_str().unwrap().contains("until an admin approves"), "{met}");
+    for capability in ["thing.lookup", "thing.send"] {
+        let grant = format!("{}/api/v1/broker/grants/needy/{capability}", s.ui);
+        let approved = serde_json::json!({ "approved": true });
+        let put = as_user(reqwest::Method::PUT, grant, "ada@example.com").json(&approved).send().await.unwrap();
+        assert!(put.status().is_success());
+    }
+    let d = doctor(&s.ui).await;
+    let met = check(&d, "needs:needy").unwrap();
+    assert!(!met["message"].as_str().unwrap().contains("approve"), "{met}");
+    assert!(met.get("resolves").is_none(), "nothing to resolve: {met}");
+}
+
+#[tokio::test]
+async fn a_failing_check_says_where_its_plugin_is_set_up() {
+    let s = common::Server::start(None, false).await;
+    as_user(reqwest::Method::GET, format!("{}/api/v1/me", s.ui), "ada@example.com").send().await.unwrap();
+    assert!(s.register(Probe, None).await.status().is_success());
+    assert!(s.register(Needy, None).await.status().is_success());
+    assert!(s.register_reporting(Unset, serde_json::json!({ "url": "missing" })).await.status().is_success());
+
+    let d = doctor(&s.ui).await;
+    let resolves = |id: &str| check(&d, id).unwrap()["resolves"].clone();
+    assert_eq!(resolves("plugin-config:unset"), serde_json::json!([{ "at": "settings", "plugin": "unset" }]));
+    let own = resolves("plugin-check:probe:reach");
+    assert_eq!(own, serde_json::json!([{ "at": "plugin", "plugin": "probe" }]), "it has no settings");
+    // What offers a need is here, and not set up: its settings, not the store.
+    let need = check(&d, "needs:needy").unwrap();
+    assert!(need["message"].as_str().unwrap().contains("not set up: Unset"), "{need}");
+    assert_eq!(need["resolves"][0], serde_json::json!({ "at": "settings", "plugin": "unset" }));
+    assert!(check(&d, "plugin:probe").unwrap().get("resolves").is_none(), "one that passes needs none");
+}
+
+/// Offers `thing.lookup` once its address is set.
+struct Unset;
+
+#[async_trait]
+impl Plugin for Unset {
+    fn manifest(&self) -> Manifest {
+        Manifest {
+            id: "unset".into(),
+            name: "Unset".into(),
+            version: "0".into(),
+            settings: vec![Setting::new("url", "Address", SettingKind::Url).required()],
+            offers: vec![OfferedCapability::new("thing.lookup").media_type("widget")],
+            ..Default::default()
+        }
+    }
 }
 
 /// Counts how often its check runs.

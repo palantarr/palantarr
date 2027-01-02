@@ -62,6 +62,16 @@ test.describe('Doctor', () => {
       await expect(page.locator(TOAST)).toHaveText('Made the folder');
       await expect.poll(calls).toBeGreaterThan(before);
     });
+    test('A failing check opens to where it\'s resolved: a button opens that plugin at its settings', async ({ page }) => {
+      const { plugin } = await page.request.get('/api/v1/plugins').then((r) => r.json()).then((all) => ({ plugin: all.find((p) => (p.settings || []).length) }));
+      await mockDoctor(page, [{ id: `plugin-config:${plugin.id}`, label: 'Acme settings', ok: false, severity: 'warning', message: 'Set its address', can_fix: false, resolves: [{ at: 'settings', plugin: plugin.id }] }]);
+      await page.goto('/app.html#doctor');
+      const row = page.locator(DOCTOR_ROW, { hasText: 'Acme settings' });
+      await row.getByRole('button', { name: 'Acme settings', exact: true }).click();
+      await row.getByRole('button', { name: `${plugin.name} settings` }).click();
+      await expect(page.locator('#inspector h2').first()).toHaveText(plugin.name);
+      await expect(page.locator('#inspector .plugin-settings').first()).toBeVisible();
+    });
     test('A job run now says how it went, and its run joins the history; one that fails shows amber', async ({ page }) => {
       await mockDoctor(page);
       const runs = [];
@@ -119,6 +129,15 @@ test.describe('Doctor', () => {
   });
 
   test.describe('who sees what', () => {
+    test('An ordinary user reads all a check says, with no button to where it\'s resolved', async ({ as }) => {
+      const page = await as('user');
+      await mockDoctor(page, [{ id: 'needs:acme', label: 'Acme needs', ok: false, severity: 'warning', message: 'Nothing offers it', can_fix: false, resolves: [{ at: 'store', capability: 'thing.lookup' }, { at: 'settings', plugin: 'acme' }] }]);
+      await page.goto('/app.html#doctor');
+      const row = page.locator(DOCTOR_ROW, { hasText: 'Acme needs' });
+      await row.getByRole('button', { name: 'Acme needs' }).click();
+      await expect(row.locator('.row-sub')).toHaveText('Nothing offers it');
+      await expect(row.locator('.row-actions')).toBeHidden();
+    });
     test('An ordinary user has no Fix, Forget or Run now buttons', async ({ as }) => {
       const page = await as('user');
       await mockDoctor(page);

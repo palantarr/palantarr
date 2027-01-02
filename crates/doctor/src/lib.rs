@@ -35,18 +35,39 @@ pub struct CheckResult {
     pub message: String,
     /// Where to read more or act on it (e.g. a release's notes).
     pub link: Option<String>,
+    /// Where in the app it's resolved.
+    pub resolves: Vec<Place>,
+}
+
+/// Somewhere in the app a check's problem is resolved, for the UI to lead to.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "at", rename_all = "snake_case")]
+pub enum Place {
+    /// A plugin's details (where it's turned on, and how its screens run).
+    Plugin { plugin: String },
+    /// A plugin's settings.
+    Settings { plugin: String },
+    /// What a plugin asks for, and whether it's approved.
+    Permissions { plugin: String },
+    /// The plugin store: what offers a capability.
+    Store { capability: String },
 }
 
 impl CheckResult {
     pub fn ok(message: impl Into<String>) -> Self {
-        Self { ok: true, message: message.into(), link: None }
+        Self { ok: true, message: message.into(), link: None, resolves: vec![] }
     }
     pub fn failed(message: impl Into<String>) -> Self {
-        Self { ok: false, message: message.into(), link: None }
+        Self { ok: false, message: message.into(), link: None, resolves: vec![] }
     }
     /// The same result, with a link beside its message.
     pub fn with_link(mut self, link: Option<String>) -> Self {
         self.link = link;
+        self
+    }
+    /// The same result, with where it's resolved.
+    pub fn resolved_at(mut self, places: Vec<Place>) -> Self {
+        self.resolves = places;
         self
     }
 }
@@ -156,6 +177,9 @@ pub struct CheckReport {
     /// Where to read more or act on it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub link: Option<String>,
+    /// Where in the app it's resolved.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub resolves: Vec<Place>,
 }
 
 /// The full report the indicator + Doctor panel render.
@@ -316,6 +340,7 @@ fn report_of(c: &dyn Check, r: &CheckResult) -> CheckReport {
         auto_fix: c.auto_fix(),
         fix_action: c.fix_action(),
         link: r.link.clone(),
+        resolves: r.resolves.clone(),
     }
 }
 

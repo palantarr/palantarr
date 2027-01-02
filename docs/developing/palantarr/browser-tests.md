@@ -131,7 +131,8 @@ demo that fails it is never put up.
 plugin's settings at a desktop's, a small window's and a phone's size, and
 fails naming each button, link or field its container cuts off
 (`tests/e2e/cut.mjs`: `cutOff(page)`, `cutAtSizes(page)`, for any other spec
-too). What scrolls, and text shortened with an ellipsis, isn't cut. On a real
+too). What scrolls, and text shortened with an ellipsis, isn't cut, but for
+the words of a static list row that doesn't open. On a real
 stack `screens.spec.mjs` does the same, with every installed plugin's
 settings, so `verify` holds to it. `frame-height.spec.mjs` holds
 a plugin's frame to its content's height, in a hidden tab too.

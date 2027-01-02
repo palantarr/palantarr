@@ -24,7 +24,15 @@ Newest first.
   signs in (`auth.external.appLogin`), once that login takes its tokens
   ([The app's sign-in](docs/administering/users-and-login.md#the-apps-sign-in-behind-the-clusters-own-login)).
 
+- **A check on the Doctor opens** to all it says, with buttons to what resolves
+  it: the plugin's settings, permissions or details, or the store, showing what
+  offers a missing capability. Its jobs' rows open too
+  ([Health checks](docs/administering/plugins.md#health-checks-doctor)).
+
 ### Changed
+- **The Doctor has one check for what a plugin needs of others**
+  (`needs:<plugin>`, for one a capability), saying what each is used for, and
+  not that the plugin can't work without it.
 - **The Helm chart asks for less**: the ingress controller follows from its
   class, its pods' network rules and the login's trusted addresses from that,
   every key is made once under Argo CD too, and the media address's
@@ -38,6 +46,8 @@ Newest first.
 ### Fixed
 - **A scan doesn't fail because nothing may compare its files**: with no
   quality plugin, or one not approved, it says so once, and lists the rest.
+- **A list's words aren't cut off on a phone** where the row doesn't open to
+  tell them: in Settings, a plugin's details and the rest.
 - **The app signs in to a server whose login is its own page alone**: it says
   so and goes on there, in place of an error and a Try again that couldn't help
   ([The app](docs/administering/desktop.md#desktop-app)).

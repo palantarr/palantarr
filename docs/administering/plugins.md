@@ -305,9 +305,14 @@ The **Doctor** automatically monitors every plugin that has registered:
   or what that waits for.
 - Required settings present (`plugin-config:<id>`).
 - Any plugin-declared checks (`plugin-check:<id>:<check>`).
-- A plugin set up and switched on offers each capability a plugin can't
-  work without, for each media type the need names
-  (`need:<id>:<capability>`).
+- What a plugin needs of others is offered by one set up and switched on, for
+  each media type the need names (`needs:<id>`): one check a plugin, listing
+  what's missing and what the plugin uses it for. It says too what an admin
+  has yet to approve, without failing.
+
+Choose a check to read all it says. One that fails has buttons, for those who
+may manage plugins, to where it's resolved: the plugin's details, settings or
+permissions, or the store, showing what offers the missing capability.
 
 If you permanently remove a standalone plugin, click **Forget** on its failing
 Doctor check so it stops alerting.
