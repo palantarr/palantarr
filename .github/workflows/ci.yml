@@ -171,6 +171,9 @@ jobs:
           node-version: 22
       - run: bash .github/scripts/ci.sh web
         env:
+          # Its tests only read the workspace's manifests, side by side: the
+          # runner's own will do, and the pinned one isn't installed by each.
+          RUSTUP_TOOLCHAIN: stable
           CONTRACT_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
 
   charts:

@@ -452,3 +452,21 @@ test("no build needs one registry to be up, nor takes a scanner that moved", () 
     assert.doesNotMatch(yaml, /^\s+sbom: (?!generator=\S+@sha256:[0-9a-f]{64}$)/m, `${f}: an SBOM's scanner not pinned by digest`);
   }
 });
+
+// rustup installs the pinned toolchain when cargo is first asked for
+// anything: two at once (tests side by side) break each other's.
+test("a job that asks cargo for anything has a toolchain first", () => {
+  // Those that don't, or ask it one thing at a time.
+  const asks = /^(?!\s*#).*(\bci\.sh (?!charts\b|supply-chain\b|rust-scores\b)|code-changed\.sh|\bcargo (build|test|run|check|clippy|metadata)\b)/m;
+  let found = 0;
+  for (const f of fs.readdirSync(".github/workflows")) {
+    for (const [name, { text }] of Object.entries(jobs(read(f)))) {
+      const at = text.search(asks);
+      if (at < 0) continue;
+      found += 1;
+      const before = text.slice(0, at);
+      assert.ok(/rustup toolchain install/.test(before) || /^\s+RUSTUP_TOOLCHAIN: stable$/m.test(text), `${f}: ${name}`);
+    }
+  }
+  assert.ok(found > 5, "the jobs are found");
+});
