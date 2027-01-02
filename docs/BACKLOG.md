@@ -9706,10 +9706,24 @@ its place; a behaviour fix starts as a failing test (principle 8).
        (`check.sh rust web supply-chain`). Their first commit skips CI.
      - Open, the owner's: two settings before their CI can run
        ([In a repository of its own](developing/plugins/rust.md#in-a-repository-of-its-own)).
-     - Undecided: the switch-over. The plugins are still here too, and here
-       is where they're built, listed and changed until it's settled when
-       they go.
-     - Not run yet: their CI, image builds, browser specs and live tests.
+     - Agreed: the switch-over (59 plugins go, 19 stay, every default one
+       among them). A deployed release keeps working: its index is its own,
+       by digest. In this order:
+       1. An index names others, each with its signer: **Done** (b50e73f4,
+          [The store](../plugins/registry/docs/README.md)).
+       2. A group's repository publishes its images and Wasm components
+          signed: today its CI builds them and pushes nothing. By
+          `images.yml`, called at a commit, under names of its own (a
+          package takes pushes from the repository that made it), which the
+          chart's admission policy and installer then trust.
+       3. A release's index takes in the groups' own of their newest
+          release, each plugin by digest with its signer (`pin-digests.mjs`).
+       4. Each group is lifted again at that commit and has published.
+       5. Then here: their folders, crates and tests go, `registry/index.yaml`
+          names their registries, and what's generated from the folders
+          follows. To settle with it: container plugins in `compose.yaml`
+          (theirs come from their own repository), and the browser scenarios
+          and `verify --media` that run on their plugins.
      - Before the first: `lift-plugin.mjs` takes a group with the crates only
        it uses; a pinned way to depend on the shared crates (160 publishes
        them); each repository's own CI, images and registry; conformance
