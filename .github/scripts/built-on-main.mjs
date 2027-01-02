@@ -21,7 +21,7 @@ export async function built(commit, ask) {
   if (!run) return { promote: null, why: "main has no run of it" };
   let job;
   for (let page = 1, seen = 0; !job; page++) {
-    const { jobs, total_count: total } = await ask(`actions/runs/${run.id}/jobs?filter=latest&per_page=100&page=${page}`);
+    const { jobs, total_count: total } = await ask(`actions/runs/${run.id}/jobs?filter=latest&per_page=30&page=${page}`);
     job = jobs.find((j) => j.name === PROOF);
     seen += jobs.length;
     if (!jobs.length || seen >= total) break;

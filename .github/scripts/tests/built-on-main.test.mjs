@@ -19,7 +19,9 @@ function api(states) {
     }
     const { jobs } = states[n];
     const page = Number(/&page=(\d+)/.exec(path)[1]);
-    return { total_count: jobs.length, jobs: jobs.slice((page - 1) * 100, page * 100) };
+    const size = Number(/per_page=(\d+)/.exec(path)[1]);
+    assert.ok(size <= 30, "a page GitHub answers in time: of a hundred of a run's jobs, it gave up");
+    return { total_count: jobs.length, jobs: jobs.slice((page - 1) * size, page * size) };
   };
 }
 const ask = (...states) => settled(COMMIT, api(states), { pause: 0, say: () => {} });

@@ -88,9 +88,15 @@ test("main is compared with the last commit that passed there; unknown, with non
     }).trim();
   };
   try {
-    assert.equal(said(`[[ "$2" == *"branch=main&event=push&status=success"* ]] && echo ${"a".repeat(40)}`), "a".repeat(40));
-    assert.equal(said("exit 1"), "");
-    assert.equal(said("echo 'not found'"), "");
+    const version = /^version = "([^"]+)"$/m.exec(readFileSync("Cargo.toml", "utf8"))[1];
+    const passed = `[[ "$2" == *"branch=main&event=push&status=success"* ]] && echo ${"a".repeat(40)}`;
+    const released = `[[ "$2" == repos/example/example/git/ref/tags/v${version} ]] && { echo refs/tags/v${version}; exit; }`;
+    assert.equal(said(`${released}\n${passed}`), "a".repeat(40));
+    assert.equal(said(`${released}\nexit 1`), "");
+    assert.equal(said(`${released}\necho 'not found'`), "");
+    // Until its version is out, what's pushed is what a release is made of:
+    // one already passed at that version (and wasn't released) narrows none.
+    assert.equal(said(`[[ "$2" == */git/ref/tags/* ]] && exit 1\n${passed}`), "");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

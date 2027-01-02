@@ -281,7 +281,9 @@ jobs:
   # registry index, which names the release's plugins by the digests the
   # images job pushed. Built from main's binaries, in its cache.
   stamped-images:
-    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
+    if: >-
+      ${{ !failure() && !cancelled() && needs.components.result == 'success' &&
+      needs.images.result == 'success' && startsWith(github.ref, 'refs/tags/v') }}
     needs: [components, images]
     permissions:
       contents: read
@@ -315,7 +317,13 @@ jobs:
   # (built-on-main). A commit that sets a version is (code-changed.sh's
   # `full`).
   tested-in-full:
-    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && github.ref == 'refs/heads/main' && needs.changes.outputs.full == 'true' }}
+    if: >-
+      ${{ !failure() && !cancelled() && needs.changes.result == 'success' && needs.rust.result == 'success' &&
+      needs.rust-windows.result == 'success' && needs.supply-chain.result == 'success' &&
+      needs.web.result == 'success' && needs.charts.result == 'success' &&
+      needs.workspace.result == 'success' && needs.images.result == 'success' &&
+      needs.public.result == 'success' && github.ref == 'refs/heads/main' &&
+      needs.changes.outputs.full == 'true' }}
     needs: [changes, rust, rust-windows, supply-chain, web, charts, workspace, images, public]
     runs-on: ubuntu-latest
     permissions: {}
@@ -326,7 +334,9 @@ jobs:
   # digest its version tag has. After the images that carry one of their own,
   # so the store's is among them.
   release-index:
-    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
+    if: >-
+      ${{ !failure() && !cancelled() && needs.images.result == 'success' &&
+      needs.stamped-images.result == 'success' && startsWith(github.ref, 'refs/tags/v') }}
     needs: [images, stamped-images]
     runs-on: ubuntu-latest
     permissions:
@@ -357,7 +367,9 @@ jobs:
   # tag can move), packaged once: chart-stack installs these, and
   # publish-charts pushes them as they are.
   package-charts:
-    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
+    if: >-
+      ${{ !failure() && !cancelled() && needs.charts.result == 'success' && needs.images.result == 'success' &&
+      needs.stamped-images.result == 'success' && startsWith(github.ref, 'refs/tags/v') }}
     needs: [charts, images, stamped-images]
     runs-on: ubuntu-latest
     permissions:
@@ -503,7 +515,11 @@ jobs:
   # Charts go to ghcr.io/palantarr/charts on version tags, signed with
   # cosign: the packages chart-stack installed.
   publish-charts:
-    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
+    if: >-
+      ${{ !failure() && !cancelled() && needs.charts.result == 'success' && needs.images.result == 'success' &&
+      needs.stamped-images.result == 'success' && needs.public.result == 'success' &&
+      needs.package-charts.result == 'success' && needs.chart-stack.result == 'success' &&
+      needs.compose-stack.result == 'success' && startsWith(github.ref, 'refs/tags/v') }}
     needs: [charts, images, stamped-images, public, package-charts, chart-stack, compose-stack]
     runs-on: ubuntu-latest
     permissions:
@@ -609,7 +625,7 @@ jobs:
   # none of it can read the key. KEY is its certificate, which is public: with
   # any other, no one could update, so the release goes without the app.
   android-sign:
-    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
+    if: ${{ !failure() && !cancelled() && needs.android.result == 'success' && startsWith(github.ref, 'refs/tags/v') }}
     needs: [android]
     permissions:
       contents: read
@@ -655,7 +671,11 @@ jobs:
   # The release's Compose files, its images pinned by digest, with the
   # overlays and their config, as one bundle: palantarr-compose.tar.gz.
   release:
-    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
+    if: >-
+      ${{ !failure() && !cancelled() && needs.images.result == 'success' &&
+      needs.stamped-images.result == 'success' && needs.publish-charts.result == 'success' &&
+      needs.chart-stack.result == 'success' && needs.compose-stack.result == 'success' &&
+      startsWith(github.ref, 'refs/tags/v') }}
     needs: [images, stamped-images, publish-charts, chart-stack, compose-stack]
     runs-on: ubuntu-latest
     permissions:
@@ -682,7 +702,7 @@ jobs:
   # other apps', its job holds no right to write: what compiles (any
   # dependency's build script) could use it. release-apps attaches them.
   linux-app:
-    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
+    if: ${{ !failure() && !cancelled() && needs.release-index.result == 'success' && startsWith(github.ref, 'refs/tags/v') }}
     needs: [release-index]
     permissions:
       contents: read
@@ -713,7 +733,7 @@ jobs:
   # tags, unsigned: signing them needs the project's code-signing
   # certificates.
   desktop-apps:
-    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
+    if: ${{ !failure() && !cancelled() && needs.release-index.result == 'success' && startsWith(github.ref, 'refs/tags/v') }}
     needs: [release-index]
     permissions:
       contents: read

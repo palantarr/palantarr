@@ -291,8 +291,8 @@ the plugins say, always runs.
 
 CI compares a push to main with the last commit whose run passed there
 (`last-tested.sh`), and shares the tests between machines (`members.mjs`),
-whose coverage is scored together. A commit that sets the version is tested
-whole.
+whose coverage is scored together. Until the version a commit says is
+tagged, it's tested whole: a release is made from it.
 
 `charts` also holds the documentation's fenced examples to the code
 (`check-doc-examples.mjs`, whose header says how): each page read from its

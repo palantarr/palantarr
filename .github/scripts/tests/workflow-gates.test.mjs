@@ -411,7 +411,7 @@ test("a release publishes main's build only once main's run tested it in full an
   for (const n of ["rust", "rust-windows", "supply-chain", "web", "charts", "images", "public"]) {
     assert.ok(proof.needs.includes(n), `${PROOF} waits for ${n}`);
   }
-  assert.match(when(proof), /!failure\(\) && !cancelled\(\) && !contains\(needs\.\*\.result, 'skipped'\)/, "each ran, and passed");
+  for (const n of proof.needs) assert.ok(when(proof).includes(`needs.${n}.result == 'success'`), `${n} ran, and passed`);
   assert.match(when(proof), /github\.ref == 'refs\/heads\/main' && needs\.changes\.outputs\.full == 'true'/, "with nothing narrowed");
   const built = all["built-on-main"];
   assert.match(code(built), /signed-version\.sh[\s\S]*built-on-main\.mjs "\$GITHUB_REPOSITORY" "\$GITHUB_SHA"/);
@@ -434,7 +434,8 @@ test("what main built and tested isn't built or tested again for its release", (
 test("a release's job runs only once each it needs ran and passed, a skipped one being neither", () => {
   const all = jobs(read("ci.yml"));
   for (const name of ["stamped-images", "release-index", "package-charts", "publish-charts", "android-sign", "release", "linux-app", "desktop-apps"]) {
-    assert.match(when(all[name]), /!failure\(\) && !cancelled\(\) && !contains\(needs\.\*\.result, 'skipped'\) && startsWith\(github\.ref, 'refs\/tags\/v'\)/, name);
+    assert.match(when(all[name]), /!failure\(\) && !cancelled\(\) && [\s\S]*startsWith\(github\.ref, 'refs\/tags\/v'\)/, name);
+    for (const n of all[name].needs) assert.ok(when(all[name]).includes(`needs.${n}.result == 'success'`), `${name} waits for ${n} to pass`);
   }
 });
 
@@ -469,4 +470,53 @@ test("a job that asks cargo for anything has a toolchain first", () => {
     }
   }
   assert.ok(found > 5, "the jobs are found");
+});
+
+// In a job's `if`, `needs.*` is also the jobs its own needs waited for, one
+// skipped on purpose among them (GitHub's, found by trying: the needs a
+// step reads are only its own).
+test("a job's condition names the results it's about", () => {
+  for (const f of fs.readdirSync(".github/workflows")) {
+    for (const [name, job] of Object.entries(jobs(read(f)))) assert.doesNotMatch(when(job), /needs\.\*/, `${f}: ${name}`);
+  }
+});
+
+/** Each job's result, as GitHub decides who runs, all that run passing:
+ *  `github` its context, `outputs` what the jobs say. */
+function run(all, github, outputs) {
+  const result = {};
+  const of = (name) => (result[name] ??= ran(name) ? "success" : "skipped");
+  const ran = (name) => {
+    all[name].needs.forEach(of);
+    const needs = Object.fromEntries(all[name].needs.map((n) => [n, { result: of(n), outputs: (of(n) === "success" && outputs[n]) || {} }]));
+    const said = when(all[name]).replace(/^\$\{\{|\}\}$/g, "").trim();
+    // Without a word on how the others ended, every one before it passed.
+    const all_passed = [...upstream(all, name)].every((n) => of(n) === "success");
+    if (!said) return all_passed;
+    const js = said.replace(/\bneeds\.([\w-]+)\.(result|outputs\.(\w+))/g, (_, n, what, output) =>
+      (output ? `needs[${JSON.stringify(n)}].outputs.${output}` : `needs[${JSON.stringify(n)}].result`));
+    const yes = new Function("needs", "github", "startsWith", "failure", "cancelled", "always", "success", `return (${js})`)(
+      needs, github, (s, start) => s.startsWith(start), () => false, () => false, () => true, () => all_passed);
+    return !!yes && (/\b(failure|cancelled|always|success)\(\)/.test(said) || all_passed);
+  };
+  Object.keys(all).forEach(of);
+  return Object.keys(all).filter((n) => result[n] === "success");
+}
+const everything = { code: "true", rust: "true", charts: "true", mobile: "true", deploy: "true", full: "true", crates: "all", parts: "[]" };
+
+test("a version's commit on main is vouched for, and its tag's run publishes all of the release", () => {
+  const all = jobs(read("ci.yml"));
+  const main = run(all, { ref: "refs/heads/main", event_name: "push" }, { changes: everything });
+  assert.ok(main.includes(PROOF), "main vouches for it");
+  for (const name of ["release", "release-apps", "publish-charts", "stamped-images"]) assert.ok(!main.includes(name), `main: no ${name}`);
+  const tag = { ref: "refs/tags/v1.2.3", event_name: "push" };
+  const released = ["images", "stamped-images", "release-index", "package-charts", "publish-charts", "android-sign", "linux-app",
+    "desktop-apps", "release", "release-apps", "release-apps-listing"];
+  for (const promote of ["true", "false"]) {
+    const ran = run(all, tag, { changes: everything, "built-on-main": { promote } });
+    for (const name of released) assert.ok(ran.includes(name), `a tag, promote=${promote}: ${name}`);
+    assert.equal(ran.includes("rust"), promote === "false", "tested again only when main's wasn't");
+  }
+  const narrowed = run(all, { ref: "refs/heads/main", event_name: "push" }, { changes: { ...everything, full: "false" } });
+  assert.ok(!narrowed.includes(PROOF), "a commit tested in part isn't vouched for");
 });
