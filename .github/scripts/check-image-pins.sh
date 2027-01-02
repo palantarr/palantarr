@@ -32,6 +32,8 @@ while IFS=: read -r file line text; do
   while read -r image; do
     case "$image" in
       *@sha256:* | ghcr.io/palantarr/* | *example*) ;;
+      # How a signing tool is told where a password is.
+      pass:*) ;;
       *) echo "FAIL $file:$line: $image isn't pinned by digest"; fail=1 ;;
     esac
   done < <(grep -oE "(^|[ =\"'])[a-z][a-z0-9.-]*(/[a-z0-9._-]+)*:[a-zA-Z0-9][a-zA-Z0-9._-]*(@sha256:[0-9a-f]{64})?([ \"']|$)" <<<"$text" |
