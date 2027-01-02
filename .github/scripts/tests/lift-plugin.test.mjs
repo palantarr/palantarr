@@ -115,10 +115,13 @@ test("a lifted group's files come across unchanged, with its crates, its docs an
   });
 });
 
+/** palantarr's version, as an expression finds it. */
+const version = read("Cargo.toml").match(/^version = "(.+)"$/m)[1].replaceAll(".", "\\.");
+
 test("palantarr's crates are one commit's by git, or their published versions; none by a path outside", () => {
   lifted("radarr-integration", ["--palantarr", "https://git.example/pal/pal"], (at) => {
     const toml = at("Cargo.toml");
-    assert.match(toml, new RegExp(`^palantarr-sdk = \\{ git = "https://git\\.example/pal/pal", rev = "${head}", version = "0\\.1\\.0" \\}$`, "m"));
+    assert.match(toml, new RegExp(`^palantarr-sdk = \\{ git = "https://git\\.example/pal/pal", rev = "${head}", version = "${version}" \\}$`, "m"));
     assert.match(toml, /^palantarr-arr-client = \{ git = /m, "others use it too");
     assert.match(toml, /^\[workspace\.lints\.clippy\]$/m);
     assert.match(toml, /^repository = "https:\/\/github\.com\/palantarr\/palantarr-radarr-integration"$/m);
@@ -128,8 +131,8 @@ test("palantarr's crates are one commit's by git, or their published versions; n
     assert.match(at("check.sh"), /^palantarr=https:\/\/git\.example\/pal\/pal$/m);
   });
   lifted("radarr-integration", ["--published"], (at) => {
-    assert.match(at("Cargo.toml"), /^palantarr-sdk = "0\.1\.0"$/m);
-    assert.match(at(".github/workflows/ci.yml"), /lifted\.yml@v0\.1\.0 #/);
+    assert.match(at("Cargo.toml"), new RegExp(`^palantarr-sdk = "${version}"$`, "m"));
+    assert.match(at(".github/workflows/ci.yml"), new RegExp(`lifted\\.yml@v${version} #`));
     assert.match(at("deny.toml"), /allow-git = \[\]/);
   });
 });
