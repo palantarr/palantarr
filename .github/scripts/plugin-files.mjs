@@ -260,7 +260,8 @@ export function generate(read, ps, entries) {
   const deployed = [...services.matchAll(/^ {2}plugin-([a-z0-9-]+):$/gm)].map((m) => m[1]);
   out["compose.yaml"] = compose
     .replace(/\$\{PALANTARR_DEFAULT_PLUGINS-[^}]*\}/, `\${PALANTARR_DEFAULT_PLUGINS-${set.join(",")}}`)
-    .replace(/^( {6}PALANTARR_DEPLOYED_PLUGINS: ).*$/m, `$1${deployed.join(",")}`);
+    .replace(/^( {6}PALANTARR_DEPLOYED_PLUGINS: ).*$/m, `$1${deployed.join(",")}`)
+    .replace(/\$\{PALANTARR_EXPECTED_PLUGINS:-[^}]*\}/, `\${PALANTARR_EXPECTED_PLUGINS:-${always.join(",")}}`);
 
   const env = fillBlock(read(".env.example"), own.flatMap((id) => ["", ...envExample(id, ps[id])]).concat([""]));
   out[".env.example"] = env.replace(/^# PALANTARR_DEFAULT_PLUGINS=.*$/m, `# PALANTARR_DEFAULT_PLUGINS=${set.join(",")}`);

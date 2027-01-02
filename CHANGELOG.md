@@ -11,6 +11,8 @@ Newest first.
 - **The Helm chart trusts palantarr's plugin repositories**: their images, each
   signed by palantarr's own workflow, pass its signature policy and can be
   installed from the app ([Kubernetes](docs/administering/kubernetes.md#opt-in-one-click-kubernetes-pod-installer)).
+- **The Doctor says when a plugin the deployment runs never starts**, and where
+  the reason is ([Health checks](docs/administering/plugins.md#health-checks-doctor)).
 
 ### Changed
 - **The Helm chart asks for less**: the ingress controller follows from its

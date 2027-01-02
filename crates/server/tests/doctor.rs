@@ -360,3 +360,35 @@ async fn each_check_is_sent_as_it_finishes_not_after_the_slowest() {
     let last = rest.last().unwrap();
     assert!(last["id"].is_null() && last["health"].is_string() && last["checked_at"].is_string(), "{last}");
 }
+
+// --- The deployment's own plugins ---
+
+#[tokio::test]
+async fn a_plugin_the_deployment_runs_that_never_registers_is_a_warning_once_it_has_had_time_to_start() {
+    let state = api::AppState::new(Registry::new(), palantarr_store::Store::in_memory().await.unwrap(), None, false);
+    state.registry.deployed(["probe", "stuck", "elsewhere"].map(str::to_owned));
+    state.registry.expecting(["probe", "stuck"].map(str::to_owned));
+    let clock = state.clock();
+    let s = common::Server::serve(state).await;
+    let url = common::spawn(runtime::router(Arc::new(Probe))).await;
+    assert!(s.register_url(&url, None).await.status().is_success());
+
+    let d = doctor(&s.ui).await;
+    assert!(check(&d, "plugin-missing:stuck").is_none(), "it may still be starting");
+
+    clock.advance(palantarr_server::registry::STARTS_WITHIN);
+    assert!(s.register_url(&url, None).await.status().is_success());
+    let d = doctor(&s.ui).await;
+    let stuck = check(&d, "plugin-missing:stuck").unwrap();
+    assert_eq!((stuck["ok"].as_bool(), stuck["severity"].as_str()), (Some(false), Some("warning")));
+    assert!(stuck["label"].as_str().unwrap().contains("stuck"), "{stuck}");
+    assert!(stuck["message"].as_str().unwrap().contains("hasn't heard from it"), "{stuck}");
+    assert!(check(&d, "plugin-missing:probe").is_none(), "it's here");
+    assert!(check(&d, "plugin-missing:elsewhere").is_none(), "it may be run, and isn't expected");
+
+    // One heard from, then gone, is the quiet check's alone.
+    clock.advance(Duration::from_secs(palantarr_sdk::EXPIRE_AFTER_SECS + 1));
+    let d = doctor(&s.ui).await;
+    assert_eq!(check(&d, "plugin:probe").unwrap()["ok"], false);
+    assert!(check(&d, "plugin-missing:probe").is_none(), "one row for one plugin");
+}

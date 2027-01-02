@@ -38,6 +38,7 @@ const otherwise = {
   [serverTemplate]: {
     PALANTARR_DATA_DIR: "the image's /data",
     PALANTARR_PLUGIN_TOKEN_KEY_FILE: "the chart's Secret instead",
+    PALANTARR_EXPECTED_PLUGINS: "it starts every plugin it deploys",
     PALANTARR_PLUGIN_TOKEN_DIR: "the bootstrap Job's tokens Secret instead",
     PALANTARR_SECRET_KEY_FILE: "the chart's Secret instead",
     PALANTARR_LOGIN_SECRET: "the bootstrap Job's login Secret, behind a login (palantarr.loginSecretEnv)",

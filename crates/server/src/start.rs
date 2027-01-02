@@ -155,7 +155,8 @@ pub struct Given {
 /// `PALANTARR_FOLLOWS`: see [`crate::follow::Follow::from_env`]). Plugin ids are bound to where
 /// they last registered from. With `PALANTARR_PLUGIN_TOKEN_DIR`, each of
 /// `PALANTARR_DEPLOYED_PLUGINS`' tokens is written there (Compose's plugins
-/// each mount their own).
+/// each mount their own); those in `PALANTARR_EXPECTED_PLUGINS`, or all of
+/// them, are to register.
 pub async fn state(given: Given) -> Result<api::AppState, StartError> {
     let var = |k: &str| std::env::var(k).ok().filter(|v| !v.is_empty());
     let deployed = crate::plugin_tokens::deployed(var);
@@ -178,6 +179,7 @@ pub async fn state(given: Given) -> Result<api::AppState, StartError> {
         tracing::warn!("no PALANTARR_SECRET_KEY: plugins' secrets can't be stored in palantarr");
     }
     let registry = Registry::new();
+    registry.expecting(crate::plugin_tokens::expected(var, &deployed));
     registry.deployed(deployed);
     let host_enabled = host_cfg.enabled;
     let follow = followed(given.follows, given.data_dir.as_deref(), var, given.require_auth)?;

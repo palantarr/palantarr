@@ -384,6 +384,47 @@ impl Check for Quiet {
     }
 }
 
+/// The checks of the deployment's plugins that haven't come since the server
+/// started: not those the store knows (if quiet, [`Quiet`]'s), nor those that
+/// can't run here ([`CantRun`]'s).
+fn missing(registry: &Registry, known: &[KnownPlugin]) -> Vec<Arc<dyn Check>> {
+    let on_kubernetes = std::env::var_os("KUBERNETES_SERVICE_HOST").is_some();
+    let refused = registry.refused();
+    let told = |id: &str| known.iter().any(|k| k.id == id) || refused.iter().any(|r| r.id == id);
+    let missing = registry.overdue().into_iter().filter(|id| !told(id));
+    missing.map(|id| Arc::new(Missing { id, on_kubernetes }) as Arc<dyn Check>).collect()
+}
+
+/// A plugin the deployment runs that has never registered.
+struct Missing {
+    id: String,
+    on_kubernetes: bool,
+}
+
+#[async_trait]
+impl Check for Missing {
+    fn id(&self) -> String {
+        format!("plugin-missing:{}", self.id)
+    }
+    fn label(&self) -> String {
+        format!("{} has started", self.id)
+    }
+    fn severity(&self) -> Severity {
+        Severity::Warning
+    }
+    async fn run(&self) -> CheckResult {
+        let why = if self.on_kubernetes {
+            "Its pod's events or log say why: find it with `kubectl get pods -A -l app.kubernetes.io/component=plugin`, \
+             then `kubectl describe pod` and `kubectl logs` with its name and namespace."
+        } else {
+            "Its container's log says why, or that it isn't running."
+        };
+        CheckResult::failed(format!(
+            "The deployment runs it, and palantarr hasn't heard from it: it hasn't started, or can't reach the server. {why}"
+        ))
+    }
+}
+
 /// A plugin that tries to register and can't run on this server.
 struct CantRun(crate::registry::Refused);
 
@@ -833,6 +874,7 @@ pub async fn doctor(s: &crate::api::AppState, addresses: Addresses) -> Doctor {
     if let Some(endpoint) = palantarr_sdk::telemetry::otlp_endpoint() {
         checks.push(Arc::new(ObservabilityCheck { endpoint, http: http.clone() }));
     }
+    checks.extend(s.clients.checks());
     checks.extend(registry.refused().into_iter().map(|r| Arc::new(CantRun(r)) as Arc<dyn Check>));
     // told: by the store's own check, failing when it can't say.
     let behind = store.data_versions().await.unwrap_or_default().into_iter().filter(|d| d.from_version.is_some());
@@ -853,7 +895,10 @@ pub async fn doctor(s: &crate::api::AppState, addresses: Addresses) -> Doctor {
     }
     // If the store can't say, the live plugins.
     let keys = store.check_keys().await.unwrap_or_default(); // told: by the store's own check
-    let known = store.known_plugins().await.unwrap_or_default(); // told: by the store's own check
+    // told: by the store's own check. Unread, none is said never to have come.
+    let known = store.known_plugins().await.ok();
+    checks.extend(known.as_ref().map(|known| missing(registry, known)).unwrap_or_default());
+    let known = known.unwrap_or_default();
     let mut covered = std::collections::HashSet::new();
     for k in keys {
         let plugin = live.iter().find(|p| p.manifest.id == k.plugin);

@@ -15,6 +15,8 @@
 //! - `PALANTARR_PLUGIN_TOKEN_KEY_FILE`: without `PALANTARR_PLUGIN_TOKEN_KEY`,
 //!   the key is read from this file, made (random) on first boot; with
 //!   neither, one is made for this run and no outside plugin registers
+//! - `PALANTARR_EXPECTED_PLUGINS`: those of `PALANTARR_DEPLOYED_PLUGINS` it
+//!   starts, whose absence the Doctor says (unset: all).
 //! - `PALANTARR_DEPLOYED_PLUGINS`: the ids of the plugins the deployment
 //!   runs itself (comma-separated): each is on for every service it offers
 //!   until an admin says otherwise; another starts off, unless palantarr

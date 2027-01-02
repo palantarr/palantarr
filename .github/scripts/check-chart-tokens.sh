@@ -29,6 +29,17 @@ server="$(doc "$out" Deployment p-palantarr-server)"
 has "$(env "$server" PALANTARR_PLUGIN_TOKEN_KEY)" 'name: p-palantarr-plugin-token-key' "the server doesn't read the token key"
 has "$(env "$server" PALANTARR_DEPLOYED_PLUGINS)" "value: \"$ids\"" "the server isn't told the plugins the deployment runs"
 
+# It expects each to register (the Doctor says when one doesn't): however
+# plugins run, every one named is a pod of the release or in plugins.external.
+for mode in global.pluginMode=distributed global.pluginMode=in-process server.kubernetesInstaller.enabled=true; do
+  each="$(helm template p "$APP" --set "$mode" --set 'plugins.external={films-4k}')" || { echo "FAIL rendering $mode"; exit 1; }
+  told="$(env "$(doc "$each" Deployment p-palantarr-server)" PALANTARR_DEPLOYED_PLUGINS | sed -n 's/.*value: "\(.*\)".*/\1/p')"
+  has ",$told," ",films-4k," "$mode: the server isn't told of a plugin with a chart of its own"
+  for id in ${told//,/ }; do
+    [ "$id" = films-4k ] || has "$(doc "$each" Deployment "p-palantarr-plugin-$id")" 'kind: Deployment' "$mode: the server expects $id, which the release doesn't run"
+  done
+done
+
 job="$(doc "$out" Job p-palantarr-secret-bootstrap)"
 has "$job" 'plugin-token' "the bootstrap Job derives no tokens"
 has "$(env "$job" PALANTARR_DEPLOYED_PLUGINS)" "value: \"$ids\"" "the Job derives other plugins' tokens than the deployment runs"

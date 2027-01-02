@@ -78,9 +78,21 @@ impl PluginTokens {
 /// The plugins the deployment runs itself (`PALANTARR_DEPLOYED_PLUGINS`,
 /// comma-separated ids): its word that each may be on.
 pub fn deployed(var: impl Fn(&str) -> Option<String>) -> Vec<String> {
-    var("PALANTARR_DEPLOYED_PLUGINS")
-        .map(|v| v.split(',').map(str::trim).filter(|id| !id.is_empty()).map(str::to_owned).collect())
-        .unwrap_or_default()
+    var("PALANTARR_DEPLOYED_PLUGINS").map(|v| ids(&v)).unwrap_or_default()
+}
+
+/// Those of `deployed` the deployment starts now, so the Doctor says when
+/// one doesn't come: `PALANTARR_EXPECTED_PLUGINS`, or unset, all of them.
+pub fn expected(var: impl Fn(&str) -> Option<String>, deployed: &[String]) -> Vec<String> {
+    let Some(named) = var("PALANTARR_EXPECTED_PLUGINS").map(|v| ids(&v)) else {
+        return deployed.to_vec();
+    };
+    deployed.iter().filter(|id| named.contains(id)).cloned().collect()
+}
+
+/// Comma-separated ids.
+fn ids(listed: &str) -> Vec<String> {
+    listed.split(',').map(str::trim).filter(|id| !id.is_empty()).map(str::to_owned).collect()
 }
 
 /// `plugin-token <id>...`: each id's token, a line each, for an admin or a
@@ -147,6 +159,14 @@ mod tests {
         let kept = fs::read_to_string(&file).unwrap();
         assert_eq!(made.token("acme"), PluginTokens::new(&kept).token("acme"));
         assert_eq!(PluginTokens::given(&by_file).unwrap().unwrap().token("acme"), made.token("acme"), "made once");
+    }
+
+    #[test]
+    fn every_deployed_plugin_is_expected_unless_some_are_named() {
+        let all = ["acme".to_owned(), "films".to_owned()];
+        assert_eq!(expected(env(&[]), &all), all);
+        let named = env(&[("PALANTARR_EXPECTED_PLUGINS", "films, other".into())]);
+        assert_eq!(expected(named, &all), ["films"], "one the deployment can't run is never expected");
     }
 
     #[test]

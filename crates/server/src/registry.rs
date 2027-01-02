@@ -113,6 +113,10 @@ pub struct PluginView {
     pub runs_on: Option<String>,
 }
 
+/// How long a plugin the deployment runs has to start, its image pulled and
+/// all, before the Doctor says it hasn't.
+pub const STARTS_WITHIN: Duration = Duration::from_secs(5 * 60);
+
 #[derive(Clone)]
 pub struct Registry {
     /// Shared with whoever looks one up: a lookup copies no manifest.
@@ -135,6 +139,10 @@ pub struct Registry {
     wasm: Arc<RwLock<HashMap<String, (String, String)>>>,
     /// The ids the deployment runs itself (`PALANTARR_DEPLOYED_PLUGINS`).
     deployed: Arc<RwLock<HashSet<String>>>,
+    /// Those of them it starts now: each is to register.
+    expected: Arc<RwLock<HashSet<String>>>,
+    /// When the server started.
+    started: Instant,
     /// The ids palantarr installed, until they're forgotten.
     installed: Arc<RwLock<HashSet<String>>>,
     /// The plugins refused for what they are, as each last tried.
@@ -197,15 +205,18 @@ pub async fn resolves_safely(host: &str, port: u16) -> Result<(), String> {
 
 impl Default for Registry {
     fn default() -> Self {
+        let clock = crate::clock::Clock::default();
         Registry {
             plugins: Default::default(),
             http: plugin_client(true),
             fresh: plugin_client(false),
-            clock: Default::default(),
+            started: clock.now(),
+            clock,
             bound: Default::default(),
             known: Default::default(),
             wasm: Default::default(),
             deployed: Default::default(),
+            expected: Default::default(),
             installed: Default::default(),
             refused: Default::default(),
             data: Default::default(),
@@ -356,6 +367,23 @@ impl Registry {
     /// The plugins the deployment runs itself: its word that each may be on.
     pub fn deployed(&self, ids: impl IntoIterator<Item = String>) {
         self.deployed.writing().extend(ids);
+    }
+
+    /// Those of the deployment's plugins it starts beside the server.
+    pub fn expecting(&self, ids: impl IntoIterator<Item = String>) {
+        self.expected.writing().extend(ids);
+    }
+
+    /// The expected plugins that aren't live, by id, once they've had
+    /// [`STARTS_WITHIN`] to start.
+    pub fn overdue(&self) -> Vec<String> {
+        if self.clock.since(self.started) < STARTS_WITHIN {
+            return vec![];
+        }
+        let mut ids: Vec<String> =
+            self.expected.reading().iter().filter(|id| self.find(id).is_none()).cloned().collect();
+        ids.sort();
+        ids
     }
 
     /// Plugins palantarr installed (the store's, on start).

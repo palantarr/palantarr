@@ -48,6 +48,7 @@ const files = {
   server:
     environment:
       PALANTARR_DEPLOYED_PLUGINS: old
+      PALANTARR_EXPECTED_PLUGINS: \${PALANTARR_EXPECTED_PLUGINS:-old}
   plugin-store:
     image: x
     environment:
@@ -90,6 +91,7 @@ test("each plugin service mounts its own token, and the server writes every one'
     /plugin-views:\n(?: {4}.*\n)*? {4}volumes:\n {6}- \{ type: volume, source: plugin-tokens, target: \/run\/palantarr, read_only: true, volume: \{ subpath: views \} \}\n/,
   );
   assert.match(compose, /^ {6}PALANTARR_DEPLOYED_PLUGINS: store,acme-integration,sorter,views$/m);
+  assert.match(compose, /^ {6}PALANTARR_EXPECTED_PLUGINS: \$\{PALANTARR_EXPECTED_PLUGINS:-store\}$/m, "those always run");
 });
 
 test("a plugin's memory limit is its values file's, in Compose too", () => {

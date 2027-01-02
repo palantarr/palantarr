@@ -167,6 +167,7 @@ tokens="$(docker compose --env-file /dev/null -f compose.yaml --profile '*' conf
     let services;
     try { services = JSON.parse(json).services; } catch { return console.log("no config: " + json.slice(0, 300)); }
     const deployed = (services.server?.environment?.PALANTARR_DEPLOYED_PLUGINS || "").split(",");
+    const expected = (services.server?.environment?.PALANTARR_EXPECTED_PLUGINS || "").split(",");
     for (const [name, s] of Object.entries(services)) {
       const mounts = (s.volumes || []).filter((v) => ["plugin-tokens", "secret-key"].includes(v.source));
       if (name === "server") continue;
@@ -178,6 +179,7 @@ tokens="$(docker compose --env-file /dev/null -f compose.yaml --profile '*' conf
       const own = mounts.length === 1 && mounts[0].source === "plugin-tokens" && mounts[0].volume?.subpath === id && mounts[0].read_only;
       if (!own) console.log(name + ": mounts " + (JSON.stringify(mounts) || "nothing") + ", not its own token alone");
       if (!deployed.includes(id)) console.log(name + ": not in PALANTARR_DEPLOYED_PLUGINS");
+      if (expected.includes(id) === !!(s.profiles || []).length) console.log(name + ": PALANTARR_EXPECTED_PLUGINS is not the services with no profile");
     }
   });')"
 check "each plugin mounts its own token alone, and the server writes it" '[ -z "$tokens" ] || { echo "$tokens"; false; }'

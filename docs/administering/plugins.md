@@ -291,6 +291,10 @@ itself waits for its next time too.
 The **Doctor** automatically monitors every plugin that has registered:
 
 - Reachability and contract compatibility (`plugin:<id>`).
+- A plugin the deployment runs that hasn't registered five minutes after the
+  server started (`plugin-missing:<id>`), with where its reason is. On Compose
+  that's the plugin store, and any named in
+  [`PALANTARR_EXPECTED_PLUGINS`](configuration.md#security--users).
 - A plugin that can't run here (`plugin-refused:<id>`): it needs a newer
   palantarr, with what's missing, or a newer version of it has written what
   it keeps.

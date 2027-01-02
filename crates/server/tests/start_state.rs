@@ -73,6 +73,10 @@ async fn the_environment_and_the_store_shape_every_server_alike() {
         install: None,
     };
     assert!(state.registry.admitted(&deployed("films")));
+    // And expected: missed, once it has had time to start.
+    assert!(state.registry.overdue().is_empty());
+    state.clock().advance(palantarr_server::registry::STARTS_WITHIN);
+    assert_eq!(state.registry.overdue(), ["films"]);
     assert!(!state.registry.admitted(&deployed("stranger")));
     let written = std::fs::read_to_string(tokens.join("films").join("plugin-token")).unwrap();
     assert_eq!(written.trim(), PluginTokens::new("k3y").token("films"));
