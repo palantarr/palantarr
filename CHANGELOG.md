@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Unreleased
+## 0.1.1 (2027-01-02)
 
 ### Added
 - **The app can trust a server's own certificate**: give it your authority's,
@@ -14,6 +14,10 @@ Newest first.
 - **The Android app trusts the authorities you installed on the device**, so it
   connects to a server whose certificate is signed by your own
   ([The app](docs/administering/desktop.md#a-server-with-its-own-certificate)).
+- **A server at home whose certificate is refused is said to be so**, where
+  setup went on without encryption; a connection that isn't encrypted is
+  warned of plainly.
+- **The phone app carries its release's plugin store**, as the other apps do.
 
 ## 0.1.0 (2027-01-01)
 

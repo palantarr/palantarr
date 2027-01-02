@@ -2,7 +2,7 @@ apiVersion: v2
 name: palantarr
 description: The palantarr server and UI. Plugins are separate charts (palantarr-plugin-*).
 type: application
-version: 0.1.0
+version: 0.1.1
 # The image a source install runs: main's. A release packages its own
 # version here.
 appVersion: "main"

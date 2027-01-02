@@ -3669,7 +3669,7 @@ checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
 
 [[package]]
 name = "palantarr-android"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "jni 0.22.4",
  "ndk-context",
@@ -3683,7 +3683,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-api"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "palantarr-sdk",
@@ -3694,7 +3694,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-arr-client"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -3708,7 +3708,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-catalogue"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "palantarr-sdk",
@@ -3718,7 +3718,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -3736,7 +3736,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-comic-series"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3750,7 +3750,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-conformance"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -3767,7 +3767,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-corpus"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "palantarr-sdk",
  "serde",
@@ -3777,7 +3777,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-demo-catalogue"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3789,7 +3789,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-desktop"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -3821,7 +3821,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-device-login"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -3834,7 +3834,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-doctor"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "futures",
@@ -3847,7 +3847,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-downloader"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3860,7 +3860,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-e2e-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -3885,7 +3885,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-emby-client"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3899,7 +3899,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-file-ops"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "getrandom 0.3.4",
  "hex",
@@ -3913,7 +3913,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-identify-hints"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "futures",
@@ -3924,7 +3924,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-integrations-live"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "axum",
  "palantarr-e2e-integration",
@@ -3936,7 +3936,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-integrations-tests"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "axum",
  "palantarr-arr-client",
@@ -3994,7 +3994,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-manager"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -4015,7 +4015,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-managers-live"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "hex",
@@ -4037,7 +4037,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-managers-tests"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -4072,7 +4072,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-media-server"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -4088,7 +4088,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-players-tests"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "palantarr-plugin-dolphin-integration",
  "palantarr-plugin-emulatorjs-integration",
@@ -4104,7 +4104,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-activity"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4119,7 +4119,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-age-restriction"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4132,7 +4132,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-archive-org-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4149,7 +4149,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-audiobookshelf-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -4167,7 +4167,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-bazarr-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4183,7 +4183,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-calendar"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4195,7 +4195,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-comicarr-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "axum",
@@ -4212,7 +4212,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-coverartarchive-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4225,7 +4225,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-custom-css"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4241,7 +4241,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-dashboard"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4258,7 +4258,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-demo-books"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4273,7 +4273,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-demo-films-music"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4288,7 +4288,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-demo-games"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4304,7 +4304,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-demo-manga-comics"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4319,7 +4319,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-demo-sessions"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4335,7 +4335,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-device-sync"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4351,7 +4351,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-docker-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4366,7 +4366,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-dolphin-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4384,7 +4384,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-emby-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "palantarr-corpus",
@@ -4398,7 +4398,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-emulatorjs-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4420,7 +4420,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-github-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4437,7 +4437,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-greedy"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "palantarr-sdk",
@@ -4446,7 +4446,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-grimmory-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -4462,7 +4462,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-gutenberg-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4479,7 +4479,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-homepage-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4493,7 +4493,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-igdb-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4510,7 +4510,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-inbox"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4526,7 +4526,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-jellyfin-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "palantarr-corpus",
@@ -4539,7 +4539,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-kapowarr-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "axum",
@@ -4556,7 +4556,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-kavita-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "axum",
@@ -4573,7 +4573,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-komga-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -4590,7 +4590,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-kubernetes-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4609,7 +4609,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-library"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4620,7 +4620,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-librivox-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4638,7 +4638,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-lidarr-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4656,7 +4656,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-llm"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4670,7 +4670,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-mangadex-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4686,7 +4686,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-metube-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4700,7 +4700,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-mylar3-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "axum",
@@ -4716,7 +4716,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-navidrome-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -4731,7 +4731,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-newznab-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4748,7 +4748,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-notifications"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4764,7 +4764,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-openlibrary-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4777,7 +4777,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-opensubtitles-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4791,7 +4791,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-other-library"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "palantarr-plugin-calendar",
@@ -4806,7 +4806,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-comics"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4825,7 +4825,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-fingerprinter"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4841,7 +4841,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-games"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4861,7 +4861,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-http-directory"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4878,7 +4878,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-http-download"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "axum",
@@ -4895,7 +4895,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-movies"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4913,7 +4913,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-nfo"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4929,7 +4929,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-opds"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4944,7 +4944,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-player"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4954,7 +4954,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-quality"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4969,7 +4969,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-reader"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4980,7 +4980,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-requests"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4995,7 +4995,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-tv"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5016,7 +5016,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-videos"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5034,7 +5034,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-palantarr-wanted"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5049,7 +5049,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-paperless-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -5063,7 +5063,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-plex-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5081,7 +5081,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-prowlarr-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5098,7 +5098,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-qbittorrent-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5113,7 +5113,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-radarr-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5131,7 +5131,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-rclone-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5154,7 +5154,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-readarr-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5172,7 +5172,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-registry"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5185,7 +5185,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-reports"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5199,7 +5199,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-romm-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -5215,7 +5215,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-sabnzbd-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5232,7 +5232,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-search"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5242,7 +5242,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-seerr-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5258,7 +5258,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-sonarr-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5276,7 +5276,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-srrdb-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5290,7 +5290,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-suwayomi-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -5306,7 +5306,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-tmdb-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5324,7 +5324,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-vlc-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5338,7 +5338,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-youtube-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5354,7 +5354,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-plugin-yt-dlp-integration"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "axum",
@@ -5368,7 +5368,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-probe"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "compcol",
  "crc32fast",
@@ -5383,14 +5383,14 @@ dependencies = [
 
 [[package]]
 name = "palantarr-ratings"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "palantarr-sdk"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -5419,7 +5419,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-server"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5475,7 +5475,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-session-program"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "getrandom 0.3.4",
  "palantarr-sdk",
@@ -5486,7 +5486,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-stack-tests"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -5521,7 +5521,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-store"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "fs4",
@@ -5539,7 +5539,7 @@ dependencies = [
 
 [[package]]
 name = "palantarr-titles"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "palantarr-sdk",
@@ -5551,14 +5551,14 @@ dependencies = [
 
 [[package]]
 name = "palantarr-xml"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "quick-xml",
 ]
 
 [[package]]
 name = "palantarr-zip-js"
-version = "0.1.0"
+version = "0.1.1"
 
 [[package]]
 name = "pango"

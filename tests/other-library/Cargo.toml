@@ -13,7 +13,7 @@ palantarr-sdk = { workspace = true, features = ["plugin"] }
 
 [dev-dependencies]
 palantarr-plugin-calendar.workspace = true
-palantarr-plugin-demo-books = { path = "../../plugins/demo-books", version = "0.1.0" }
+palantarr-plugin-demo-books = { path = "../../plugins/demo-books", version = "0.1.1" }
 palantarr-plugin-search.workspace = true
 palantarr-sdk = { workspace = true, features = ["testing"] }
 palantarr-stack-tests = { path = "../stack" }

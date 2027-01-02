@@ -35,13 +35,13 @@ tracing-subscriber.workspace = true
 [dev-dependencies]
 palantarr-plugin-llm.workspace = true
 palantarr-plugin-inbox.workspace = true
-palantarr-plugin-palantarr-fingerprinter = { path = "../../plugins/palantarr-fingerprinter", version = "0.1.0" }
-palantarr-plugin-palantarr-http-directory = { path = "../../plugins/palantarr-http-directory", version = "0.1.0" }
-palantarr-plugin-palantarr-http-download = { path = "../../plugins/palantarr-http-download", version = "0.1.0" }
-palantarr-plugin-palantarr-nfo = { path = "../../plugins/palantarr-nfo", version = "0.1.0" }
-palantarr-plugin-palantarr-videos = { path = "../../plugins/palantarr-videos", version = "0.1.0" }
+palantarr-plugin-palantarr-fingerprinter = { path = "../../plugins/palantarr-fingerprinter", version = "0.1.1" }
+palantarr-plugin-palantarr-http-directory = { path = "../../plugins/palantarr-http-directory", version = "0.1.1" }
+palantarr-plugin-palantarr-http-download = { path = "../../plugins/palantarr-http-download", version = "0.1.1" }
+palantarr-plugin-palantarr-nfo = { path = "../../plugins/palantarr-nfo", version = "0.1.1" }
+palantarr-plugin-palantarr-videos = { path = "../../plugins/palantarr-videos", version = "0.1.1" }
 palantarr-plugin-palantarr-wanted.workspace = true
-palantarr-plugin-yt-dlp-integration = { path = "../../plugins/yt-dlp-integration", version = "0.1.0" }
+palantarr-plugin-yt-dlp-integration = { path = "../../plugins/yt-dlp-integration", version = "0.1.1" }
 palantarr-server.workspace = true
 axum.workspace = true
 reqwest.workspace = true

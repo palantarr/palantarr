@@ -15,11 +15,11 @@ plugin-host = ["palantarr-stack-tests/plugin-host"]
 
 [dev-dependencies]
 palantarr-sdk = { workspace = true, features = ["testing"] }
-palantarr-plugin-dolphin-integration = { path = "../../plugins/dolphin-integration", version = "0.1.0" }
-palantarr-plugin-emulatorjs-integration = { path = "../../plugins/emulatorjs-integration", version = "0.1.0" }
-palantarr-plugin-palantarr-player = { path = "../../plugins/palantarr-player", version = "0.1.0" }
-palantarr-plugin-palantarr-reader = { path = "../../plugins/palantarr-reader", version = "0.1.0" }
-palantarr-plugin-vlc-integration = { path = "../../plugins/vlc-integration", version = "0.1.0" }
+palantarr-plugin-dolphin-integration = { path = "../../plugins/dolphin-integration", version = "0.1.1" }
+palantarr-plugin-emulatorjs-integration = { path = "../../plugins/emulatorjs-integration", version = "0.1.1" }
+palantarr-plugin-palantarr-player = { path = "../../plugins/palantarr-player", version = "0.1.1" }
+palantarr-plugin-palantarr-reader = { path = "../../plugins/palantarr-reader", version = "0.1.1" }
+palantarr-plugin-vlc-integration = { path = "../../plugins/vlc-integration", version = "0.1.1" }
 palantarr-stack-tests.workspace = true
 reqwest.workspace = true
 serde_json.workspace = true
