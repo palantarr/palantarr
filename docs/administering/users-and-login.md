@@ -142,7 +142,7 @@ each sign-in draws one of 16 clients (`2`: 256, `3`: 4,096), `palantarr-app-0`
 to `-f`, and two devices of one user draw the same one that often. Dex's
 config, with the list written out to `-f`:
 
-```yaml
+```yaml unchecked: Dex's own config
 staticClients:
   - id: palantarr-app
     name: palantarr app
