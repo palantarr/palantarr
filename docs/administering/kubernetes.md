@@ -89,7 +89,7 @@ spec:
   source:
     repoURL: ghcr.io/palantarr/charts
     chart: palantarr
-    targetRevision: 0.1.3 # pin to the release version you want
+    targetRevision: 0.1.4 # pin to the release version you want
     helm:
       releaseName: palantarr
       valuesObject:
@@ -374,7 +374,7 @@ spec:
   source:
     repoURL: ghcr.io/palantarr/charts
     chart: palantarr-plugin
-    targetRevision: 0.1.3
+    targetRevision: 0.1.4
     helm:
       releaseName: palantarr-plugin-reports
       valuesObject:

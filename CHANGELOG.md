@@ -4,7 +4,9 @@ Newest first.
 
 ## Unreleased
 
-## 0.1.3 (2027-01-02)
+## 0.1.4 (2027-01-02)
+
+0.1.3 was never published.
 
 ### Added
 - **A Log page for administrators**: what the server did and what went wrong,
