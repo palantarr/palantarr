@@ -68,6 +68,13 @@ spec:
         {{- end }}
       {{- end }}
       {{- include "palantarr.gatewayBackend" $open | nindent 6 }}
+    {{- if include "palantarr.appLogin" . }}
+    # Where the app signs in, the web app's own answer: read before it has.
+    - name: app-login
+      matches:
+        - path: { type: Exact, value: /app-login }
+      {{- include "palantarr.gatewayBackend" $open | nindent 6 }}
+    {{- end }}
     {{- if .Values.auth.enabled }}
     # The login's own paths, without the login: asking oauth2-proxy whether
     # you may reach oauth2-proxy would loop.
@@ -80,13 +87,6 @@ spec:
       matches:
         - path: { type: PathPrefix, value: /dex }
       {{- include "palantarr.gatewayBackend" (dict "backend" (dict "name" (printf "%s-dex" $fullname) "port" 5556) "timeouts" $gateway.timeouts) | nindent 6 }}
-    {{- end }}
-    {{- if include "palantarr.appLogin" . }}
-    # Where the app signs in, a file of the web app's: read before it has.
-    - name: app-login
-      matches:
-        - path: { type: Exact, value: /app-login }
-      {{- include "palantarr.gatewayBackend" $open | nindent 6 }}
     {{- end }}
     # Invites: a page of what to do with the link, the web app's own files.
     - name: invite

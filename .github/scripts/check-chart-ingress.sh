@@ -281,6 +281,56 @@ done
 lacks "$(printf '%s\n' "$nginx" | awk '/^kind: Ingress/{login=0} /auth-url:/{login=1} /path: \/app-login/&&login{print "behind the login"}')" \
   "behind the login" "app login, nginx"
 
+# Behind a login of the cluster's own that takes the app's tokens
+# (auth.external.appLogin), the same is told, and that one path opens, no
+# other: everything else still goes by their login.
+theirs() { # <controller> [helm args...]: the chart behind their login.
+  local c="$1"; shift
+  case "$c" in
+    nginx) set -- --set ingress.controller=nginx --set auth.external.nginxAuthUrl=http://their-login/auth "$@" ;;
+    traefik) set -- --set ingress.controller=traefik --set "auth.external.traefikMiddlewares={their-login@kubernetescrd}" "$@" ;;
+    gateway) set -- -f "$GW" --set 'auth.external.gatewayFilters[0].type=ExtensionRef' --set 'auth.external.gatewayFilters[0].extensionRef.name=their-login' "$@" ;;
+  esac
+  helm template p "$CHART" -f "$VALUES" --set auth.enabled=false "$@"
+}
+on=(--set auth.external.appLogin.issuerUrl=https://login.example/dex)
+for c in nginx traefik gateway; do
+  without="$(theirs "$c")"
+  lacks "$without" "app-login" "their login, $c, no app login"
+  lacks "$without" "PALANTARR_APP_LOGIN" "their login, $c, no app login"
+  app="$(theirs "$c" "${on[@]}")"
+  has "$app" '- { name: PALANTARR_APP_LOGIN_ISSUER, value: "https://login.example/dex" }' "their login, $c"
+  has "$app" '- { name: PALANTARR_APP_LOGIN_CLIENT_ID, value: "palantarr-app" }' "their login, $c"
+  has "$app" '- { name: PALANTARR_APP_LOGIN_PER_DEVICE, value: "false" }' "their login, $c"
+  has "$app" '- { name: PALANTARR_APP_LOGIN_SCOPE, value: "" }' "their login, $c"
+  has "$app" "their-login" "their login, $c, the rest"
+  added="$(diff <(printf '%s\n' "$without") <(printf '%s\n' "$app") || true)"
+  [ "$(grep -cE '^> .*path: ' <<<"$added")" = 1 ] && grep -qE '^> .*path: .*/app-login' <<<"$added" \
+    || { echo "their login, $c: more than /app-login is opened, or not that" >&2; fail=1; }
+  lacks "$added" "
+< " "their login, $c: what was there is changed"
+done
+# A browser's user headers are cleared on that path too, and it has no login.
+alone="$(theirs traefik "${on[@]}" | awk 'BEGIN{RS="\n---"} /name: p-palantarr-app-login/')"
+has "$alone" "router.middlewares: \"$ns-p-palantarr-strip-user@kubernetescrd\"" "their login, traefik, /app-login alone"
+has "$alone" "pathType: Exact" "their login, traefik, /app-login alone"
+lacks "$(theirs nginx "${on[@]}" | awk 'BEGIN{RS="\n---"} /name: p-palantarr-app-login/')" "auth-url" "their login, nginx, /app-login alone"
+# A provider that keeps one login a user at a client: one drawn each time.
+each="$(theirs traefik "${on[@]}" --set auth.external.appLogin.perDevice=1 --set auth.external.appLogin.scope=groups)"
+has "$each" '- { name: PALANTARR_APP_LOGIN_PER_DEVICE, value: "1" }' "their login, a client each"
+has "$each" '- { name: PALANTARR_APP_LOGIN_SCOPE, value: "audience:server:client_id:palantarr-app groups" }' "their login, a client each"
+# Refused: with no login of theirs in front, beside the chart's own, or more
+# clients than can be drawn.
+for bad in "auth.enabled=false" "auth.enabled=true" \
+  "auth.enabled=false,auth.external.nginxAuthUrl=http://their-login/auth,auth.external.appLogin.perDevice=4"; do
+  if refused="$(helm template p "$CHART" -f "$VALUES" "${on[@]}" --set "$bad" 2>&1)"; then
+    echo "an app login of theirs rendered with $bad" >&2
+    fail=1
+  else
+    has "$refused" "auth.external.appLogin" "app login refused, $bad"
+  fi
+done
+
 # An invite's page is read before signing in, whichever the controller; no
 # login, no exemption needed.
 for c in nginx traefik gateway; do

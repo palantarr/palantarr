@@ -17,7 +17,8 @@ ENV PALANTARR_MEDIA_ADDRESS=
 # Behind a login that takes the app's tokens: `true`, its provider's issuer
 # and the app's client there, told at /app-login. _PER_DEVICE `true`: a
 # provider that keeps one login a user at a client, where each sign-in is
-# told a client of its own (<client>-000 to -fff) and a scope to ask for too.
+# told a client of its own (<client>-000 to -fff; `1` or `2`: as many hex
+# digits). _SCOPE: what to ask for beside the usual.
 ENV PALANTARR_APP_LOGIN=false PALANTARR_APP_LOGIN_ISSUER= PALANTARR_APP_LOGIN_CLIENT_ID=
 ENV PALANTARR_APP_LOGIN_PER_DEVICE=false PALANTARR_APP_LOGIN_SCOPE=
 COPY web/nginx.conf.template /etc/nginx/templates/default.conf.template

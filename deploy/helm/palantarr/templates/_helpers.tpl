@@ -175,11 +175,28 @@ palantarr-server
 {{- end }}
 {{- end -}}
 
-{{- /* Whether the login takes the app's own tokens: "true" or "". */ -}}
+{{- /* Whether the app is told where to sign in: "true" or "". The chart's login
+       takes its tokens, or the cluster's own does, as its admin says. */ -}}
 {{- define "palantarr.appLogin" -}}
+{{- if include "palantarr.externalAppLogin" . -}}true{{- else -}}
 {{- $bearer := .Values.auth.bearerTokens -}}
 {{- $provider := (.Values.auth.oauth2Proxy.provider | default dict).provider | default "oidc" -}}
 {{- if and .Values.auth.enabled $bearer.enabled (has $bearer.appClientId $bearer.audiences) (eq $provider "oidc") -}}true{{- end -}}
+{{- end -}}
+{{- end -}}
+
+{{- /* The cluster's own login takes the app's tokens (auth.external.appLogin):
+       "true" or "". Refused where no such login is in front. */ -}}
+{{- define "palantarr.externalAppLogin" -}}
+{{- with .Values.auth.external.appLogin.issuerUrl -}}
+{{- if or $.Values.auth.enabled (not (include "palantarr.login" $)) -}}
+{{- fail "auth.external.appLogin is for a login of the cluster's own: name that in auth.external, with auth.enabled off (the chart's own login has auth.bearerTokens)" -}}
+{{- end -}}
+{{- if not (has (int $.Values.auth.external.appLogin.perDevice) (list 0 1 2 3)) -}}
+{{- fail "auth.external.appLogin.perDevice is how many hex digits follow the client's ID: 0 to 3" -}}
+{{- end -}}
+true
+{{- end -}}
 {{- end -}}
 
 {{- /* The ids of the plugin pods this release runs, comma-separated:

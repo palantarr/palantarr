@@ -30,10 +30,13 @@ map $uri $login_picture {
 }
 
 # What the app is told to sign in as: the one client, or a client drawn for
-# this sign-in, and the scope it asks for with that.
+# this sign-in (by 3 hex digits, or as many as said), and the scope it asks
+# for beside the usual.
 map "${PALANTARR_APP_LOGIN_PER_DEVICE}:$request_id" $app_login_as {
-    "~^true:(?<drawn>[0-9a-f]{3})" '"client_id":"${PALANTARR_APP_LOGIN_CLIENT_ID}-$drawn","scope":"${PALANTARR_APP_LOGIN_SCOPE}"';
-    default '"client_id":"${PALANTARR_APP_LOGIN_CLIENT_ID}"';
+    "~^(true|3):(?<drawn>[0-9a-f]{3})" '"client_id":"${PALANTARR_APP_LOGIN_CLIENT_ID}-$drawn","scope":"${PALANTARR_APP_LOGIN_SCOPE}"';
+    "~^2:(?<drawn>[0-9a-f]{2})" '"client_id":"${PALANTARR_APP_LOGIN_CLIENT_ID}-$drawn","scope":"${PALANTARR_APP_LOGIN_SCOPE}"';
+    "~^1:(?<drawn>[0-9a-f])" '"client_id":"${PALANTARR_APP_LOGIN_CLIENT_ID}-$drawn","scope":"${PALANTARR_APP_LOGIN_SCOPE}"';
+    default '"client_id":"${PALANTARR_APP_LOGIN_CLIENT_ID}","scope":"${PALANTARR_APP_LOGIN_SCOPE}"';
 }
 
 # A viewer with threads has the frame's document from an address of its own

@@ -110,11 +110,11 @@ the chart, the `server` service's in Compose.
 |---|---|---|
 | `PALANTARR_SERVER_URL` | `http://palantarr-server:8080` | Upstream `palantarr-server` app API URL proxied under `/api`. |
 | `PALANTARR_MEDIA_ADDRESS` | *(unset)* | The server's own ([above](#large-medias-address)): its pages may load media from there. |
-| `PALANTARR_APP_LOGIN` | `false` | `true` tells the app where to sign in, at `/app-login` ([The app's sign-in](users-and-login.md#the-apps-sign-in)). Set by the chart with `auth.bearerTokens` on, by Compose with `PALANTARR_AUTH_BEARER_TOKENS`. |
+| `PALANTARR_APP_LOGIN` | `false` | `true` tells the app where to sign in, at `/app-login` ([The app's sign-in](users-and-login.md#the-apps-sign-in)). Set by the chart with `auth.bearerTokens` or `auth.external.appLogin`, by Compose with `PALANTARR_AUTH_BEARER_TOKENS`. |
 | `PALANTARR_APP_LOGIN_ISSUER` | *(unset)* | The issuer it tells: the login's own provider. |
-| `PALANTARR_APP_LOGIN_CLIENT_ID` | *(unset)* | The app's client there it tells (the chart: `auth.bearerTokens.appClientId`). |
-| `PALANTARR_APP_LOGIN_PER_DEVICE` | `false` | `true` tells each sign-in a client of its own, that client ID with `-000` to `-fff` after it, for a provider that keeps one login for a user at a client. Set with the bundled Dex, which has them. |
-| `PALANTARR_APP_LOGIN_SCOPE` | *(unset)* | With that, the scope the app asks for beside the usual, so its token is for the client ID above. |
+| `PALANTARR_APP_LOGIN_CLIENT_ID` | *(unset)* | The app's client there it tells (the chart: `auth.bearerTokens.appClientId`, or `auth.external.appLogin.clientId`). |
+| `PALANTARR_APP_LOGIN_PER_DEVICE` | `false` | `true` tells each sign-in a client of its own, that client ID with `-000` to `-fff` after it, for a provider that keeps one login for a user at a client. Set with the bundled Dex, which has them. `1` or `2`: as many digits. |
+| `PALANTARR_APP_LOGIN_SCOPE` | *(unset)* | The scope the app asks for beside the usual: with a client of its own for each sign-in, the one its token is for the client ID above by. |
 
 ## Logs and telemetry (server and plugins)
 

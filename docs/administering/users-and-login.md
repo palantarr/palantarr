@@ -96,8 +96,62 @@ one is then signed out: it says so, keeps what waits to be sent, and
 signing in again draws another.
 
 `/app-login` isn't there with bearer tokens off, or in a chart whose `audiences`
-leave the client out. Behind a login of the cluster's own (`auth.external`),
-the app can't sign in for a copy.
+leave the client out. The app then opens the server's own page to sign in, and
+keeps no copy.
+
+### The app's sign-in behind the cluster's own login
+
+Behind `auth.external`, the chart can't see whether that login takes the app's
+tokens, so it's off until you say so. The login has to:
+
+1. take an OIDC ID token sent as `Authorization: Bearer`, checking its
+   signature, issuer and expiry, for the audience `palantarr-app`, and treat
+   any other as not signed in. An `oauth2-proxy`:
+   `--skip-jwt-bearer-tokens=true` and `--oidc-extra-audience=palantarr-app`;
+2. answer it with the same `X-Auth-Request-Email` (and the others) as a
+   browser's session, in place of any the client sent: the server believes
+   those headers and never looks at the token;
+3. hold it to the same rules. One that lets in by group needs the groups in the
+   token: `scope: groups`.
+
+Such a login lets that token in to every site it's in front of. Where it
+guards others too, give palantarr one of its own (another `oauth2-proxy`, with
+its own Middleware or auth-url).
+
+Your provider needs the client [above](#the-apps-sign-in), at an issuer that
+devices reach from wherever they are. Then:
+
+```yaml
+auth:
+  external:
+    traefikMiddlewares: [login-palantarr@kubernetescrd]
+    appLogin:
+      issuerUrl: https://login.example.com/dex
+      scope: groups       # only where the login goes by them
+      perDevice: 1        # only for a provider that keeps one login a user at a client
+```
+
+The chart opens `/app-login`, and nothing else, without the login: the web app
+answers it itself, with the issuer and the client ID. What goes wrong when the
+login doesn't do its part: with 1 missing, the app signs in, and says the
+server doesn't take it; with 2, anyone could pass for someone else, as they
+could without the app.
+
+`perDevice` is for Dex, where a user's second device would sign the first out:
+each sign-in draws one of 16 clients (`2`: 256, `3`: 4,096), `palantarr-app-0`
+to `-f`, and two devices of one user draw the same one that often. Dex's
+config, with the list written out to `-f`:
+
+```yaml
+staticClients:
+  - id: palantarr-app
+    name: palantarr app
+    public: true
+    redirectURIs: [/device/callback, /dex/device/callback]
+    trustedPeers: [palantarr-app-0, palantarr-app-1]
+  - { id: palantarr-app-0, name: palantarr app, public: true, redirectURIs: [/device/callback, /dex/device/callback] }
+  - { id: palantarr-app-1, name: palantarr app, public: true, redirectURIs: [/device/callback, /dex/device/callback] }
+```
 
 ### A lost device, or someone who left
 

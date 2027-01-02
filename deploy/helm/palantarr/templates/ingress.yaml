@@ -61,6 +61,45 @@ spec:
               service:
                 name: {{ $fullname }}-web
                 port: { name: http }
+{{- if include "palantarr.externalAppLogin" . }}
+---
+# Where the app signs in, read before it has, so without the cluster's login:
+# this one path, which the web app answers itself (nothing of it reaches the
+# server). The app's token then goes through that login as every request does.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $fullname }}-app-login
+  labels:
+    {{- include "palantarr.labels" . | nindent 4 }}
+  {{- if or (eq $controller "traefik") .Values.ingress.annotations }}
+  annotations:
+    {{- if eq $controller "traefik" }}
+    traefik.ingress.kubernetes.io/router.middlewares: {{ $chain | quote }}
+    {{- end }}
+    {{- with .Values.ingress.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- end }}
+spec:
+  {{- with .Values.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- with .Values.ingress.tls }}
+  tls:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    - host: {{ .Values.ingress.host | quote }}
+      http:
+        paths:
+          - path: /app-login
+            pathType: Exact
+            backend:
+              service:
+                name: {{ $fullname }}-web
+                port: { name: http }
+{{- end }}
 {{- if .Values.auth.enabled }}
 ---
 # The login paths, on a separate Ingress without the auth annotations: asking

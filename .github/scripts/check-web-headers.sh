@@ -22,7 +22,7 @@ MSYS_NO_PATHCONV=1 docker run -d --rm --name "$name" -p 127.0.0.1::8080 \
   -v "$PWD/web/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro" \
   -v "$from:/srv/palantarr/apps:ro" -v "$PWD/web/apps.sh:/apps.sh:ro" \
   -v "$PWD/web:/usr/share/nginx/html:ro" "$image" >/dev/null || exit 1
-trap 'rm -rf "$apps"; docker stop "$name" "$name-echo" "$name-none" "$name-each" >/dev/null 2>&1' EXIT
+trap 'rm -rf "$apps"; docker stop "$name" "$name-echo" "$name-none" "$name-each" "$name-few1" "$name-few2" >/dev/null 2>&1' EXIT
 docker run -d --rm --name "$name-echo" --network "container:$name" -e HTTP_PORT=8091 \
   mendhak/http-https-echo:35@sha256:440ca6b810bc04606aac700e461caca5543eaa882c4e0af96a33424d05a23592 >/dev/null || exit 1
 port="$(docker port "$name" 8080 | head -1 | sed 's/.*://')"
@@ -126,7 +126,7 @@ upgrades() { curl -s -H 'Connection: Upgrade' -H 'Upgrade: websocket' "http://12
 [ "$fail" = 0 ] && echo "ok   login-free paths pass no user headers, and no path has a dot segment"
 # Where the app signs in, and as which client: only where the login takes it.
 said="$(curl -fs "http://127.0.0.1:$port/app-login")"
-[ "$said" = '{"issuer":"https://login.example/dex","client_id":"an-app"}' ] \
+[ "$said" = '{"issuer":"https://login.example/dex","client_id":"an-app","scope":""}' ] \
   || { echo "FAIL /app-login says \"$said\""; fail=1; }
 # A provider that keeps one login a user at a client: a client for each
 # sign-in, and the scope that goes with it.
@@ -139,6 +139,18 @@ for _ in $(seq 1 20); do curl -fs -o /dev/null "http://127.0.0.1:$each/healthz" 
 told="$(for _ in $(seq 1 8); do curl -fs "http://127.0.0.1:$each/app-login"; echo; done)"
 [ "$(grep -cxE '\{"issuer":"https://login.example","client_id":"an-app-[0-9a-f]{3}","scope":"for-an-app"\}' <<<"$told")" = 8 ] \
   && [ "$(sort -u <<<"$told" | wc -l)" -gt 4 ] || { echo "FAIL /app-login doesn't draw a client for each sign-in: $told"; fail=1; }
+# As many digits as said, for a provider with fewer clients.
+for digits in 1 2; do
+  few="$(MSYS_NO_PATHCONV=1 docker run -d --rm --name "$name-few$digits" -p 127.0.0.1::8080 -e PALANTARR_SERVER_URL=http://127.0.0.1:8091 \
+    -e PALANTARR_APP_LOGIN=true -e PALANTARR_APP_LOGIN_ISSUER=https://login.example -e PALANTARR_APP_LOGIN_CLIENT_ID=an-app \
+    -e PALANTARR_APP_LOGIN_PER_DEVICE=$digits -e PALANTARR_APP_LOGIN_SCOPE=for-an-app -e PALANTARR_VERSION=check -e PALANTARR_LOGIN_SECRET= -e PALANTARR_MEDIA_ADDRESS= \
+    -v "$PWD/web/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro" "$image")" || exit 1
+  at="$(docker port "$few" 8080 | head -1 | sed 's/.*://')"
+  for _ in $(seq 1 20); do curl -fs -o /dev/null "http://127.0.0.1:$at/healthz" && break; sleep 0.5; done
+  told="$(curl -fs "http://127.0.0.1:$at/app-login")"
+  grep -qxE "\{\"issuer\":\"https://login.example\",\"client_id\":\"an-app-[0-9a-f]{$digits}\",\"scope\":\"for-an-app\"\}" <<<"$told" \
+    || { echo "FAIL /app-login, $digits digits: $told"; fail=1; }
+done
 # The same one has an address of its own for media: its pages load media
 # from there and nowhere else more, and there only grants are answered.
 for page in / /frame.html; do

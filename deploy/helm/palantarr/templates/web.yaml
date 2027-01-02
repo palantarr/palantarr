@@ -41,6 +41,15 @@ spec:
             {{- if include "palantarr.appLogin" . }}
             # Where the app signs in, told at /app-login.
             - { name: PALANTARR_APP_LOGIN, value: "true" }
+            {{- if include "palantarr.externalAppLogin" . }}
+            {{- with .Values.auth.external.appLogin }}
+            {{- $audience := printf "audience:server:client_id:%s" .clientId }}
+            - { name: PALANTARR_APP_LOGIN_ISSUER, value: {{ .issuerUrl | quote }} }
+            - { name: PALANTARR_APP_LOGIN_CLIENT_ID, value: {{ required "auth.external.appLogin.clientId" .clientId | quote }} }
+            - { name: PALANTARR_APP_LOGIN_PER_DEVICE, value: {{ ternary (.perDevice | toString) "false" (gt (int .perDevice) 0) | quote }} }
+            - { name: PALANTARR_APP_LOGIN_SCOPE, value: {{ ternary (printf "%s %s" $audience .scope) .scope (gt (int .perDevice) 0) | trim | quote }} }
+            {{- end }}
+            {{- else }}
             - { name: PALANTARR_APP_LOGIN_ISSUER, value: {{ include "palantarr.issuerUrl" . | quote }} }
             - { name: PALANTARR_APP_LOGIN_CLIENT_ID, value: {{ .Values.auth.bearerTokens.appClientId | quote }} }
             {{- if .Values.auth.dex.enabled }}
@@ -48,6 +57,7 @@ spec:
             # token still for the one above.
             - { name: PALANTARR_APP_LOGIN_PER_DEVICE, value: "true" }
             - { name: PALANTARR_APP_LOGIN_SCOPE, value: {{ printf "audience:server:client_id:%s" .Values.auth.bearerTokens.appClientId | quote }} }
+            {{- end }}
             {{- end }}
             {{- end }}
           ports:

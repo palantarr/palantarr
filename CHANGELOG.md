@@ -13,6 +13,9 @@ Newest first.
   installed from the app ([Kubernetes](docs/administering/kubernetes.md#opt-in-one-click-kubernetes-pod-installer)).
 - **The Doctor says when a plugin the deployment runs never starts**, and where
   the reason is ([Health checks](docs/administering/plugins.md#health-checks-doctor)).
+- **The app can keep a copy behind a login of the cluster's own**: name where it
+  signs in (`auth.external.appLogin`), once that login takes its tokens
+  ([The app's sign-in](docs/administering/users-and-login.md#the-apps-sign-in-behind-the-clusters-own-login)).
 
 ### Changed
 - **The Helm chart asks for less**: the ingress controller follows from its

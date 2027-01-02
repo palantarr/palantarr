@@ -273,6 +273,21 @@ auth:
     # Gateway: HTTPRoute filters that sign people in (an ExternalAuth, or an
     # implementation's ExtensionRef), run after the user's headers are removed.
     gatewayFilters: []
+    # That login takes the app's own tokens, so the app can keep a copy of
+    # this server: where it signs in, told at /app-login, the one path opened
+    # without the login. Name it only once the login does all the guide says
+    # (docs/administering/users-and-login.md): the chart can't check it.
+    appLogin:
+      issuerUrl: ""          # blank: the app signs in on the login's own page
+      # A public client there, allowed the device grant and refresh tokens.
+      clientId: palantarr-app
+      # Asked for beside openid, email, profile and offline_access: `groups`,
+      # say, where that login goes by them.
+      scope: ""
+      # A provider that keeps one login for a user at a client (Dex): how many
+      # hex digits are drawn after the client's ID for each sign-in, 1 to 3:
+      # 1 is 16 clients, <clientId>-0 to -f, each to be registered there.
+      perDevice: 0
   # Session cookies over HTTPS only. False only for plain-HTTP local stacks.
   cookieSecure: true
   # Signs the session cookie. Blank: generated once and kept across upgrades.
