@@ -10589,23 +10589,27 @@ its place; a behaviour fix starts as a failing test (principle 8).
 
 287. **An app told to trust a server's certificate** (owner, 2027-01-01): a
      server at home may be signed by an authority of its owner's own, which
-     Android's app doesn't take from the device, and a handheld may have no
-     way to be given.
+     the device may not trust, and a handheld may have no way to be told.
      - Builds on: `desktop/src/probe.rs`, `desktop/src/device.rs`,
-       `desktop/src/sign_in.rs`, `crates/server/src/pinned.rs`,
+       `desktop/src/sign_in.rs`, `crates/server/src/certificates.rs`,
        `crates/server/src/follow.rs`, `web/lib/setup-find.js`.
-     - In every app, one setting for each server, under Advanced where its
-       address is given, and off by default:
-       - trust its authority: shown by its name and SHA-256 and kept, for
-         the server, its login and its media address. What a public
-         authority signed is taken as before, so one address may show one
-         certificate at home and another away;
-       - check nothing at all.
-     - Both warn plainly when they're turned on, and the server is marked for
-       as long as the second is on, as with anything that takes security away.
-     - The window checks certificates apart from the app's own calls, in each
-       system's web view.
-     - A browser can't be told by a page: the guide says how its device is.
+     - A server may show its own certificate alone, so its authority can't be
+       learnt from the connection: the user gives it.
+     - In every app, for each server, under Advanced where its address is
+       given and where its certificate is refused, off by default: give its
+       authority's certificate; trust exactly the one shown, asked again when
+       it changes; or check nothing. Each says what it means first, and the
+       server is marked while the last is on. What the device trusts is taken
+       first, so one address may show one certificate at home and another away.
+     - One rule (`crates/server/src/certificates.rs`) for the app's calls and
+       its window, which asks it through each system's web view
+       (`desktop/src/window_trust.rs`, `desktop/android/src/certificates.rs`).
+     - **Done** (a39dca5a, a54e34ff,
+       [The app](administering/desktop.md#a-server-with-its-own-certificate)),
+       tried on Windows, Linux and Android.
+     - Left: on macOS it's compiled and not tried. On Linux the window is
+       asked only about pages, so a media address with a certificate of its
+       own needs a copy kept on the device, or the device's trust.
 
 288. **The least to set** (owner, 2027-01-01): the chart's values and the
      Compose `.env` ask only for what palantarr can't know; the rest has a
