@@ -363,6 +363,16 @@ has "$web" 'mountPath: /srv/palantarr/apps
               subPath: "apps"' "the app files' folder"
 has "$web" 'persistentVolumeClaim: { claimName: "media", readOnly: true }' "the app files' claim"
 
+# The server fetches none of them unless it's told which.
+server="$(helm template p "$CHART" -f "$VALUES" --show-only templates/server.yaml)"
+lacks "$server" "PALANTARR_CLIENT" "no app fetched"
+server="$(helm template p "$CHART" -f "$VALUES" --show-only templates/server.yaml --set clients.android=true --set clients.macos=true \
+  --set 'clients.from=https://files.example.com/v{version}')"
+for on in ANDROID MACOS; do has "$server" "name: PALANTARR_CLIENT_${on}_ENABLED
+              value: \"true\"" "the $on app fetched"; done
+lacks "$server" "PALANTARR_CLIENT_LINUX" "the Linux app, not turned on"
+has "$server" 'value: "https://files.example.com/v{version}"' "the apps' source"
+
 # Another provider, by the alpha config's own provider fields.
 gh="$(helm template p "$CHART" -f "$VALUES" --show-only templates/oauth2-proxy.yaml --set auth.dex.enabled=false \
   --set auth.oidc.issuerUrl=https://login.example --set auth.oidc.clientId=x --set auth.oidc.clientSecret=y \

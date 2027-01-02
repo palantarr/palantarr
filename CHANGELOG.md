@@ -5,6 +5,10 @@ Newest first.
 ## Unreleased
 
 ### Added
+- **The server can offer palantarr's apps itself**: turn on Android, Linux,
+  Windows or Mac, and it fetches that app of its own version, checks it and
+  offers it at `/get/`
+  ([Offering the app](docs/administering/desktop.md#offering-the-app)).
 - **A plugin registry may name others**, each with who must have signed its
   plugins: the store lists them beside its own, and a deployment's plugins are
   found in them ([The store](plugins/registry/docs/README.md)).

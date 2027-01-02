@@ -197,6 +197,12 @@ pub async fn state(given: Given) -> Result<api::AppState, StartError> {
     }
     let admins = admins(given.require_auth, var("PALANTARR_ADMINS").as_deref())?;
     let login_secret = login_secret(given.require_auth, var("PALANTARR_LOGIN_SECRET"))?;
+    let clients = crate::clients::Clients::new(
+        crate::clients::Wanted::from_env(var)?,
+        given.data_dir.as_ref().map(|dir| dir.join(CLIENTS)),
+        crate::version::version(),
+        store.clone(),
+    );
     let signers = signers(var("PALANTARR_TRUSTED_SIGNERS").as_deref(), palantarr_sdk::index::BUNDLED_INDEX).await?;
     tracing::info!(
         require_auth = given.require_auth,
@@ -212,6 +218,7 @@ pub async fn state(given: Given) -> Result<api::AppState, StartError> {
         .with_trusted_signers(signers)
         .with_admins(admins)
         .with_host(host)
+        .with_clients(clients)
         .with_k8s_installer(k8s)
         .with_branding_overrides(crate::branding::BrandingOverrides::from_env())
         .with_media_address(crate::media_address::Deployed::from_env(var)?)
@@ -241,6 +248,8 @@ pub fn megabytes(var: impl Fn(&str) -> Option<String>, name: &str, unset: u64) -
 
 /// Where plugins' file sets are kept, in the data folder.
 const FILE_SETS: &str = "file-sets";
+/// Where palantarr's own apps are.
+const CLIENTS: &str = "clients";
 
 /// The server followed (given, else `PALANTARR_FOLLOWS`), keeping its copy
 /// (the listing, items kept offline, thumbnails of art for titles not held
@@ -457,6 +466,7 @@ pub async fn run(s: Start, stop: impl Future<Output = ()> + Send + 'static) -> s
     });
 
     tokio::spawn(crate::my_data::tend(state.clone()));
+    tokio::spawn(state.clients.clone().run());
 
     if state.follows.is_some() {
         tokio::spawn(crate::follow::run(state.clone()));

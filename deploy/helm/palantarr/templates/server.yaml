@@ -182,6 +182,27 @@ spec:
             - name: PALANTARR_UPDATE_CHECK
               value: {{ . | quote }}
             {{- end }}
+            # palantarr's own apps, fetched and offered at /get/.
+            {{- with .Values.clients.android }}
+            - name: PALANTARR_CLIENT_ANDROID_ENABLED
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.clients.linux }}
+            - name: PALANTARR_CLIENT_LINUX_ENABLED
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.clients.windows }}
+            - name: PALANTARR_CLIENT_WINDOWS_ENABLED
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.clients.macos }}
+            - name: PALANTARR_CLIENT_MACOS_ENABLED
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.clients.from }}
+            - name: PALANTARR_CLIENTS_FROM
+              value: {{ . | quote }}
+            {{- end }}
             {{- with .Values.server.libraryCacheMb }}
             - name: PALANTARR_LIBRARY_CACHE_MB
               value: {{ . | quote }}

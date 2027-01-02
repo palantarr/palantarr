@@ -57,8 +57,12 @@ opened; whether a frontend of that name exists isn't said.
 `/get/` is open too: a page offering the
 [app files you put there](desktop.md#offering-the-app), with each one's name,
 version, size and SHA-256. nginx gives out only files of the app's kinds from that one
-folder, mounted read-only, and follows no link out of it. Anyone who can reach the
-server can download them; without a folder nothing is offered.
+folder, mounted read-only, and follows no link out of it. The apps the server
+fetches itself, each only if its setting is on, are offered once they match
+the SHA-256 in a listing palantarr's release signed
+(`PALANTARR_VERIFY_SIGNATURES=false` leaves the signature out); opening the
+page fetches none. Anyone who can reach the server can download what's there;
+with no folder and no setting on, nothing is.
 
 An invite grants nothing. Who starts in a group is set by an admin
 beforehand, by the email they sign in with, never by the link, and only to a

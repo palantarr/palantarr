@@ -495,8 +495,13 @@ async fn handed(asked: &Asked, headers: &HeaderMap) -> Response {
         }
         Err(why) => return error(StatusCode::INTERNAL_SERVER_ERROR, format!("{path}: {why}")),
     }
+    part_of(at, path, file.size, headers).await
+}
+
+/// The file at `at`, `size` bytes, called `path` in what's said of it, or the
+/// part `headers` ask for.
+pub(crate) async fn part_of(at: &Path, path: &str, size: u64, headers: &HeaderMap) -> Response {
     let range = headers.get(header::RANGE).and_then(|v| v.to_str().ok());
-    let size = file.size;
     let Ok(range) = palantarr_sdk::http::byte_range(range, size) else {
         let past = [(header::CONTENT_RANGE, format!("bytes */{size}"))];
         return (StatusCode::RANGE_NOT_SATISFIABLE, past).into_response();

@@ -9,6 +9,7 @@ pub mod body;
 pub mod branding;
 pub mod broker;
 pub mod certificates;
+pub mod clients;
 pub mod clock;
 pub mod contributions;
 mod data_versions;

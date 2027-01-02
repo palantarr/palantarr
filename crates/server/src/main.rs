@@ -63,6 +63,9 @@
 //!   folder's disk: what would take it is refused
 //! - `PALANTARR_LIBRARY_CACHE_MB`: the most the libraries kept in memory
 //!   take together (96; see `media::cache`)
+//! - `PALANTARR_CLIENT_ANDROID_ENABLED`, `_LINUX_`, `_WINDOWS_`, `_MACOS_`:
+//!   `true` fetches that app of this version's release, and offers it at
+//!   `/get/` (see `clients`); `PALANTARR_CLIENTS_FROM`, from elsewhere
 //! - `RUST_LOG`: log filter (`info`)
 //!
 //! `--healthcheck` asks this server's own `/healthz` on `PLUGIN_PORT` (which

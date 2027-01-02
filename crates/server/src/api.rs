@@ -107,6 +107,8 @@ pub struct AppState {
     /// The files plugins need and an admin approved, fetched and kept for
     /// them.
     pub file_sets: crate::file_sets::FileSets,
+    /// palantarr's own apps, fetched and offered at `/get/`.
+    pub clients: crate::clients::Clients,
     /// The archives of their data users are bringing back.
     pub archives: crate::my_data::Archives,
     /// The copies being made in storage of users' own.
@@ -172,6 +174,7 @@ impl AppState {
             launcher: None,
             follows: None,
             file_sets: Default::default(),
+            clients: Default::default(),
             archives: Default::default(),
             copies: Default::default(),
             carried_index: None,
@@ -266,6 +269,11 @@ impl AppState {
     /// Keeps the files plugins need and an admin approved.
     pub fn with_file_sets(self, file_sets: crate::file_sets::FileSets) -> Self {
         AppState { file_sets, ..self }
+    }
+
+    /// Offers palantarr's own apps at `/get/`.
+    pub fn with_clients(self, clients: crate::clients::Clients) -> Self {
+        AppState { clients, ..self }
     }
 
     /// Overrides the event bus (e.g. faster retry delays in tests).
@@ -411,6 +419,7 @@ pub fn router(state: AppState) -> Router {
         .merge(crate::my_data::routes())
         .merge(crate::follow::routes())
         .merge(crate::file_sets::followed::routes())
+        .merge(crate::clients::routes())
         .merge(crate::followed::routes())
         .merge(crate::offline::routes())
         .merge(crate::modules::routes())

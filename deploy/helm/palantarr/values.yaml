@@ -156,12 +156,25 @@ plugins:
     requests: { cpu: 5m, memory: 16Mi }
     limits: { memory: 64Mi }
 
+# palantarr's own apps, offered at /get/ with no login
+# (docs/administering/desktop.md): each one on is fetched by the server from
+# the release of its own version, checked, and kept in its data volume
+# (web.apps offers files of yours instead).
+clients:
+  android: false
+  linux: false
+  windows: false
+  macos: false
+  # A copy of a release's files to fetch from, `{version}` in it the server's:
+  # https://files.example.com/palantarr/v{version}. Blank: palantarr's own.
+  from: ""
+
 web:
   # Stateless, so it scales: above 1, a PodDisruptionBudget keeps one up.
   replicas: 1
   # The app files people get at /get/ (docs/administering/desktop.md): a
   # claim in this release's namespace holding them, and the folder in it.
-  # Read-only here. Blank: none are offered.
+  # Read-only here. Blank: those of `clients`.
   apps:
     existingClaim: ""
     subPath: ""

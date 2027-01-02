@@ -874,6 +874,7 @@ pub async fn doctor(s: &crate::api::AppState, addresses: Addresses) -> Doctor {
     if let Some(endpoint) = palantarr_sdk::telemetry::otlp_endpoint() {
         checks.push(Arc::new(ObservabilityCheck { endpoint, http: http.clone() }));
     }
+    checks.extend(s.clients.checks());
     checks.extend(registry.refused().into_iter().map(|r| Arc::new(CantRun(r)) as Arc<dyn Check>));
     // told: by the store's own check, failing when it can't say.
     let behind = store.data_versions().await.unwrap_or_default().into_iter().filter(|d| d.from_version.is_some());

@@ -222,9 +222,38 @@ GPL, FFmpeg among them: passing the file on to others comes with its terms.
 
 `https://<your server>/get/` offers the app to people with no login: the file
 for their device first, with its steps, size and SHA-256, and a code for a
-phone to scan. Invites, the user menu and **Help → Get the app** link to it. The
-files are ones you put in a folder; a platform with none says so.
+phone to scan. Invites, the user menu and **Help → Get the app** link to it. A
+platform with no file says so, and which setting offers one.
 
+### Fetched from palantarr's release
+
+Each is off until you turn it on:
+
+| App | Compose (`.env`) | Kubernetes |
+|---|---|---|
+| Android | `PALANTARR_CLIENT_ANDROID_ENABLED=true` | `clients.android: true` |
+| Linux and Steam Deck | `PALANTARR_CLIENT_LINUX_ENABLED=true` | `clients.linux: true` |
+| Windows | `PALANTARR_CLIENT_WINDOWS_ENABLED=true` | `clients.windows: true` |
+| Mac | `PALANTARR_CLIENT_MACOS_ENABLED=true` | `clients.macos: true` |
+
+The server fetches the one of its own version, checks it against the listing
+its release signed, and keeps it in its data folder: it's offered with no
+internet too. After an upgrade the last version's stays until the new one is
+here, then goes. They take up to 200 MB each.
+
+`/get/` says how far one has got, and why one couldn't be fetched; so does
+the Doctor, where **Fix** tries again at once. It's tried again by itself too.
+Releases up to 0.1.2 have no signed listing, and a build that isn't a release
+has no apps: neither fetches any.
+
+`PALANTARR_CLIENTS_FROM` (`clients.from`) takes them from an address of yours
+instead, holding a release's files as they are, `palantarr-clients.json` and
+`palantarr-clients.json.sigstore.json` too. On Kubernetes, one in your
+network is also let through by `networkPolicy.upstreams`.
+
+### Files of your own
+
+Those in a folder you give come before the fetched ones of their platform.
 `.apk`, `.AppImage`, `.exe`, `.msi` and `.dmg` files are offered. A name's
 version (`1.2.0`) and architecture (`arm64`, `x86_64`) are shown; letters,
 digits, dots, `-` and `_` only. They're checked and listed once the web

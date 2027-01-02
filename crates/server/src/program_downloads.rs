@@ -186,7 +186,7 @@ pub(crate) async fn taken(
     let sha256 = hex::encode(hash.finalize());
     if sha256 != source.sha256 {
         return Err(format!(
-            "its SHA-256 is {sha256}, not the {} declared: it isn't the file the plugin names",
+            "its SHA-256 is {sha256}, not the {} it should be: it isn't the file named",
             source.sha256
         ));
     }

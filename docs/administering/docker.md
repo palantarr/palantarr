@@ -104,6 +104,7 @@ setting is in there too, commented out: take the `#` off a line to change it.
 | `PALANTARR_PORT` | `8080` | Port the web UI listens on on your machine. |
 | `PALANTARR_BIND` | `127.0.0.1` | Address the web UI listens on: `0.0.0.0` opens it to your network. |
 | `PALANTARR_APPS` | *(none)* | A folder of the app files people get at `/get/`, with no login ([Offering the app](desktop.md#offering-the-app)). |
+| `PALANTARR_CLIENT_ANDROID_ENABLED`, `_LINUX_`, `_WINDOWS_`, `_MACOS_` | `false` | `true` has the server fetch that app from its release and offer it at `/get/` ([Offering the app](desktop.md#offering-the-app)). |
 | `PALANTARR_SECRET_KEY` | *(made in the `secret-key` volume)* | The key sealing secrets saved from the UI (`openssl rand -hex 32`), kept apart from the data. |
 | `PALANTARR_PLUGIN_TOKEN_KEY` | *(made in the `secret-key` volume)* | The key each container plugin's token is derived from. No plugin gets it: the server writes each plugin service its own token into the `plugin-tokens` volume, and each mounts only its own (Docker Engine 26 or later). |
 

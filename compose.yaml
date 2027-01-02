@@ -125,6 +125,12 @@ services:
       # The UI's port listens on the UI's network only (its name there), so
       # a plugin can't reach it and claim to be any user.
       PALANTARR_UI_HOST: server-ui
+      # palantarr's own apps, fetched and offered at /get/.
+      PALANTARR_CLIENT_ANDROID_ENABLED: ${PALANTARR_CLIENT_ANDROID_ENABLED:-false}
+      PALANTARR_CLIENT_LINUX_ENABLED: ${PALANTARR_CLIENT_LINUX_ENABLED:-false}
+      PALANTARR_CLIENT_WINDOWS_ENABLED: ${PALANTARR_CLIENT_WINDOWS_ENABLED:-false}
+      PALANTARR_CLIENT_MACOS_ENABLED: ${PALANTARR_CLIENT_MACOS_ENABLED:-false}
+      PALANTARR_CLIENTS_FROM: ${PALANTARR_CLIENTS_FROM:-}
     # Settings, requests, and UI-installed .wasm plugins live at /data.
     volumes:
       - server-data:/data
