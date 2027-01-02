@@ -283,7 +283,7 @@ impl<T: Graded> Collection<T> {
                     break;
                 }
                 Err(e) => {
-                    summary.failures.push(format!("{}: {e}", title.about().title));
+                    summary.unjudged(&title.about().title, &e);
                     break;
                 }
             }
@@ -293,6 +293,18 @@ impl<T: Graded> Collection<T> {
 }
 
 impl ScanSummary {
+    /// `what` couldn't be judged ([`Judge`]): a failure, unless there's no
+    /// one to judge, said once for all the scan left uncompared.
+    pub fn unjudged(&mut self, what: &str, e: &PluginError) {
+        if !crate::quality::nobody_judges(e) {
+            return self.failures.push(format!("{what}: {e}"));
+        }
+        let said = format!("comparing files by quality: {e}");
+        if !self.skipped.contains(&said) {
+            self.skipped.push(said);
+        }
+    }
+
     /// Counts the file at `path`, which may be any of `titles`: held for a
     /// person, or else left.
     pub fn asked<T: Requestable>(&mut self, held: bool, path: &Path, titles: &[&T]) {

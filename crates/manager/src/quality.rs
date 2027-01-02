@@ -1,8 +1,10 @@
 //! What the quality plugin makes of a title's profile and releases.
 
 use palantarr_sdk::{
-    BrokerRequest, DispatchMode, NeededCapability, ReleaseScoreRequest, ReleaseScores, ReleaseToScore,
-    runtime::PluginError, service,
+    BrokerRequest, DispatchMode, FailureKind, NeededCapability, ReleaseScoreRequest, ReleaseScores, ReleaseToScore,
+    Why,
+    runtime::{HostError, PluginError},
+    service,
 };
 use palantarr_titles::quality::ParsedQuality;
 use serde_json::json;
@@ -106,12 +108,18 @@ impl Judge {
                 &BrokerRequest::new(service::RELEASE_SCORE).media_type(&self.media_type).payload(json!(asked)),
             )
             .await
-            .map_err(|e| PluginError::Upstream(format!("asking {}: {e}", service::RELEASE_SCORE)))?;
+            .map_err(|e| match e {
+                HostError::PermissionDenied { .. } => PluginError::from(e),
+                e => PluginError::Upstream(format!("asking {}: {e}", service::RELEASE_SCORE)),
+            })?;
         let Some(answer) = resp.answers.into_iter().next() else {
-            return Err(PluginError::Upstream(match resp.failures.is_empty() {
-                true => format!("no plugin offers {}: install Palantarr Quality", service::RELEASE_SCORE),
-                false => joined(&resp.failures),
-            }));
+            return Err(match resp.failures.is_empty() {
+                true => PluginError::Failed {
+                    error: format!("no plugin offers {}: install Palantarr Quality", service::RELEASE_SCORE),
+                    why: Why::not_set_up(),
+                },
+                false => PluginError::Upstream(joined(&resp.failures)),
+            });
         };
         serde_json::from_value(answer.payload).map_err(|e| {
             PluginError::Upstream(format!(
@@ -120,6 +128,17 @@ impl Judge {
                 service::RELEASE_SCORE
             ))
         })
+    }
+}
+
+/// Whether `e` is that there's no one to judge: no quality plugin, or this
+/// one not approved to ask it. A library works without, its files not
+/// compared, until an admin says otherwise.
+pub(crate) fn nobody_judges(e: &PluginError) -> bool {
+    match e {
+        PluginError::PermissionDenied { permission, .. } => permission == service::RELEASE_SCORE,
+        PluginError::Failed { why, .. } => why.kind == FailureKind::NotSetUp,
+        _ => false,
     }
 }
 

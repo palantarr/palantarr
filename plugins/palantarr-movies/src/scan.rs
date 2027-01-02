@@ -111,7 +111,7 @@ impl Scans for Movies {
             rec.extras = extras.of(rec.file_path.as_deref().unwrap_or_default());
             (rec.about.art, rec.sidecars) = beside(&cfg.library_root, &rec).await?;
             if let Err(e) = judge.settle(&mut rec).await {
-                summary.failures.push(format!("{}: {e}", rec.about.title));
+                summary.unjudged(&rec.about.title, &e);
             }
             self.movies.keep(&mut existing_movies, rec).await?;
         }

@@ -147,7 +147,7 @@ pub(crate) async fn choose(sets: &[Set], kept: &[GameRecord], summary: &mut Scan
         let scores = match judge.score(profile, None, None, copies.iter().map(release).collect()).await {
             Ok(answer) => answer.scores,
             Err(e) => {
-                summary.failures.push(format!("choosing among the copies of {} game(s): {e}", sets_of(&copies)));
+                summary.unjudged(&format!("choosing among the copies of {} game(s)", sets_of(&copies)), &e);
                 continue;
             }
         };

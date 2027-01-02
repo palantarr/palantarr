@@ -1,6 +1,7 @@
 //! A library scanned again with nothing in it changed, through a real
 //! server: whatever keeps one finds what it has and what's downloaded of it
-//! already, and says nothing failed. (A test file of its own: the plugins'
+//! already, and says nothing failed, whether or not a quality plugin is there
+//! to compare its files. (A test file of its own: the plugins'
 //! folders come from the environment.)
 // Test support: a panic is the failure report.
 #![allow(clippy::unwrap_used)]
@@ -76,8 +77,15 @@ fn write(at: &Path, bytes: &[u8]) {
 
 /// What three scans say, one after another, of a library holding `held`,
 /// `downloaded` finished of the same title, `asked` for if it's named: each
-/// that said something failed, or didn't say the download is here already.
-async fn failed_scans<P: Plugin>(plugin: P, held: &[&str], downloaded: &str, asked: Option<&str>) -> Vec<String> {
+/// that said something failed, or, where a quality plugin has `judged` them,
+/// didn't say the download is here already.
+async fn failed_scans<P: Plugin>(
+    plugin: P,
+    held: &[&str],
+    downloaded: &str,
+    asked: Option<&str>,
+    judged: bool,
+) -> Vec<String> {
     let m = plugin.manifest();
     let (id, media_type) = (m.id.clone(), m.media_types[0].id.clone());
     let media = TempDir::new(&format!("rescan-{id}"));
@@ -94,7 +102,9 @@ async fn failed_scans<P: Plugin>(plugin: P, held: &[&str], downloaded: &str, ask
         std::env::set_var(env_name(&id, "recycleDir"), media.path().join("recycle"));
     }
     let s = Server::start(None, true).await;
-    s.run(Quality).await;
+    if judged {
+        s.run(Quality).await;
+    }
     s.run(Requests).await;
     s.run(Client { media_type: media_type.clone(), path: finished.to_string_lossy().into_owned() }).await;
     s.run(plugin).await;
@@ -110,7 +120,7 @@ async fn failed_scans<P: Plugin>(plugin: P, held: &[&str], downloaded: &str, ask
         let (status, ran) = ui.post(&format!("jobs/{id}/scan/run"), ADA, json!({})).await;
         assert_eq!(status, 200, "{id}: {ran}");
         let said = ran["message"].as_str().unwrap_or_default();
-        if ran["ok"] != true || said.contains("failed") || !said.contains("is here already") {
+        if ran["ok"] != true || said.contains("failed") || (judged && !said.contains("is here already")) {
             failed.push(format!("{id}, scan {scan}: {said}"));
         }
     }
@@ -122,26 +132,8 @@ async fn a_library_scanned_again_unchanged_says_nothing_failed() {
     // Asked for, and in the library under each name it could have.
     let video = "https://example.com/w/moon-digging.mp4";
     let named = format!("Moon digging [{}].mp4", palantarr_plugin_palantarr_videos::video_id(video));
-    let scans = [
-        ("palantarr-comics", {
-            let name = "Moon Digger 001 (2020).cbz";
-            failed_scans(Comics::default(), &[&format!("Moon Digger/{name}")], name, None).await
-        }),
-        ("palantarr-games", failed_scans(Games::default(), &["nes/Moon Digger.nes"], "Moon Digger.nes", None).await),
-        ("palantarr-movies", {
-            let name = "Nosferatu (1922) 1080p Bluray.mkv";
-            failed_scans(Movies::default(), &[&format!("Nosferatu (1922)/{name}")], name, None).await
-        }),
-        ("palantarr-tv", {
-            let name = "Moon Diggers - S01E01 - 1080p WEB-DL.mkv";
-            failed_scans(Tv::default(), &[&format!("Moon Diggers/Season 01/{name}")], name, None).await
-        }),
-        (
-            "palantarr-videos",
-            failed_scans(Videos, &["Moon digging.mp4", &named], "Moon digging.mp4", Some(video)).await,
-        ),
-    ];
-    let failed: Vec<&String> = scans.iter().flat_map(|(_, failed)| failed).collect();
+    let both = [every_library(&named, video, true).await, every_library(&named, video, false).await];
+    let failed: Vec<&String> = both.iter().flatten().flat_map(|(_, failed)| failed).collect();
     assert!(failed.is_empty(), "{failed:#?}");
 
     // Every plugin that keeps a library is among them.
@@ -152,5 +144,32 @@ async fn a_library_scanned_again_unchanged_says_nothing_failed() {
     let mut keeping: Vec<String> =
         plugins.filter(keeps_one).map(|p| p.file_name().unwrap().to_string_lossy().into_owned()).collect();
     keeping.sort();
-    assert_eq!(keeping, scans.map(|(id, _)| id));
+    assert_eq!(keeping, both[0].iter().map(|(id, _)| *id).collect::<Vec<_>>());
+}
+
+/// [`failed_scans`] of each library there is, by its plugin; the video at
+/// `video` is in its own under the name `named` too.
+async fn every_library(named: &str, video: &str, judged: bool) -> [(&'static str, Vec<String>); 5] {
+    [
+        ("palantarr-comics", {
+            let name = "Moon Digger 001 (2020).cbz";
+            failed_scans(Comics::default(), &[&format!("Moon Digger/{name}")], name, None, judged).await
+        }),
+        (
+            "palantarr-games",
+            failed_scans(Games::default(), &["nes/Moon Digger.nes"], "Moon Digger.nes", None, judged).await,
+        ),
+        ("palantarr-movies", {
+            let name = "Nosferatu (1922) 1080p Bluray.mkv";
+            failed_scans(Movies::default(), &[&format!("Nosferatu (1922)/{name}")], name, None, judged).await
+        }),
+        ("palantarr-tv", {
+            let name = "Moon Diggers - S01E01 - 1080p WEB-DL.mkv";
+            failed_scans(Tv::default(), &[&format!("Moon Diggers/Season 01/{name}")], name, None, judged).await
+        }),
+        (
+            "palantarr-videos",
+            failed_scans(Videos, &["Moon digging.mp4", named], "Moon digging.mp4", Some(video), judged).await,
+        ),
+    ]
 }

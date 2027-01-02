@@ -201,7 +201,7 @@ impl Games {
         for id in ids {
             let Some(mut rec) = now.iter().find(|g| g.id == id).cloned() else { continue };
             if let Err(e) = judge.settle(&mut rec).await {
-                summary.failures.push(format!("{}: {e}", rec.about.title));
+                summary.unjudged(&rec.about.title, &e);
             }
             self.games.keep(&mut kept, rec).await?;
         }

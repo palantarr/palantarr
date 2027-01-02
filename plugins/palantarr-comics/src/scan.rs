@@ -157,7 +157,7 @@ impl Scans for Comics {
             rec = rec.with_archive(archives.get(&path));
             rec.took(bytes);
             if let Err(e) = judge.settle(&mut rec).await {
-                summary.failures.push(format!("{}: {e}", rec.about.title));
+                summary.unjudged(&rec.about.title, &e);
             }
             self.comics.keep(&mut kept, rec).await?;
         }

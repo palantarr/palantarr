@@ -63,12 +63,15 @@ impl Taking {
 struct Left {
     /// The files, by their entry and why.
     skipped: BTreeMap<(PathBuf, String), Vec<PathBuf>>,
-    failures: Vec<String>,
+    /// The series whose files couldn't be judged, and why.
+    unjudged: Vec<(String, PluginError)>,
 }
 
 impl Left {
     fn said(self, summary: &mut ScanSummary) {
-        summary.failures.extend(self.failures);
+        for (series, e) in self.unjudged {
+            summary.unjudged(&series, &e);
+        }
         for ((entry, why), files) in self.skipped {
             summary.skipped.push(match files.as_slice() {
                 [file] => format!("{}: {why}", file.display()),
@@ -198,7 +201,7 @@ impl Tv {
                         }
                     }
                     Err(e) => {
-                        left.failures.push(format!("{}: {e}", rec.about.title));
+                        left.unjudged.push((rec.about.title.clone(), e));
                         break;
                     }
                 }

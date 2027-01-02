@@ -374,3 +374,31 @@ async fn another_copy_chosen_is_opened_whole_and_scans_leave_it() {
     })
     .await;
 }
+
+/// The library listed all the same, one of its copies kept; what wasn't
+/// compared is said, and nothing failed.
+#[tokio::test]
+async fn copies_no_plugin_may_compare_are_said_and_fail_no_scan() {
+    for refused in [true, false] {
+        let server = FakeServer::start().await;
+        if refused {
+            server.refuse_broker("release.score");
+        }
+        let scanned = async {
+            let shelf = Shelf::new("uncompared");
+            let copies = ["Orbit Racer (Europe).sfc", "Orbit Racer (USA).sfc"];
+            let named: String =
+                copies.iter().map(|c| format!("<game><path>./{c}</path><name>Orbit Racer</name></game>")).collect();
+            put(&shelf.library(), &[("snes/gamelist.xml", &format!("<gameList>{named}</gameList>"))]);
+            for c in copies {
+                put(&shelf.library(), &[(&format!("snes/{c}"), c)]);
+            }
+            let plugin = Games::default();
+            (plugin.scan_library_with(&config(&shelf)).await.unwrap(), listed(&plugin).await.len())
+        };
+        let (summary, games) = server.within(scanned).await;
+        assert_eq!((games, &summary.failures), (1, &vec![]), "{summary:?}");
+        let said: Vec<_> = summary.skipped.iter().filter(|s| s.contains("release.score")).collect();
+        assert_eq!(said.len(), 1, "once: {summary:?}");
+    }
+}
