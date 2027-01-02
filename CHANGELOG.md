@@ -4,6 +4,8 @@ Newest first.
 
 ## Unreleased
 
+## 0.1.3 (2027-01-02)
+
 ### Added
 - **A Log page for administrators**: what the server did and what went wrong,
   as it happens, with plugins' own warnings and errors under their names

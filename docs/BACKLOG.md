@@ -10647,6 +10647,9 @@ its place; a behaviour fix starts as a failing test (principle 8).
      - The guides begin with the smallest file that works, for each way in.
      - Proof: a check installs from those smallest files as the guides have
        them.
+     - **Done** (`a3d5a64d`, `a186495c`, `0b2a62fe`, `8bdfd380`,
+       [Kubernetes](administering/kubernetes.md)): the proof is
+       `.github/scripts/check-chart-least.sh`.
 
 289. **What the server is doing, in the app** (owner, 2027-01-02): nothing in
      the app showed what the server did or what went wrong; only its

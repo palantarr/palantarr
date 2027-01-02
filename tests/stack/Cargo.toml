@@ -26,21 +26,21 @@ serde_json.workspace = true
 tokio.workspace = true
 
 [dev-dependencies]
-palantarr-plugin-activity = { path = "../../plugins/activity", version = "0.1.2" }
+palantarr-plugin-activity = { path = "../../plugins/activity", version = "0.1.3" }
 palantarr-plugin-age-restriction.workspace = true
 palantarr-plugin-calendar.workspace = true
-palantarr-plugin-custom-css = { path = "../../plugins/custom-css", version = "0.1.2" }
-palantarr-plugin-dashboard = { path = "../../plugins/dashboard", version = "0.1.2" }
-palantarr-plugin-demo-books = { path = "../../plugins/demo-books", version = "0.1.2" }
-palantarr-plugin-demo-films-music = { path = "../../plugins/demo-films-music", version = "0.1.2" }
-palantarr-plugin-demo-games = { path = "../../plugins/demo-games", version = "0.1.2" }
-palantarr-plugin-demo-manga-comics = { path = "../../plugins/demo-manga-comics", version = "0.1.2" }
-palantarr-plugin-demo-sessions = { path = "../../plugins/demo-sessions", version = "0.1.2" }
-palantarr-plugin-device-sync = { path = "../../plugins/device-sync", version = "0.1.2" }
+palantarr-plugin-custom-css = { path = "../../plugins/custom-css", version = "0.1.3" }
+palantarr-plugin-dashboard = { path = "../../plugins/dashboard", version = "0.1.3" }
+palantarr-plugin-demo-books = { path = "../../plugins/demo-books", version = "0.1.3" }
+palantarr-plugin-demo-films-music = { path = "../../plugins/demo-films-music", version = "0.1.3" }
+palantarr-plugin-demo-games = { path = "../../plugins/demo-games", version = "0.1.3" }
+palantarr-plugin-demo-manga-comics = { path = "../../plugins/demo-manga-comics", version = "0.1.3" }
+palantarr-plugin-demo-sessions = { path = "../../plugins/demo-sessions", version = "0.1.3" }
+palantarr-plugin-device-sync = { path = "../../plugins/device-sync", version = "0.1.3" }
 palantarr-plugin-library.workspace = true
 palantarr-plugin-llm.workspace = true
 palantarr-plugin-notifications.workspace = true
-palantarr-plugin-palantarr-opds = { path = "../../plugins/palantarr-opds", version = "0.1.2" }
+palantarr-plugin-palantarr-opds = { path = "../../plugins/palantarr-opds", version = "0.1.3" }
 palantarr-plugin-registry.workspace = true
 palantarr-plugin-reports.workspace = true
 palantarr-plugin-search.workspace = true
