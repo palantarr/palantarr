@@ -3,6 +3,7 @@
 // is built from (docs, the web app, corpora) does not reach its context.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -117,4 +118,15 @@ test("each Rust image builds from its own binary alone, not the layer with every
   assert.match(block("plugin"), /workspace-build = "target:binary-plugin-\$\{p\}"/);
   assert.match(block("binary-plugin"), /BINARY = "palantarr-plugin-\$\{p\}"/);
   assert.match(read("deploy/docker/binary.Dockerfile"), /^COPY --from=all \/build\/target\/release\/\$\{BINARY\} /m);
+});
+
+test("an image says its version only if what it runs reads it, and a release builds just those", () => {
+  const files = { server: "crates/server/Dockerfile", web: "web/Dockerfile", ...Object.fromEntries(plugins.map((p) => [`plugin-${p}`, `plugins/${p}/Dockerfile`])) };
+  const reads = (name) => name === "web" || readdirSync(join(repo, dirname(files[name]), "src"), { recursive: true })
+    .some((f) => /\.rs$/.test(f) && /"PALANTARR_(VERSION|COMMIT)"/.test(read(join(dirname(files[name]), "src", f))));
+  const stamped = Object.keys(files).filter((name) => /^ENV PALANTARR_VERSION=/m.test(read(files[name])));
+  assert.deepEqual(stamped, Object.keys(files).filter(reads));
+  assert.doesNotMatch(read("deploy/docker/runtime.Dockerfile"), /PALANTARR_/, "nor does the base under them all");
+  const built = JSON.parse(execFileSync("bash", [".github/scripts/plugins.sh", "matrix-stamped"], { cwd: repo, encoding: "utf8" }));
+  assert.deepEqual(built.filter((c) => c !== "server-wasm").sort(), stamped.sort());
 });

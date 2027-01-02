@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # A release's charts as they're pushed (packaged, their values pinned): each
 # lints, every image of every mode is pinned by digest, and the pod and
-# signature-policy checks hold for them. Given where the images are and the
-# commit's tag (sha-<commit>, the images `verify` runs), each of the release's
+# signature-policy checks hold for them. Given where the images are and their
+# tag (the release's version, the images `verify` runs), each of the release's
 # own images is pinned to the digest that tag has.
-#   bash .github/scripts/check-chart-pinned.sh dist [ghcr.io/<owner> sha-<commit>]
+#   bash .github/scripts/check-chart-pinned.sh dist [ghcr.io/<owner> <version>]
 {
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

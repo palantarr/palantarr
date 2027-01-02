@@ -3,6 +3,10 @@
 FROM workspace-build AS build
 
 FROM runtime
+# A release's store reads the index it carries first.
+ARG PALANTARR_VERSION=local
+ARG PALANTARR_COMMIT=local
+ENV PALANTARR_VERSION=${PALANTARR_VERSION} PALANTARR_COMMIT=${PALANTARR_COMMIT}
 COPY --from=build /build/target/release/palantarr-plugin-registry /usr/local/bin/palantarr-plugin-registry
 # The official plugin registry this build was made from: the store falls
 # back to it when palantarr's own registry can't be read.

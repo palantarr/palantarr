@@ -1,8 +1,10 @@
 name: images
 
-# The images and Wasm components, built for every run and pushed and signed
-# on main and version tags. Called by ci.yml, whose calling job grants the
-# rights: none to write for a pull request, so its build can't push or sign.
+# The images and Wasm components: built for a pull request, built, pushed
+# (`main`, `sha-<7 characters>`) and signed on main, and on a version tag
+# published from main's build of the commit (`promote`), or built there when
+# main has none. Called by ci.yml, whose calling job grants the rights: none
+# to write for a pull request, so its build can't push or sign.
 on:
   workflow_call:
     inputs:
@@ -14,6 +16,12 @@ on:
         description: Whether to build the Wasm components too.
         type: boolean
         default: true
+      promote:
+        description: >-
+          Whether main built this commit: each is published as the
+          release's from that build (promote.mjs), and none is built.
+        type: boolean
+        default: false
       pin-index:
         description: >-
           Whether the images carry the registry index as this release's:
@@ -29,6 +37,7 @@ jobs:
   # build. Pushed and signed with cosign keyless OIDC on main and version
   # tags; pull requests only build.
   images:
+    if: ${{ !inputs.promote }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -62,7 +71,7 @@ jobs:
         with:
           images: ghcr.io/${{ github.repository_owner }}/images/palantarr-${{ matrix.component }}
           tags: |
-            type=sha
+            type=sha,enable=${{ !startsWith(github.ref, 'refs/tags/') }}
             type=ref,event=branch
             type=semver,pattern={{version}}
       # The Rust image is rust-toolchain.toml's, the one pin.
@@ -79,7 +88,7 @@ jobs:
           bash .github/scripts/install-oras.sh
           echo "$GH_TOKEN" | oras login ghcr.io -u "$ACTOR" --password-stdin
           # Those that carry it aren't pushed yet: by their version.
-          later="$(bash .github/scripts/plugins.sh matrix-indexed | tr -d '[]"' | tr , ' ')"
+          later="$(bash .github/scripts/plugins.sh matrix-stamped | tr -d '[]"' | tr , ' ')"
           # shellcheck disable=SC2086
           node .github/scripts/pin-digests.mjs --index registry/index.yaml "${GITHUB_REF_NAME#v}" $later > index.pinned
           mv index.pinned registry/index.yaml
@@ -124,7 +133,7 @@ jobs:
   # WebAssembly plugin components (.wasm), built with no right to sign: what
   # compiles (any dependency's build script) never holds the signing token.
   wasm-build:
-    if: inputs.wasm
+    if: inputs.wasm && !inputs.promote
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -154,7 +163,7 @@ jobs:
   # Pushed as OCI artifacts to GHCR and signed with cosign keyless OIDC on
   # main and version tags, by a job that compiles nothing.
   wasm-plugins:
-    if: inputs.wasm && github.event_name != 'pull_request'
+    if: inputs.wasm && !inputs.promote && github.event_name != 'pull_request'
     needs: [wasm-build]
     runs-on: ubuntu-latest
     steps:
@@ -178,7 +187,7 @@ jobs:
           bash .github/scripts/install-oras.sh
           echo "$GH_TOKEN" | oras login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          tag="main"
+          tag="main,sha-${GITHUB_SHA::7}"
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             tag="${GITHUB_REF_NAME#v}"
           fi
@@ -189,7 +198,38 @@ jobs:
             oras push "${repo}:${tag}" \
               --artifact-type application/vnd.palantarr.plugin.wasm.v1 \
               "${file}:application/wasm"
-            digest="$(oras resolve "${repo}:${tag}")"
+            digest="$(oras resolve "${repo}:${tag%%,*}")"
             echo "Signing ${repo}@${digest}"
             cosign sign --yes -a "org.opencontainers.image.version=${version}" "${repo}@${digest}"
           done
+
+  # A release's, from main's build of its commit: what each holds is main's,
+  # verified as signed by this workflow for that commit, then signed again
+  # for the version, which an install must state.
+  promote:
+    if: inputs.promote
+    runs-on: ubuntu-latest
+    steps:
+      # The certificate names this workflow whoever calls it: only
+      # palantarr's own build signs as palantarr.
+      - name: Refuse to sign another repository's build
+        if: github.repository != 'palantarr/palantarr'
+        run: |
+          echo "::error::images.yml signs only palantarr/palantarr's builds, not ${GITHUB_REPOSITORY}'s"
+          exit 1
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: sigstore/cosign-installer@7e8b541eb2e61bf99390e1afd4be13a184e9ebc5 # v3.10.1
+      - name: Publish main's build as the release's
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMPONENTS: ${{ inputs.components }}
+          WASM: ${{ inputs.wasm }}
+        run: |
+          version="$(bash .github/scripts/signed-version.sh)"
+          bash .github/scripts/install-oras.sh
+          echo "$GH_TOKEN" | oras login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          names="$(tr -d '[]"' <<<"$COMPONENTS" | tr , '\n' | sed 's/^/palantarr-/')"
+          [ "$WASM" != true ] || names+=" $(bash .github/scripts/plugins.sh wasm | sed 's/.*/palantarr-plugin-&-wasm/')"
+          # shellcheck disable=SC2086
+          node .github/scripts/promote.mjs "ghcr.io/${GITHUB_REPOSITORY_OWNER}/images" "$GITHUB_SHA" "$version" $names

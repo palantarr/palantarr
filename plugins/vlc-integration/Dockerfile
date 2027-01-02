@@ -42,9 +42,6 @@ COPY --from=build /build/target/release/palantarr-plugin-vlc-integration /usr/lo
 # What it may do once confined, tried in the image it runs in.
 USER 65532:65532
 RUN /usr/local/lib/disc-player/test && rm -r /tmp/disc-test-*
-ARG PALANTARR_VERSION=local
-ARG PALANTARR_COMMIT=local
-ENV PALANTARR_VERSION=${PALANTARR_VERSION} PALANTARR_COMMIT=${PALANTARR_COMMIT}
 EXPOSE 8080
 HEALTHCHECK --interval=15s --timeout=5s --start-period=30s CMD ["/usr/local/bin/palantarr-plugin-vlc-integration", "--healthcheck"]
 ENTRYPOINT ["/usr/local/bin/palantarr-plugin-vlc-integration"]

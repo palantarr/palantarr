@@ -15,6 +15,10 @@ WORKDIR /run/palantarr
 WORKDIR /run/palantarr-key
 
 FROM runtime
+# The build it is: shown in the app, and compared to notice a redeploy.
+ARG PALANTARR_VERSION=local
+ARG PALANTARR_COMMIT=local
+ENV PALANTARR_VERSION=${PALANTARR_VERSION} PALANTARR_COMMIT=${PALANTARR_COMMIT}
 COPY --from=build /build/target/release/palantarr-server /usr/local/bin/palantarr-server
 COPY --from=dirs --chown=65532:65532 /data /data
 COPY --from=dirs --chown=65532:65532 /run/palantarr /run/palantarr

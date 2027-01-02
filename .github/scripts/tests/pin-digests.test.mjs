@@ -114,7 +114,7 @@ test("an artifact without a digest stops the release, as does an index with none
 });
 
 test("the release's own index is pinned before the images that carry it are built, by the version for those", () => {
-  const carrying = JSON.parse(execFileSync("bash", [".github/scripts/plugins.sh", "matrix-indexed"], { encoding: "utf8" }));
+  const carrying = JSON.parse(execFileSync("bash", [".github/scripts/plugins.sh", "matrix-stamped"], { encoding: "utf8" }));
   assert.ok(carrying.includes("plugin-registry"), `${carrying}`);
   const unbuilt = carrying.map((c) => `/palantarr-${c}:1.2.0`);
   // As the registry answers then: nothing for an image not pushed yet.

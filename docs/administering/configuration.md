@@ -79,7 +79,7 @@ address. What else is unset, an admin sets in Settings, **Media address**.
 
 ### Build metadata
 
-`PALANTARR_VERSION` and `PALANTARR_COMMIT` are stamped into container images at build time and displayed in the UI and Doctor.
+`PALANTARR_VERSION` and `PALANTARR_COMMIT` are stamped into the server, web and store images at build time and displayed in the UI and Doctor.
 
 ## Memory for a large library
 

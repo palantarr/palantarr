@@ -313,6 +313,32 @@ each pinned digest to the commit's image `verify` runs
 with its default plugins: each installs from the pinned index, verified,
 and registers.
 
+## Releasing
+
+Push the commit that sets the version (`Cargo.toml`, the charts) to main,
+then tag it `vX.Y.Z`. Main's run of that commit tests everything, publishes
+each image and Wasm component as `sha-<commit>`, and ends with the job
+`tested-in-full`. The tag's run waits for that job (`built-on-main.mjs`),
+then:
+
+1. publishes main's images and components as the version's, rebuilding none
+   (`promote.mjs`);
+2. builds the images that are the release's own, from main's binaries: those
+   that say their version or carry the registry index (`plugins.sh
+   matrix-stamped`), the index pinned to the digests of step 1;
+3. packages the charts and runs the stack checks on them, and builds the
+   apps beside those;
+4. publishes the charts, then the GitHub release with the Compose bundle,
+   then the apps.
+
+A promoted image is main's manifest with the version added to it, so its
+digest is its own and its layers are main's. Its signature binds the
+version: a server reads the first signature a digest has, and main's says
+`main-<commit>`.
+
+A tag whose commit has no such job in main's run (it failed, or the commit
+didn't set the version) is tested and built by its own run.
+
 ## The riskiest functions
 
 `bash .github/scripts/crap.sh [--top N | --json]` ranks functions by

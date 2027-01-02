@@ -7,9 +7,11 @@
 #             that says it's native only (`#![cfg(not(target_arch =
 #             "wasm32"))]`, on a line of its own) isn't counted
 #   matrix    the image components as JSON, for a job matrix
-#   matrix-indexed, matrix-rest
-#             of those, the ones whose image carries registry/, and the rest:
-#             a release pins its index to the rest's digests, so they're last
+#   matrix-stamped, matrix-rest
+#             of those, the ones whose image is a release's own (it says its
+#             version, or carries registry/), and the rest, which a release
+#             publishes as main built them: its index is pinned to their
+#             digests, so the stamped are built last
 #   released  the plugins palantarr.sh's dev stack installs with releases of
 #             their own: their values.yaml's `# devStack: released`
 #   demos     the demo plugins verify asserts the stack through (released
@@ -55,7 +57,7 @@ dockerfile() {
     *) echo "plugins/${1#plugin-}/Dockerfile" ;;
   esac
 }
-indexed() { grep -qs '^COPY registry/' "$(dockerfile "$1")"; }
+stamped() { grep -qsE '^(COPY registry/|ARG PALANTARR_VERSION)' "$(dockerfile "$1")"; }
 json() { sed 's/.*/"&"/' | paste -sd, - | sed 's/.*/[&]/'; }
 case "${1:-}" in
   wasm) wasm ;;
@@ -65,8 +67,8 @@ case "${1:-}" in
   released) marked released ;;
   demos) marked demo ;;
   matrix) components | json ;;
-  matrix-indexed) components | while read -r c; do if indexed "$c"; then echo "$c"; fi; done | json ;;
-  matrix-rest) components | while read -r c; do if ! indexed "$c"; then echo "$c"; fi; done | json ;;
+  matrix-stamped) components | while read -r c; do if stamped "$c"; then echo "$c"; fi; done | json ;;
+  matrix-rest) components | while read -r c; do if ! stamped "$c"; then echo "$c"; fi; done | json ;;
   check)
     bake="$(sed -n '/variable "PLUGINS"/,/^}/p' docker-bake.hcl | grep -oE '"[a-z0-9-]+"' | tr -d '"' | sort)"
     if [ "$bake" = "$(images | sort)" ]; then
@@ -84,7 +86,7 @@ case "${1:-}" in
       echo "$named"
       exit 1
     fi ;;
-  *) echo "usage: $0 wasm|images|processes|matrix|matrix-indexed|matrix-rest|check|base|released|demos" >&2; exit 2 ;;
+  *) echo "usage: $0 wasm|images|processes|matrix|matrix-stamped|matrix-rest|check|base|released|demos" >&2; exit 2 ;;
 esac
 exit
 }

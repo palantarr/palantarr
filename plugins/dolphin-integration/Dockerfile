@@ -48,9 +48,6 @@ USER 65532:65532
 RUN /usr/local/lib/dolphin-player/test && rm -r /tmp/dolphin-player-* \
  && mkdir /tmp/check && /usr/local/lib/dolphin-player/dolphin-player check /tmp/check | grep -aq 'ended ready' && rm -r /tmp/check \
  && { PALANTARR_SERVER_URL=http://127.0.0.1:9 timeout 3 /usr/local/bin/palantarr-plugin-dolphin-integration || [ $? = 124 ]; }
-ARG PALANTARR_VERSION=local
-ARG PALANTARR_COMMIT=local
-ENV PALANTARR_VERSION=${PALANTARR_VERSION} PALANTARR_COMMIT=${PALANTARR_COMMIT}
 EXPOSE 8080
 HEALTHCHECK --interval=15s --timeout=5s --start-period=30s CMD ["/usr/local/bin/palantarr-plugin-dolphin-integration", "--healthcheck"]
 ENTRYPOINT ["/usr/local/bin/palantarr-plugin-dolphin-integration"]

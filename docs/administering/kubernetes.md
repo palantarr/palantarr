@@ -639,7 +639,7 @@ does not, keep the server Service unexposed.
 
 ## Versions and updates
 
-Each image carries its version (`PALANTARR_VERSION`) and commit. The sidebar
+The server and web images carry their version (`PALANTARR_VERSION`) and commit. The sidebar
 shows the version, and open browser tabs display a reload banner whenever the
 server they talk to is redeployed with a newer build.
 

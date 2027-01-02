@@ -151,7 +151,6 @@ group "binaries" {
 }
 
 target "runtime" {
-  inherits   = ["stamp"]
   context    = "."
   dockerfile = "deploy/docker/runtime.Dockerfile"
 }
@@ -165,7 +164,7 @@ target "rust-app" {
 }
 
 target "server" {
-  inherits   = ["rust-app"]
+  inherits   = ["rust-app", "stamp"]
   dockerfile = "crates/server/Dockerfile"
   contexts = {
     workspace-build = "target:binary-server"
@@ -175,7 +174,7 @@ target "server" {
 }
 
 target "server-wasm" {
-  inherits   = ["rust-app"]
+  inherits   = ["rust-app", "stamp"]
   dockerfile = "crates/server/Dockerfile"
   contexts = {
     workspace-build = "target:binary-server-wasm"
