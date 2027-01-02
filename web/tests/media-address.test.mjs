@@ -60,6 +60,28 @@ test('the address is tried once, without the login, and then used', async () => 
   assert.equal(asked[0].opts.credentials, 'omit');
 });
 
+test('one that fails at first is tried once more, as the app around the page may have to be asked of it', async () => {
+  serving();
+  const answers = globalThis.fetch;
+  let failed = 0;
+  globalThis.fetch = async (url, opts) => {
+    if (url.endsWith('/asset-grants/-') && !failed++) { asked.push({ url }); throw AWAY; }
+    return answers(url, opts);
+  };
+  assert.equal((await usable({ url: MEDIA + GRANT }, assert.fail)).url, MEDIA + GRANT);
+  assert.equal(asked.length, 2);
+
+  forgetMediaAddress();
+  serving({ reached: AWAY });
+  await assert.rejects(usable({ url: MEDIA + GRANT }, assert.fail), SAID);
+  assert.equal(asked.length, 3, 'twice, and the rule read: no more');
+
+  forgetMediaAddress();
+  serving({ reached: new DOMException('late', 'TimeoutError') });
+  await assert.rejects(usable({ url: MEDIA + GRANT }, assert.fail), SAID);
+  assert.equal(asked.length, 2, 'one that never answered is not waited for twice');
+});
+
 test('one out of reach is said, and tried again when asked again', async () => {
   for (const reached of [AWAY, 502]) {
     forgetMediaAddress();
