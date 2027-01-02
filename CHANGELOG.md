@@ -18,6 +18,11 @@ Newest first.
   setup went on without encryption; a connection that isn't encrypted is
   warned of plainly.
 - **The phone app carries its release's plugin store**, as the other apps do.
+- **On Linux, a media address with a certificate of its own plays in the app's
+  window** too, as on the other systems, where you told the app to trust it
+  ([The app](docs/administering/desktop.md#a-server-with-its-own-certificate)).
+- **On a phone, a server whose certificate isn't checked is marked on its
+  sign-in page** as well, in a bar above whatever page is shown.
 
 ## 0.1.0 (2027-01-01)
 

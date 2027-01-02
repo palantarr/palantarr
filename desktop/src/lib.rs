@@ -276,9 +276,11 @@ const HOME: &str = if cfg!(any(windows, target_os = "android")) {
 };
 
 /// Runs before every page the window opens, the app's own and a remote
-/// server's alike: it tells the page it's inside the app, and where the
-/// app's home is. The device's endpoint (its address and token) is only
-/// given to the app's own pages: a remote server's page never holds it.
+/// server's alike: it tells the page it's inside the app, where the
+/// app's home is, and whether its window `marks` a server that isn't checked
+/// itself, over whatever page it shows. The device's endpoint (its address
+/// and token) is only given to the app's own pages: a remote server's page
+/// never holds it.
 fn init_script(device: Option<(&str, &str)>) -> String {
     let device = match device {
         Some((url, token)) => format!(
@@ -287,7 +289,8 @@ fn init_script(device: Option<(&str, &str)>) -> String {
         None => String::new(),
     };
     format!(
-        "(function () {{ window.__PALANTARR_SHELL__ = {{ home: {HOME:?} }}; var home = new URL({HOME:?}); {device} }})();"
+        "(function () {{ window.__PALANTARR_SHELL__ = {{ home: {HOME:?}, marks: {} }}; var home = new URL({HOME:?}); {device} }})();",
+        cfg!(target_os = "android")
     )
 }
 
@@ -309,7 +312,7 @@ mod tests {
     #[test]
     fn every_page_knows_the_home_and_only_home_gets_the_device() {
         let with = init_script(Some(("http://127.0.0.1:5050", "t0ken")));
-        assert!(with.contains(&format!("__PALANTARR_SHELL__ = {{ home: {HOME:?} }}")), "{with}");
+        assert!(with.contains(&format!("__PALANTARR_SHELL__ = {{ home: {HOME:?}, marks: false }}")), "{with}");
         assert!(with.contains("if (location.origin === home.origin) window.__PALANTARR_SHELL__.device"), "{with}");
         assert!(with.contains(r#"{ url: "http://127.0.0.1:5050", token: "t0ken" }"#), "{with}");
         let without = init_script(None);

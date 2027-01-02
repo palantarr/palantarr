@@ -60,8 +60,10 @@ export function uncheckedNotice(trust, host) {
   return el('p', { class: 'notice unchecked', role: 'alert' }, `${host()}'s certificate isn't checked. Anyone on the way can pose as it, read what you send and change what you see.`);
 }
 
-/** The mark on a server that isn't checked, over every page of it. */
+/** The mark on a server that isn't checked, over every page of it, unless
+ *  the app's window marks it itself. */
 export function markUnchecked(host) {
+  if (window.__PALANTARR_SHELL__?.marks) return;
   if (document.getElementById('unchecked-mark')) return;
   document.body.classList.add('unchecked-server');
   document.body.append(el('button', {

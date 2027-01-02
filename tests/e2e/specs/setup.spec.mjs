@@ -190,6 +190,12 @@ test.describe('Setup', () => {
       await page.goto('/app.html?unchecked=off');
       await expect(page).not.toHaveURL(/unchecked/);
       await expect(mark).toHaveCount(0);
+
+      // On a phone the window has a bar of its own, over any page.
+      await page.addInitScript(() => { window.__PALANTARR_SHELL__.marks = true; });
+      await page.goto('/app.html?unchecked=on');
+      await expect(page).not.toHaveURL(/unchecked/);
+      await expect(mark).toHaveCount(0);
     });
   });
 });

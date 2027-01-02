@@ -215,10 +215,10 @@ impl Device {
     /// again, after a failure, or for another server); stopped for a
     /// client keeping no copy.
     fn act(&mut self) -> Result<(), String> {
-        self.window.follow(match &self.choice {
-            Some(Choice::Client { trust, .. }) => trust.rule()?,
-            _ => Trust::default().rule()?,
-        });
+        match &self.choice {
+            Some(Choice::Client { server, trust, .. }) => self.window.follow(trust.rule()?, server),
+            _ => self.window.follow(Trust::default().rule()?, ""),
+        }
         let follows = match &self.choice {
             Some(Choice::Server) => None,
             Some(Choice::Client { server, keep_copy: true, profile, trust }) => {

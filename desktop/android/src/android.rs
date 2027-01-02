@@ -118,6 +118,12 @@ struct Package<'a> {
     package: &'a str,
 }
 
+#[derive(Serialize)]
+struct TrustNow<'a> {
+    unchecked: Option<&'a str>,
+    home: &'a str,
+}
+
 #[derive(Deserialize)]
 struct Signer {
     sha256: String,
@@ -165,9 +171,12 @@ impl<R: Runtime> Apps<R> {
         Ok(said.allowed)
     }
 
-    /// Has the WebView ask again of the certificates it took.
-    pub fn forget_certificates(&self) -> Result<(), String> {
-        self.0.run_mobile_plugin::<serde_json::Value>("forgetCertificates", ()).map(drop).map_err(|e| e.to_string())
+    /// Has the WebView ask again of the certificates it took, and marks
+    /// `unchecked`, a server nothing is checked of, over every page until
+    /// told otherwise: pressed, it opens `home` to choose again.
+    pub fn trust_changed(&self, unchecked: Option<&str>, home: &str) -> Result<(), String> {
+        let now = TrustNow { unchecked, home };
+        self.0.run_mobile_plugin::<serde_json::Value>("trustChanged", now).map(drop).map_err(|e| e.to_string())
     }
 
     /// Starts `intent` (its `package`, `action`, and `activity`, `data`,

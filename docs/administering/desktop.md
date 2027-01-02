@@ -260,12 +260,12 @@ doesn't, tell the app, under *Advanced* where you give the address, or under
   shows another, the app stops and asks again, saying it changed.
 - **Check nothing**: anyone on the way can pose as the server, read what you
   send, your sign-in too, and change what you see. The server is marked as
-  not checked for as long as it's on.
+  not checked for as long as it's on, its sign-in page too: in a bar above the
+  page on a phone, in the window's title on a computer.
 
 It's kept for that one server, its sign-in page and its media address, and is
-gone when you connect to another. On Linux, a media address with a certificate
-of its own plays in a copy kept on the device, or where the device trusts it:
-the window there asks the app only about pages. On iOS, and in a browser, only
+gone when you connect to another; on Linux, what the window took counts until
+the app is closed. On iOS, in a browser, and in the window on Android 7, only
 the device's own trust counts.
 
 To have the device trust an authority, for every app on it, install the authority's certificate on it, not the server's, which

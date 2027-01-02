@@ -66,11 +66,18 @@ class AndroidPlugin(private val activity: Activity) : Plugin(activity) {
         page = webView
     }
 
-    /** What the user trusts changed: the WebView asks again of each. */
+    /** What the user trusts changed: the WebView asks again of each, and a
+     *  server nothing is checked of (`unchecked`) is marked; pressed, the
+     *  mark opens the app's `home`, to choose again. */
     @Command
-    fun forgetCertificates(invoke: Invoke) {
+    fun trustChanged(invoke: Invoke) {
+        val args = invoke.getArgs()
+        val (unchecked, home) = given(args, "unchecked") to args.getString("home")
         activity.runOnUiThread {
-            page?.clearSslPreferences()
+            page?.let {
+                it.clearSslPreferences()
+                UncheckedMark.show(activity, it, unchecked) { it.loadUrl("$home?choose=1") }
+            }
             invoke.resolve()
         }
     }
