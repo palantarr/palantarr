@@ -6,12 +6,13 @@
 
 mod common;
 
-use std::{sync::Arc, time::Duration};
+use std::sync::Arc;
 
 use common::{Fixed, LOGIN_SECRET, Server};
 use palantarr_sdk::{
     Manifest, ScheduledJob, Setting, SettingKind,
     log::recent::{Bounds, Keeping, Recent},
+    testing::comes,
 };
 use palantarr_server::{api::AppState, log::keeps, registry::Registry, users::Users};
 use palantarr_store::Store;
@@ -52,7 +53,7 @@ impl Stream {
                 }
                 continue;
             }
-            let chunk = tokio::time::timeout(Duration::from_secs(10), self.0.chunk()).await.expect("an event in time");
+            let chunk = comes("an event", self.0.chunk()).await;
             self.1.push_str(std::str::from_utf8(&chunk.unwrap().expect("still open")).unwrap());
         }
     }
@@ -100,7 +101,7 @@ async fn only_who_tends_the_server_reads_its_log_and_only_while_they_may() {
     l.state.store.set_group("kid@example.com", "user").await.unwrap().unwrap();
     l.state.users.forget("kid@example.com");
     tracing::warn!("not for them any more");
-    let rest = tokio::time::timeout(Duration::from_secs(10), reading.0.text()).await.expect("ended").unwrap();
+    let rest = comes("the stream's end", reading.0.text()).await.unwrap();
     assert!(!rest.contains("not for them"), "{rest}");
 }
 
@@ -185,5 +186,5 @@ async fn it_ends_as_the_server_stops() {
     let mut reading = stream(&l.server, None).await;
     reading.next().await;
     l.state.events.close();
-    tokio::time::timeout(Duration::from_secs(5), reading.0.text()).await.expect("ended").unwrap();
+    comes("the stream's end", reading.0.text()).await.unwrap();
 }
