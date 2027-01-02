@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { pin, pinChart, pinIndex } from "../pin-digests.mjs";
+import { named, pin, pinChart, pinIndex, withReleased } from "../pin-digests.mjs";
 
 const TAG = "${PALANTARR_TAG:?set PALANTARR_TAG in .env}";
 const compose = `services:
@@ -106,6 +106,62 @@ test("a release's index names its own artifacts, by digest, and its own files", 
   // Its signatures bind the release's version, as the index then says.
   assert.match(out, /\n {6}- version: 1\.2\.0\n/);
   assert.doesNotMatch(out, /version: main/);
+});
+
+const signer = `      issuer: https://token.actions.githubusercontent.com
+      identity: https://github.com/o/palantarr/.github/workflows/images.yml@*
+      source_repository: https://github.com/o/palantarr-shelves
+`;
+const naming = `${index}registries:
+  - url: https://raw.githubusercontent.com/o/palantarr-shelves/main/registry/index.yaml
+    signer:
+${signer}`;
+const theirs = `version: 1
+signer:
+  issuer: https://elsewhere.example
+  identity: theirs
+plugins:
+  - id: shelf
+    icon: icons/shelf.svg
+    screenshots:
+      - src: screenshots/shelf.png
+        caption: A shelf
+    versions:
+      - version: 0.3.0
+        image: ghcr.io/o/shelves/palantarr-plugin-shelf@sha256:${"d".repeat(64)}
+`;
+const release = (text) => async (repository) => {
+  assert.equal(repository, "o/palantarr-shelves");
+  return { tag: "v0.3.0", index: text };
+};
+
+test("a release's index takes in what the registries it names released last, each plugin by digest, held to its registry's signer", async () => {
+  const out = await withReleased(pinIndex(naming, "1.2.0", digest), release(theirs));
+  assert.doesNotMatch(out, /^registries:|elsewhere\.example/m, "the signer named here, whatever theirs says");
+  assert.ok(out.includes(`  - id: planned
+    status: planned
+  - id: shelf
+    signer:
+${signer}    icon: https://raw.githubusercontent.com/o/palantarr-shelves/v0.3.0/registry/icons/shelf.svg
+    screenshots:
+      - src: https://raw.githubusercontent.com/o/palantarr-shelves/v0.3.0/registry/screenshots/shelf.png
+        caption: A shelf
+    versions:
+      - version: 0.3.0
+        image: ghcr.io/o/shelves/palantarr-plugin-shelf@sha256:${"d".repeat(64)}
+`), out);
+  assert.equal(await withReleased(pinIndex(index, "1.2.0", digest), assert.fail), pinIndex(index, "1.2.0", digest), "one that names none is as it was");
+});
+
+test("a named registry's release that isn't by digest, lists a plugin twice or names its own signer stops the release", async () => {
+  const pinned = pinIndex(naming, "1.2.0", digest);
+  const refused = (text, why) => assert.rejects(withReleased(pinned, release(text)), why);
+  await refused(theirs.replace(/@sha256:d+/, ":main"), /shelf isn't by digest: .*:main/);
+  await refused(theirs.replace("id: shelf", "id: library"), /library is listed already/);
+  await refused(theirs.replace("    icon:", "    signer:\n      issuer: https://x.example\n    icon:"), /shelf names a signer of its own/);
+  await refused("version: 1\nplugins: []\n", /lists no plugin/);
+  await assert.rejects(withReleased(pinned, async () => { throw new Error("no release"); }), /no release/);
+  assert.throws(() => named(naming.replace("/main/registry", "/side/registry")), /on main/);
 });
 
 test("an artifact without a digest stops the release, as does an index with none", () => {
