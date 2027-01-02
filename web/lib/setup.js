@@ -13,7 +13,7 @@ import { applyLarge, chooseLarge, isLarge, largeChoice } from './large.js';
 import { CERTIFICATE_STEPS, certificateProblem, trustedHow } from './setup-certificate.js';
 import { PROBLEMS, findServer, readAddress } from './setup-find.js';
 import { afterServer, before, choice, first, keep, left, start } from './setup-flow.js';
-import { answer, aside, say, warn, working } from './setup-parts.js';
+import { answer, aside, goOnInTheOpen, say, warn, working } from './setup-parts.js';
 import { cameraProblem, canScan, scan } from './setup-scan.js';
 import { qrSvg } from '../invite/qr.js';
 
@@ -102,7 +102,7 @@ class Setup {
     line.replaceChildren(working(at ? `Looking for ${at.host}…` : 'Looking…'));
     try {
       const found = await findServer(text, { trust, ...options });
-      here(() => this.go(found.problem ? 'problem' : 'server', { address: text, server: null, profile: null, problem: null, shown: null, trust, ...found }))();
+      here(() => this.go(found.problem ? 'problem' : 'server', { address: text, server: null, profile: null, problem: null, shown: null, open: null, trust, ...found }))();
     } catch (err) {
       console.error('Setup: looking for the server failed', err);
       here(() => line.replaceChildren(warn(`The app couldn't look: ${err.message}. Try again.`)))();
@@ -236,7 +236,7 @@ function problem(setup) {
       line,
       answer('Change the address', () => setup.back(), { likely: true }),
       kind === 'not-an-address' ? null : answer('Try again', again),
-      p.asks ? answer('Go on without encryption', anyway, { means: `What you send to ${host} could be read on the way` }) : null,
+      p.asks ? goOnInTheOpen(host, anyway) : null,
     ],
   };
 }
@@ -250,7 +250,7 @@ function server(setup) {
       say("Check it's the address you were given: you may be asked to sign in there."),
       sure ? null : el('p', { class: 'setup-problem' }, "It wants you to sign in before it says what it is, so this app can't tell that it's the right one."),
       ...trustedHow(trust, new URL(at).host),
-      plain ? aside("The connection isn't encrypted: it's on your own network, or you agreed to that.") : null,
+      plain ? el('p', { class: 'setup-problem' }, "The connection isn't encrypted: anyone on the way, or on the same network, could read what you send, a password too.") : null,
       profile ? aside(`The invite opens \u201c${profile}\u201d.`) : null,
       answer('Yes, connect', () => setup.go(afterServer(setup.device), { serve: false, copy: false }), { likely: true }),
       answer('No, change it', () => setup.back()),

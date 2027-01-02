@@ -7,7 +7,7 @@ import { certificateCard, changed, trusts, uncheckedNotice, withAuthority, withE
 import { canTrust, readAuthority } from './device.js';
 import { el } from './el.js';
 import { PROBLEMS, readAddress } from './setup-find.js';
-import { answer, aside, say, warn, working } from './setup-parts.js';
+import { answer, aside, goOnInTheOpen, say, warn, working } from './setup-parts.js';
 
 /** More than any certificate's file is. */
 const FILE_MAX = 256 * 1024;
@@ -22,7 +22,7 @@ function goOn(setup, line, trust) {
 
 /** Its certificate isn't right: why, what it showed, and what to do. */
 export function certificateProblem(setup) {
-  const { trust, shown, address } = setup.state;
+  const { trust, shown, address, open } = setup.state;
   const p = PROBLEMS.certificate;
   const host = shown?.host || setup.state.host;
   const line = el('div', { class: 'setup-line' });
@@ -40,6 +40,7 @@ export function certificateProblem(setup) {
       answer('Change the address', () => setup.back(), { likely: true }),
       answer('Try again', () => setup.look(address, line)),
       canTrust() ? answer('Trust it another way', () => setup.go('certificate'), { means: 'If whoever runs the server signed its certificate themselves' }) : null,
+      open ? goOnInTheOpen(host, () => setup.look(address, line, { plain: true })) : null,
     ],
   };
 }

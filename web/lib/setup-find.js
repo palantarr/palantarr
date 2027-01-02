@@ -64,6 +64,8 @@ export async function findServer(text, { plain = false, trust = {}, probe = prob
   let problem = secure;
   if (plain || isPrivate(at.name)) {
     const { answer: open } = await probe(`http://${at.host}`, {});
+    // A certificate refused is the user's to pass over, not ours.
+    if (isOne(open) && secure === 'certificate' && !plain) return { problem: secure, host: at.host, shown, open: true };
     if (isOne(open)) return found(`http://${at.host}`, open, true);
     // What https said tells more, unless it said nothing.
     if (NO_HTTPS.has(secure)) problem = open;

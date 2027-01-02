@@ -87,6 +87,14 @@ test('a certificate refused is shown, and a server whose own was trusted is neve
   assert.deepEqual(asked, [['https://nas', trust]]);
 });
 
+test('a certificate refused at home is said before going on without encryption, never passed over', async () => {
+  const probe = async (url) => (url.startsWith('https') ? { answer: 'certificate', shown: ONE } : { answer: 'palantarr' });
+  const net = { probe, online: () => true };
+  assert.deepEqual(await findServer('nas', net), { problem: 'certificate', host: 'nas', shown: ONE, open: true });
+  assert.equal((await findServer('nas', { ...net, plain: true })).server, 'http://nas', 'after a yes');
+  assert.ok(!(await findServer('nas.example.com', net)).open, 'nor is it asked away from home');
+});
+
 test('what is trusted is kept by who showed it, and only for its server', () => {
   const login = { ...ONE, host: 'login.lan', sha256: 'ef'.repeat(32) };
   const both = withExactly(withExactly({}, ONE), login);

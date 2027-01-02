@@ -18,3 +18,6 @@ export const working = (text) => el('p', { class: 'setup-working', role: 'status
 
 /** What went wrong, or is to be thought about first. */
 export const warn = (...text) => el('p', { class: 'setup-problem', role: 'alert' }, text);
+
+/** The yes to a connection anyone on the way can read. */
+export const goOnInTheOpen = (host, yes) => answer('Go on without encryption', yes, { means: `What you send to ${host} could be read on the way` });
