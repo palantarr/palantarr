@@ -192,7 +192,7 @@ const BUILD_AND_WRITE = {
 };
 
 /** The scripts a job that writes may run: each builds nothing. */
-const WRITERS_RUN = ["compose-bundle.sh", "github-release.sh", "install-oras.sh", "pin-digests.mjs", "plugins.sh", "promote.mjs", "signed-version.sh"];
+const WRITERS_RUN = ["apps-listing.mjs", "compose-bundle.sh", "github-release.sh", "install-oras.sh", "pin-digests.mjs", "plugins.sh", "promote.mjs", "signed-version.sh"];
 
 test("no job with a right to write builds: a dependency's code never holds a token that does", () => {
   const found = [];

@@ -768,3 +768,30 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
+
+  # The listing a server fetches them by (crates/server/src/clients.rs),
+  # signed as this workflow's for this tag, once they're there.
+  release-apps-listing:
+    if: ${{ !cancelled() && needs.release-apps.result == 'success' }}
+    needs: [release-apps]
+    permissions:
+      contents: write
+      id-token: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@7e8b541eb2e61bf99390e1afd4be13a184e9ebc5 # v3.10.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: app-*
+          path: apps
+      - run: |
+          version="$(bash .github/scripts/signed-version.sh)"
+          node .github/scripts/apps-listing.mjs "$version" apps > palantarr-clients.json
+          cosign sign-blob --yes --new-bundle-format --bundle palantarr-clients.json.sigstore.json palantarr-clients.json
+          gh release upload "$GITHUB_REF_NAME" palantarr-clients.json palantarr-clients.json.sigstore.json --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
