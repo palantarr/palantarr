@@ -443,3 +443,12 @@ test("main's images are tagged by commit and a release's aren't: that tag goes o
   assert.match(images.images.text, /type=sha,enable=\$\{\{ !startsWith\(github\.ref, 'refs\/tags\/'\) \}\}/);
   assert.match(images["wasm-plugins"].text, /tag="main,sha-\$\{GITHUB_SHA::7\}"/, "the Wasm components too");
 });
+
+test("no build needs one registry to be up, nor takes a scanner that moved", () => {
+  for (const f of fs.readdirSync(".github/workflows").filter((f) => /\.ya?ml$/.test(f))) {
+    const yaml = read(f);
+    const builders = yaml.split(/^(?=\s*- )/m).filter((step) => step.includes("docker/setup-buildx-action@"));
+    for (const step of builders) assert.match(step, /\[registry\."docker\.io"\]\n\s+mirrors = \["mirror\.gcr\.io"\]/, `${f}: a builder that asks Docker Hub alone`);
+    assert.doesNotMatch(yaml, /^\s+sbom: (?!generator=\S+@sha256:[0-9a-f]{64}$)/m, `${f}: an SBOM's scanner not pinned by digest`);
+  }
+});
