@@ -104,7 +104,7 @@ impl<K: Eq + Hash + Clone + Send, V: Clone + Send> LastGood<K, V> {
                 Ok(value)
             }
             (Err(e), Some((_, value))) => {
-                tracing::warn!("{what}: {e}; its last answer stands");
+                crate::log::warn!(error = e; "{what} failed: its last answer stands");
                 Ok(value)
             }
             (Err(e), None) => Err(e),

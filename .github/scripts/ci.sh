@@ -41,6 +41,10 @@ rust_lints() {
   # shellcheck disable=SC2046
   components="$(checked $(wasm_plugins))"
   step bash .github/scripts/fmt.sh
+  # The contract's crate with none of its features, as the server's API has
+  # it: in any build beside a plugin's, theirs hide what it's missing.
+  tool="$(checked palantarr-sdk)"
+  step_for "$tool" cargo clippy --locked -p palantarr-sdk --lib -- -D warnings
   # The services (the workspace's default members); the desktop app needs a
   # webview toolkit and builds on its own.
   # shellcheck disable=SC2086
