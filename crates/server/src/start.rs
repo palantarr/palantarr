@@ -93,7 +93,7 @@ pub async fn command(args: &[String], var: impl Fn(&str) -> Option<String>) -> O
 /// [`palantarr_sdk::telemetry`]); kept until the server stops, when what's
 /// pending is sent. Set up first, before anything logs.
 pub fn telemetry() -> palantarr_sdk::telemetry::TelemetryGuard {
-    palantarr_sdk::telemetry::init("palantarr-server")
+    palantarr_sdk::telemetry::init("palantarr-server", crate::log::recent())
 }
 
 /// What every binary does before its server binds: the environment read

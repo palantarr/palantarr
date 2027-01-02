@@ -44,6 +44,12 @@ key, kept across heartbeats while it registers from the same URL. While it's
 live, only that key registers its id again. `features` is what of the contract
 the server has: see [Of different ages](contract.md#of-different-ages).
 
+`logged`, optional, is what the plugin logged as a warning or an error since
+it last registered, for the app's [Log page](../../administering/monitoring.md#the-log-page):
+`[{"at": "<time>", "level": "warn", "message": "...", "fields": {"error": "..."}}]`,
+50 at most, no secrets among them. The SDK sends it, again until the server
+has taken it.
+
 A key is live once issued, so an answer lost on the way leaves the server
 with a key the plugin never got. A registration from the same URL without
 the key asks the plugin whether it holds it (`GET /v1/key`, showing it):

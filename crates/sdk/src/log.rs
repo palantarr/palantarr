@@ -12,6 +12,7 @@
 
 use std::{collections::BTreeMap, fmt::Display};
 
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 
 #[cfg(feature = "plugin")]
@@ -22,6 +23,10 @@ pub use tracing as __tracing;
 mod lines;
 #[cfg(all(feature = "wasm", not(feature = "plugin")))]
 pub(crate) use lines::tracing_lines;
+#[cfg(feature = "plugin")]
+pub mod recent;
+#[cfg(any(feature = "wasm", feature = "plugin"))]
+mod said;
 
 pub use crate::{__log_debug as debug, __log_info as info, __log_warn as warn};
 
@@ -103,10 +108,12 @@ pub fn audit(actor: &str, action: &str, target_kind: &str, target_id: &str, deta
     }
 }
 
-/// A Wasm plugin's record, as [`line`] writes it and the host reads it.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+/// One thing logged: a Wasm plugin's as [`line`] writes it and the host
+/// reads it, or one of a [`Logged`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Record {
-    /// `debug`, `info` or `warn`.
+    /// `debug`, `info`, `warn` or `error`.
     pub level: String,
     pub message: String,
     /// Each field by its `Display`, a sensitive one [`REDACTED`].
@@ -123,6 +130,61 @@ impl Record {
     pub fn is_audit(&self) -> bool {
         self.message == "audit" && self.fields.get("audit").is_some_and(|a| a == "true")
     }
+}
+
+/// A record and when it was logged.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct Logged {
+    pub at: DateTime<Utc>,
+    #[serde(flatten)]
+    pub record: Record,
+}
+
+/// `text` on one line (its control characters escaped, so what someone sent
+/// can't pass for a line of its own), at most `max` characters of it.
+pub fn one_line(text: &str, max: usize) -> String {
+    let mut out = String::new();
+    for c in text.chars().take(max) {
+        if c.is_control() {
+            out.extend(c.escape_debug());
+        } else {
+            out.push(c);
+        }
+    }
+    out
+}
+
+/// `text` without the secrets an address in it may carry: the value of each
+/// `name=value` whose name could be a secret's, and an address's login.
+pub fn without_secrets(text: &str) -> String {
+    let named = |c: char| c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '.');
+    let ends = |c: char| c.is_whitespace() || matches!(c, '&' | '"' | '\'' | ')' | ',' | ';' | '#');
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(at) = rest.find(['=', '@']) {
+        let (before, after) = (&rest[..at], &rest[at + 1..]);
+        if rest[at..].starts_with('=') {
+            out.push_str(before);
+            out.push('=');
+            let name = out[..out.len() - 1].rsplit(|c| !named(c)).next().unwrap_or_default();
+            rest = after;
+            if is_sensitive_field(name) {
+                out.push_str(REDACTED);
+                rest = &after[after.find(ends).unwrap_or(after.len())..];
+            }
+        } else {
+            out.push_str(before);
+            let host = out.rfind("://").map(|i| i + 3);
+            if let Some(login) = host.filter(|i| !out[*i..].contains(|c: char| c == '/' || c.is_whitespace())) {
+                out.truncate(login);
+                out.push_str(REDACTED);
+            }
+            out.push('@');
+            rest = after;
+        }
+    }
+    out + rest
 }
 
 /// [`line`], written on stderr.
@@ -246,6 +308,27 @@ mod tests {
         }
         for safe in ["plugin", "media_type", "status", "route", "actor", "action", "duration_ms", "count"] {
             assert!(!is_sensitive_field(safe), "expected {safe:?} NOT to be redacted");
+        }
+    }
+
+    #[test]
+    fn a_text_is_kept_to_one_line_and_to_its_length() {
+        assert_eq!(one_line("boom\n2026 INFO forged\u{1b}[31m it's", 100), "boom\\n2026 INFO forged\\u{1b}[31m it's");
+        assert_eq!(one_line(&"é".repeat(30), 20), "é".repeat(20));
+    }
+
+    #[test]
+    fn a_text_says_none_of_the_secrets_in_its_addresses() {
+        for (text, said) in [
+            ("GET http://x/api?api_key=abc&page=2: 401", "GET http://x/api?api_key=[REDACTED]&page=2: 401"),
+            ("(http://x/?q=1&access_token=abc)", "(http://x/?q=1&access_token=[REDACTED])"),
+            ("http://ada:pa@ss@x/a and a@b", "http://[REDACTED]@x/a and a@b"),
+            ("apikey=abc", "apikey=[REDACTED]"),
+            ("token=", "token=[REDACTED]"),
+            ("a=b, ada@example.com wrote ë=é", "a=b, ada@example.com wrote ë=é"),
+            ("nothing of the kind", "nothing of the kind"),
+        ] {
+            assert_eq!(without_secrets(text), said);
         }
     }
 

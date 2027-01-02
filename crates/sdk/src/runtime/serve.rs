@@ -96,9 +96,10 @@ pub async fn serve<P: Plugin>(plugin: P, config: Config) -> std::io::Result<()> 
     }
     let manifest = plugin.manifest();
     let id = manifest.id.clone();
-    let _telemetry = crate::telemetry::init(&format!("palantarr-plugin-{id}"));
+    let recent = Arc::new(crate::log::recent::Recent::to_tell());
+    let _telemetry = crate::telemetry::init(&format!("palantarr-plugin-{id}"), recent.clone());
     say_problems(&manifest);
-    let host = host_for(&config, &manifest);
+    let host = host_for(&config, &manifest).map(|h| h.with_recent(recent));
     if let Some(host) = &host {
         let _ = HOST.set(host.clone());
         tokio::spawn(register_loop(id.clone(), host.clone()));
@@ -599,6 +600,45 @@ mod tests {
             .map(|a| serde_json::from_slice::<Registration>(&a.body).unwrap().key)
             .collect();
         assert_eq!(presented, [None, Some("k".to_owned())], "the second shows the first's key");
+    }
+
+    /// What it logs as a warning goes with its next registration, again until
+    /// the server took it, and once.
+    #[tokio::test]
+    async fn its_warnings_are_told_to_the_server_as_it_registers() {
+        use crate::testing::{Answer, Upstream};
+        use tracing_subscriber::layer::SubscriberExt as _;
+        let up = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let answers = up.clone();
+        let server = Upstream::start(move |_| {
+            if answers.load(std::sync::atomic::Ordering::SeqCst) {
+                Answer::json(serde_json::json!({ "key": "k", "settings_version": 0 }))
+            } else {
+                Answer { status: 500, ..Answer::json(serde_json::json!({ "error": "starting" })) }
+            }
+        })
+        .await;
+        let recent = Arc::new(crate::log::recent::Recent::to_tell());
+        let host = Host::new(server.url(), "http://plugin", None).with_recent(recent.clone());
+        let logs = tracing_subscriber::registry().with(crate::log::recent::Keeping(recent));
+        tracing::subscriber::with_default(logs, || {
+            tracing::info!("a quiet word");
+            tracing::warn!(api_key = "hunter2", "the feed is down");
+        });
+
+        host.register().await.unwrap_err();
+        up.store(true, std::sync::atomic::Ordering::SeqCst);
+        host.register().await.unwrap();
+        host.register().await.unwrap();
+
+        let asked = server.asked();
+        let told: Vec<Vec<String>> = asked
+            .iter()
+            .map(|a| serde_json::from_slice::<Registration>(&a.body).unwrap())
+            .map(|r| r.logged.into_iter().map(|l| l.record.message).collect())
+            .collect();
+        assert_eq!(told, [vec!["the feed is down"], vec!["the feed is down"], vec![]]);
+        assert!(asked.iter().all(|a| !String::from_utf8_lossy(&a.body).contains("hunter2")));
     }
 
     /// Stopping, it says so with its key, so its next instance (which has

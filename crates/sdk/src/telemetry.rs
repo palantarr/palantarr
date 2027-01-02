@@ -16,7 +16,7 @@ use std::{
     fmt,
     io::Write,
     sync::{
-        OnceLock,
+        Arc, OnceLock,
         atomic::{AtomicBool, Ordering},
     },
     time::Duration,
@@ -54,7 +54,10 @@ use tracing_subscriber::{
     util::SubscriberInitExt as _,
 };
 
-use crate::log::{REDACTED, is_sensitive_field};
+use crate::log::{
+    REDACTED, is_sensitive_field,
+    recent::{Keeping, Recent},
+};
 
 /// Response header exposing the active W3C trace id for correlation.
 pub const TRACE_ID_HEADER: &str = "x-trace-id";
@@ -107,9 +110,10 @@ pub fn env_filter() -> EnvFilter {
 }
 
 /// Initializes tracing, redaction, W3C `traceparent` propagation, and optional
-/// OTLP/HTTP export for traces, metrics, and logs. Safe to call more than once
-/// (subsequent calls are no-ops).
-pub fn init(default_service_name: &str) -> TelemetryGuard {
+/// OTLP/HTTP export for traces, metrics, and logs, and keeps the last of
+/// what's logged in `recent`. Safe to call more than once (subsequent calls
+/// are no-ops).
+pub fn init(default_service_name: &str, recent: Arc<Recent>) -> TelemetryGuard {
     if INITIALIZED.swap(true, Ordering::SeqCst) {
         return TelemetryGuard { tracer: None, meter: None, logger: None };
     }
@@ -187,6 +191,7 @@ pub fn init(default_service_name: &str) -> TelemetryGuard {
         .with(json_layer)
         .with(otel_trace_layer)
         .with(otel_log_layer)
+        .with(Keeping(recent))
         .try_init();
 
     TelemetryGuard { tracer: tracer_provider, meter: meter_provider, logger: logger_provider }

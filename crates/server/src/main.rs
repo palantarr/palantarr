@@ -125,7 +125,7 @@ async fn main() -> anyhow::Result<()> {
     let plugin_addr = SocketAddr::from(([0, 0, 0, 0], plugin_port));
     let listener = tokio::net::TcpListener::bind(addr).await?;
     let plugin_listener = tokio::net::TcpListener::bind(plugin_addr).await?;
-    tracing::info!(ui = %addr, plugins = %plugin_addr, "palantarr-server");
+    tracing::info!(ui = %addr, plugins = %plugin_addr, "palantarr-server started");
     let start = start::Start { state, ui: listener, plugins: plugin_listener, defaults, jobs_every: start::JOBS_EVERY };
     start::run(start, palantarr_sdk::runtime::shutdown()).await?;
     Ok(())

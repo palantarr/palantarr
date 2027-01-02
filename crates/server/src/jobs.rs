@@ -303,6 +303,7 @@ async fn execute_and_record(
     let (id, name) = (&plugin.manifest.id, &plugin.manifest.name);
     let started_at = Utc::now();
     let started = Instant::now();
+    tracing::info!(plugin = %id, job = %job.id, "scheduled job started");
     let span = tracing::info_span!("plugin.job", plugin = %id, job = %job.id, outcome = tracing::field::Empty);
     let ended = {
         use tracing::Instrument as _;

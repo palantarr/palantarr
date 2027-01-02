@@ -211,7 +211,7 @@ impl Server {
     }
 
     /// Registers what `registration` says, noting the key it's issued.
-    async fn register_body(&self, registration: serde_json::Value, token: Option<&str>) -> reqwest::Response {
+    pub async fn register_body(&self, registration: serde_json::Value, token: Option<&str>) -> reqwest::Response {
         let url = registration["url"].as_str().unwrap_or_default().to_owned();
         let mut req =
             palantarr_sdk::testing::client().post(format!("{}/api/v1/plugins", self.plugins)).json(&registration);

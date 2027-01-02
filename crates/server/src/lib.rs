@@ -29,6 +29,7 @@ pub mod jobs;
 pub mod k8s_installer;
 pub mod launcher;
 pub mod library_page;
+pub mod log;
 pub mod media;
 pub mod media_address;
 mod modules;

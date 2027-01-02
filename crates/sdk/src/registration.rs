@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
-use crate::{InstallSource, SettingSource};
+use crate::{InstallSource, SettingSource, log::Logged};
 
 /// On every call the server makes to a plugin: the key the plugin was
 /// issued when it registered ([`Registered::key`]), which only the two of
@@ -33,6 +33,11 @@ pub struct Registration {
     /// registered again only with its key.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
+    /// What it logged as a warning or an error since it last registered,
+    /// oldest first, for the app's Log page: no secrets, and the most
+    /// recent 50 at most.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub logged: Vec<Logged>,
 }
 
 /// The server's answer to a [`Registration`]: the plugin's key, which it

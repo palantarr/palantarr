@@ -5935,6 +5935,36 @@
       ],
       "type": "object"
     },
+    "Logged": {
+      "description": "A record and when it was logged.",
+      "properties": {
+        "at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "fields": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Each field by its `Display`, a sensitive one [`REDACTED`].",
+          "type": "object"
+        },
+        "level": {
+          "description": "`debug`, `info`, `warn` or `error`.",
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "at",
+        "level",
+        "message",
+        "fields"
+      ],
+      "type": "object"
+    },
     "ManagedBy": {
       "description": "How an in-process `.wasm` plugin is managed.",
       "oneOf": [
@@ -7958,6 +7988,13 @@
             "string",
             "null"
           ]
+        },
+        "logged": {
+          "description": "What it logged as a warning or an error since it last registered,\noldest first, for the app's Log page: no secrets, and the most\nrecent 50 at most.",
+          "items": {
+            "$ref": "#/$defs/Logged"
+          },
+          "type": "array"
         },
         "settings": {
           "additionalProperties": {
@@ -10755,7 +10792,7 @@
           "type": "integer"
         },
         "plugins_page": {
-          "description": "It's the app's Plugins page: the sidebar's Plugins entry opens it.\nWith no live view declaring it, the app shows its own plugin table.",
+          "description": "It's the app's Plugins page: the sidebar's Plugins entry opens it.\nWith no live view declaring it, the app shows its own plugin table.\nOpened with a `capability` in its route's parameters, it shows what offers that.",
           "type": "boolean"
         },
         "reads": {

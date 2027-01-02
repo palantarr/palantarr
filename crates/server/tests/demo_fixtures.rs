@@ -153,12 +153,21 @@ fn paths(v: &Value, at: &str, out: &mut BTreeSet<String>) {
     }
 }
 
-/// An answer's body: NDJSON as the list of its lines, as the demo keeps it.
-async fn body(r: reqwest::Response) -> Value {
-    if r.headers().get("content-type").is_some_and(|t| t == "application/x-ndjson") {
-        Value::Array(common::lines(r).await)
-    } else {
-        r.json().await.unwrap()
+/// An answer's body: NDJSON as the list of its lines, a stream of events as
+/// its first, as the demo keeps them.
+async fn body(mut r: reqwest::Response) -> Value {
+    let kind = r.headers()["content-type"].to_str().unwrap().to_owned();
+    match kind.as_str() {
+        "application/x-ndjson" => Value::Array(common::lines(r).await),
+        "text/event-stream" => {
+            let mut text = String::new();
+            while !text.contains("\n\n") {
+                text.push_str(std::str::from_utf8(&r.chunk().await.unwrap().unwrap()).unwrap());
+            }
+            let data = text.lines().find_map(|l| l.strip_prefix("data:")).unwrap();
+            serde_json::from_str(data).unwrap()
+        }
+        _ => r.json().await.unwrap(),
     }
 }
 
@@ -199,9 +208,12 @@ async fn the_demo_fixtures_have_every_field_the_server_answers_with() {
     // A premade frontend answers once an admin turns it on.
     let on = http.post(format!("{}/api/v1/frontends/premade/acme/portal", s.ui)).json(&json!({})).send().await.unwrap();
     assert!(on.status().is_success(), "{}", on.text().await.unwrap());
+    let told = json!({ "at": "2026-12-28T08:00:00Z", "level": "warn", "message": "slow", "fields": {} });
+    palantarr_server::log::recent().told("acme", vec![serde_json::from_value(told).unwrap()]);
     let mut missing = vec![];
     let checked = [
         ("me", "me"),
+        ("log", "log"),
         ("plugins", "plugins"),
         ("health", "health"),
         ("doctor", "doctor"),

@@ -53,7 +53,7 @@ impl Plugin for TraceEchoPlugin {
 
 #[tokio::test]
 async fn w3c_traceparent_propagates_across_server_and_plugin_and_echoes_trace_id() {
-    let _guard = palantarr_sdk::telemetry::init("palantarr-test");
+    let _guard = palantarr_sdk::telemetry::init("palantarr-test", palantarr_server::log::recent());
     let seen = Arc::new(Mutex::new(Vec::new()));
     let server = common::Server::start(None, false).await;
     assert!(server.register(TraceEchoPlugin { seen_traces: seen.clone() }, None).await.status().is_success());

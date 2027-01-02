@@ -212,7 +212,7 @@ server {
         proxy_set_header X-Auth-Request-Picture "";
     }
 
-    location ~ ^/api/(media/)?v1/events$ {
+    location ~ ^/api/(media/)?v1/(events|log)$ {
         proxy_pass ${PALANTARR_SERVER_URL};
         proxy_http_version 1.1;
         proxy_set_header Connection "";

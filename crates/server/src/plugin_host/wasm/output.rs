@@ -97,11 +97,11 @@ impl GuestLines {
                 "audit"
             );
         } else if r.level == "debug" {
-            tracing::debug!(plugin = %plugin, message = ?r.message, fields = ?r.fields, "hosted plugin log");
+            tracing::debug!(plugin = %plugin, message = ?r.message, fields = ?r.fields);
         } else if r.level == "info" {
-            tracing::info!(plugin = %plugin, message = ?r.message, fields = ?r.fields, "hosted plugin log");
+            tracing::info!(plugin = %plugin, message = ?r.message, fields = ?r.fields);
         } else {
-            tracing::warn!(plugin = %plugin, message = ?r.message, fields = ?r.fields, "hosted plugin log");
+            tracing::warn!(plugin = %plugin, message = ?r.message, fields = ?r.fields);
         }
     }
 }

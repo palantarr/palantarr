@@ -74,6 +74,8 @@ pub struct AppState {
     pub plugin_checks: crate::doctor::PluginChecks,
     /// Live plugin event bus feeding browser SSE streams.
     pub events: crate::events::EventBus,
+    /// The last of the server's log (see `log`).
+    pub log: std::sync::Arc<palantarr_sdk::log::recent::Recent>,
     /// The scheduled job runner.
     pub scheduler: crate::jobs::JobScheduler,
     /// Optional deployment overrides for instance branding (`PALANTARR_APP_NAME`, `PALANTARR_APP_LOGO`).
@@ -162,6 +164,7 @@ impl AppState {
             policy_turns: Default::default(),
             plugin_checks: crate::doctor::PluginChecks::new(clock),
             events: Default::default(),
+            log: crate::log::recent(),
             scheduler: Default::default(),
             branding_overrides: Default::default(),
             media_address: Default::default(),
@@ -355,6 +358,7 @@ pub fn router(state: AppState) -> Router {
         .route("/api/v1/doctor", get(doctor))
         .route("/api/v1/doctor/fix/{id}", post(doctor_fix))
         .route("/api/v1/events", get(crate::events::stream))
+        .route("/api/v1/log", get(crate::log::stream))
         .route("/api/v1/jobs", get(crate::jobs::list))
         .route("/api/v1/jobs/runs/{id}", get(crate::jobs::run_details))
         .route("/api/v1/jobs/{plugin}/{id}/run", post(crate::jobs::run_now))
@@ -625,10 +629,9 @@ struct ClientError {
 
 /// The UI's uncaught errors, into the server's log beside everything else
 /// (a browser console is otherwise invisible to whoever runs the server).
-/// A browser's text for the log: one line (control characters escaped, so
-/// it can't write a log line of its own), at most 2000 characters.
+/// A browser's text for the log: on one line, at most 2000 characters.
 fn one_line(s: &str) -> String {
-    s.chars().flat_map(char::escape_debug).take(2000).collect()
+    palantarr_sdk::log::one_line(s, 2000)
 }
 
 /// A trace id the browser sent, if it is one (32 hex digits): anything else
@@ -727,6 +730,7 @@ async fn register(State(s): State<AppState>, headers: HeaderMap, Json(r): Json<R
                 tracing::error!(error = %e, plugin = %m.id, "plugin's checks or storage indexes not recorded");
             }
             let id = m.id.clone();
+            s.log.told(&id, r.logged);
             match s.store.plugin_settings_version(&id).await {
                 Ok(settings_version) => {
                     Json(Registered { key, settings_version, features: features::names() }).into_response()

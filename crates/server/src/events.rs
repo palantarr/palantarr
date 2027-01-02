@@ -133,6 +133,11 @@ impl EventBus {
         self.closing.send_replace(true);
     }
 
+    /// True once the server is stopping ([`EventBus::close`]).
+    pub(crate) fn closing(&self) -> tokio::sync::watch::Receiver<bool> {
+        self.closing.subscribe()
+    }
+
     /// Stamps `id` and `at`, records the event in the ring buffer, and
     /// broadcasts it to all active SSE subscribers.
     pub fn publish(&self, plugin: &str, emit: EmitEvent) -> PluginEvent {
@@ -416,13 +421,8 @@ pub async fn stream(
     headers: HeaderMap,
     Query(q): Query<StreamQuery>,
 ) -> Response {
-    let last_id = headers
-        .get("last-event-id")
-        .and_then(|v| v.to_str().ok())
-        .map(str::trim)
-        .filter(|v| !v.is_empty())
-        .map(str::to_owned)
-        .or_else(|| q.last_event_id.filter(|v| !v.trim().is_empty()));
+    let last_id =
+        last_event_id(&headers).map(str::to_owned).or_else(|| q.last_event_id.filter(|v| !v.trim().is_empty()));
 
     // Subscribe BEFORE reading the backlog so nothing is lost between replay and live.
     let rx = s.events.subscribe();
@@ -433,15 +433,24 @@ pub async fn stream(
         Ok(frontend) => frontend,
         Err(refused) => return refused,
     };
-    let closing = s.events.closing.subscribe();
+    let closing = s.events.closing();
     let stream = event_stream(backlog, last_replayed, rx, closing).filter_map(move |ev| {
         let (s, user, frontend) = (s.clone(), user.clone(), frontend.clone());
         async move {
             heard_by(&s, &user, frontend.as_ref(), &ev).await.then(|| Ok::<_, Infallible>(to_sse_event(&ev.event)))
         }
     });
-    let sse = Sse::new(stream).keep_alive(KeepAlive::new().interval(Duration::from_secs(20)).text("ping"));
+    sse(stream)
+}
 
+/// The last event a browser opening its stream again had, if it says.
+pub(crate) fn last_event_id(headers: &HeaderMap) -> Option<&str> {
+    headers.get("last-event-id").and_then(|v| v.to_str().ok()).map(str::trim).filter(|v| !v.is_empty())
+}
+
+/// `stream` as an answer: kept open, and passed on as it comes.
+pub(crate) fn sse(stream: impl Stream<Item = Result<Event, Infallible>> + Send + 'static) -> Response {
+    let sse = Sse::new(stream).keep_alive(KeepAlive::new().interval(Duration::from_secs(20)).text("ping"));
     let mut resp = sse.into_response();
     resp.headers_mut().insert(header::CACHE_CONTROL, HeaderValue::from_static("no-cache"));
     // Tell nginx not to buffer the SSE stream so frames arrive immediately.

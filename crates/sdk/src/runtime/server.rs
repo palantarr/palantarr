@@ -13,6 +13,7 @@ use axum::http::StatusCode;
 use super::serve;
 use super::{caller, chain};
 use crate::host::{HostError, answer};
+use crate::log::recent::Recent;
 use crate::sync::{Locked as _, RwLocked as _};
 use crate::{
     GRANT_HEADER, InstallSource, Manifest, Registered, Registration, RegistrationRefused, Resolved, Setting,
@@ -65,6 +66,7 @@ impl Host {
                 asked: Default::default(),
                 stopped: Default::default(),
                 registering: Default::default(),
+                recent: Arc::new(Recent::to_tell()),
             }),
         }
     }
@@ -85,6 +87,7 @@ impl Host {
             asked: Default::default(),
             stopped: Default::default(),
             registering: Default::default(),
+            recent: arc.recent.clone(),
         })
     }
 
@@ -100,6 +103,14 @@ impl Host {
     pub fn with_token_file(self, file: std::path::PathBuf) -> Self {
         let mut inner = self.owned();
         inner.token_file = Some(file);
+        Host { inner: Arc::new(inner) }
+    }
+
+    /// Tells the server, as it registers, what `recent` keeps: what the
+    /// plugin logged as a warning or an error.
+    pub fn with_recent(self, recent: Arc<Recent>) -> Self {
+        let mut inner = self.owned();
+        inner.recent = recent;
         Host { inner: Arc::new(inner) }
     }
 
@@ -182,7 +193,10 @@ impl Host {
         let i = &self.inner;
         let settings = i.settings.as_ref().map(|st| st.resolved.reading().sources.clone()).unwrap_or_default();
         let key = i.key.reading().clone();
-        let body = Registration { url: i.url.clone(), settings, install: i.install.clone(), key };
+        let recent = i.recent.after(0);
+        let told = recent.last().map(|e| e.id);
+        let logged = recent.into_iter().map(|e| e.logged).collect();
+        let body = Registration { url: i.url.clone(), settings, install: i.install.clone(), key, logged };
         let mut req = i.http.post(format!("{}/api/v1/plugins", i.server)).json(&body).timeout(Duration::from_secs(10));
         let from_file = || {
             let text = std::fs::read_to_string(i.token_file.as_ref()?).ok()?;
@@ -191,7 +205,11 @@ impl Host {
         if let Some(t) = i.token.clone().or_else(from_file) {
             req = req.bearer_auth(t);
         }
-        crate::telemetry::inject_trace_headers(req).send().await
+        let answered = crate::telemetry::inject_trace_headers(req).send().await?;
+        if let Some(told) = told.filter(|_| answered.status().is_success()) {
+            i.recent.forget_to(told);
+        }
+        Ok(answered)
     }
 
     async fn fetch_settings(&self, st: &SettingsState) -> Result<(), HostError> {
@@ -354,6 +372,8 @@ pub(super) struct HostInner {
     stopped: std::sync::atomic::AtomicBool,
     /// Held while registering: one registration at a time.
     registering: tokio::sync::Mutex<()>,
+    /// What it logged that the server has still to be told.
+    recent: Arc<Recent>,
 }
 
 /// A plugin's settings as the runtime keeps them.
