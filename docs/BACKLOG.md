@@ -10625,8 +10625,8 @@ its place; a behaviour fix starts as a failing test (principle 8).
      - Large media: its name and port are enough. Its certificate's SHA-256
        isn't asked for, nor kept up by hand as it's renewed, and behind
        Traefik its route is on TLS without being told.
-     - `.env.example` is the few lines most people set; every other setting
-       is in the guide.
+     - `.env.example` has every setting there is, commented out where it
+       isn't needed (owner, 2027-01-02).
      - The guides begin with the smallest file that works, for each way in.
      - Proof: a check installs from those smallest files as the guides have
        them.

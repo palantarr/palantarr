@@ -263,7 +263,7 @@ export function generate(read, ps, entries) {
     .replace(/^( {6}PALANTARR_DEPLOYED_PLUGINS: ).*$/m, `$1${deployed.join(",")}`);
 
   const env = fillBlock(read(".env.example"), own.flatMap((id) => ["", ...envExample(id, ps[id])]).concat([""]));
-  out[".env.example"] = env.replace(/^PALANTARR_DEFAULT_PLUGINS=.*$/m, `PALANTARR_DEFAULT_PLUGINS=${set.join(",")}`);
+  out[".env.example"] = env.replace(/^# PALANTARR_DEFAULT_PLUGINS=.*$/m, `# PALANTARR_DEFAULT_PLUGINS=${set.join(",")}`);
 
   const chart = "deploy/helm/palantarr/values.yaml";
   out[chart] = read(chart)

@@ -59,7 +59,7 @@ const files = {
 volumes:
   plugin-tokens:
 `,
-  ".env.example": `PALANTARR_DEFAULT_PLUGINS=old\n${START}\nstale\n${END}\n`,
+  ".env.example": `# PALANTARR_DEFAULT_PLUGINS=old\n${START}\nstale\n${END}\n`,
   "deploy/helm/palantarr/values.yaml": "server:\n  defaultPlugins: [old]\nplugins:\n  run: [old]\n",
   "desktop/src/embedded.rs": 'pub const ALWAYS: [&str; 1] = ["old"];\npub const DEFAULT_PLUGINS: [&str; 1] = ["old"];\n',
   "plugins/acme-integration/values.yaml": "image:\n  repository: acme\n\nenv: []\n  # - name: OLD\n  #   value: x\n\n# Mounts:\n",
@@ -123,7 +123,7 @@ test("the memory its programs share is Compose's", () => {
 
 test("the default set is written everywhere it's said", () => {
   assert.match(out["compose.yaml"], /\$\{PALANTARR_DEFAULT_PLUGINS-views\}/);
-  assert.match(out[".env.example"], /^PALANTARR_DEFAULT_PLUGINS=views$/m);
+  assert.match(out[".env.example"], /^# PALANTARR_DEFAULT_PLUGINS=views$/m);
   assert.match(out["deploy/helm/palantarr/values.yaml"], /defaultPlugins: \[views\]/);
   assert.match(out["desktop/src/embedded.rs"], /DEFAULT_PLUGINS: \[&str; 1\] = \["views"\];/);
 });

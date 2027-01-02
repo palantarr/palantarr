@@ -34,7 +34,8 @@ cp .env.example .env
 
 <!-- /tabs -->
 
-Review `.env` ([below](#configuring-env)), then pull and start:
+`.env` works as it is: it sets the images' tag, and has every other setting
+commented out ([below](#configuring-env)). Pull and start:
 
 ```sh
 docker compose pull
@@ -91,7 +92,8 @@ variable is in [Configuration](configuration.md#large-medias-address).
 
 ### Settings
 
-Only `PALANTARR_TAG` is required, and `.env.example` sets it.
+Only `PALANTARR_TAG` is required, and `.env.example` sets it. Every other
+setting is in there too, commented out: take the `#` off a line to change it.
 
 | Variable | Default | Purpose |
 |---|---|---|
