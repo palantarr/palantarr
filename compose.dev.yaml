@@ -6,7 +6,7 @@
 services:
   # Local OpenTelemetry LGTM stack (Loki, Grafana, Tempo, Mimir/Prometheus).
   otel-lgtm:
-    image: grafana/otel-lgtm:0.11.4@sha256:518d264f8f57afd9f0f73b9b85a4e6440afec0254ea1d78a8333330070d40175
+    image: grafana/otel-lgtm:0.44.0@sha256:9fe7517699e00adb1573b52f5c6217813b1360090629e1f115e2d9f5721a53a2
     restart: unless-stopped
     networks: [plugins]
     environment:
