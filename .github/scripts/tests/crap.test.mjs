@@ -1,7 +1,7 @@
 // The CRAP ratchet: no function's score rises, and a new one stays under 30.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ratchet } from "../crap.mjs";
+import { ratchet, regionsByFile } from "../crap.mjs";
 
 const fn = (path, name, crap) => ({ path, name, line: 1, crap });
 
@@ -39,4 +39,10 @@ test("a score that fell, or a function gone, fails until the baseline is updated
   const problems = ratchet(base, [fn("crates/a/src/x.rs", "f", 20)]);
   assert.equal(problems.length, 2);
   assert.ok(problems.every((p) => p.includes("--update")));
+});
+
+test("a line one share of the tests ran is covered, whatever another left", () => {
+  const share = (hits) => ({ data: [{ functions: [{ filenames: ["/w/crates/a/src/x.rs"], regions: hits.map((n, i) => [i + 1, 1, i + 1, 9, n, 0, 0, 0]) }] }] });
+  const regions = regionsByFile([share([1, 0, 0]), share([0, 2, 0])]).get("/w/crates/a/src/x.rs");
+  assert.deepEqual(regions.map((r) => r.hit), [true, true, false]);
 });

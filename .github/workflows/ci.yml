@@ -19,38 +19,48 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Whether anything but docs/ changed: a docs-only change skips compiling
-  # and testing the Rust (the pages Rust tests read are not docs-only). And
-  # whether what deploys did: outside a release the stack checks run for that.
+  # What changed since the last commit main passed, and so what is checked:
+  # the crates it can affect, and the jobs that check them; nothing is left
+  # out of a release's commit or its tag (code-changed.sh says each output).
   changes:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     outputs:
       code: ${{ steps.diff.outputs.code }}
       deploy: ${{ steps.diff.outputs.deploy }}
       rust: ${{ steps.diff.outputs.rust }}
       mobile: ${{ steps.diff.outputs.mobile }}
+      crates: ${{ steps.diff.outputs.crates }}
+      parts: ${{ steps.diff.outputs.parts }}
+      full: ${{ steps.diff.outputs.full }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - id: diff
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: bash .github/scripts/code-changed.sh "$BASE" >> "$GITHUB_OUTPUT"
+          BASE: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+          # It only reads the workspace's manifests: the runner's own will do.
+          RUSTUP_TOOLCHAIN: stable
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/main ]; then BASE="$(bash .github/scripts/last-tested.sh)"; fi
+          bash .github/scripts/code-changed.sh "$BASE" | tee -a "$GITHUB_OUTPUT"
 
-  # Not for a change to docs and the web app alone (web/'s demo answers
-  # count: Rust tests read them).
-  rust:
-    needs: [changes]
-    if: needs.changes.outputs.rust == 'true'
+  # Side by side: one after another they took an hour, and a release waited.
+  rust-parts:
+    needs: [changes, built-on-main]
+    if: ${{ !failure() && !cancelled() && needs.changes.outputs.rust == 'true' && needs.built-on-main.outputs.promote != 'true' }}
     runs-on: ubuntu-latest
-    # Side by side: one after another they took an hour, and a release waited.
     strategy:
       matrix:
-        part: [rust-lints, rust-hosted, rust-tests]
+        part: ${{ fromJSON(needs.changes.outputs.parts) }}
     # The workspace's test and plugin binaries outgrew the runner's disk with
     # full debug info; line tables keep backtraces' line numbers.
     env:
       CARGO_PROFILE_DEV_DEBUG: line-tables-only
       CARGO_PROFILE_TEST_DEBUG: line-tables-only
+      PALANTARR_CRATES: ${{ needs.changes.outputs.crates }}
     steps:
       # And the runner's own SDKs this job doesn't use.
       - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup && df -h /
@@ -62,29 +72,65 @@ jobs:
         with:
           key: ${{ matrix.part }}
       # crap.sh's tools (elsewhere it runs them in a container).
-      - if: matrix.part == 'rust-tests'
+      - if: startsWith(matrix.part, 'rust-tests-')
         run: rustup component add llvm-tools-preview
-      - if: matrix.part == 'rust-tests'
+      - if: startsWith(matrix.part, 'rust-tests-')
         uses: taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519 # v2.90.5
         with:
           tool: cargo-llvm-cov@0.9.3
-      - if: matrix.part == 'rust-tests'
-        run: |
-          curl -fsSLo /tmp/rca.tar.gz https://github.com/mozilla/rust-code-analysis/releases/download/v0.0.25/rust-code-analysis-linux-cli-x86_64.tar.gz
-          echo "9ec2a217b8ff191e02dab5d5f2eee6158b63fd975c532b2c5d67c2e6c7249894  /tmp/rca.tar.gz" | sha256sum -c
-          tar -xzf /tmp/rca.tar.gz -C ~/.cargo/bin rust-code-analysis-cli
       # Every check is ci.sh's, run the same by `./palantarr.sh check`.
       - env:
           PART: ${{ matrix.part }}
         run: bash .github/scripts/ci.sh "$PART"
+      - if: startsWith(matrix.part, 'rust-tests-')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: coverage-${{ matrix.part }}
+          path: target/crap/cov-*.json
+          if-no-files-found: error
+          retention-days: 1
+
+  # Every part passed, and the coverage they measured holds each function's
+  # CRAP score. It says so itself: a job skipped as one before it failed would
+  # pass for one with nothing to do.
+  rust:
+    needs: [changes, built-on-main, rust-parts]
+    if: ${{ !cancelled() && needs.changes.outputs.rust == 'true' && needs.built-on-main.outputs.promote != 'true' }}
+    runs-on: ubuntu-latest
+    env:
+      PALANTARR_CRATES: ${{ needs.changes.outputs.crates }}
+    steps:
+      - env:
+          PARTS: ${{ needs.rust-parts.result }}
+        run: '[ "$PARTS" = success ] || { echo "the Rust checks: $PARTS"; exit 1; }'
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - if: contains(needs.changes.outputs.parts, 'rust-tests-')
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: coverage-*
+          path: target/crap
+          merge-multiple: true
+      - if: contains(needs.changes.outputs.parts, 'rust-tests-')
+        env:
+          RUSTUP_TOOLCHAIN: stable
+        run: |
+          curl -fsSLo /tmp/rca.tar.gz https://github.com/mozilla/rust-code-analysis/releases/download/v0.0.25/rust-code-analysis-linux-cli-x86_64.tar.gz
+          echo "9ec2a217b8ff191e02dab5d5f2eee6158b63fd975c532b2c5d67c2e6c7249894  /tmp/rca.tar.gz" | sha256sum -c
+          sudo tar -xzf /tmp/rca.tar.gz -C /usr/local/bin rust-code-analysis-cli
+          bash .github/scripts/ci.sh rust-scores
 
   # A Windows checkout (core.autocrlf) builds and tests the same as Linux:
-  # before a release's images, not on every push (a Windows runner's minutes
-  # count double).
+  # before a release's images, so on main for a commit that sets a version,
+  # not on every push (a Windows runner's minutes count double). Shared between machines as the tests above are.
   rust-windows:
-    needs: [changes]
-    if: needs.changes.outputs.rust == 'true' && startsWith(github.ref, 'refs/tags/v')
+    needs: [changes, built-on-main]
+    if: >-
+      ${{ !failure() && !cancelled() && needs.changes.outputs.rust == 'true' && needs.built-on-main.outputs.promote != 'true' &&
+      (startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && needs.changes.outputs.full == 'true')) }}
     runs-on: windows-latest
+    strategy:
+      matrix:
+        share: [1, 2, 3, 4]
     env:
       CARGO_PROFILE_DEV_DEBUG: line-tables-only
       CARGO_PROFILE_TEST_DEBUG: line-tables-only
@@ -93,7 +139,12 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - run: bash .github/scripts/ci.sh rust-windows
+        with:
+          key: ${{ matrix.share }}
+      - env:
+          SHARE: ${{ matrix.share }}
+        shell: bash
+        run: bash .github/scripts/ci.sh "rust-windows-$SHARE"
 
   # The same gates as .githooks/pre-push, plus cargo-deny.
   supply-chain:
@@ -130,8 +181,10 @@ jobs:
       - run: bash .github/scripts/ci.sh charts
 
   # The image components, read from the tree (.github/scripts/plugins.sh):
-  # all, those whose image carries the registry index, and the rest. A
-  # docs-only change rebuilds only the web image, the one that carries docs/.
+  # all, those whose image is a release's own (it says its version, or
+  # carries the registry index), and the rest. A docs-only change rebuilds
+  # only the web image, the one that carries docs/. And the tag this run's
+  # images have.
   components:
     needs: [changes]
     runs-on: ubuntu-latest
@@ -139,29 +192,54 @@ jobs:
       contents: read
     outputs:
       list: ${{ steps.list.outputs.list }}
-      indexed: ${{ steps.list.outputs.indexed }}
+      stamped: ${{ steps.list.outputs.stamped }}
       rest: ${{ steps.list.outputs.rest }}
+      tag: ${{ steps.list.outputs.tag }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - id: list
         env:
           CODE: ${{ needs.changes.outputs.code }}
         run: |
-          if [ "$CODE" != true ]; then
-            { echo 'list=["web"]'; echo 'indexed=[]'; echo 'rest=["web"]'; } >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          echo "list=$(bash .github/scripts/plugins.sh matrix)" >> "$GITHUB_OUTPUT"
-          echo "indexed=$(bash .github/scripts/plugins.sh matrix-indexed)" >> "$GITHUB_OUTPUT"
-          echo "rest=$(bash .github/scripts/plugins.sh matrix-rest)" >> "$GITHUB_OUTPUT"
+          list='["web"]'
+          [ "$CODE" != true ] || list="$(bash .github/scripts/plugins.sh matrix)"
+          tag="sha-${GITHUB_SHA::7}"
+          [[ "$GITHUB_REF" != refs/tags/v* ]] || tag="${GITHUB_REF_NAME#v}"
+          [ "$GITHUB_EVENT_NAME" != pull_request ] || tag=check
+          { echo "list=$list"
+            echo "stamped=$(bash .github/scripts/plugins.sh matrix-stamped)"
+            echo "rest=$(bash .github/scripts/plugins.sh matrix-rest)"
+            echo "tag=$tag"; } >> "$GITHUB_OUTPUT"
+
+  # Whether a tag's commit was built, tested in full and published by main's
+  # run (`tested-in-full` there), which is waited for: then the release is
+  # that build, and nothing of it is compiled or tested again here.
+  built-on-main:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      promote: ${{ steps.built.outputs.promote }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      # A tag that can't be a release's stops here (signed-version.sh).
+      - run: bash .github/scripts/signed-version.sh
+      - id: built
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/built-on-main.mjs "$GITHUB_REPOSITORY" "$GITHUB_SHA" | tee -a "$GITHUB_OUTPUT"
 
   # The workspace, compiled once for every image (docker-bake.hcl's
   # workspace-build), into the cache the image jobs read: each binary in a
   # scope of its own (binary-<image>), so an image job pulls only its own.
   # Beside the tests: each takes most of an hour, and it publishes nothing.
+  # Main's cache serves a release main built.
   workspace:
-    needs: [changes]
-    if: ${{ !failure() && !cancelled() && needs.changes.outputs.code == 'true' }}
+    needs: [changes, built-on-main]
+    if: ${{ !failure() && !cancelled() && needs.changes.outputs.code == 'true' && needs.built-on-main.outputs.promote != 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -179,7 +257,7 @@ jobs:
           targets: rust-builder,workspace-deps,binaries
 
   # Images and Wasm components (images.yml): a pull request builds them
-  # with no right to push or sign; main and version tags push and sign.
+  # with no right to push or sign; main pushes and signs every one.
   build:
     if: ${{ !failure() && !cancelled() && github.event_name == 'pull_request' }}
     needs: [changes, components, rust, workspace]
@@ -190,40 +268,45 @@ jobs:
       components: ${{ needs.components.outputs.list }}
       wasm: ${{ needs.changes.outputs.code == 'true' }}
 
-  # Published only once every check has passed.
+  # Published only once every check has passed: here, or for a release main
+  # built, in main's run. A release's are those its own index names.
   images:
-    if: ${{ !failure() && !cancelled() && github.event_name != 'pull_request' }}
-    needs: [changes, components, rust, workspace, supply-chain, web, charts, rust-windows]
+    if: >-
+      ${{ !failure() && !cancelled() && github.event_name != 'pull_request' &&
+      (!startsWith(github.ref, 'refs/tags/v') || needs.built-on-main.outputs.promote == 'true' ||
+      (needs.rust.result == 'success' && needs.rust-windows.result == 'success' && needs.workspace.result == 'success')) }}
+    needs: [changes, built-on-main, components, rust, workspace, supply-chain, web, charts, rust-windows]
     permissions:
       contents: read
       packages: write
       id-token: write
     uses: ./.github/workflows/images.yml
     with:
-      components: ${{ needs.components.outputs.rest }}
+      components: ${{ startsWith(github.ref, 'refs/tags/v') && needs.components.outputs.rest || needs.components.outputs.list }}
       wasm: ${{ needs.changes.outputs.code == 'true' }}
+      promote: ${{ needs.built-on-main.outputs.promote == 'true' }}
 
-  # Then the images that carry the registry index (the server's, the
-  # store's): a release's names the release's plugins by the digests the
-  # images job pushed.
-  indexed-images:
-    if: ${{ !failure() && !cancelled() && github.event_name != 'pull_request' && needs.changes.outputs.code == 'true' }}
-    needs: [changes, components, images]
+  # Then a release's own images: those that say its version, or carry the
+  # registry index, which names the release's plugins by the digests the
+  # images job pushed. Built from main's binaries, in its cache.
+  stamped-images:
+    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
+    needs: [components, images]
     permissions:
       contents: read
       packages: write
       id-token: write
     uses: ./.github/workflows/images.yml
     with:
-      components: ${{ needs.components.outputs.indexed }}
+      components: ${{ needs.components.outputs.stamped }}
       wasm: false
-      pin-index: ${{ startsWith(github.ref, 'refs/tags/v') }}
+      pin-index: true
 
   # Anyone can pull what was just pushed, signed out: a private package's
   # push succeeds, and nobody could install it.
   public:
     if: ${{ !failure() && !cancelled() && github.event_name != 'pull_request' && needs.changes.outputs.code == 'true' }}
-    needs: [changes, images, indexed-images]
+    needs: [changes, components, images, stamped-images]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -233,14 +316,28 @@ jobs:
           names="$(bash .github/scripts/plugins.sh matrix | tr -d '[]"' | tr , '\n' | sed 's/^/palantarr-/'
             bash .github/scripts/plugins.sh wasm | sed 's/.*/palantarr-plugin-&-wasm/')"
           # shellcheck disable=SC2086
-          node .github/scripts/check-public.mjs "ghcr.io/${GITHUB_REPOSITORY_OWNER}/images" "${GITHUB_REF_NAME#v}" $names
+          node .github/scripts/check-public.mjs "ghcr.io/${GITHUB_REPOSITORY_OWNER}/images" "$TAG" $names
+        env:
+          TAG: ${{ needs.components.outputs.tag }}
+
+  # Main's word that a commit was tested with nothing narrowed, and every
+  # image of it published, signed: what a release of it is made from
+  # (built-on-main). A commit that sets a version is (code-changed.sh's
+  # `full`).
+  tested-in-full:
+    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && github.ref == 'refs/heads/main' && needs.changes.outputs.full == 'true' }}
+    needs: [changes, rust, rust-windows, supply-chain, web, charts, workspace, images, public]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: echo "$GITHUB_SHA is tested in full, and its images published"
 
   # The registry index a release's apps carry: its plugins, each by the
   # digest its version tag has. After the images that carry one of their own,
   # so the store's is among them.
   release-index:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [images, indexed-images]
+    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
+    needs: [images, stamped-images]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -270,8 +367,8 @@ jobs:
   # tag can move), packaged once: chart-stack installs these, and
   # publish-charts pushes them as they are.
   package-charts:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [charts, images, indexed-images]
+    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
+    needs: [charts, images, stamped-images]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -295,11 +392,10 @@ jobs:
             helm package "$c" --version "$version" --app-version "$version" -d dist
           done
       # What's pushed, checked as it is: packaged, every image pinned, each
-      # to the digest of the commit's image chart-stack's `verify` runs
-      # (the images job's `type=sha` tag: sha-<7 characters>).
+      # to the digest of the image chart-stack's `verify` runs.
       - run: |
           bash .github/scripts/check-chart-pinned.sh dist \
-            "ghcr.io/${GITHUB_REPOSITORY_OWNER}/images" "sha-${GITHUB_SHA::7}"
+            "ghcr.io/${GITHUB_REPOSITORY_OWNER}/images" "${GITHUB_REF_NAME#v}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: charts
@@ -314,7 +410,7 @@ jobs:
     if: >-
       ${{ !failure() && !cancelled() && needs.changes.outputs.code == 'true' &&
       (startsWith(github.ref, 'refs/tags/v') || needs.changes.outputs.deploy == 'true') }}
-    needs: [changes, workspace, images, indexed-images, package-charts]
+    needs: [changes, components, workspace, images, stamped-images, package-charts]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -351,10 +447,10 @@ jobs:
         env:
           CACHE_FROM: gha
           PALANTARR_OBSERVABILITY: "false"
-      # The images job's `type=sha` tag: sha-<7 characters>.
       - if: github.event_name != 'pull_request'
-        run: PALANTARR_IMAGES_TAG="sha-${GITHUB_SHA::7}" ./palantarr.sh verify
+        run: ./palantarr.sh verify
         env:
+          PALANTARR_IMAGES_TAG: ${{ needs.components.outputs.tag }}
           PALANTARR_IMAGES_FROM: ghcr.io/${{ github.repository_owner }}/images
           PALANTARR_OBSERVABILITY: "false"
 
@@ -366,7 +462,7 @@ jobs:
     if: >-
       ${{ !failure() && !cancelled() && needs.changes.outputs.code == 'true' &&
       (startsWith(github.ref, 'refs/tags/v') || needs.changes.outputs.deploy == 'true') }}
-    needs: [changes, workspace, images, indexed-images]
+    needs: [changes, components, workspace, images, stamped-images]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -396,21 +492,19 @@ jobs:
         run: ./palantarr.sh build server-wasm web plugin-registry plugin-demo-books plugin-demo-manga-comics
         env:
           CACHE_FROM: gha
-          PALANTARR_TAG: check
-      # Otherwise the images job's `type=sha` tag: sha-<7 characters>.
+          PALANTARR_TAG: ${{ needs.components.outputs.tag }}
       - run: |
-          tag="sha-${GITHUB_SHA::7}"
-          [ "$GITHUB_EVENT_NAME" != pull_request ] || tag=check
-          PALANTARR_TAG="$tag" bash .github/scripts/check-compose-stack.sh ${BUNDLE:+"$BUNDLE"}
-          PALANTARR_TAG="$tag" bash .github/scripts/check-app-login.sh
+          bash .github/scripts/check-compose-stack.sh ${BUNDLE:+"$BUNDLE"}
+          bash .github/scripts/check-app-login.sh
         env:
+          PALANTARR_TAG: ${{ needs.components.outputs.tag }}
           BUNDLE: ${{ startsWith(github.ref, 'refs/tags/v') && 'dist/palantarr' || '' }}
 
   # Charts go to ghcr.io/palantarr/charts on version tags, signed with
   # cosign: the packages chart-stack installed.
   publish-charts:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [charts, images, indexed-images, public, package-charts, chart-stack, compose-stack]
+    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
+    needs: [charts, images, stamped-images, public, package-charts, chart-stack, compose-stack]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -510,7 +604,7 @@ jobs:
   # none of it can read the key. KEY is its certificate, which is public: with
   # any other, no one could update, so the release goes without the app.
   android-sign:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
     needs: [android]
     permissions:
       contents: read
@@ -556,8 +650,8 @@ jobs:
   # The release's Compose files, its images pinned by digest, with the
   # overlays and their config, as one bundle: palantarr-compose.tar.gz.
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [images, indexed-images, publish-charts, chart-stack, compose-stack]
+    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
+    needs: [images, stamped-images, publish-charts, chart-stack, compose-stack]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -589,7 +683,7 @@ jobs:
   # other apps', its job holds no right to write: what compiles (any
   # dependency's build script) could use it. release-apps attaches them.
   linux-app:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
     needs: [release-index]
     permissions:
       contents: read
@@ -620,7 +714,7 @@ jobs:
   # tags, unsigned: signing them needs the project's code-signing
   # certificates.
   desktop-apps:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: ${{ !failure() && !cancelled() && !contains(needs.*.result, 'skipped') && startsWith(github.ref, 'refs/tags/v') }}
     needs: [release-index]
     permissions:
       contents: read

@@ -4,7 +4,9 @@
 # ci.yml installs the tools; elsewhere crap.sh brings its own in a
 # container, and the rest are the dev loop's.
 #
-#   bash .github/scripts/ci.sh <rust|rust-lints|rust-hosted|rust-tests|rust-windows|desktop|supply-chain|web|charts>...
+#   bash .github/scripts/ci.sh <rust|rust-lints|rust-hosted|rust-tests[-<share>]|rust-scores|rust-plugins|rust-windows[-<share>]|desktop|supply-chain|web|charts>...
+#   bash .github/scripts/ci.sh --changed [<base>]   the jobs and crates a change since <base>
+#                                                   (origin/main) can affect, committed or not
 #
 # The stack jobs (chart-stack, compose-stack) need images: `./palantarr.sh
 # verify` and check-compose-stack.sh run them.
@@ -18,64 +20,93 @@ cd "$REPO"
 # shellcheck source=.github/scripts/lib/step.sh
 . "$HERE/lib/step.sh"
 
-# CI runs its parts side by side, each on a machine of its own.
+# CI runs its parts side by side, each on a machine of its own, the tests
+# shared out between several (rust-tests-<share>), whose coverage rust-scores
+# then holds together. Each but rust_plugins checks only PALANTARR_CRATES,
+# when it's set: the crates a change can affect (lib/affected.mjs).
 rust() {
   rust_lints
   rust_hosted
   rust_tests
+  rust_plugins
 }
 
 rust_lints() {
+  local usual others server hosted components tool
+  usual="$(usual_members)"
+  others="$(other_members)"
+  server="$(checked palantarr-server)"
+  # shellcheck disable=SC2046
+  hosted="$(checked $(hosted_tests))"
+  # shellcheck disable=SC2046
+  components="$(checked $(wasm_plugins))"
   step bash .github/scripts/fmt.sh
   # The services (the workspace's default members); the desktop app needs a
   # webview toolkit and builds on its own.
-  step cargo clippy --locked --all-targets -- -D warnings
-  step cargo clippy --locked -p palantarr-server --all-targets --features plugin-host -- -D warnings
+  # shellcheck disable=SC2086
+  step_for "$usual" cargo clippy --locked $usual --all-targets -- -D warnings
+  step_for "$server" cargo clippy --locked -p palantarr-server --all-targets --features plugin-host -- -D warnings
   # What a lifted repository builds from here (lifted.sh), each alone: with
   # others, their features hide one it doesn't ask for.
-  step cargo clippy --locked -p palantarr-conformance --bins -- -D warnings
-  step cargo clippy --locked -p palantarr-plugin-registry --bins -- -D warnings
+  tool="$(checked palantarr-conformance)"
+  step_for "$tool" cargo clippy --locked -p palantarr-conformance --bins -- -D warnings
+  tool="$(checked palantarr-plugin-registry)"
+  step_for "$tool" cargo clippy --locked -p palantarr-plugin-registry --bins -- -D warnings
   # The members that aren't default ones, the live tests among them, are
   # held to the same lints. What only Linux compiles is compiled in crap.sh's
   # container on another machine.
-  local others
-  others="$(other_members)"
   # shellcheck disable=SC2086
-  step cargo clippy --locked $others --all-targets --all-features -- -D warnings
+  step_for "$others" cargo clippy --locked $others --all-targets --all-features -- -D warnings
   # And those of plugins hosted as components, off by default.
-  # shellcheck disable=SC2046
-  step cargo clippy --locked $(hosted_tests) --all-targets --features plugin-host -- -D warnings
+  # shellcheck disable=SC2086
+  step_for "$hosted" cargo clippy --locked $hosted --all-targets --features plugin-host -- -D warnings
   # And those of every WASI 0.2 plugin component.
-  # shellcheck disable=SC2046
-  step cargo clippy --locked --target wasm32-wasip2 --lib $(wasm_plugins) -- -D warnings
+  # shellcheck disable=SC2086
+  step_for "$components" cargo clippy --locked --target wasm32-wasip2 --lib $components -- -D warnings
 }
 
 # The in-process host, running every WASI 0.2 plugin component.
 rust_hosted() {
+  local hosted components
   # shellcheck disable=SC2046
-  step cargo build --locked --target wasm32-wasip2 --lib $(wasm_plugins)
+  hosted="$(checked $(hosted_tests))"
   # shellcheck disable=SC2046
-  step cargo test --locked $(hosted_tests) --features plugin-host $(hosted_only)
+  components="$(checked $(wasm_plugins))"
+  # shellcheck disable=SC2086
+  step_for "$components" cargo build --locked --target wasm32-wasip2 --lib $components
+  # shellcheck disable=SC2046,SC2086
+  step_for "$hosted" cargo test --locked $hosted --features plugin-host $(hosted_only)
 }
 
+# The tests, measured: no function's CRAP score rises. A share of them ($1)
+# is only measured, its scores rust_scores' to hold.
 rust_tests() {
-  # One build serves the tests (doc tests too), their coverage and every
-  # binary the checks run: cargo-llvm-cov's environment instruments
-  # palantarr's own crates in an ordinary build. Elsewhere crap.sh measures
-  # in a container of its own.
-  if [ -n "${CI:-}" ]; then eval "$(cargo llvm-cov show-env --sh)"; fi
-  # The tests, measured: no function's CRAP score rises.
-  step bash .github/scripts/crap.sh --check
+  if [ -n "${1:-}" ]; then
+    step bash .github/scripts/crap.sh --measure "$1"
+  else
+    step bash .github/scripts/crap.sh --check
+  fi
+}
+
+# The scores of what the shares measured (crap.sh's MEASURED).
+rust_scores() { step bash .github/scripts/crap.sh --measured --check; }
+
+# What compares files across the repository with what the plugins say, and
+# holds each to the contract: for any change, as no crate says it's read.
+rust_plugins() {
   other_case
+  local of
   # The contract's and the server API's reference pages match their types.
   # And each thing a manifest can hold is a feature, or may be dropped.
-  step cargo test --locked -p palantarr-sdk --features schema --test reference --test features
-  step cargo test --locked -p palantarr-api --features schema --test reference --test openapi
-  # The registry's index: valid, every icon there.
-  step cargo run --locked -q -p palantarr-plugin-registry -- check registry/index.yaml
+  of="$(checked palantarr-sdk)"
+  step_for "$of" cargo test --locked -p palantarr-sdk --features schema --test reference --test features
+  of="$(checked palantarr-api)"
+  step_for "$of" cargo test --locked -p palantarr-api --features schema --test reference --test openapi
   # What each plugin offers, in the index, the deployment files and the
   # demo, is what the plugins say; every plugin serves its guides.
   step cargo build --locked --bins
+  # The registry's index: valid, every icon there.
+  step cargo run --locked -q -p palantarr-plugin-registry -- check registry/index.yaml
   step node .github/scripts/registry-index.mjs --check
   step node .github/scripts/listing-pictures.mjs
   step node .github/scripts/plugin-files.mjs --check
@@ -87,16 +118,24 @@ rust_tests() {
   python_plugin
   # Every plugin that ships, as built above, registered and checked.
   step bash .github/scripts/conformance.sh
-  # What the instrumented binaries since the report profiled isn't read.
-  if [ -n "${CI:-}" ]; then step cargo llvm-cov clean --profraw-only; fi
 }
 
 # What moves files, and the managers' long runs, on a disk that takes case
-# the other way too: Linux's own heeds it, Windows' ignores it.
+# the other way too: Linux's own heeds it, Windows' ignores it. Of any crate
+# with a test of those names, those tests and its own.
 other_case() {
-  step bash .github/scripts/other-case.sh cargo test --locked -p palantarr-file-ops \
-    --package=palantarr-plugin-palantarr-{comics,games,movies,tv} -p palantarr-managers-tests \
-    --lib --test replacing --test histories --test long_run
+  local t crate crates="" targets=""
+  for t in {crates,plugins,tests}/*/tests/{replacing,histories,long_run}.rs; do
+    [ -f "$t" ] || continue
+    # shellcheck disable=SC2046
+    crate="$(checked $(package "${t%/tests/*}/Cargo.toml"))"
+    [ -n "$crate" ] || continue
+    crates+=" $crate"
+    t="${t##*/}"
+    targets+=" --test ${t%.rs}"
+  done
+  # shellcheck disable=SC2086
+  step_for "$crates" bash .github/scripts/other-case.sh cargo test --locked $crates --lib $targets
 }
 
 # A plugin in a second language: its own tests, then held to the contract,
@@ -111,11 +150,15 @@ python_plugin() {
   return "$rc"
 }
 
-# A Windows checkout (core.autocrlf) builds and tests the same as Linux.
+# A Windows checkout (core.autocrlf) builds and tests the same as Linux:
+# all of it, or a share ($1), the first with what's run once.
 rust_windows() {
+  local usual
+  usual="$(usual_members "$@")"
   step bash .github/scripts/check-lf.sh
-  step cargo test --locked
-  other_case
+  # shellcheck disable=SC2086
+  step_for "$usual" cargo test --locked $usual
+  [ "${1:-1}" != 1 ] || other_case
 }
 
 # The desktop app and its tests, where its webview toolkit is: a machine's
@@ -211,14 +254,30 @@ charts() {
   done
 }
 
-[ $# -gt 0 ] || { sed -n '2,10p' "$0"; exit 2; }
+[ $# -gt 0 ] || { sed -n '2,12p' "$0"; exit 2; }
+if [ "$1" = --changed ]; then
+  said="$(bash .github/scripts/code-changed.sh "$(git merge-base HEAD "${2:-origin/main}")")"
+  echo "$said"
+  is() { grep -qx "$1" <<<"$said"; }
+  set -- web
+  # What the charts and the documents' examples are held to isn't code.
+  is charts=false || set -- "$@" charts supply-chain
+  PALANTARR_CRATES="$(sed -n 's/^crates=//p' <<<"$said")"
+  export PALANTARR_CRATES
+  [ -z "$(checked palantarr-desktop)" ] || set -- "$@" desktop
+  is rust=false || set -- "$@" rust
+fi
 for job in "$@"; do
   case "$job" in
     rust) rust ;;
     rust-lints) rust_lints ;;
     rust-hosted) rust_hosted ;;
     rust-tests) rust_tests ;;
+    rust-tests-[1-9]) rust_tests "${job##*-}" ;;
+    rust-scores) rust_scores ;;
+    rust-plugins) rust_plugins ;;
     rust-windows) rust_windows ;;
+    rust-windows-[1-9]) rust_windows "${job##*-}" ;;
     desktop) desktop ;;
     supply-chain) supply_chain ;;
     web) web ;;

@@ -4,13 +4,17 @@
 //   cargo llvm-cov --json        region coverage per function
 //   rust-code-analysis-cli -O json   cyclomatic complexity per function
 //
-// node crap.mjs <cov.json> <rca-dir> [--top N] [--json] [--check | --update]
+// node crap.mjs <cov-dir> <rca-dir> [--top N] [--json] [--check | --update]
 //
-// --check holds the scores to the baseline (BACKLOG 163); --update writes it.
+// <cov-dir> has a cov-*.json for each share of the tests (crap.sh): a region any
+// of them ran is covered. Scores are of the crates whose every test ran
+// (PALANTARR_CRATES, lib/affected.mjs). --check holds the scores to the baseline (BACKLOG 163); --update writes it.
 
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
+import { here, whollyTested } from "./lib/affected.mjs";
+import { checked, metadata } from "./lib/members.mjs";
 
 const CODE_REGION = 0;
 /** The checked-in scores: every function at or over LIMIT. */
@@ -23,23 +27,31 @@ const NOISE = 1;
 if (import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv.slice(2));
 
 function main(argv) {
-  const [covPath, rcaDir, ...rest] = argv;
-  if (!covPath || !rcaDir) {
-    console.error("usage: node crap.mjs <cov.json> <rca-dir> [--top N] [--json] [--check | --update]");
+  const [covDir, rcaDir, ...rest] = argv;
+  if (!covDir || !rcaDir) {
+    console.error("usage: node crap.mjs <cov-dir> <rca-dir> [--top N] [--json] [--check | --update]");
     process.exit(2);
   }
-  const rows = scores(JSON.parse(readFileSync(covPath, "utf8")), rcaDir);
+  const covs = readdirSync(covDir).filter((f) => /^cov-.*\.json$/.test(f)).map((f) => JSON.parse(readFileSync(join(covDir, f), "utf8")));
+  const of = scored();
+  const rows = scores(covs, rcaDir).filter((r) => of(r.path));
+  if (rows.length === 0 && !checked("all")) {
+    console.log("ok   no crate's every test ran: no score to hold");
+    return;
+  }
   if (rows.length === 0) {
     console.error("no functions joined: check the coverage report and the complexity directory");
     process.exit(1);
   }
   if (rest.includes("--update")) {
-    const kept = rows.filter((r) => r.crap >= LIMIT).map(({ path, name, crap }) => ({ path, name, crap: Math.round(crap) }));
+    const scored = rows.filter((r) => r.crap >= LIMIT).map(({ path, name, crap }) => ({ path, name, crap: Math.round(crap) }));
+    const others = JSON.parse(readFileSync(BASELINE, "utf8")).filter((b) => !of(b.path));
+    const kept = [...scored, ...others].sort((a, b) => b.crap - a.crap);
     writeFileSync(BASELINE, `${JSON.stringify(kept, null, 2)}
 `);
     console.log(`${BASELINE}: ${kept.length} functions at CRAP ${LIMIT} or more`);
   } else if (rest.includes("--check")) {
-    const problems = ratchet(JSON.parse(readFileSync(BASELINE, "utf8")), rows);
+    const problems = ratchet(JSON.parse(readFileSync(BASELINE, "utf8")).filter((b) => of(b.path)), rows);
     for (const p of problems) console.log(`FAIL ${p}`);
     if (problems.length) process.exit(1);
     console.log(`ok   ${rows.length} functions, no CRAP score risen`);
@@ -49,6 +61,17 @@ function main(argv) {
     const i = rest.indexOf("--top");
     table(rows, Number(i === -1 ? 40 : rest[i + 1]));
   }
+}
+
+/** Whether a file's functions are scored: everything's with every crate
+ *  tested, else those of the crates whose every test ran. */
+function scored() {
+  if (checked("all")) return () => true;
+  const said = metadata();
+  const crates = here(said);
+  const tested = said.packages.filter((p) => checked(p.name)).map((p) => p.name);
+  const folders = whollyTested(crates, tested).map((name) => `${crates.get(name).folder}/`);
+  return (path) => folders.some((f) => path.startsWith(f));
 }
 
 function table(rows, top) {
@@ -64,8 +87,8 @@ ${rows.length} functions; CRAP > 30: ${over(30)}; > 100: ${over(100)}`);
 }
 
 /** Every function's score, riskiest first. */
-function scores(cov, rcaDir) {
-  const covered = regionsByFile(cov);
+function scores(covs, rcaDir) {
+  const covered = regionsByFile(covs);
   const rows = [];
   for (const file of jsonFiles(rcaDir)) {
     const path = relative(rcaDir, file).split(sep).join("/").replace(/\.json$/, "");
@@ -124,9 +147,9 @@ export function ratchet(baseline, rows) {
 // --- Coverage ---
 
 // file → regions [{start, end, hit}], deduplicated across generic instantiations.
-function regionsByFile(cov) {
+export function regionsByFile(covs) {
   const byFile = new Map();
-  for (const fn of cov.data[0].functions) {
+  for (const fn of covs.flatMap((cov) => cov.data[0].functions)) {
     for (const [ls, cs, le, ce, count, fileId, , kind] of fn.regions) {
       if (kind !== CODE_REGION) continue;
       const file = fn.filenames[fileId].split("\\").join("/");

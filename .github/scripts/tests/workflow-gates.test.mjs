@@ -7,6 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { PROOF } from "../built-on-main.mjs";
 import "../lib/own-git.mjs";
 
 const read = (f) => fs.readFileSync(`.github/workflows/${f}`, "utf8");
@@ -56,7 +57,7 @@ test("a release's apps say its version, and carry its index, pinned to its own p
   const all = jobs(read("ci.yml"));
   const index = all["release-index"];
   assert.ok(index, "a job pins the index");
-  assert.ok(index.needs.includes("indexed-images"), "once every image it names is pushed");
+  assert.ok(index.needs.includes("stamped-images"), "once every image it names is pushed");
   assert.match(index.text, /pin-digests\.mjs --index registry\/index\.yaml "\$\{GITHUB_REF_NAME#v\}" >/);
   for (const name of ["android", "linux-app", "desktop-apps"]) {
     const { needs, text } = all[name];
@@ -107,7 +108,7 @@ test("the stack check runs alone, on images already published, as a release runs
 
 test("the images' compile runs beside the tests, not after them", () => {
   const { workspace, images, build } = jobs(read("ci.yml"));
-  assert.deepEqual(workspace.needs, ["changes"], "it fills a cache, and publishes nothing");
+  assert.deepEqual(workspace.needs, ["changes", "built-on-main"], "it fills a cache, and publishes nothing");
   assert.deepEqual(workspace.writes, []);
   for (const job of [images, build]) assert.ok(job.needs.includes("rust"), "what comes of it waits for the tests");
 });
@@ -146,8 +147,9 @@ test("a release's charts are the ones its stack check installed", () => {
   const packaged = all["package-charts"];
   assert.ok(packaged, "a job packages the charts");
   assert.match(packaged.text, /helm package/);
-  assert.match(packaged.text, /check-chart-pinned\.sh dist \\\n\s+"ghcr\.io\/[^"]+" "sha-\$\{GITHUB_SHA::7\}"/,
-    "each pinned digest is the commit's image's, the one verify runs");
+  assert.match(packaged.text, /check-chart-pinned\.sh dist \\\n\s+"ghcr\.io\/[^"]+" "\$\{GITHUB_REF_NAME#v\}"/,
+    "each pinned digest is the release's image's");
+  assert.match(all["chart-stack"].text, /PALANTARR_IMAGES_TAG: \$\{\{ needs\.components\.outputs\.tag \}\}/, "the one verify runs");
   assert.ok(all["chart-stack"].needs.includes("package-charts"), "the stack check waits for the packages");
   assert.match(all["chart-stack"].text, /PALANTARR_CHART=/, "verify installs the packaged chart");
   const publish = all["publish-charts"];
@@ -204,7 +206,7 @@ const BUILD_AND_WRITE = {
 };
 
 /** The scripts a job that writes may run: each builds nothing. */
-const WRITERS_RUN = ["compose-bundle.sh", "install-oras.sh", "pin-digests.mjs", "plugins.sh", "signed-version.sh"];
+const WRITERS_RUN = ["compose-bundle.sh", "install-oras.sh", "pin-digests.mjs", "plugins.sh", "promote.mjs", "signed-version.sh"];
 
 test("no job with a right to write builds: a dependency's code never holds a token that does", () => {
   const found = [];
@@ -261,7 +263,7 @@ test("what a build says of itself reaches the signing step short enough for an e
 });
 
 /** What needs a right to write: pushing to the registry, and signing. */
-const NEEDS = { packages: /registry: ghcr\.io[\s\S]*(push: |docker push|helm push|oras push)/, "id-token": /cosign sign/ };
+const NEEDS = { packages: /registry: ghcr\.io[\s\S]*(push: |docker push|helm push|oras push)/, "id-token": /cosign sign|promote\.mjs/ };
 
 test("a job that pushes or signs may, and so may each that calls its workflow", () => {
   let found = 0;
@@ -311,8 +313,8 @@ test("the phone app's every release has the one key, which nothing built can rea
 });
 
 test("images.yml signs only palantarr's own repository's builds, whoever calls it", () => {
-  const signing = Object.entries(jobs(read("images.yml"))).filter(([, job]) => /cosign sign/.test(code(job)));
-  assert.ok(signing.length, "something signs");
+  const signing = Object.entries(jobs(read("images.yml"))).filter(([, job]) => /cosign-installer@/.test(code(job)));
+  assert.deepEqual(signing.map(([name]) => name), ["images", "wasm-plugins", "promote"]);
   for (const [name, job] of signing) {
     const guard = code(job).search(/github\.repository != 'palantarr\/palantarr'/);
     assert.ok(guard > 0, `${name} refuses another repository's build`);
@@ -327,7 +329,8 @@ test("every signature binds a version: a release's, or main-<commit>", () => {
   for (const sign of signs) {
     assert.match(sign, /cosign sign --yes -a "org\.opencontainers\.image\.version=\$\{version\}" /);
   }
-  assert.equal(images.match(/version="\$\(bash \.github\/scripts\/signed-version\.sh\)"/g).length, 2);
+  // The third is promote.mjs's, which signs with it (promote.test.mjs).
+  assert.equal(images.match(/version="\$\(bash \.github\/scripts\/signed-version\.sh\)"/g).length, 3);
 
   const sha = "0123456789abcdef0123456789abcdef01234567";
   assert.equal(signedVersion("refs/heads/main", sha), `main-${sha}`);
@@ -399,4 +402,46 @@ test("a deployed stack is tried at a release, and otherwise only for a change to
     assert.match(when, /\(startsWith\(github\.ref, 'refs\/tags\/v'\) \|\| needs\.changes\.outputs\.deploy == 'true'\)/, name);
     assert.doesNotMatch(when, /event_name/, `${name}: a push is no different from a pull request`);
   }
+});
+
+/** A job's condition, on one line. */
+const when = (job) => job.text.match(/^    if: (?:>-\n)?((?:.*\n)(?:      .*\n)*)/m)?.[1].replace(/\s+/g, " ").trim() ?? "";
+
+test("a release publishes main's build only once main's run tested it in full and published it", () => {
+  const all = jobs(read("ci.yml"));
+  const proof = all[PROOF];
+  for (const n of ["rust", "rust-windows", "supply-chain", "web", "charts", "images", "public"]) {
+    assert.ok(proof.needs.includes(n), `${PROOF} waits for ${n}`);
+  }
+  assert.match(when(proof), /!failure\(\) && !cancelled\(\) && !contains\(needs\.\*\.result, 'skipped'\)/, "each ran, and passed");
+  assert.match(when(proof), /github\.ref == 'refs\/heads\/main' && needs\.changes\.outputs\.full == 'true'/, "with nothing narrowed");
+  const built = all["built-on-main"];
+  assert.match(code(built), /signed-version\.sh[\s\S]*built-on-main\.mjs "\$GITHUB_REPOSITORY" "\$GITHUB_SHA"/);
+  assert.match(code(all.images), /promote: \$\{\{ needs\.built-on-main\.outputs\.promote == 'true' \}\}/);
+  assert.match(when(all.images), /outputs\.promote == 'true' \|\| \(needs\.rust\.result == 'success' && needs\.rust-windows\.result == 'success'/,
+    "or its own run's tests passed");
+});
+
+test("what main built and tested isn't built or tested again for its release", () => {
+  const all = jobs(read("ci.yml"));
+  for (const name of ["rust-parts", "rust", "rust-windows", "workspace"]) {
+    assert.ok(all[name].needs.includes("built-on-main"), name);
+    assert.match(when(all[name]), /needs\.built-on-main\.outputs\.promote != 'true'/, name);
+  }
+  const images = jobs(read("images.yml"));
+  for (const name of ["images", "wasm-build", "wasm-plugins"]) assert.match(when(images[name]), /!inputs\.promote/, name);
+  assert.equal(when(images.promote), "inputs.promote");
+});
+
+test("a release's job runs only once each it needs ran and passed, a skipped one being neither", () => {
+  const all = jobs(read("ci.yml"));
+  for (const name of ["stamped-images", "release-index", "package-charts", "publish-charts", "android-sign", "release", "linux-app", "desktop-apps"]) {
+    assert.match(when(all[name]), /!failure\(\) && !cancelled\(\) && !contains\(needs\.\*\.result, 'skipped'\) && startsWith\(github\.ref, 'refs\/tags\/v'\)/, name);
+  }
+});
+
+test("main's images are tagged by commit and a release's aren't: that tag goes on naming main's build", () => {
+  const images = jobs(read("images.yml"));
+  assert.match(images.images.text, /type=sha,enable=\$\{\{ !startsWith\(github\.ref, 'refs\/tags\/'\) \}\}/);
+  assert.match(images["wasm-plugins"].text, /tag="main,sha-\$\{GITHUB_SHA::7\}"/, "the Wasm components too");
 });

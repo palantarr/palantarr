@@ -13,9 +13,29 @@ const part = (name) => ci.slice(ci.indexOf(`\n${name}() {`), ci.indexOf("\n}\n",
 
 test("the in-process host's tests are a part of their own, and the coverage build makes nothing twice", () => {
   assert.match(part("rust_hosted"), /\$\(hosted_only\)/);
-  const measured = part("rust_tests");
-  assert.ok(measured.indexOf("cargo llvm-cov show-env") > 0);
-  assert.doesNotMatch(measured.slice(0, measured.indexOf("crap.sh")), /step cargo/, "crap.sh begins by clearing what's built");
+  assert.doesNotMatch(part("rust_tests"), /step cargo/, "crap.sh begins by clearing what's built");
+});
+
+test("what compares files across the repository runs whatever changed", () => {
+  const always = part("rust_plugins").split("\n").filter((l) => /^  step /.test(l)).join("\n");
+  for (const check of ["cargo build --locked --bins", "check registry/index.yaml", "registry-index.mjs", "plugin-files.mjs", "demo-files.mjs", "fields-agree.mjs", "plugin-docs.mjs", "conformance.sh"]) {
+    assert.ok(always.includes(check), check);
+  }
+  assert.doesNotMatch(always, /PALANTARR_CRATES/);
+});
+
+test("with some crates chosen, cargo is asked for those alone", () => {
+  const lib = fileURLToPath(new URL("../lib/step.sh", import.meta.url)).replaceAll("\\", "/");
+  const said = (crates, run) => execFileSync("bash", ["-euo", "pipefail", "-c", `. "${lib}"; ${run}`], { encoding: "utf8", env: { ...process.env, PALANTARR_CRATES: crates } }).trim().split(/\s+/).join(" ");
+  assert.equal(said("", "checked -p a -p b"), "-p a -p b");
+  assert.equal(said("all", "checked a b"), "-p a -p b");
+  assert.equal(said("b c", "checked -p a -p b"), "-p b");
+  assert.equal(said("none", "checked -p a -p b"), "");
+  assert.equal(said("palantarr-xml", "usual_members"), "-p palantarr-xml");
+  assert.equal(said("palantarr-xml", "usual_members 2"), "");
+  assert.equal(said("none", 'step_for "" echo ran'), "");
+  assert.match(said("none", 'step_for "-p a" echo ran'), /ran/);
+  assert.equal(said("palantarr-xml", "hosted_only"), "");
 });
 
 test("every step is timed", () => {
