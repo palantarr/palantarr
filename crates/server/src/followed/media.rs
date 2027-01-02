@@ -3,7 +3,8 @@
 //! its files saved and kept. The webview never goes there: it asks here.
 //!
 //! The server is asked which address that is and what certificates it
-//! shows, behind its login; the address is held to them, and sent nothing
+//! shows, behind its login; the address is held to them (told of none, to
+//! what the device and the user trust), and sent nothing
 //! of the user's but the grant. One that can't be reached is said, or the
 //! server asked again by its own address, as its rule has it.
 
@@ -12,10 +13,10 @@ use palantarr_sdk::sync::Locked as _;
 use reqwest::{Method, Response, StatusCode, Url, header};
 
 use crate::{
+    certificates::{exactly, why},
     downloads::GRANTS,
     follow::{Follow, NoAnswer},
     media_address::{TRY, carries_media},
-    pinned,
 };
 
 /// The path and query asking a file by the server's own address again.
@@ -66,10 +67,10 @@ impl Follow {
             // Its certificate may have changed since.
             let now = self.told(url).await?;
             if now.rule.certificates != told.rule.certificates {
-                return ask(&now).await.map_err(|e| unreached(url, pinned::why(e)));
+                return ask(&now).await.map_err(|e| unreached(url, why(e)));
             }
         }
-        Err(unreached(url, pinned::why(failed)))
+        Err(unreached(url, why(failed)))
     }
 
     /// Whether the media address of `url`, a grant there, is reached from here.
@@ -94,7 +95,7 @@ impl Follow {
         if !at(&rule, url) {
             return Err(wrong(format!("{} doesn't say it's its media address", self.server)));
         }
-        let client = pinned::client(&rule.certificates).map_err(wrong)?;
+        let client = exactly(&rule.certificates, &self.trust).map_err(wrong)?;
         let told = Told { rule, client };
         *self.media.0.locked() = Some(told.clone());
         Ok(told)

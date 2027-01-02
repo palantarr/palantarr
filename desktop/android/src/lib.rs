@@ -11,6 +11,8 @@
 //!   service keeps the process running with the screen off, its
 //!   notification saying so, with a Stop action: the app's `on_stop`
 //!   (the server drained), then the process ends.
+//! - Its own certificate: what the WebView refuses of a server is asked of
+//!   the app ([`certificates`]).
 //! - Apps: the server's launcher reads an installed app's signing
 //!   certificates and starts its intents through it ([`Apps`]).
 //! - The network: whether it's metered, for the user's rules of what's
@@ -28,6 +30,10 @@ use tauri::{
 mod android;
 #[cfg(target_os = "android")]
 pub use android::{Apps, fetching, serving};
+#[cfg(target_os = "android")]
+mod certificates;
+#[cfg(target_os = "android")]
+pub use certificates::certificates;
 
 /// The plugin, for `tauri::Builder::plugin`; `on_stop` is run when the
 /// serving notification's Stop is pressed, before the process ends.

@@ -30,7 +30,9 @@ use axum::{
     response::{IntoResponse, Response},
     routing::{get, post},
 };
+use base64::{Engine as _, engine::general_purpose::STANDARD};
 use palantarr_server::{
+    certificates::{self, Trust},
     follow::Follow,
     start::{self, StartError},
 };
@@ -42,6 +44,7 @@ use crate::{
     probe::{Home, probe},
     sign_in::SignIn,
     suits::Suggests,
+    window_trust::WindowTrust,
 };
 
 /// Where the choice is kept, in the data folder.
@@ -63,17 +66,21 @@ pub enum Choice {
         /// The server's frontend it opens there: an invite's.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         profile: Option<String>,
+        /// What the user said of its certificates.
+        #[serde(default, skip_serializing_if = "Trust::is_none")]
+        trust: Trust,
     },
 }
 
 impl Choice {
     /// The choice, a client's server by its [`address`].
     fn checked(self) -> Result<Choice, String> {
-        let Choice::Client { server, keep_copy, profile } = self else { return Ok(self) };
+        let Choice::Client { server, keep_copy, profile, trust } = self else { return Ok(self) };
         if let Some(profile) = profile.as_deref().filter(|p| !palantarr_sdk::is_valid_frontend_slug(p)) {
             return Err(format!("{profile:?} names no frontend"));
         }
-        Ok(Choice::Client { server: address(&server)?, keep_copy, profile })
+        trust.rule()?;
+        Ok(Choice::Client { server: address(&server)?, keep_copy, profile, trust })
     }
 }
 
@@ -102,11 +109,15 @@ pub struct Device {
     embedded: Option<Embedded>,
     /// The frontend the embedded server was started to open.
     opening: Option<String>,
+    /// What it was started to take of its server's certificates.
+    trusted: Trust,
     problem: Option<String>,
     /// Whether that is another version's data, which can be begun again from.
     old_data: bool,
     /// The user's login at the server a copy is kept of.
     sign_in: Arc<SignIn>,
+    /// What the app's window takes of the server's certificates.
+    window: WindowTrust,
     start: Starter,
     watcher: Watcher,
     /// What the watcher was told last.
@@ -131,9 +142,11 @@ impl Device {
             choice,
             embedded: None,
             opening: None,
+            trusted: Trust::default(),
             problem,
             old_data: false,
             sign_in,
+            window: WindowTrust::default(),
             start,
             watcher,
             said: None,
@@ -202,33 +215,46 @@ impl Device {
     /// again, after a failure, or for another server); stopped for a
     /// client keeping no copy.
     fn act(&mut self) -> Result<(), String> {
+        self.window.follow(match &self.choice {
+            Some(Choice::Client { trust, .. }) => trust.rule()?,
+            _ => Trust::default().rule()?,
+        });
         let follows = match &self.choice {
             Some(Choice::Server) => None,
-            Some(Choice::Client { server, keep_copy: true, profile }) => Some((server.clone(), profile.clone())),
+            Some(Choice::Client { server, keep_copy: true, profile, trust }) => {
+                Some(((server.clone(), trust.clone()), profile.clone()))
+            }
             Some(Choice::Client { keep_copy: false, .. }) | None => {
                 self.stop();
                 return Ok(());
             }
         };
         let (server, profile) = follows.unzip();
-        self.start_server(server.as_deref(), profile.flatten())
+        self.start_server(server.as_ref().map(|(server, trust)| (server.as_str(), trust)), profile.flatten())
     }
 
     /// Starts the embedded server following `follows`, to open its frontend
-    /// `profile`, unless it's running so already; a failure is said to the page, and choosing again retries.
-    fn start_server(&mut self, follows: Option<&str>, profile: Option<String>) -> Result<(), String> {
+    /// `profile`, its certificates taken as the user said, unless it's
+    /// running so already; a failure is said to the page, and choosing again
+    /// retries.
+    fn start_server(&mut self, follows: Option<(&str, &Trust)>, profile: Option<String>) -> Result<(), String> {
+        let (at, trust) = (follows.map(|f| f.0), follows.map(|f| f.1.clone()).unwrap_or_default());
         match &self.embedded {
-            Some(running) if running.follows.as_deref() == follows && self.opening == profile => return Ok(()),
+            Some(running) if running.follows.as_deref() == at && self.opening == profile && self.trusted == trust => {
+                return Ok(());
+            }
             Some(_) => self.stop(),
             None => {}
         }
         let dir = self.dir.as_deref().map_err(Clone::clone)?;
-        let signed_in = |server: &str| embedded::following(server).signed_in_by(self.sign_in.at(server));
-        let follow = follows.map(|server| signed_in(server).opening(profile.clone()));
-        match (self.start)(dir, follow) {
+        let follow = at.map(|server| {
+            let follow = embedded::following(server).trusting(&trust)?;
+            Ok::<_, String>(follow.signed_in_by(self.sign_in.at(server, &trust)).opening(profile.clone()))
+        });
+        match (self.start)(dir, follow.transpose()?) {
             Ok(server) => {
                 self.embedded = Some(server);
-                self.opening = profile;
+                (self.opening, self.trusted) = (profile, trust);
                 (self.problem, self.old_data) = (None, false);
                 self.tell();
                 Ok(())
@@ -264,11 +290,11 @@ impl Device {
     /// What the page is told: the choice, the embedded server's address,
     /// what can be chosen, what suits it, what went wrong, and how signing in goes.
     fn view(&self) -> Value {
-        let (mode, server, keep_copy, profile) = match &self.choice {
-            None => (None, None, false, None),
-            Some(Choice::Server) => (Some("server"), None, false, None),
-            Some(Choice::Client { server, keep_copy, profile }) => {
-                (Some("client"), Some(server.as_str()), *keep_copy, profile.as_deref())
+        let (mode, server, keep_copy, profile, trust) = match &self.choice {
+            None => (None, None, false, None, None),
+            Some(Choice::Server) => (Some("server"), None, false, None, None),
+            Some(Choice::Client { server, keep_copy, profile, trust }) => {
+                (Some("client"), Some(server.as_str()), *keep_copy, profile.as_deref(), Some(trust))
             }
         };
         json!({
@@ -276,6 +302,7 @@ impl Device {
             "server": server,
             "keep_copy": keep_copy,
             "profile": profile,
+            "trust": trust,
             "local": self.embedded.as_ref().map(|e| e.url.as_str()),
             "offers": ["server", "client", "keep_copy"],
             "suggests": Suggests::here(),
@@ -327,6 +354,11 @@ impl Endpoint {
         self.device.lock().ok().and_then(|d| d.app_name())
     }
 
+    /// What the window takes of the server's certificates, as it changes.
+    pub fn window(&self) -> Option<WindowTrust> {
+        self.device.lock().ok().map(|d| d.window.clone())
+    }
+
     /// Stops the embedded server, if it's running; the endpoint goes with
     /// the app.
     pub fn stop(&self) {
@@ -369,7 +401,7 @@ fn token() -> Result<String, String> {
 }
 
 /// `GET` and `PUT /v1/device`, `POST /v1/device/start`, `.../begin-again`,
-/// `.../login` and `.../probe`, for the app's own origins (CORS) holding the token.
+/// `.../login`, `.../probe` and `.../authority`, for the app's own origins (CORS) holding the token.
 fn router(device: Shared, sign_in: Arc<SignIn>, token: String, home: Home) -> Router {
     Router::new()
         .route("/v1/device", get(read).put(choose))
@@ -378,7 +410,9 @@ fn router(device: Shared, sign_in: Arc<SignIn>, token: String, home: Home) -> Ro
         .route("/v1/device/login", post(login))
         .with_state((device, sign_in, Arc::<str>::from(token.as_str())))
         .route("/v1/device/probe", post(look))
-        .with_state((home, Arc::<str>::from(token)))
+        .with_state((home, Arc::<str>::from(token.as_str())))
+        .route("/v1/device/authority", post(authority))
+        .with_state(Arc::<str>::from(token))
         .layer(palantarr_server::api::cors())
 }
 
@@ -443,6 +477,32 @@ async fn begin_again(State((device, _, token)): State<Ctx>, headers: HeaderMap) 
 #[derive(Deserialize)]
 struct ServerAt {
     server: String,
+    /// What the user said of its certificates.
+    #[serde(default)]
+    trust: Trust,
+}
+
+/// A file that may be an authority's certificate, in base64.
+#[derive(Deserialize)]
+struct Given {
+    file: String,
+}
+
+/// The authority whose certificate a file holds: its `name`, `issuer`,
+/// `expires` and `sha256`, to be shown, and its `pem`, to be trusted.
+async fn authority(State(token): State<Arc<str>>, headers: HeaderMap, Json(given): Json<Given>) -> Response {
+    if !allowed(&headers, &token) {
+        return refused(StatusCode::UNAUTHORIZED, "not the app's page");
+    }
+    let file = STANDARD.decode(&given.file).map_err(|e| format!("the file didn't arrive whole: {e}"));
+    match file.and_then(|file| certificates::read_authority(&file)) {
+        Ok((pem, shown)) => {
+            let mut said = json!(shown);
+            said["pem"] = json!(pem);
+            Json(said).into_response()
+        }
+        Err(e) => refused(StatusCode::BAD_REQUEST, &e),
+    }
 }
 
 /// Starts signing in to a server (see [`SignIn::begin`]): what to show is
@@ -455,7 +515,7 @@ async fn login(State((device, sign_in, token)): State<Ctx>, headers: HeaderMap, 
         Ok(server) => server,
         Err(e) => return refused(StatusCode::BAD_REQUEST, &e),
     };
-    if let Err(e) = sign_in.begin(&server).await {
+    if let Err(e) = sign_in.begin(&server, &at.trust).await {
         tracing::warn!(%server, error = %e, "signing in to a server didn't start");
         return refused(StatusCode::BAD_GATEWAY, &e);
     }
@@ -468,7 +528,7 @@ async fn look(State((home, token)): State<(Home, Arc<str>)>, headers: HeaderMap,
         return refused(StatusCode::UNAUTHORIZED, "not the app's page");
     }
     match address(&at.server) {
-        Ok(server) => Json(json!({ "answer": probe(&server, &home).await })).into_response(),
+        Ok(server) => Json(probe(&server, &at.trust, &home).await).into_response(),
         Err(e) => refused(StatusCode::BAD_REQUEST, &e),
     }
 }
@@ -497,7 +557,7 @@ async fn with_device(
 #[cfg(test)]
 pub(crate) mod tests {
     use palantarr_sdk::testing::{TempDir, env};
-    use palantarr_server::start;
+    use palantarr_server::{certificates::testing::Authority, start};
 
     use super::*;
 
@@ -534,7 +594,12 @@ pub(crate) mod tests {
     async fn it_says_when_it_starts_and_stops_serving() {
         let tmp = TempDir::new("device-serving");
         let dir = tmp.path().join("data");
-        let copy = Choice::Client { server: "http://palantarr.example".into(), keep_copy: true, profile: None };
+        let copy = Choice::Client {
+            server: "http://palantarr.example".into(),
+            keep_copy: true,
+            profile: None,
+            trust: Trust::default(),
+        };
         let (start, _) = recording();
         let (watcher, said) = watching();
         let mut device = Device::open(Ok(dir.clone()), start, watcher);
@@ -662,7 +727,12 @@ pub(crate) mod tests {
         again.choose(Choice::Server).unwrap();
         // A client without a copy: none running.
         again
-            .choose(Choice::Client { server: "http://palantarr.example".into(), keep_copy: false, profile: None })
+            .choose(Choice::Client {
+                server: "http://palantarr.example".into(),
+                keep_copy: false,
+                profile: None,
+                trust: Trust::default(),
+            })
             .unwrap();
         assert_eq!((&again.view()["local"], &again.view()["keep_copy"]), (&Value::Null, &json!(false)));
         assert_eq!(*started.lock().unwrap(), [Some("http://palantarr.example".to_owned()), None]);
@@ -750,5 +820,53 @@ pub(crate) mod tests {
         assert_eq!(ask(&app, "file:///etc").await.unwrap().status(), StatusCode::BAD_REQUEST);
         let stranger = ask(&reqwest::Client::new(), &there).await.unwrap();
         assert_eq!(stranger.status(), StatusCode::UNAUTHORIZED);
+    }
+
+    /// What the user said of a server's certificates: read, used and kept by
+    /// the endpoint, by the copy kept and by the window; gone with the server.
+    #[tokio::test]
+    async fn a_servers_own_certificate_is_trusted_as_the_user_said_and_for_it_alone() {
+        let (tmp, home) = (TempDir::new("device-trust"), Authority::new("Home"));
+        let health = axum::routing::get(async || Json(json!({ "service": "palantarr-server" })));
+        let at = home.server("127.0.0.1", Router::new().route("/api/v1/health", health)).await;
+        let leaf = home.signs("nas.example.com").0;
+        let (url, shared, app) = endpoint(Device::open(Ok(tmp.path().to_owned()), recording().0, unwatched())).await;
+        let window = shared.lock().unwrap().window.clone();
+        let post = async |to: &str, body: Value| {
+            let r = app.post(format!("{url}/{to}")).json(&body).send().await.unwrap();
+            (r.status(), r.json::<Value>().await.unwrap())
+        };
+        let given = |file: &str| json!({ "file": STANDARD.encode(file) });
+        let (status, read) = post("authority", given(&home.pem())).await;
+        assert_eq!((status, &read["name"]), (StatusCode::OK, &json!("Home")), "{read}");
+        let (status, refused) = post("authority", given("a shopping list")).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST);
+        assert!(refused["error"].as_str().unwrap().contains("no certificate"), "{refused}");
+
+        let trust = json!({ "authority": read["pem"] });
+        let (_, before) = post("probe", json!({ "server": at })).await;
+        assert_eq!(
+            (&before["answer"], &before["shown"]["issuer"]),
+            (&json!("certificate"), &json!("Home")),
+            "{before}"
+        );
+        assert_eq!(post("probe", json!({ "server": at, "trust": trust })).await.1["answer"], "palantarr");
+
+        let choose = async |body: Value| {
+            let r = app.put(&url).json(&body).send().await.unwrap();
+            (r.status(), r.json::<Value>().await.unwrap())
+        };
+        let (status, _) = choose(json!({ "mode": "client", "server": at, "trust": { "authority": "none" } })).await;
+        assert!(!status.is_success(), "one that can't be used isn't kept");
+        let (_, now) = choose(json!({ "mode": "client", "server": at, "trust": trust })).await;
+        assert_eq!(now["trust"], trust, "{now}");
+        assert!(window.takes("nas.example.com", &leaf, &[]));
+        let again = Device::open(Ok(tmp.path().to_owned()), recording().0, unwatched());
+        assert_eq!(again.view()["trust"], trust, "kept");
+        assert!(again.window.takes("nas.example.com", &leaf, &[]), "from the start");
+
+        let (_, now) = choose(json!({ "mode": "client", "server": "https://other.example.com" })).await;
+        assert_eq!(now["trust"], json!({}), "another server's");
+        assert!(!window.takes("nas.example.com", &leaf, &[]));
     }
 }

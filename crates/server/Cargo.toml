@@ -9,7 +9,7 @@ repository.workspace = true
 [features]
 default = []
 # A fake Kubernetes API and an installer against it, for tests here and elsewhere.
-testing = []
+testing = ["dep:rcgen", "dep:tokio-rustls"]
 # In-process WebAssembly (WASI 0.2) plugin host: built into palantarr-server-wasm.
 plugin-host = [
     "dep:http",
@@ -43,6 +43,7 @@ chacha20poly1305.workspace = true
 reqwest = { workspace = true, features = ["stream"] }
 ring.workspace = true
 rustls.workspace = true
+rustls-platform-verifier.workspace = true
 serde.workspace = true
 serde_json = { workspace = true, features = ["raw_value"] }
 serde_ignored.workspace = true
@@ -58,6 +59,9 @@ url.workspace = true
 opentelemetry.workspace = true
 x509-cert.workspace = true
 zip.workspace = true
+# `testing`: certificates made on the spot, and servers showing them.
+rcgen = { workspace = true, optional = true }
+tokio-rustls = { workspace = true, optional = true }
 sigstore-verify.workspace = true
 http = { workspace = true, optional = true }
 http-body-util = { workspace = true, optional = true }

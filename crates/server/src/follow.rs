@@ -75,6 +75,7 @@ use palantarr_sdk::http::encode_component as enc;
 use crate::{
     api::{AppState, error},
     auth::User,
+    certificates::Trust,
     followed::{
         Sent,
         files::{self, Moved},
@@ -90,6 +91,8 @@ pub use crate::followed::{FOLLOW_EVERY, run};
 
 /// The most one answer from the server followed may hold.
 const ANSWER_MAX: usize = 64 << 20;
+/// How long it has to answer, or to take a connection.
+const WAIT: Duration = Duration::from_secs(30);
 /// The changes looked at for what waits to go, at most ([`SyncStatus::pending`]).
 const PENDING_MAX: u32 = 1000;
 
@@ -103,6 +106,12 @@ pub fn client() -> reqwest::ClientBuilder {
         let same = next.previous().last().is_some_and(|from| from.path() == next.url().path());
         if same && next.previous().len() <= REDIRECTS_MAX { next.follow() } else { next.stop() }
     }))
+}
+
+/// The clients to call a server with, and to fetch its files.
+fn clients(trust: &Trust) -> Result<(reqwest::Client, reqwest::Client), String> {
+    let made = |builder| trust.on(builder, None)?.build().map_err(|e| format!("no HTTP client: {e}"));
+    Ok((made(client().timeout(WAIT))?, made(client().connect_timeout(WAIT))?))
 }
 
 /// Whether `r`, answered to a [`client`], is a login's: sent to sign in, or
@@ -141,6 +150,8 @@ pub struct Follow {
     http: reqwest::Client,
     /// For files, which take as long as they take while they keep coming.
     files: reqwest::Client,
+    /// What the user said of its certificates.
+    pub(crate) trust: Trust,
     /// For what's elsewhere, wherever it redirects.
     elsewhere: reqwest::Client,
     /// The copy kept of it, given a folder (see [`crate::offline`]).
@@ -175,9 +186,7 @@ struct Last {
 impl Follow {
     /// Following `server` for the user `owner` here.
     pub fn new(server: &str, owner: &str) -> Self {
-        const WAIT: Duration = Duration::from_secs(30);
-        let http = client().timeout(WAIT).build().unwrap_or_default();
-        let files = client().connect_timeout(WAIT).build().unwrap_or_default();
+        let (http, files) = clients(&Trust::default()).unwrap_or_default();
         let elsewhere = reqwest::Client::builder().timeout(WAIT).build().unwrap_or_default();
         Follow {
             server: server.trim_end_matches('/').to_owned(),
@@ -189,6 +198,7 @@ impl Follow {
             settings_refused: Arc::default(),
             http,
             files,
+            trust: Trust::default(),
             elsewhere,
             offline: None,
             media: Arc::default(),
@@ -200,6 +210,13 @@ impl Follow {
             last: Arc::default(),
             soon: Arc::default(),
         }
+    }
+
+    /// Taking what `trust` says of its certificates, its media address's too.
+    pub fn trusting(mut self, trust: &Trust) -> Result<Self, String> {
+        (self.http, self.files) = clients(trust)?;
+        self.trust = trust.clone();
+        Ok(self)
     }
 
     /// Passing on `value` as `name` with every call: how the user signs in there.

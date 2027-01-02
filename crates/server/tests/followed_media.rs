@@ -21,6 +21,7 @@ use palantarr_api::MediaAddressUpdate;
 use palantarr_sdk::testing::{TempDir, client};
 use palantarr_server::{
     api::{self, AppState},
+    certificates::Trust,
     follow::{self, Follow},
     media_address::Deployed,
     offline,
@@ -111,7 +112,13 @@ impl Setup {
 
     /// A device of a user's following it, signed in by a token.
     async fn device(&self, dir: &Path) -> String {
+        self.device_trusting(dir, &Trust::default()).await
+    }
+
+    async fn device_trusting(&self, dir: &Path, trust: &Trust) -> String {
         let follow = Follow::new(&self.server.ui, "default")
+            .trusting(trust)
+            .unwrap()
             .passing_on("authorization", "Bearer theirs")
             .unwrap()
             .keeping_in(dir, offline::ART_CACHE_DEFAULT)
@@ -199,6 +206,21 @@ async fn a_change_of_certificate_is_announced_or_refused_in_words() {
     let fresh = TempDir::new("media-address-untold");
     let why = said(grant(&s.device(fresh.path()).await).await).await;
     assert!(why.contains(&s.address), "{why}");
+}
+
+/// Told of none, the address goes by what the user said of the server too.
+#[tokio::test]
+async fn what_the_user_trusts_of_a_server_counts_for_its_media_address() {
+    let (s, tmp) = (Setup::new().await, TempDir::new("media-address-trust"));
+    let (tls, print) = certificate();
+    s.show(Some(&tls));
+    s.rule(json!({})).await;
+    let trust = Trust { certificates: [("media".to_owned(), print)].into(), ..Trust::default() };
+    let dev = s.device_trusting(tmp.path(), &trust).await;
+    let minted: Value = grant(&dev).await.json().await.unwrap();
+    let played = client().get(format!("{dev}{}", minted["url"].as_str().unwrap())).send().await.unwrap();
+    assert_eq!(played.bytes().await.unwrap(), FILM);
+    assert!(!s.came.lock().unwrap().is_empty(), "by that address");
 }
 
 #[tokio::test]

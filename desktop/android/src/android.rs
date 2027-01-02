@@ -165,6 +165,11 @@ impl<R: Runtime> Apps<R> {
         Ok(said.allowed)
     }
 
+    /// Has the WebView ask again of the certificates it took.
+    pub fn forget_certificates(&self) -> Result<(), String> {
+        self.0.run_mobile_plugin::<serde_json::Value>("forgetCertificates", ()).map(drop).map_err(|e| e.to_string())
+    }
+
     /// Starts `intent` (its `package`, `action`, and `activity`, `data`,
     /// `mime` and string `extras` where given); why not.
     pub fn start(&self, intent: &impl Serialize) -> Result<(), String> {

@@ -20,7 +20,7 @@ tauri = { version = "2", features = [] }
 jni = { version = "0.22", default-features = false }
 ndk-context = "0.1"
 # The one reqwest's rustls uses: initialised here.
-rustls-platform-verifier = "0.7"
+rustls-platform-verifier.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tracing.workspace = true

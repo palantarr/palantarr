@@ -26,7 +26,10 @@ use std::{
 };
 
 use palantarr_device_login::{self as device_login, DeviceCode, Login, Provider};
-use palantarr_server::follow::{self, SignedIn};
+use palantarr_server::{
+    certificates::Trust,
+    follow::{self, SignedIn},
+};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -109,9 +112,10 @@ impl SignIn {
         self.change(|logins| logins.retain(|at, _| Some(at.as_str()) == server))
     }
 
-    /// The login at `server`, for the server following it.
-    pub fn at(self: &Arc<Self>, server: &str) -> Arc<dyn SignedIn> {
-        Arc::new(At { sign_in: self.clone(), server: server.to_owned() })
+    /// The login at `server`, for the server following it: its certificates,
+    /// and its provider's, taken as `trust` says.
+    pub fn at(self: &Arc<Self>, server: &str, trust: &Trust) -> Arc<dyn SignedIn> {
+        Arc::new(At { sign_in: self.clone(), server: server.to_owned(), trust: trust.clone() })
     }
 
     /// How signing in goes, for the page: its server and step, no token.
@@ -124,11 +128,12 @@ impl SignIn {
     }
 
     /// Starts signing in to `server`, in place of any under way: done at
-    /// once where it has no login, or takes the one kept here.
-    pub async fn begin(self: &Arc<Self>, server: &str) -> Result<(), String> {
+    /// once where it has no login, or takes the one kept here. `trust` is for
+    /// it and its provider.
+    pub async fn begin(self: &Arc<Self>, server: &str, trust: &Trust) -> Result<(), String> {
         *locked(&self.flow) = None;
-        let http = client()?;
-        let kept = self.token(server).await.unwrap_or_else(|e| {
+        let http = client(trust)?;
+        let kept = self.token(server, trust).await.unwrap_or_else(|e| {
             tracing::warn!(error = %e, "the login kept can't be refreshed: signing in anew");
             None
         });
@@ -182,11 +187,11 @@ impl SignIn {
     }
 
     /// The token to call `server` with, refreshed if it's about to lapse.
-    async fn token(&self, server: &str) -> Result<Option<String>, String> {
+    async fn token(&self, server: &str, trust: &Trust) -> Result<Option<String>, String> {
         let _one = self.refreshing.lock().await;
         let Some(login) = locked(&self.kept).get(server).cloned() else { return Ok(None) };
         if !device_login::fresh(&login.id_token) {
-            let next = device_login::current(&client()?, &login)
+            let next = device_login::current(&client(trust)?, &login)
                 .await
                 .map_err(|e| format!("the login at {server} can't be refreshed: {e}"))?;
             self.renewed(server, &login, next);
@@ -227,12 +232,13 @@ impl SignIn {
 struct At {
     sign_in: Arc<SignIn>,
     server: String,
+    trust: Trust,
 }
 
 #[async_trait::async_trait]
 impl SignedIn for At {
     async fn token(&self) -> Result<Option<String>, String> {
-        self.sign_in.token(&self.server).await
+        self.sign_in.token(&self.server, &self.trust).await
     }
 }
 
@@ -242,8 +248,11 @@ fn locked<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-fn client() -> Result<reqwest::Client, String> {
-    follow::client().timeout(Duration::from_secs(30)).build().map_err(|e| format!("no HTTP client: {e}"))
+fn client(trust: &Trust) -> Result<reqwest::Client, String> {
+    trust
+        .on(follow::client().timeout(Duration::from_secs(30)), None)?
+        .build()
+        .map_err(|e| format!("no HTTP client: {e}"))
 }
 
 /// The code as the page shows it; only a web page is ever opened for it.

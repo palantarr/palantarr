@@ -20,6 +20,8 @@ mod probe;
 mod sign_in;
 #[cfg(not(target_os = "ios"))]
 mod suits;
+#[cfg(not(target_os = "ios"))]
+mod window_trust;
 
 #[cfg(not(target_os = "ios"))]
 use tauri::Manager;
@@ -182,13 +184,15 @@ pub fn run() {
             // On Windows and Android, `https://tauri.localhost`: the server
             // trusts the app's origin, and `http://` there is any page on
             // loopback port 80.
+            #[cfg(desktop)]
+            let trust = device.as_ref().and_then(device::Endpoint::window).unwrap_or_default();
             let win = WebviewWindowBuilder::new(app, "main", WebviewUrl::App("app.html".into()))
                 .use_https_scheme(true)
                 .initialization_script(&init_script)
-                .on_document_title_changed(|window, title| {
+                .on_document_title_changed(move |window, title| {
                     #[cfg(desktop)]
                     if !title.trim().is_empty() {
-                        let _ = window.set_title(title.trim());
+                        let _ = window.set_title(&trust.titled(title.trim()));
                     }
                     #[cfg(mobile)]
                     let _ = (window, title);
@@ -210,9 +214,17 @@ pub fn run() {
                         .unwrap_or_else(|| palantarr_server::branding::DEFAULT_APP_NAME.to_owned()),
                 )
                 .inner_size(width, height);
-            win.build()?;
+            let win = win.build()?;
+            #[cfg(target_os = "ios")]
+            let _ = win;
             #[cfg(not(target_os = "ios"))]
             if let Some(device) = device {
+                if let Some(trust) = device.window() {
+                    #[cfg(desktop)]
+                    trust.watch(&win);
+                    #[cfg(target_os = "android")]
+                    trust.watch(win.app_handle());
+                }
                 app.manage(device);
             }
             Ok(())

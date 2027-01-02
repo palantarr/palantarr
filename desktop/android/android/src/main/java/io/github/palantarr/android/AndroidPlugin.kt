@@ -4,7 +4,8 @@
 // server's launcher asks it for an app's signing certificates (`signer`) and
 // starts its intents (`startIntent`), and what's kept offline whether the
 // network is metered (`metered`). Rust calls these; the page can't (no
-// permissions). What the page plays, and pops out, MediaControls has. As the
+// permissions). What certificates its page is shown, Certificates asks Rust
+// about. What the page plays, and pops out, MediaControls has. As the
 // app is left, it has the WebView's cookies written.
 package io.github.palantarr.android
 
@@ -56,10 +57,22 @@ class ServeArgs {
 class AndroidPlugin(private val activity: Activity) : Plugin(activity) {
     /** What the service was last asked to be up for; none, for nothing. */
     private var wanted: Intent? = null
+    private var page: WebView? = null
 
     override fun load(webView: WebView) {
         super.load(webView)
         MediaControls.of(activity, webView)
+        Certificates.watch(webView)
+        page = webView
+    }
+
+    /** What the user trusts changed: the WebView asks again of each. */
+    @Command
+    fun forgetCertificates(invoke: Invoke) {
+        activity.runOnUiThread {
+            page?.clearSslPreferences()
+            invoke.resolve()
+        }
     }
 
     /** The WebView writes its cookies some time after they're set; an app

@@ -13,7 +13,7 @@
 //! address behind its login, and the address serves grants alone
 //! ([`serves`]). A certificate nobody public signed will do: its SHA-256
 //! is told to the apps by the app's address, and they trust that one there
-//! ([`crate::pinned`]). A browser can't be told: it goes by what its device
+//! ([`crate::certificates`]). A browser can't be told: it goes by what its device
 //! trusts, and the page tries the address before it uses it.
 
 use axum::{
