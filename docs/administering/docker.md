@@ -77,12 +77,15 @@ and streams can come by another name, pointing straight at your machine. In
 
 ```dotenv
 PALANTARR_MEDIA_ADDRESS=https://media.example.com
+# Its certificate, if it's self-signed or by an authority of yours:
+PALANTARR_MEDIA_CERT_FILE=./media.crt
 ```
 
 Behind it goes a proxy of yours that ends TLS and passes everything to `web`
 (or to the login's proxy) with the `Host` header, port included, as it came,
 and WebSockets passed on. palantarr answers nothing there but short-lived
-grants. The certificate, what trusts it, and the rest of the rule are as
+grants. The server tells the apps the certificate's
+fingerprint: restart it after a renewal. What trusts the certificate, and the rest of the rule are as
 [on Kubernetes](kubernetes.md#large-media-by-an-address-of-its-own); each
 variable is in [Configuration](configuration.md#large-medias-address).
 

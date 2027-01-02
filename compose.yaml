@@ -82,6 +82,7 @@ services:
       # docker.md). What's left blank of its rule, an admin sets in Settings.
       PALANTARR_MEDIA_ADDRESS: ${PALANTARR_MEDIA_ADDRESS:-}
       PALANTARR_MEDIA_CERT_SHA256: ${PALANTARR_MEDIA_CERT_SHA256:-}
+      PALANTARR_MEDIA_CERT_FILE: ${PALANTARR_MEDIA_CERT_FILE:+/run/palantarr-media/tls.crt}
       PALANTARR_MEDIA_FROM_MB: ${PALANTARR_MEDIA_FROM_MB:-}
       PALANTARR_MEDIA_TYPES: ${PALANTARR_MEDIA_TYPES:-}
       PALANTARR_MEDIA_OUT_OF_REACH: ${PALANTARR_MEDIA_OUT_OF_REACH:-}
@@ -126,6 +127,8 @@ services:
       - server-data:/data
       - plugin-tokens:/run/palantarr
       - secret-key:/run/palantarr-key
+      # The media address's certificate (this machine's path), if given.
+      - ${PALANTARR_MEDIA_CERT_FILE:-/dev/null}:/run/palantarr-media/tls.crt:ro
     networks:
       ui: { aliases: [server-ui] }
       plugins: {}
