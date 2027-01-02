@@ -10648,6 +10648,22 @@ its place; a behaviour fix starts as a failing test (principle 8).
      - Proof: a check installs from those smallest files as the guides have
        them.
 
+290. **The app behind a login that isn't palantarr's** (owner, 2027-01-02):
+     on a cluster with its own login the app stopped at an error that trying
+     again couldn't mend, and named a setting that does nothing there.
+     - Builds on: `desktop/src/sign_in.rs`, `web/lib/setup.js`,
+       `web/nginx.conf.template`, `deploy/helm/palantarr/templates/ingress.yaml`,
+       `.github/scripts/check-chart-ingress.sh`.
+     - **Done** (54e8f7b3, [The app](administering/desktop.md#desktop-app)):
+       where only the server's own page signs people in, the app says so and
+       goes on to it; what its admin can set is folded away.
+     - **Done** (b7fc007d,
+       [Behind the cluster's own login](administering/users-and-login.md#the-apps-sign-in-behind-the-clusters-own-login)):
+       a login of the cluster's own that takes the app's tokens is named in
+       `auth.external.appLogin`, and a provider that keeps one login for a
+       user at a client can have as few as 16 clients.
+     - Left: tried on a real cluster behind such a login.
+
 ## Other items
 
 From code review and earlier notes; not numbered yet.
