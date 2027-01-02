@@ -15,8 +15,8 @@ use chrono::{DateTime, Utc};
 use palantarr_sdk::{
     ArtworkMatch, ArtworkResolveRequest, ArtworkRole, BrokerRequest, CalendarEntry, CalendarQuery, CheckOutcome,
     DiscoverItem, DiscoverList, DiscoverRequest, Discovered, DispatchMode, Doc, Field, FieldKind, ImageSize, Item,
-    ItemRef, LibraryQuery, Manifest, MediaType, NeededCapability, OfferedCapability, PluginCheck, RequestOutcome,
-    RequestStatus, SearchQuery, SearchResult, Setting, SettingKind, TtlCache, http, image_ref,
+    ItemRef, LastGood, LibraryQuery, Manifest, MediaType, NeededCapability, OfferedCapability, PluginCheck,
+    RequestOutcome, RequestStatus, SearchQuery, SearchResult, Setting, SettingKind, http, image_ref,
     plugin::{required_text, text},
     runtime::{self, ImageResponse, Plugin, PluginError},
     service,
@@ -44,6 +44,8 @@ const DEFAULT_USER_AGENT: &str = "palantarr-youtube-integration/0.1";
 /// How long a channel's feed, once read, answers for it: YouTube's feeds
 /// change slowly, and every library, calendar and search would read them.
 const FEED_TTL: std::time::Duration = std::time::Duration::from_secs(600);
+/// How long it still does while YouTube's feeds fail.
+const FEED_KEPT_FOR: std::time::Duration = std::time::Duration::from_secs(24 * 3600);
 /// How many channels' feeds: more than an admin lists.
 const FEEDS_KEPT: usize = 300;
 /// The waits before asking again for a feed YouTube couldn't give (a 429
@@ -146,16 +148,21 @@ pub struct YouTubeVideo {
 pub struct YouTube {
     http: http::Client,
     /// Each channel's feed as last read, by its URL; a failure isn't kept.
-    feeds: TtlCache<String, Vec<YouTubeVideo>>,
+    feeds: LastGood<String, Vec<YouTubeVideo>>,
 }
 
 impl Default for YouTube {
     fn default() -> Self {
-        Self { http: http::Client::default(), feeds: TtlCache::new(FEED_TTL, FEEDS_KEPT) }
+        Self::reading_every(FEED_TTL)
     }
 }
 
 impl YouTube {
+    /// One asking for a channel's feed again after `fresh_for`.
+    pub fn reading_every(fresh_for: std::time::Duration) -> Self {
+        Self { http: http::Client::default(), feeds: LastGood::new(fresh_for, FEED_KEPT_FOR, FEEDS_KEPT) }
+    }
+
     /// Tests the channel setting `entry` by reading its feed under `cfg`.
     pub async fn test_channel_with(&self, cfg: &YouTubeConfig, entry: &Value) -> Result<CheckOutcome, PluginError> {
         let ch = ChannelConfig::from_value(entry)?;
@@ -198,16 +205,11 @@ impl YouTube {
             .map_err(|e| PluginError::Upstream(format!("channel {} feed is malformed: {e}", ch.name)))
     }
 
-    /// `ch`'s feed: as read within [`FEED_TTL`], or read now (and kept, if
-    /// it answered).
+    /// `ch`'s feed: as read within [`FEED_TTL`], or read now; if that fails,
+    /// the last one of [`FEED_KEPT_FOR`].
     async fn kept_feed(&self, cfg: &YouTubeConfig, ch: &ChannelConfig) -> Result<Vec<YouTubeVideo>, PluginError> {
         let url = feed_url(cfg, ch);
-        if let Some(videos) = self.feeds.get(&url) {
-            return Ok(videos);
-        }
-        let videos = self.fetch_channel_feed(cfg, ch).await?;
-        self.feeds.insert(url, videos.clone());
-        Ok(videos)
+        self.feeds.get_or(url, &format!("channel {}", ch.name), self.fetch_channel_feed(cfg, ch)).await
     }
 
     pub async fn fetch_all_videos(

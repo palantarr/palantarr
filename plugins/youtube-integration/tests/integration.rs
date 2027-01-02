@@ -323,6 +323,31 @@ async fn a_channel_is_tested_by_reading_its_feed() {
     assert!(matches!(other, Err(PluginError::Unsupported)), "{other:?}");
 }
 
+#[tokio::test]
+async fn a_channels_last_videos_stand_while_its_feed_fails() {
+    let down = Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let is = down.clone();
+    let feed = move || {
+        let down = is.load(std::sync::atomic::Ordering::SeqCst);
+        async move { (if down { StatusCode::SERVICE_UNAVAILABLE } else { StatusCode::OK }, BLENDER_FEED) }
+    };
+    let app = Router::new().route("/feeds/videos.xml", get(feed));
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let cfg = at(&format!("http://{}", listener.local_addr().unwrap()), None);
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    let october = || CalendarQuery {
+        start: NaiveDate::from_ymd_opt(2026, 10, 1).unwrap(),
+        end: NaiveDate::from_ymd_opt(2026, 10, 31).unwrap(),
+    };
+
+    let plugin = YouTube::reading_every(std::time::Duration::ZERO);
+    assert_eq!(plugin.calendar_with(&cfg, october()).await.unwrap().len(), 1);
+    down.store(true, std::sync::atomic::Ordering::SeqCst);
+    assert_eq!(plugin.calendar_with(&cfg, october()).await.unwrap().len(), 1, "the last ones");
+    let never_read = YouTube::default().calendar_with(&cfg, october()).await.unwrap_err();
+    assert!(never_read.to_string().contains("HTTP 503"), "{never_read}");
+}
+
 /// The answers YouTube's Data API gives in `search_corpus.json`: its
 /// search (`search.list`) and its videos by id (`videos.list`).
 fn corpus_answer(name: &str) -> Value {

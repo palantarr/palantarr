@@ -19,7 +19,7 @@ use palantarr_sdk::{
     protocol,
     runtime::{self, Plugin, PluginError},
     service,
-    ttl_cache::TtlCache,
+    ttl_cache::LastGood,
 };
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
@@ -48,22 +48,17 @@ const PROJECTS_KEPT: usize = 300;
 const COVER: &str = "cover/";
 
 /// The projects' releases, by API and repository.
-type Listings = TtlCache<(String, String), Vec<Published>>;
+type Listings = LastGood<(String, String), Vec<Published>>;
 
 #[derive(Clone)]
 pub struct GitHub {
     http: http::Client,
-    fresh: Listings,
-    kept: Listings,
+    listings: Listings,
 }
 
 impl Default for GitHub {
     fn default() -> Self {
-        Self {
-            http: http::Client::new(),
-            fresh: TtlCache::new(FRESH_FOR, PROJECTS_KEPT),
-            kept: TtlCache::new(KEPT_FOR, PROJECTS_KEPT),
-        }
+        Self { http: http::Client::new(), listings: LastGood::new(FRESH_FOR, KEPT_FOR, PROJECTS_KEPT) }
     }
 }
 
@@ -192,21 +187,7 @@ impl GitHub {
     /// the log.
     async fn listed(&self, cfg: &Config, repository: &str) -> Result<Vec<Published>, PluginError> {
         let key = (cfg.api_url.clone(), repository.to_owned());
-        if let Some(releases) = self.fresh.get(&key) {
-            return Ok(releases);
-        }
-        match self.releases(cfg, repository).await {
-            Ok(releases) => {
-                self.fresh.insert(key.clone(), releases.clone());
-                self.kept.insert(key, releases.clone());
-                Ok(releases)
-            }
-            Err(e) => {
-                let kept = self.kept.get(&key).ok_or(e)?;
-                tracing::warn!(repository, "GitHub didn't answer; its last releases stand");
-                Ok(kept)
-            }
-        }
+        self.listings.get_or(key, &format!("{repository}'s releases"), self.releases(cfg, repository)).await
     }
 
     /// `projects`, each with its releases or why there are none.

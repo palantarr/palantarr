@@ -1,5 +1,10 @@
 #![allow(clippy::unwrap_used)]
 
+use std::sync::{
+    Arc,
+    atomic::{AtomicBool, Ordering},
+};
+
 use palantarr_corpus::{Upstream as Recorded, outcome};
 use palantarr_sdk::{
     FailureKind,
@@ -79,7 +84,13 @@ async fn a_draft_is_never_offered_and_a_prerelease_only_where_asked() {
 
 #[tokio::test]
 async fn a_project_is_asked_once_and_its_releases_stand_while_github_fails() {
-    let up = Upstream::start(|_| Answer::json(json!([release("v1", "one.epub")]))).await;
+    let down = Arc::new(AtomicBool::new(false));
+    let is = down.clone();
+    let up = Upstream::start(move |_| match is.load(Ordering::SeqCst) {
+        false => Answer::json(json!([release("v1", "one.epub")])),
+        true => Answer::status(503),
+    })
+    .await;
     let cfg = config(up.url(), vec![project(&json!({ "repository": "a/b", "media_type": "book" }))]);
     let github = GitHub::default();
     for _ in 0..3 {
@@ -87,13 +98,11 @@ async fn a_project_is_asked_once_and_its_releases_stand_while_github_fails() {
     }
     assert_eq!(up.asked().len(), 1);
 
-    let lapsed = GitHub { fresh: TtlCache::new(Duration::ZERO, 1), ..GitHub::default() };
-    lapsed.kept.insert(
-        ("http://127.0.0.1:9".into(), "a/b".into()),
-        vec![serde_json::from_value(release("v1", "one.epub")).unwrap()],
-    );
-    let away = Config { api_url: "http://127.0.0.1:9".into(), ..cfg };
-    assert_eq!(lapsed.indexer_search_with(&away, &asking("one")).await.unwrap().results.len(), 1);
+    let lapsed = GitHub { listings: LastGood::new(Duration::ZERO, KEPT_FOR, 1), ..GitHub::default() };
+    for failing in [false, true] {
+        down.store(failing, Ordering::SeqCst);
+        assert_eq!(lapsed.indexer_search_with(&cfg, &asking("one")).await.unwrap().results.len(), 1);
+    }
 }
 
 #[tokio::test]

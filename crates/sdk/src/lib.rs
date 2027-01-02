@@ -102,7 +102,7 @@ pub mod store_query;
 pub mod sync;
 pub mod ttl_cache;
 pub use store_query::{DocFilter, DocQuery, DocSort, FilterOp, QueryPage, StoreBound, StoreIndex};
-pub use ttl_cache::TtlCache;
+pub use ttl_cache::{LastGood, TtlCache};
 pub mod under_way;
 pub mod uses;
 pub use settings::{

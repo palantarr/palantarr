@@ -23,6 +23,10 @@ Newest first.
 - **`.env.example` has every setting**, commented out where it isn't needed
   ([Compose](docs/administering/docker.md#settings)).
 
+### Fixed
+- **A followed YouTube channel's videos stay while YouTube's feed fails**: the
+  last ones read stand for a day, in the library, calendar and search.
+
 ## 0.1.2 (2027-01-02)
 
 0.1.1 was never published.

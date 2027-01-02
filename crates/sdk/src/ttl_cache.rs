@@ -1,7 +1,11 @@
 //! Answers kept for a while: a hit only until its time to live has passed,
 //! expired entries dropped as new ones go in, and never more than so many.
+//! [`LastGood`] asks again past it, and has the last answer stand if that
+//! fails.
 
 use std::{
+    fmt::Display,
+    future::Future,
     hash::Hash,
     sync::{Arc, Mutex},
     time::{Duration, Instant},
@@ -58,9 +62,80 @@ impl<K: Eq + Hash + Clone, V: Clone> TtlCache<K, V> {
     }
 }
 
+/// An upstream's answers, each used for a while before it's asked again,
+/// and for longer while it fails: an outage there doesn't empty what was
+/// already read. Clones share their entries.
+#[derive(Debug)]
+pub struct LastGood<K, V> {
+    fresh_for: Duration,
+    kept: TtlCache<K, (Instant, V)>,
+}
+
+impl<K, V> Clone for LastGood<K, V> {
+    fn clone(&self) -> Self {
+        Self { fresh_for: self.fresh_for, kept: self.kept.clone() }
+    }
+}
+
+impl<K: Eq + Hash + Clone + Send, V: Clone + Send> LastGood<K, V> {
+    /// Answers asked for again after `fresh_for`, standing up to `kept_for`
+    /// while that fails; up to `most` of them, as [`TtlCache::new`] has it.
+    pub fn new(fresh_for: Duration, kept_for: Duration, most: usize) -> Self {
+        Self { fresh_for, kept: TtlCache::new(kept_for, most) }
+    }
+
+    /// `key`'s answer: the one kept, while it's fresh; else what `ask` gives;
+    /// if that fails, the one kept, `what` said in the log to have failed.
+    pub async fn get_or<E: Display>(
+        &self,
+        key: K,
+        what: &str,
+        ask: impl Future<Output = Result<V, E>> + Send,
+    ) -> Result<V, E> {
+        let kept = self.kept.get(&key);
+        if let Some((at, value)) = &kept
+            && at.elapsed() < self.fresh_for
+        {
+            return Ok(value.clone());
+        }
+        match (ask.await, kept) {
+            (Ok(value), _) => {
+                self.kept.insert(key, (Instant::now(), value.clone()));
+                Ok(value)
+            }
+            (Err(e), Some((_, value))) => {
+                tracing::warn!("{what}: {e}; its last answer stands");
+                Ok(value)
+            }
+            (Err(e), None) => Err(e),
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn the_last_answer_stands_while_asking_again_fails() {
+        let ok = async |cache: &LastGood<_, _>, n| cache.get_or("a", "it", async { Ok::<i32, String>(n) }).await;
+        let down =
+            async |cache: &LastGood<_, _>| cache.get_or("a", "it", async { Err::<i32, _>("down".to_owned()) }).await;
+
+        let long = LastGood::new(TTL, TTL, 10);
+        assert_eq!(down(&long).await, Err("down".to_owned()), "nothing read yet");
+        assert_eq!(ok(&long, 1).await, Ok(1));
+        assert_eq!(ok(&long, 2).await, Ok(1), "fresh: not asked again");
+
+        let lapsing = LastGood::new(Duration::ZERO, TTL, 10);
+        assert_eq!(ok(&lapsing, 1).await, Ok(1));
+        assert_eq!(down(&lapsing).await, Ok(1), "the last one");
+        assert_eq!(ok(&lapsing, 2).await, Ok(2), "answering again");
+
+        let forgotten = LastGood::new(Duration::ZERO, Duration::ZERO, 10);
+        assert_eq!(ok(&forgotten, 1).await, Ok(1));
+        assert_eq!(down(&forgotten).await, Err("down".to_owned()), "not for ever");
+    }
 
     const TTL: Duration = Duration::from_secs(60);
 
