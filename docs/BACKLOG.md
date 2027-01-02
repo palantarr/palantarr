@@ -10648,6 +10648,20 @@ its place; a behaviour fix starts as a failing test (principle 8).
      - Proof: a check installs from those smallest files as the guides have
        them.
 
+289. **What the server is doing, in the app** (owner, 2027-01-02): nothing in
+     the app showed what the server did or what went wrong; only its
+     container's log said.
+     - Builds on: `crates/sdk/src/telemetry.rs`, `crates/sdk/src/log.rs`,
+       `crates/sdk/src/registration.rs`, `crates/server/src/events.rs`,
+       `web/lib/doctor.js`.
+     - Looked at: the Doctor's jobs say how each last ran, not what else
+       happened; the activity plugin shows downloads; live events carry
+       plugins' changes, each to the users who may hear of it.
+     - **Done** (`15ae6e02`, `782444c6`, [The Log page](administering/monitoring.md#the-log-page)):
+       a Log page over the last of the server's log, in its memory, and the
+       warnings and errors plugins send as they register.
+     - Left: a plugin's other lines stay in its container's log.
+
 290. **The app behind a login that isn't palantarr's** (owner, 2027-01-02):
      on a cluster with its own login the app stopped at an error that trying
      again couldn't mend, and named a setting that does nothing there.
