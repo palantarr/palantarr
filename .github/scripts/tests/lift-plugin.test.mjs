@@ -9,6 +9,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import "../lib/own-git.mjs";
+import { jobs } from "../lib/workflow.mjs";
 import { fetchedFrom, uncopied } from "../../../tools/lift/write.mjs";
 import { files, groupOf, members, outside, packages, plan, problems, read, repo, testsOf, tree } from "../../../tools/lift/groups.mjs";
 
@@ -26,6 +27,23 @@ function lifted(name, flags, check) {
     check((path) => readFileSync(join(out, path), "utf8").replace(/\r\n/g, "\n"), (path) => existsSync(join(out, path)), run.stdout);
   } finally {
     rmSync(dirname(out), { recursive: true, force: true });
+  }
+}
+
+/** The components plugins.sh finds in what was lifted, as images.yml asks. */
+function components(at) {
+  const dir = mkdtempSync(join(tmpdir(), "palantarr-components-"));
+  try {
+    for (const p of at("docker-bake.hcl").match(/^variable "PLUGINS" \{[^]*?^\}/m)[0].matchAll(/^ {4}"([^"]+)"/gm)) {
+      mkdirSync(join(dir, "plugins", p[1], "src"), { recursive: true });
+      for (const f of ["Dockerfile", "Cargo.toml"]) writeFileSync(join(dir, "plugins", p[1], f), at(`plugins/${p[1]}/${f}`));
+    }
+    const ask = (what) => execFileSync("bash", [join(repo, ".github/scripts/plugins.sh").replaceAll("\\", "/"), what], { encoding: "utf8", env: { ...process.env, PALANTARR_ROOT: dir.replaceAll("\\", "/") } }).trim();
+    const images = JSON.parse(ask("matrix"));
+    assert.ok(images.every((c) => c.startsWith("plugin-")), "no server, nor web app");
+    return { images, wasm: ask("wasm").split("\n").filter(Boolean) };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 }
 
@@ -145,6 +163,7 @@ test("its images build on the same bases without the server, a private palantarr
     const fetching = build.split(/^(?=FROM |RUN )/m).filter((s) => /^RUN[^]*cargo (chef cook|build)/.test(s));
     assert.equal(fetching.length, 3);
     for (const run of fetching) assert.match(run, /^RUN --mount=type=secret,id=git,target=\/root\/\.gitconfig /);
+    assert.match(at(".dockerignore"), /^\.git$[^]*^\.palantarr$/m, "no image build is given a checkout's login");
     const bake = at("docker-bake.hcl");
     assert.doesNotMatch(bake, /crates\/server|web\/Dockerfile|"library"|module-files"/);
     assert.match(bake, /type=file,id=git,src=\$\{PALANTARR_GITCONFIG\}/);
@@ -194,6 +213,67 @@ test("its part of the registry index names its own repository, with the icons an
     const pictures = [...index.matchAll(/(?:icon|src): ((?:icons|screenshots)\/\S+)/g)].map((m) => m[1]);
     assert.ok(pictures.length);
     for (const p of pictures) assert.ok(has(`registry/${p}`), p);
+  });
+});
+
+test("a group publishes what it checked, signed by palantarr's workflow at the commit its crates are of, to packages of its own", () => {
+  for (const group of Object.keys(data.groups)) {
+    lifted(group, [], (at) => {
+      const ci = at(".github/workflows/ci.yml");
+      for (const called of ["lifted", "workspace", "images", "lifted-publish"]) assert.match(ci, new RegExp(`uses: palantarr/palantarr/\\.github/workflows/${called}\\.yml@${head}\\b`), called);
+      const made = jobs(ci);
+      assert.deepEqual(Object.fromEntries(Object.entries(made).map(([n, j]) => [n, [j.needs, j.writes]])), {
+        plugins: [[], []],
+        workspace: [[], []],
+        images: [["plugins", "workspace"], ["packages", "id-token"]],
+        publish: [["images"], ["contents"]],
+      });
+      for (const n of ["workspace", "images", "publish"]) assert.match(made[n].text, /^    if: github\.event_name == 'push'$/m, `${n}: not for a pull request or the weekly run`);
+      assert.match(ci, /^    tags: \["v\*"\]$/m);
+      assert.match(ci, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/, "never one that publishes");
+
+      const index = at("registry/index.yaml");
+      assert.match(index, /^ {2}identity: https:\/\/github\.com\/palantarr\/palantarr\/\.github\/workflows\/images\.yml@\*$/m);
+      assert.match(index, new RegExp(`^ {2}source_repository: https://github\\.com/palantarr/palantarr-${group}$`, "m"));
+      const packages = [...[index, at("docker-bake.hcl"), ...members(data.groups, group, all).map((p) => at(`plugins/${p}/values.yaml`))].join("\n").matchAll(/ghcr\.io\/palantarr\/([a-z-]+)\//g)];
+      assert.ok(packages.length);
+      assert.deepEqual([...new Set(packages.map((m) => m[1]))], [group]);
+      assert.ok(components(at).wasm.length, "and it has a component: images.yml builds them by name");
+    });
+  }
+});
+
+test("a repository palantarr's workflow doesn't sign for only checks", () => {
+  for (const flags of [["--repository", "https://github.com/someone/plugins"], ["--published"]]) {
+    lifted("managers", flags, (at) => {
+      assert.deepEqual(Object.keys(jobs(at(".github/workflows/ci.yml"))), ["plugins"]);
+      assert.match(at("registry/index.yaml"), /ghcr\.io\/palantarr\/images\//);
+    });
+  }
+});
+
+test("its CI's workflows, scripts and crates are held to one commit", () => {
+  lifted("players", [], (at) => {
+    const held = /^pinned_once\(\) \{\n[^]*?^\}$/m.exec(read(".github/scripts/lifted.sh"))[0];
+    const holds = (ci) => {
+      const dir = mkdtempSync(join(tmpdir(), "palantarr-pinned-"));
+      try {
+        mkdirSync(join(dir, ".github", "workflows"), { recursive: true });
+        writeFileSync(join(dir, "Cargo.toml"), at("Cargo.toml"));
+        writeFileSync(join(dir, ".github", "workflows", "ci.yml"), ci);
+        return spawnSync("bash", ["-c", `${held}\npinned_once`], { cwd: dir, encoding: "utf8" }).status === 0;
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    };
+    const ci = at(".github/workflows/ci.yml");
+    assert.ok(holds(ci));
+    const named = ci.split(head).length - 1;
+    assert.ok(named >= 6);
+    for (let n = 0; n < named; n++) {
+      let i = 0;
+      assert.ok(!holds(ci.replaceAll(head, (c) => (i++ === n ? "f".repeat(40) : c))), `the ${n + 1}. left behind`);
+    }
   });
 });
 

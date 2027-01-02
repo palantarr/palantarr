@@ -9712,12 +9712,15 @@ its place; a behaviour fix starts as a failing test (principle 8).
        1. An index names others, each with its signer: **Done** (b50e73f4,
           [The store](../plugins/registry/docs/README.md)).
        2. A group's repository publishes its images and Wasm components
-          signed: today its CI builds them and pushes nothing. By
+          signed. By
           `images.yml`, called at a commit, under names of its own (a
           package takes pushes from the repository that made it), which the
-          chart's admission policy and installer then trust.
+          chart's admission policy and installer then trust. **Done**, not
+          yet run on GitHub
+          ([In a repository of its own](developing/plugins/rust.md#in-a-repository-of-its-own)).
        3. A release's index takes in the groups' own of their newest
-          release, each plugin by digest with its signer (`pin-digests.mjs`).
+          release, each plugin by digest with its signer (`pin-digests.mjs`):
+          **Done**; it does once `registry/index.yaml` names them (5).
        4. Each group is lifted again at that commit and has published.
        5. Then here: their folders, crates and tests go, `registry/index.yaml`
           names their registries, and what's generated from the folders

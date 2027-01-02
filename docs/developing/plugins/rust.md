@@ -193,6 +193,19 @@ are written on isn't published: it's a git dependency either way.
 contract at that commit; weekly, its plugins are held to `main`'s and the
 last release's, which is where a break made here is seen first.
 
+**It publishes** where it's one of the repositories `images.yml` here signs
+for (`IMAGES_OF` in it: palantarr's own groups). On `main` and on a `vX.Y.Z`
+tag (`Cargo.toml`'s version), once its checks passed, its CI calls that
+workflow at the same commit: images and components are pushed under
+`ghcr.io/palantarr/<group>/`, signed by it, the certificate naming the
+repository. A tag's run then puts its registry index, each plugin by digest,
+on the GitHub release (`lifted-publish.yml`). A package is private when it's
+first pushed: make it public, or the run fails saying which.
+
+A release of palantarr takes in the newest release of each registry its
+`registry/index.yaml` names (`registries:`), each plugin held to the signer
+named there.
+
 **Where palantarr's repository is private** (a copy of your own), two things
 let that CI read it:
 

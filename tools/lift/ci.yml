@@ -3,6 +3,7 @@ name: ci
 on:
   push:
     branches: [main]
+    tags: ["v*"]
     paths-ignore: ["README.md", "LICENSE-*"]
   pull_request:
     paths-ignore: ["README.md", "LICENSE-*"]
@@ -16,7 +17,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}-${{ github.event_name }}
-  cancel-in-progress: true
+  # A push to main or a tag may be publishing: it runs to its end.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   plugins:

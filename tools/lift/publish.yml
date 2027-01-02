@@ -1,0 +1,30 @@
+
+  # On main and a release's tag (vX.Y.Z, Cargo.toml's version): the images
+  # and components pushed and signed by palantarr's own workflow, once every
+  # check has passed. Its certificate names that workflow at this commit, and
+  # this repository as whose build it was.
+  workspace:
+    if: github.event_name == 'push'
+    uses: @WORKFLOWS@/.github/workflows/workspace.yml@@COMMIT@
+
+  images:
+    if: github.event_name == 'push'
+    needs: [plugins, workspace]
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    uses: @WORKFLOWS@/.github/workflows/images.yml@@COMMIT@
+    with:
+      components: ${{ needs.plugins.outputs.components }}
+      palantarr: @COMMIT@
+
+  # They're public, and a release has its registry index.
+  publish:
+    if: github.event_name == 'push'
+    needs: [images]
+    permissions:
+      contents: write
+    uses: @WORKFLOWS@/.github/workflows/lifted-publish.yml@@COMMIT@
+    with:
+      palantarr: @COMMIT@

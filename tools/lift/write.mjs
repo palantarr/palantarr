@@ -6,6 +6,7 @@ import { copyFileSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { repositories } from "../../.github/scripts/lib/repositories.mjs";
 import { files, lsFiles, packages, read, repo } from "./groups.mjs";
 import { bake, dockerignore, swap, workspaceBuild } from "./images.mjs";
 
@@ -88,6 +89,17 @@ export function index(text, ids, home, repository) {
   return `${swap(head, `source_repository: ${home}\n`, `source_repository: ${repository}\n`)}${kept.map(moved).join("").trimEnd()}\n`;
 }
 
+/** `text` with the images and components of the plugins `ids` where
+ *  `folder`'s are published, not palantarr's own. */
+export const publishedIn = (folder, ids, text) =>
+  text.replace(/ghcr\.io\/palantarr\/images\/palantarr-plugin-([a-z0-9-]+)/g, (whole, name) =>
+    ids.includes(name) || ids.includes(name.replace(/-wasm$/, "")) ? whole.replace("/images/", `/${folder}/`) : whole);
+
+/** A plugin repository's index signed as its builds are: by palantarr's
+ *  workflow at a commit (`@*` is no ref), for the repository itself. */
+const signedByCommit = (index) =>
+  swap(index, /^( {2}identity: \S+\/images\.yml)@\S+$/m, "$1@*");
+
 /** What runs the plugins' browser specs: the kit's config, and the packages
  *  they import, palantarr's at the pinned commit (or its published ones). */
 function browserSpecs({ plugins, moves, commit }, listed) {
@@ -129,14 +141,19 @@ function around(lifted, listed, manifests) {
   const { plugins, tests, moves, name, home, palantarr, repository, commit } = lifted;
   const folders = plugins.map((p) => basename(p.folder));
   const members = [...(moves.length ? ["crates"] : []), "plugins", ...(tests.length ? ["tests"] : [])];
-  const registry = index(read("registry/index.yaml"), folders, home, repository);
+  // One images.yml signs for publishes its own; any other only checks.
+  const folder = commit && repositories()[new URL(repository).pathname.slice(1)];
+  const placed = (text) => (folder ? publishedIn(folder, folders, text) : text);
+  const ours = index(read("registry/index.yaml"), folders, home, repository);
+  const registry = folder ? signedByCommit(placed(ours)) : ours;
   const version = /^version = "([^"]+)"$/m.exec(table(read("Cargo.toml"), "workspace.package"))[1];
   const values = { NAME: name, HOME: home, PALANTARR: palantarr, WORKFLOWS: home.replace(/^https?:\/\/[^/]+\//, ""), COMMIT: commit ?? `v${version}` };
   const attributes = read(".gitattributes").split("\n").filter((l) => !l.startsWith("plugins/") || folders.includes(l.split("/")[1]));
   const text = {
     ".cargo/config.toml": `# Local, uncommitted settings: \`bash check.sh local <palantarr's folder>\`.\ninclude = [{ path = "local.toml", optional = true }]\n\n# palantarr's crates are fetched as git is set up to: a login is git's, never Cargo.lock's.\n[net]\ngit-fetch-with-cli = true\n\n${read(".cargo/config.toml")}`,
+    ".dockerignore": `${read(".dockerignore").trimEnd()}\n.palantarr\nnode_modules\n`,
     ".gitattributes": attributes.join("\n"),
-    ".github/workflows/ci.yml": template("ci.yml", values),
+    ".github/workflows/ci.yml": `${template("ci.yml", values)}${folder ? template("publish.yml", values) : ""}`,
     ".gitignore": `${IGNORED.join("\n")}\n`,
     "Cargo.lock": read("Cargo.lock"),
     "Cargo.toml": cargoToml(lifted, manifests, members, version),
@@ -145,9 +162,10 @@ function around(lifted, listed, manifests) {
     "deny.toml": commit || byGit(manifests, new Set([...plugins, ...tests].map((p) => p.name))).size ? swap(read("deny.toml"), "allow-git = []", `allow-git = ["${palantarr}"]`) : read("deny.toml"),
     "deploy/docker/workspace-build.Dockerfile": workspaceBuild(basename(repository)),
     "deploy/docker/workspace-build.Dockerfile.dockerignore": dockerignore(tests.map((t) => t.folder)),
-    "docker-bake.hcl": bake(folders),
+    "docker-bake.hcl": folder ? swap(bake(folders), "ghcr.io/palantarr/images/", `ghcr.io/palantarr/${folder}/`) : bake(folders),
     "registry/index.yaml": registry,
     ...browserSpecs(lifted, listed),
+    ...Object.fromEntries(plugins.map((p) => `${p.folder}/values.yaml`).filter((f) => folder && listed.includes(f)).map((f) => [f, placed(read(f))])),
   };
   const pictures = [...registry.matchAll(/^ {4,6}(?:icon:|- src:) ((?:icons|screenshots)\/\S+)$/gm)].map((m) => `registry/${m[1]}`);
   return { text, copied: [...COPIED, ...new Set(pictures)] };
@@ -186,8 +204,8 @@ export function write(lifted) {
     return to;
   };
   for (const file of [...listed, ...copied]) copyFileSync(join(repo, file), at(file));
-  for (const [path, body] of Object.entries(text)) writeFileSync(at(path), body);
   const left = uncopied(own, lifted.out);
   if (left.length) throw new Error(`${left.length} files weren't copied:\n${left.join("\n")}`);
+  for (const [path, body] of Object.entries(text)) writeFileSync(at(path), body);
   return listed.length + copied.length;
 }
