@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { arranged, fileUrl, listed, platformOf, sizeOf } from '../get/apps.js';
+import { arranged, fetched, unasked, fileUrl, listed, platformOf, sizeOf } from '../get/apps.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const app = (file, platform, arch) => ({ file, platform, arch, version: '1.2.0', size: 1000, sha256: 'a'.repeat(64) });
@@ -44,13 +44,38 @@ test('the_file_for_this_device_comes_first', () => {
 test('a_platform_without_a_file_has_no_link', () => {
   const mac = arranged(APPS, 'macos')[0];
   assert.deepEqual([mac.files, mac.steps], [[], []]);
-  assert.match(mac.missing, /no .*Mac.* here/i);
+  assert.match(mac.missing.text, /no .*Mac.* here/i);
+  assert.match(mac.missing.admin, /PALANTARR_CLIENT_MACOS_ENABLED=true.*clients\.macos/, 'whoever runs it is told what to set');
   for (const p of arranged([], 'linux')) {
     assert.deepEqual(p.files, []);
     assert.ok(p.missing, p.platform);
   }
   assert.ok(arranged(APPS, 'linux')[0].steps.length > 1);
   assert.equal(arranged(APPS, 'linux')[0].missing, null);
+});
+
+const kept = { file: 'palantarr_1.2.0_arm64.apk', arch: 'arm64', version: '1.2.0', size: 1000, sha256: 'b'.repeat(64) };
+const phone = (client, files = []) => arranged(files, 'android', 'media.example.com', 'https:', fetched({ clients: [{ client: 'android', ...client }] }))[0];
+
+test('an app the server fetched is offered as one put there is, which comes first', () => {
+  const p = phone({ now: 'ready', kept });
+  assert.deepEqual([p.files.map((f) => [fileUrl(f), f.sha256]), p.said, p.missing], [[['clients/android', kept.sha256]], null, null]);
+  assert.ok(p.steps.length > 1);
+  const own = phone({ now: 'failed', why: 'x', kept }, APPS);
+  assert.deepEqual([own.files.map((f) => f.arch), own.said], [['arm64', 'x86_64'], null]);
+  assert.ok(own.files.every((f) => !f.url));
+});
+
+test("while it's fetched the page says how far, and if it can't be, why", () => {
+  const going = phone({ now: 'fetching', got: 12e6, of: 46e6, kept: null });
+  assert.deepEqual([going.files, going.steps, going.missing], [[], [], null]);
+  assert.match(going.said, /fetching it: 12 MB of 46 MB/);
+  assert.match(phone({ now: 'failed', why: 'its source answered 404', kept: null }).said, /404.*Doctor/);
+  assert.match(phone({ now: 'unreleased', kept: null }).said, /not a release/);
+  const old = phone({ now: 'starting', kept });
+  assert.ok(old.files.length === 1 && /1\.2\.0 is here meanwhile/.test(old.said));
+  assert.deepEqual(Object.keys(fetched({ clients: [{ client: 'android', now: 'starting', kept }, { client: 'toaster', now: 'ready' }] })), ['android']);
+  for (const bad of [null, {}, { clients: 'x' }, { clients: [{ client: 'android', now: 'dancing' }] }]) assert.throws(() => fetched(bad), /server/);
 });
 
 test('a listing can name only a file in its folder', () => {
@@ -60,7 +85,7 @@ test('a listing can name only a file in its folder', () => {
   assert.deepEqual(listed({ files: [{ ...app('ok.apk', 'android', ''), sha256: 'no' }] }), [], 'nor one with no checksum');
   assert.equal(listed({ files: APPS }).length, 4);
   for (const none of [null, {}, { files: 'x' }]) assert.throws(() => listed(none), /listing/);
-  assert.equal(fileUrl('palantarr_1.2.0_arm64.apk'), 'files/palantarr_1.2.0_arm64.apk');
+  assert.equal(fileUrl({ file: 'palantarr_1.2.0_arm64.apk' }), 'files/palantarr_1.2.0_arm64.apk');
 });
 
 test('Chrome\'s two questions about a file over plain http are said, and why, only there', () => {
@@ -82,7 +107,8 @@ test('the page needs nothing from behind the login, and asks only for the listin
     assert.ok(imports.every((u) => u === './apps.js' || u.startsWith('../invite/')), imports.join(' '));
     assert.doesNotMatch(read(name), /\/api\/|document\.cookie|localStorage/, name);
   }
-  assert.deepEqual([...read('get/get.js').matchAll(/fetch\(([^,)]+)/g)].map((m) => m[1]), ['LISTING']);
+  assert.deepEqual([...read('get/get.js').matchAll(/fetch\(([^,)]+)/g)].map((m) => m[1]), ['url']);
+  assert.deepEqual([...read('get/get.js').matchAll(/told\(([A-Z]+)/g)].map((m) => m[1]), ['LISTING', 'FETCHED']);
 });
 
 test("the demo's files are said to be a sample, and are all it lists", () => {
@@ -95,4 +121,10 @@ test('where people are told to get the app, there is a way to it', () => {
   assert.match(read('invite/index.html'), /<a [^>]*href="\/get\/"/);
   assert.match(read('index.html'), /<a [^>]*href="get\/"/);
   assert.match(read('lib/menu.js'), /isDesktop\(\)/, 'the app itself has no link to get it');
+});
+
+test('a server that could not be asked is not one without the apps', () => {
+  const shown = arranged(APPS, 'android', 'media.example.com', 'https:', unasked());
+  assert.equal(shown[0].files.length, 2, 'a file put there is still offered');
+  for (const p of shown.filter((p) => !p.files.length && p.platform !== 'ios')) assert.deepEqual([p.missing, /not known/.test(p.said)], [null, true], p.platform);
 });

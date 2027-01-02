@@ -191,6 +191,27 @@ server {
         alias /srv/palantarr/apps/$app_file;
     }
 
+    # The apps the server fetches itself: how each stands, and its file. It's
+    # told of no user, and only reads.
+    location = /get/clients.json {
+        proxy_pass ${PALANTARR_SERVER_URL}/api/v1/public/clients;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Palantarr-Login "";
+        proxy_set_header X-Auth-Request-Email "";
+        proxy_set_header X-Auth-Request-Preferred-Username "";
+        proxy_set_header X-Auth-Request-Picture "";
+        add_header_inherit merge;
+        add_header Cache-Control "no-cache";
+    }
+    location /get/clients/ {
+        proxy_pass ${PALANTARR_SERVER_URL}/api/v1/public/clients/;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Palantarr-Login "";
+        proxy_set_header X-Auth-Request-Email "";
+        proxy_set_header X-Auth-Request-Preferred-Username "";
+        proxy_set_header X-Auth-Request-Picture "";
+    }
+
     location ~ ^/api/(media/)?v1/events$ {
         proxy_pass ${PALANTARR_SERVER_URL};
         proxy_http_version 1.1;

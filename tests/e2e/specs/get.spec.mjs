@@ -50,6 +50,7 @@ test.describe('Get the app', () => {
   test('a_platform_without_a_file_has_no_link', async ({ browser, baseURL }) => {
     await stranger(browser, MAC, async (page) => {
       await page.route('**/get/files.json', (route) => route.fulfill({ json: { files: [] } }));
+      await page.route('**/get/clients.json', (route) => route.fulfill({ json: { clients: [] } }));
       await page.goto(`${new URL(baseURL).origin}/get/`);
       await expect(page.locator('#apps section').first()).toContainText("There's no file for Mac here.");
       await expect(page.locator('#apps').getByRole('link')).toHaveCount(0);

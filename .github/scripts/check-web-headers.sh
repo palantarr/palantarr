@@ -99,6 +99,14 @@ for path in notes.txt none.apk .. ../files.json/x.apk %2e%2e%2fapps.apk ..%2f..%
   got="$(curl -s --path-as-is -o /dev/null -w '%{http_code}' "$get/files/$path")"
   [[ "$got" = 404 || "$got" = 400 ]] || { echo "FAIL /get/files/$path answered $got"; fail=1; }
 done
+# Those the server fetches are asked of it, by nobody: how each stands, and
+# its file.
+for _ in $(seq 1 20); do curl -fs -o /dev/null "$get/clients.json" && break; sleep 0.5; done
+for path in clients.json=clients clients/android=clients/android; do
+  got="$(curl -s -H 'X-Auth-Request-Email: admin@example.com' -H 'X-Palantarr-Login: mine' "$get/${path%%=*}" | tr 'A-Z' 'a-z')"
+  [[ "$got" == *"\"path\": \"/api/v1/public/${path#*=}\""* ]] || { echo "FAIL /get/${path%%=*} isn't the server's ${path#*=}"; fail=1; }
+  [[ "$got" == *x-auth-request* || "$got" == *x-palantarr-login* ]] && { echo "FAIL /get/${path%%=*} passed a client's user headers on"; fail=1; }
+done
 [ "$fail" = 0 ] && echo "ok   the app's files are offered, and nothing else of their folder"
 # The Ingress chose the route and its login by the path resolved: a path
 # with a dot segment is refused, never passed on as written.
@@ -160,7 +168,7 @@ for page in / /frame.html; do
   done
 done
 by_media() { curl -s -o /dev/null -w '%{http_code}' -H "Host: ${2:-media.example.com:8443}" "http://127.0.0.1:$each$1"; }
-for path in / /app.js /env.js /app-login /get/ /healthz /api/v1/plugins /api/v1/asset-grants/; do
+for path in / /app.js /env.js /app-login /get/ /get/clients.json /get/clients/android /healthz /api/v1/plugins /api/v1/asset-grants/; do
   got="$(by_media "$path")"
   [ "$got" = 404 ] || { echo "FAIL the media address answered $path with $got, not 404"; fail=1; }
 done
