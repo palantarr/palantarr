@@ -421,7 +421,8 @@ GitOps release), pods without a service-account token, host access,
 privilege escalation, added capabilities or host ports, running as non-root
 under seccomp and reading no Secret but their own token's (one beside each
 pod, holding the token derived for its id), images from
-`server.kubernetesInstaller.trustedRegistries` (default: `image.registry`)
+`server.kubernetesInstaller.trustedRegistries` (default: `image.registry`
+and the folders of `admissionPolicy.trusted`'s images)
 by digest, a Deployment and `ClusterIP` Service (no external IPs) over the
 plugin's own pods, and the chart's NetworkPolicy for them, unchanged. A
 signed install is pinned to its verified digest; an unsigned one names its

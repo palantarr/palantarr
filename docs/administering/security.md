@@ -518,7 +518,8 @@ components are built in a job without the signing token.
 - **The Kubernetes installer** (`server.kubernetesInstaller.enabled`) is
   held by a `ValidatingAdmissionPolicy` to the chart's plugin pod: images
   from `server.kubernetesInstaller.trustedRegistries` (default:
-  `image.registry`) by digest, a Deployment, Service and NetworkPolicy over
+  `image.registry` and the folders of `admissionPolicy.trusted`'s images)
+  by digest, a Deployment, Service and NetworkPolicy over
   that plugin's pods only, the NetworkPolicy the chart's, only the folders,
   shared memory, limits, groups and runtime the chart gives that id (never
   what a plugin or a registry asks for), and no node port,
@@ -529,12 +530,14 @@ components are built in a job without the signing token.
   Helm chart ships an optional policy (`admissionPolicy.enabled: true`,
   supporting `kyverno` `Policy` or `sigstore` `ClusterImagePolicy`): every
   pod in the namespace runs only images a signer in `admissionPolicy.trusted`
-  covers (palantarr's own by default; add one per third-party publisher),
+  covers (palantarr's own and its plugin repositories' by default; add one
+  per third-party publisher),
   signed by that signer, ephemeral containers included. A signer's
   `repository` pins the certificate's repository (Fulcio's
   `1.3.6.1.4.1.57264.1.5`, the one extension both engines match); its ref
   isn't pinned there, the subject's ref standing for it (palantarr's:
-  `main` or `vX.Y.Z`). It admits any image its signer ever signed, an older
+  `main` or `vX.Y.Z`; for a plugin repository's it's the workflow's commit,
+  and the workflow signs only its `main` and `vX.Y.Z`). It admits any image its signer ever signed, an older
   release's too: neither engine checks the version a signature binds, so
   a rollback passes. The chart's own
   third-party images run as the chart pins them, by digest. It is off by

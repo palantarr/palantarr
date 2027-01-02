@@ -8,6 +8,9 @@ Newest first.
 - **A plugin registry may name others**, each with who must have signed its
   plugins: the store lists them beside its own, and a deployment's plugins are
   found in them ([The store](plugins/registry/docs/README.md)).
+- **The Helm chart trusts palantarr's plugin repositories**: their images, each
+  signed by palantarr's own workflow, pass its signature policy and can be
+  installed from the app ([Kubernetes](docs/administering/kubernetes.md#opt-in-one-click-kubernetes-pod-installer)).
 
 ### Changed
 - **The Helm chart asks for less**: the ingress controller follows from its

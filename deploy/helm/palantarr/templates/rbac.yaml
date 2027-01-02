@@ -67,8 +67,12 @@ roleRef:
 {{- $idKey := "" }}
 {{- range $k, $v := $selector }}{{ if eq $v "__ID__" }}{{ $idKey = $k }}{{ end }}{{ end }}
 {{- $registries := list }}
-{{- range .Values.server.kubernetesInstaller.trustedRegistries | default (list .Values.image.registry) | compact }}
-{{- $registries = append $registries (printf "%s/" (trimSuffix "/" .)) }}
+{{- $signed := list .Values.image.registry }}
+{{- range .Values.admissionPolicy.trusted }}
+{{- if hasSuffix "/*" .images }}{{ $signed = append $signed (trimSuffix "/*" .images) }}{{ end }}
+{{- end }}
+{{- range .Values.server.kubernetesInstaller.trustedRegistries | default $signed | compact }}
+{{- $registries = append $registries (printf "%s/" (trimSuffix "/" .)) | uniq }}
 {{- end }}
 {{- if not $registries }}
 {{- fail "server.kubernetesInstaller.trustedRegistries (or image.registry) names the registries its plugin images come from" }}
