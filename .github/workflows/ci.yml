@@ -445,10 +445,15 @@ jobs:
   # phone's, which android-sign signs with the releases' own; on a change to
   # the app or its toolchain a debug APK, kept with the run.
   android:
-    needs: [changes]
-    if: startsWith(github.ref, 'refs/tags/v') || needs.changes.outputs.mobile == 'true'
+    # A release's index is made on a tag alone: skipped otherwise.
+    needs: [changes, release-index]
+    if: >-
+      ${{ !failure() && !cancelled() &&
+      (startsWith(github.ref, 'refs/tags/v') || needs.changes.outputs.mobile == 'true') }}
     permissions:
       contents: read
+    env:
+      PALANTARR_COMMIT: ${{ github.sha }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -471,6 +476,13 @@ jobs:
           load: true
           cache-from: type=gha,scope=android
           cache-to: type=gha,scope=android
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: registry-index
+          path: registry
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: echo "PALANTARR_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
       - run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then ./palantarr.sh android --release; else ./palantarr.sh android; fi
         env:
@@ -578,7 +590,7 @@ jobs:
   # dependency's build script) could use it. release-apps attaches them.
   linux-app:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [release, release-index]
+    needs: [release-index]
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -609,7 +621,7 @@ jobs:
   # certificates.
   desktop-apps:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [release, release-index]
+    needs: [release-index]
     permissions:
       contents: read
     env:

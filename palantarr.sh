@@ -1920,7 +1920,7 @@ android() {
     MSYS_NO_PATHCONV=1 docker run --rm -v "$src:/w" \
       -v palantarr-android-cargo:/usr/local/cargo/registry -v palantarr-android-target:/target \
       -v palantarr-android-gradle:/root/.gradle -v palantarr-android-key:/root/.android \
-      -e CARGO_TARGET_DIR=/target -e CARGO_BUILD_JOBS -w /w/desktop "$image" "$@"
+      -e CARGO_TARGET_DIR=/target -e CARGO_BUILD_JOBS -e PALANTARR_VERSION -e PALANTARR_COMMIT -w /w/desktop "$image" "$@"
   }
   [ -d "$HERE/desktop/gen/android" ] || { info "making the Android project"; run cargo tauri android init --ci; }
   # The crate's version (tauri.conf.json has none): the APK's version code is

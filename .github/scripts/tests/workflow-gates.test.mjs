@@ -58,12 +58,13 @@ test("a release's apps say its version, and carry its index, pinned to its own p
   assert.ok(index, "a job pins the index");
   assert.ok(index.needs.includes("indexed-images"), "once every image it names is pushed");
   assert.match(index.text, /pin-digests\.mjs --index registry\/index\.yaml "\$\{GITHUB_REF_NAME#v\}" >/);
-  for (const name of ["linux-app", "desktop-apps"]) {
+  for (const name of ["android", "linux-app", "desktop-apps"]) {
     const { needs, text } = all[name];
     assert.ok(needs.includes("release-index"), name);
+    assert.ok(!needs.includes("release"), `${name} is built beside the stack checks; release-apps waits for both`);
     const steps = text.slice(text.indexOf("actions/checkout@"));
     const carried = steps.search(/name: registry-index\n\s+path: registry\n/);
-    const built = steps.search(/palantarr\.sh linux|tauri-apps\/tauri-action@/);
+    const built = steps.search(/palantarr\.sh (linux|android)|tauri-apps\/tauri-action@/);
     assert.ok(carried > 0 && carried < built, `${name} has it before it builds`);
     assert.match(text, /PALANTARR_VERSION/, name);
     assert.match(text, /PALANTARR_COMMIT: \$\{\{ github\.sha \}\}/, name);
@@ -71,6 +72,7 @@ test("a release's apps say its version, and carry its index, pinned to its own p
   // Built in a container, which is given them.
   assert.match(fs.readFileSync("palantarr.sh", "utf8"), /^linux\(\) \{[\s\S]*?desktop\/linux\/in-image\.sh[\s\S]*?^\}/m);
   assert.match(fs.readFileSync("desktop/linux/in-image.sh", "utf8"), /-e PALANTARR_VERSION -e PALANTARR_COMMIT/);
+  assert.match(fs.readFileSync("palantarr.sh", "utf8"), /^android\(\) \{[\s\S]*?-e PALANTARR_VERSION -e PALANTARR_COMMIT[\s\S]*?^\}/m);
 });
 
 test("every job that pushes, signs or releases waits for every check", () => {
