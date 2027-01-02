@@ -2,7 +2,9 @@
 
 Newest first.
 
-## 0.1.1 (2027-01-02)
+## 0.1.2 (2027-01-02)
+
+0.1.1 was never published.
 
 ### Added
 - **The app can trust a server's own certificate**: give it your authority's,

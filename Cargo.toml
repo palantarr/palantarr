@@ -8,7 +8,7 @@ exclude = ["tests/e2e"]
 default-members = ["crates/*", "plugins/*", "tests/integrations", "tests/managers", "tests/other-library", "tests/players", "tests/stack"]
 
 [workspace.package]
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/palantarr/palantarr"
@@ -24,49 +24,49 @@ unwrap_used = "warn"
 unused_result_ok = "warn"
 
 [workspace.dependencies]
-palantarr-api = { path = "crates/api", version = "0.1.1" }
-palantarr-arr-client = { path = "crates/arr-client", version = "0.1.1" }
-palantarr-emby-client = { path = "crates/emby-client", version = "0.1.1" }
-palantarr-comic-series = { path = "crates/comic-series", version = "0.1.1" }
-palantarr-corpus = { path = "crates/corpus", version = "0.1.1" }
-palantarr-sdk = { path = "crates/sdk", version = "0.1.1" }
-palantarr-demo-catalogue = { path = "crates/demo-catalogue", version = "0.1.1" }
-palantarr-device-login = { path = "crates/device-login", version = "0.1.1" }
-palantarr-doctor = { path = "crates/doctor", version = "0.1.1" }
-palantarr-file-ops = { path = "crates/file-ops", version = "0.1.1" }
-palantarr-manager = { path = "crates/manager", version = "0.1.1" }
-palantarr-downloader = { path = "crates/downloader", version = "0.1.1" }
-palantarr-catalogue = { path = "crates/catalogue", version = "0.1.1" }
-palantarr-identify-hints = { path = "crates/identify-hints", version = "0.1.1" }
-palantarr-media-server = { path = "crates/media-server", version = "0.1.1" }
-palantarr-conformance = { path = "crates/conformance", version = "0.1.1" }
-palantarr-ratings = { path = "crates/ratings", version = "0.1.1" }
-palantarr-store = { path = "crates/store", version = "0.1.1" }
-palantarr-probe = { path = "crates/probe", version = "0.1.1" }
-palantarr-titles = { path = "crates/titles", version = "0.1.1" }
-palantarr-session-program = { path = "crates/session-program", version = "0.1.1" }
-palantarr-xml = { path = "crates/xml", version = "0.1.1" }
-palantarr-zip-js = { path = "crates/zip-js", version = "0.1.1" }
-palantarr-server = { path = "crates/server", version = "0.1.1" }
-palantarr-stack-tests = { path = "tests/stack", version = "0.1.1" }
-palantarr-e2e-integration = { path = "tests/e2e-integration", version = "0.1.1" }
-palantarr-managers-tests = { path = "tests/managers", version = "0.1.1" }
-palantarr-plugin-palantarr-requests = { path = "plugins/palantarr-requests", version = "0.1.1" }
-palantarr-plugin-llm = { path = "plugins/llm", version = "0.1.1" }
-palantarr-plugin-palantarr-movies = { path = "plugins/palantarr-movies", version = "0.1.1" }
-palantarr-plugin-palantarr-games = { path = "plugins/palantarr-games", version = "0.1.1" }
-palantarr-plugin-palantarr-comics = { path = "plugins/palantarr-comics", version = "0.1.1" }
-palantarr-plugin-palantarr-quality = { path = "plugins/palantarr-quality", version = "0.1.1" }
-palantarr-plugin-palantarr-tv = { path = "plugins/palantarr-tv", version = "0.1.1" }
-palantarr-plugin-notifications = { path = "plugins/notifications", version = "0.1.1" }
-palantarr-plugin-palantarr-wanted = { path = "plugins/palantarr-wanted", version = "0.1.1" }
-palantarr-plugin-inbox = { path = "plugins/inbox", version = "0.1.1" }
-palantarr-plugin-library = { path = "plugins/library", version = "0.1.1" }
-palantarr-plugin-calendar = { path = "plugins/calendar", version = "0.1.1" }
-palantarr-plugin-search = { path = "plugins/search", version = "0.1.1" }
-palantarr-plugin-reports = { path = "plugins/reports", version = "0.1.1" }
-palantarr-plugin-registry = { path = "plugins/registry", version = "0.1.1" }
-palantarr-plugin-age-restriction = { path = "plugins/age-restriction", version = "0.1.1" }
+palantarr-api = { path = "crates/api", version = "0.1.2" }
+palantarr-arr-client = { path = "crates/arr-client", version = "0.1.2" }
+palantarr-emby-client = { path = "crates/emby-client", version = "0.1.2" }
+palantarr-comic-series = { path = "crates/comic-series", version = "0.1.2" }
+palantarr-corpus = { path = "crates/corpus", version = "0.1.2" }
+palantarr-sdk = { path = "crates/sdk", version = "0.1.2" }
+palantarr-demo-catalogue = { path = "crates/demo-catalogue", version = "0.1.2" }
+palantarr-device-login = { path = "crates/device-login", version = "0.1.2" }
+palantarr-doctor = { path = "crates/doctor", version = "0.1.2" }
+palantarr-file-ops = { path = "crates/file-ops", version = "0.1.2" }
+palantarr-manager = { path = "crates/manager", version = "0.1.2" }
+palantarr-downloader = { path = "crates/downloader", version = "0.1.2" }
+palantarr-catalogue = { path = "crates/catalogue", version = "0.1.2" }
+palantarr-identify-hints = { path = "crates/identify-hints", version = "0.1.2" }
+palantarr-media-server = { path = "crates/media-server", version = "0.1.2" }
+palantarr-conformance = { path = "crates/conformance", version = "0.1.2" }
+palantarr-ratings = { path = "crates/ratings", version = "0.1.2" }
+palantarr-store = { path = "crates/store", version = "0.1.2" }
+palantarr-probe = { path = "crates/probe", version = "0.1.2" }
+palantarr-titles = { path = "crates/titles", version = "0.1.2" }
+palantarr-session-program = { path = "crates/session-program", version = "0.1.2" }
+palantarr-xml = { path = "crates/xml", version = "0.1.2" }
+palantarr-zip-js = { path = "crates/zip-js", version = "0.1.2" }
+palantarr-server = { path = "crates/server", version = "0.1.2" }
+palantarr-stack-tests = { path = "tests/stack", version = "0.1.2" }
+palantarr-e2e-integration = { path = "tests/e2e-integration", version = "0.1.2" }
+palantarr-managers-tests = { path = "tests/managers", version = "0.1.2" }
+palantarr-plugin-palantarr-requests = { path = "plugins/palantarr-requests", version = "0.1.2" }
+palantarr-plugin-llm = { path = "plugins/llm", version = "0.1.2" }
+palantarr-plugin-palantarr-movies = { path = "plugins/palantarr-movies", version = "0.1.2" }
+palantarr-plugin-palantarr-games = { path = "plugins/palantarr-games", version = "0.1.2" }
+palantarr-plugin-palantarr-comics = { path = "plugins/palantarr-comics", version = "0.1.2" }
+palantarr-plugin-palantarr-quality = { path = "plugins/palantarr-quality", version = "0.1.2" }
+palantarr-plugin-palantarr-tv = { path = "plugins/palantarr-tv", version = "0.1.2" }
+palantarr-plugin-notifications = { path = "plugins/notifications", version = "0.1.2" }
+palantarr-plugin-palantarr-wanted = { path = "plugins/palantarr-wanted", version = "0.1.2" }
+palantarr-plugin-inbox = { path = "plugins/inbox", version = "0.1.2" }
+palantarr-plugin-library = { path = "plugins/library", version = "0.1.2" }
+palantarr-plugin-calendar = { path = "plugins/calendar", version = "0.1.2" }
+palantarr-plugin-search = { path = "plugins/search", version = "0.1.2" }
+palantarr-plugin-reports = { path = "plugins/reports", version = "0.1.2" }
+palantarr-plugin-registry = { path = "plugins/registry", version = "0.1.2" }
+palantarr-plugin-age-restriction = { path = "plugins/age-restriction", version = "0.1.2" }
 anyhow = "1"
 url = "2"
 # The CLI's arguments (MIT OR Apache-2.0).

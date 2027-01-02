@@ -5,7 +5,7 @@ description: >-
   palantarr server. Each plugin ships a values file naming its image and its
   own settings (plugins/<name>/values.yaml).
 type: application
-version: 0.1.1
+version: 0.1.2
 # The image a source install runs: main's. A release packages its own
 # version here.
 appVersion: "main"
