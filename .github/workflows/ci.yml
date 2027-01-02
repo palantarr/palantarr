@@ -83,7 +83,7 @@ jobs:
           PART: ${{ matrix.part }}
         run: bash .github/scripts/ci.sh "$PART"
       - if: startsWith(matrix.part, 'rust-tests-')
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-${{ matrix.part }}
           path: target/crap/cov-*.json
@@ -344,7 +344,7 @@ jobs:
           echo "$GH_TOKEN" | oras login ghcr.io -u "$ACTOR" --password-stdin
           mkdir -p dist
           node .github/scripts/pin-digests.mjs --index registry/index.yaml "${GITHUB_REF_NAME#v}" > dist/index.yaml
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: registry-index
           path: dist/index.yaml
@@ -383,7 +383,7 @@ jobs:
       - run: |
           bash .github/scripts/check-chart-pinned.sh dist \
             "ghcr.io/${GITHUB_REPOSITORY_OWNER}/images" "${GITHUB_REF_NAME#v}"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: charts
           path: dist/*.tgz
@@ -587,14 +587,14 @@ jobs:
       - if: startsWith(github.ref, 'refs/tags/v')
         run: cp desktop/gen/android/app/build/outputs/apk/arm64/release/app-arm64-release.apk "palantarr_${GITHUB_REF_NAME#v}_arm64.apk"
       - if: startsWith(github.ref, 'refs/tags/v')
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: unsigned-android
           path: palantarr_*_arm64.apk
           if-no-files-found: error
           retention-days: 1
       - if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: palantarr-android-debug
           path: desktop/gen/android/app/build/outputs/apk/**/*.apk
@@ -629,7 +629,7 @@ jobs:
             "$tools/apksigner" verify --print-certs "$apk" | tee certs
             grep -q "certificate SHA-256 digest: $KEY" certs || { echo "$apk isn't signed with the releases' key" >&2; exit 1; }
           done
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: app-android
           path: apk/*.apk
@@ -699,7 +699,7 @@ jobs:
           path: registry
       - run: echo "PALANTARR_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
       - run: ./palantarr.sh linux
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: app-linux
           path: desktop/gen/linux/palantarr-x86_64.AppImage
@@ -739,7 +739,7 @@ jobs:
         # Without a tag or a release named, it only builds.
         with:
           projectPath: desktop
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: app-${{ matrix.os }}
           path: |
