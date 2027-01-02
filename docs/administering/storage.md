@@ -142,6 +142,11 @@ mediaStorage:
     - { existingClaim: games-share, mountPath: /media/library/games }
 ```
 
+A share that anyone may read is signed in to as its guest account, by name:
+`username=guest` with an empty password. The mount option `guest` signs in as
+nobody, which Windows refuses. The SMB CSI driver takes both from a Secret, its
+`nodeStageSecretRef`, not from `mountOptions`.
+
 - Every plugin that reads the library's files needs it at the same path:
   Fingerprinter, NFO, a subtitle plugin.
 - `readOnly: true` for a library palantarr is only to list and open: an import
