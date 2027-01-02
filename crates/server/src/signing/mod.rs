@@ -403,6 +403,17 @@ mod tests {
     }
 
     #[test]
+    fn a_plugin_repositorys_signer_is_the_workflow_at_a_commit() {
+        // As tools/lift/write.mjs names it.
+        let named = "https://github.com/palantarr/palantarr/.github/workflows/images.yml@*";
+        let ci = "https://github.com/palantarr/palantarr/.github/workflows/images.yml@";
+        assert!(identity_matches(named, &format!("{ci}0123456789abcdef0123456789abcdef01234567")));
+        for no in ["refs/heads/main", "refs/heads/feature", "refs/tags/v1.2.0"] {
+            assert!(!identity_matches(named, &format!("{ci}{no}")), "{no}");
+        }
+    }
+
+    #[test]
     fn an_identity_may_name_alternatives() {
         let p = "https://ci.example/w.yml@refs/{heads/main,tags/v*}";
         assert!(identity_matches(p, "https://ci.example/w.yml@refs/heads/main"));

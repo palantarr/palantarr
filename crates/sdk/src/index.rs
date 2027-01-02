@@ -497,9 +497,11 @@ pub fn web_url(u: &str) -> bool {
 }
 
 /// An icon reference resolved against the index's own location: a `data:`
-/// URL, a path below the index, or a URL on the index's own origin. Anything
-/// else is none: an index mustn't send its reader to fetch elsewhere (an
-/// internal address) or to read a file of its own.
+/// URL, a path below the index, or a URL on the index's own origin. An index
+/// that's a file is the deployment's own (a release's lists other
+/// repositories' plugins): any public https:// URL too. Anything else is
+/// none: an index mustn't send its reader to fetch elsewhere (an internal
+/// address) or to read a file of its own.
 pub fn resolve(base: &str, icon: &str) -> Option<String> {
     if icon.starts_with("data:") {
         return Some(icon.to_string());
@@ -508,8 +510,12 @@ pub fn resolve(base: &str, icon: &str) -> Option<String> {
         fn origin(u: &str) -> Option<(&str, &str)> {
             u.split_once("://").map(|(scheme, rest)| (scheme, rest.split('/').next().unwrap_or_default()))
         }
-        let web = base.starts_with("http://") || base.starts_with("https://");
-        return (web && origin(icon) == origin(base)).then(|| icon.to_string());
+        let allowed = if base.starts_with("http://") || base.starts_with("https://") {
+            origin(icon) == origin(base)
+        } else {
+            icon.starts_with("https://") && crate::outbound::check_public_url(icon).is_ok()
+        };
+        return allowed.then(|| icon.to_string());
     }
     if icon.starts_with(['/', '\\']) || icon.split(['/', '\\']).any(|segment| segment == "..") {
         return None;
@@ -858,6 +864,12 @@ plugins:
             "icons/../../a.svg",
         ] {
             assert_eq!(resolve(remote, elsewhere), None, "{elsewhere}");
+        }
+        // A file is the deployment's own: a release's lists other repositories' plugins.
+        let own = BUNDLED_INDEX;
+        assert_eq!(resolve(own, "https://cdn.example/a.svg").as_deref(), Some("https://cdn.example/a.svg"));
+        for refused in ["http://cdn.example/a.svg", "https://10.0.0.1/a.svg", "file:///etc/passwd.svg"] {
+            assert_eq!(resolve(own, refused), None, "{refused}");
         }
     }
 
