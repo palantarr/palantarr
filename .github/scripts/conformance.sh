@@ -10,6 +10,8 @@
 {
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=.github/scripts/lib/stop.sh
+. "$here/lib/stop.sh"
 cd "${PALANTARR_ROOT:-$here/../..}"
 built="${CARGO_TARGET_DIR:-$PWD/target}/debug"
 checker="${PALANTARR_CONFORMANCE:-$built/palantarr-conformance}"
@@ -17,7 +19,7 @@ plugins=("$@")
 [ ${#plugins[@]} -gt 0 ] || mapfile -t plugins < <(bash "$here/plugins.sh" images)
 work="$(mktemp -d)"
 served=()
-trap 'kill "${served[@]}" 2>/dev/null; wait; rm -rf "$work"' EXIT
+trap 'stop_process "${served[@]}"; wait; rm -rf "$work"' EXIT
 
 # Each checker, then its plugin, on ports of their own, all at once.
 port=18100

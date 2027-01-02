@@ -252,8 +252,7 @@ forward_bg() {
   FORWARDS+=("$!")
 }
 forwards_stop() {
-  local pid
-  for pid in "${FORWARDS[@]}"; do kill "$pid" 2>/dev/null || true; done
+  stop_process "${FORWARDS[@]}"
   FORWARDS=()
 }
 trap forwards_stop EXIT
@@ -760,7 +759,7 @@ server_forward_start() {
   die "the server never answered; the port-forward said: ${said:-nothing}"
 }
 server_forward_stop() {
-  [ -n "$SERVER_PF" ] && kill "$SERVER_PF" 2>/dev/null || true
+  [ -z "$SERVER_PF" ] || stop_process "$SERVER_PF"
   rm -f "$SERVER_LOG"
   SERVER_PF="" SERVER="" SERVER_PLUGINS=""
 }
@@ -832,6 +831,8 @@ calendar_failing() {
 . "$HERE/.github/scripts/lib/doctor.sh"
 # shellcheck source=.github/scripts/lib/images.sh
 . "$HERE/.github/scripts/lib/images.sh"
+# shellcheck source=.github/scripts/lib/stop.sh
+. "$HERE/.github/scripts/lib/stop.sh"
 # Whether the Doctor ($1) is healthy: with every plugin running (`up`), some
 # have no upstream given; without the demo plugins, there's no demo check.
 doctor_ok() {
@@ -1157,7 +1158,7 @@ assert_stack() {
         sleep 2
       done
     fi
-    kill "$lgtm_pf" 2>/dev/null || true
+    stop_process "$lgtm_pf"
     rm -f "$lgtm_log"
     if [ "$trace_ok" = 1 ] && [ "$metric_ok" = 1 ] && [ "$log_ok" = 1 ]; then
       info "  observability: trace in Tempo (server + plugin), metrics in Prometheus/Mimir, logs in Loki"
@@ -1229,7 +1230,7 @@ forward_start() {
 
 forward_stop() {
   [ -f "$FORWARD_PIDFILE" ] || return 0
-  kill "$(cat "$FORWARD_PIDFILE")" 2>/dev/null || true
+  stop_process "$(cat "$FORWARD_PIDFILE")"
   rm -f "$FORWARD_PIDFILE"
 }
 

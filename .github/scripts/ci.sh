@@ -19,6 +19,8 @@ cd "$REPO"
 
 # shellcheck source=.github/scripts/lib/step.sh
 . "$HERE/lib/step.sh"
+# shellcheck source=.github/scripts/lib/stop.sh
+. "$HERE/lib/stop.sh"
 
 # CI runs its parts side by side, each on a machine of its own, the tests
 # shared out between several (rust-tests-<share>), whose coverage rust-scores
@@ -150,7 +152,7 @@ python_plugin() {
   local plugin=$!
   local rc=0
   step target/debug/palantarr-conformance http://127.0.0.1:8089 --server 127.0.0.1:8090 --writes || rc=$?
-  kill "$plugin" 2>/dev/null || true
+  stop_process "$plugin"
   return "$rc"
 }
 
