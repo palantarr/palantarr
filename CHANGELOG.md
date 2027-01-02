@@ -15,6 +15,8 @@ Newest first.
   every key is made once under Argo CD too, and the media address's
   certificate is read for its fingerprint, and again as it's renewed
   ([Kubernetes](docs/administering/kubernetes.md#install-palantarr)).
+- **Docker Compose takes the media address's certificate** by its file, for its
+  fingerprint ([Compose](docs/administering/docker.md#large-media-by-an-address-of-its-own)).
 - **`.env.example` has every setting**, commented out where it isn't needed
   ([Compose](docs/administering/docker.md#settings)).
 
