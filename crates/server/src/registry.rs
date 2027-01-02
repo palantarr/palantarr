@@ -716,7 +716,7 @@ impl Registry {
         self.plugins.writing().retain(|id, p| {
             let keep = self.live_at(p);
             if !keep {
-                tracing::info!(plugin = %id, "plugin expired");
+                tracing::info!(plugin = %id, "plugin not heard from: taken as gone until it registers again");
             }
             keep
         });

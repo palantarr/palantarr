@@ -100,7 +100,7 @@
       "id": 9,
       "at": "2026-12-28T09:41:55Z",
       "level": "info",
-      "message": "plugin expired",
+      "message": "plugin not heard from: taken as gone until it registers again",
       "fields": {
         "url": "http://demo-books:8080"
       },
