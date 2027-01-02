@@ -287,10 +287,11 @@ set by then. One that can't be checked says why on its fence
 (```` ```sh unchecked: why ````).
 
 CI runs the stack checks (`verify`, `check-compose-stack.sh`, and
-`check-app-login.sh`: two devices of one user behind the bundled Dex) on main and
-version tags, on the images it pushed, and on a pull request that changes
-what deploys (`code-changed.sh`'s `deploy`: the charts, Compose, the image
-builds, `palantarr.sh`), on images built from the workspace job's cache. A
+`check-app-login.sh`: two devices of one user behind the bundled Dex) on
+version tags, and otherwise only for a change to what deploys
+(`code-changed.sh`'s `deploy`: the charts, Compose, the image builds,
+`palantarr.sh`): on the images it pushed, a pull request's on images built
+from the workspace job's cache. A
 tag's `verify` installs the packaged charts (`PALANTARR_CHART`), which
 `publish-charts` then pushes as they are; `package-charts` first holds
 each pinned digest to the commit's image `verify` runs

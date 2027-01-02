@@ -6,8 +6,8 @@
 #   mobile=true   the app (desktop/) or the toolchain changed: the mobile
 #                 builds' business
 #   deploy=true   a file of what deploys changed: the charts, Compose, the
-#                 image builds, palantarr.sh or the stack checks (a pull
-#                 request's stack checks run for these)
+#                 image builds, palantarr.sh or the stack checks (outside a
+#                 release those run for these alone)
 # All true when BASE can't be found (a new branch, a tag, a force push).
 {
 set -euo pipefail

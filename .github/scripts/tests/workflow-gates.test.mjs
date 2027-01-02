@@ -389,3 +389,12 @@ test("a tag off main pushes nothing: the images job refuses before it builds", (
   assert.ok(guard > 0, "the images job checks what it would sign first");
   assert.ok(guard < steps.indexOf("docker/bake-action@"), "before it builds and pushes");
 });
+
+test("a deployed stack is tried at a release, and otherwise only for a change to what deploys", () => {
+  const all = jobs(read("ci.yml"));
+  for (const name of ["chart-stack", "compose-stack"]) {
+    const when = all[name].text.match(/^    if: >-\n((?:      .*\n)+)/m)[1].replace(/\s+/g, " ");
+    assert.match(when, /\(startsWith\(github\.ref, 'refs\/tags\/v'\) \|\| needs\.changes\.outputs\.deploy == 'true'\)/, name);
+    assert.doesNotMatch(when, /event_name/, `${name}: a push is no different from a pull request`);
+  }
+});

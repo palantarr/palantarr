@@ -21,7 +21,7 @@ concurrency:
 jobs:
   # Whether anything but docs/ changed: a docs-only change skips compiling
   # and testing the Rust (the pages Rust tests read are not docs-only). And
-  # whether what deploys did: a pull request's stack checks run for that.
+  # whether what deploys did: outside a release the stack checks run for that.
   changes:
     runs-on: ubuntu-latest
     outputs:
@@ -307,14 +307,13 @@ jobs:
           if-no-files-found: error
 
   # The chart's stack, as `./palantarr.sh verify` asserts it locally
-  # (minikube, helm and kubectl are on the runner): on main and a tag, on
-  # this commit's images, a tag's with the packaged charts; on a pull
-  # request that changes what deploys, on images built here from the
-  # workspace job's cache.
+  # (minikube, helm and kubectl are on the runner): at a release, with its
+  # packaged charts, and for a change to what deploys. On this commit's
+  # images; a pull request's are built here from the workspace job's cache.
   chart-stack:
     if: >-
       ${{ !failure() && !cancelled() && needs.changes.outputs.code == 'true' &&
-      (github.event_name != 'pull_request' || needs.changes.outputs.deploy == 'true') }}
+      (startsWith(github.ref, 'refs/tags/v') || needs.changes.outputs.deploy == 'true') }}
     needs: [changes, workspace, images, indexed-images, package-charts]
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -359,14 +358,14 @@ jobs:
           PALANTARR_IMAGES_FROM: ghcr.io/${{ github.repository_owner }}/images
           PALANTARR_OBSERVABILITY: "false"
 
-  # The Compose stack as it ships, signed in through its login overlay: on
-  # main and a tag, on this commit's images (a release's is its bundle,
+  # The Compose stack as it ships, signed in through its login overlay: when
+  # chart-stack runs, on this commit's images (a release's is its bundle,
   # images pinned by digest: the one the release job publishes, by its
-  # hash); on a pull request that changes what deploys, on images built here.
+  # hash); a pull request's are built here.
   compose-stack:
     if: >-
       ${{ !failure() && !cancelled() && needs.changes.outputs.code == 'true' &&
-      (github.event_name != 'pull_request' || needs.changes.outputs.deploy == 'true') }}
+      (startsWith(github.ref, 'refs/tags/v') || needs.changes.outputs.deploy == 'true') }}
     needs: [changes, workspace, images, indexed-images]
     runs-on: ubuntu-latest
     permissions:
