@@ -201,6 +201,8 @@ IMAGES=(server web $(plugin_images "${STACK_PLUGINS[@]}" ${CONFIGURED[@]+"${CONF
 # port: a forward on another port isn't this one.
 FORWARD_PIDFILE="${TMPDIR:-/tmp}/palantarr-ingress-forward-$PROFILE.pid"
 [ "$HTTP_PORT" = 80 ] || FORWARD_PIDFILE="${TMPDIR:-/tmp}/palantarr-ingress-forward-$PROFILE-$HTTP_PORT.pid"
+# What it said, a connection it lost too.
+FORWARD_LOG="${FORWARD_PIDFILE%.pid}.log"
 # One run at a time per profile: two would replace each other's pods and
 # port-forwards mid-check. A directory, since mkdir is atomic everywhere
 # (Git Bash has no flock); it holds the running script's pid.
@@ -1212,7 +1214,7 @@ forward_start() {
   if curl -fs -o /dev/null --max-time 2 -H "Host: $HOST" "http://127.0.0.1:$HTTP_PORT/healthz" 2>/dev/null; then return 0; fi
   if [ -f "$FORWARD_PIDFILE" ] && kill -0 "$(cat "$FORWARD_PIDFILE")" 2>/dev/null; then return 0; fi
   nohup kubectl --context "$PROFILE" -n "$INGRESS_NS" port-forward "svc/$INGRESS_SVC" \
-    "$HTTP_PORT:80" --address 127.0.0.1 >/dev/null 2>&1 &
+    "$HTTP_PORT:80" --address 127.0.0.1 >"$FORWARD_LOG" 2>&1 &
   echo $! >"$FORWARD_PIDFILE"
   disown 2>/dev/null || true
   local i
@@ -1238,7 +1240,12 @@ LOGIN_PASSWORD=password
 # The browser specs (tests/e2e: the stack's and each plugin's), signed in
 # through the ingress as its users; a failure's trace is in tests/e2e/results.
 assert_browser() {
-  if "$HERE/tests/e2e/run.sh" "$(url)"; then info "  the browser specs pass"; else warn "  browser specs failed: tests/e2e/results/report"; return 1; fi
+  if "$HERE/tests/e2e/run.sh" "$(url)"; then info "  the browser specs pass"; return 0; fi
+  warn "  browser specs failed: tests/e2e/results/report"
+  if grep -qv "^Forwarding\|^Handling" "$FORWARD_LOG" 2>/dev/null; then
+    warn "  the port-forward said: $(grep -v "^Forwarding\|^Handling" "$FORWARD_LOG" | tail -n 5)"
+  fi
+  return 1
 }
 
 # Logs in the way a browser does, through the ingress: an anonymous request
