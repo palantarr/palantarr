@@ -6,7 +6,8 @@
 //! 1. the server is asked who the user is: an answer, and there's no login
 //!    (or the one kept here still works);
 //! 2. sent to sign in instead, the server's web app says where and as which
-//!    client (`/app-login`, open, no secret in it);
+//!    client (`/app-login`, open, no secret in it), or nothing, and then
+//!    only its own page can sign them in ([`Step::NotOffered`]);
 //! 3. the provider gives a code and a page to enter it on: the app's page
 //!    shows both, and reads how it goes ([`SignIn::view`]) until the user
 //!    has approved it;
@@ -81,6 +82,9 @@ enum Step {
         link: String,
     },
     SignedIn,
+    /// The server has a login, on its own page alone: there's no signing in
+    /// for a copy, and no use trying again.
+    NotOffered,
     Failed {
         error: String,
     },
@@ -142,7 +146,11 @@ impl SignIn {
             self.show(server, Arc::new(Mutex::new(step)), None);
             return Ok(());
         }
-        let at = app_login(&http, server).await?;
+        let Some(at) = app_login(&http, server).await? else {
+            tracing::info!(%server, "its login is on its own page alone: no copy of it can be kept");
+            self.show(server, Arc::new(Mutex::new(Step::NotOffered)), None);
+            return Ok(());
+        };
         let provider = device_login::discover(&http, &at.issuer).await?;
         let code = device_login::start(&http, &provider, &at.client_id, &at.scope).await?;
         let step = Arc::new(Mutex::new(waiting(&code)?));
@@ -283,23 +291,23 @@ async fn takes(http: &reqwest::Client, server: &str, token: Option<&str>) -> Res
     r.json::<Value>().await.map(|_| true).map_err(|_| format!("{server} doesn't answer as a server of this app's does"))
 }
 
-/// Where the app signs in to `server`, as its web app says.
-async fn app_login(http: &reqwest::Client, server: &str) -> Result<AppLogin, String> {
+/// Where the app signs in to `server`, as its web app says; none where it
+/// doesn't say: nothing there, or its login in front of that too. A server
+/// that's failing is an error, as it may say once it's back.
+async fn app_login(http: &reqwest::Client, server: &str) -> Result<Option<AppLogin>, String> {
     let r = http.get(format!("{server}/app-login")).send().await.map_err(|e| format!("can't reach {server}: {e}"))?;
     let answered = r.url().scheme().to_owned();
-    let said = if r.status().is_success() {
-        r.json::<AppLogin>().await.ok() /* told: below */
-    } else {
-        None
-    };
-    let Some(at) = said else {
-        return Err(format!(
-            "{server} is behind a login that doesn't take the app's: its admin can turn that on (auth.bearerTokens, \
-             or PALANTARR_AUTH_BEARER_TOKENS on Compose)"
-        ));
-    };
+    let status = r.status();
+    if status.is_server_error() || status == reqwest::StatusCode::TOO_MANY_REQUESTS {
+        return Err(format!("{server} didn't say where to sign in: HTTP {}", status.as_u16()));
+    }
+    if !status.is_success() {
+        return Ok(None);
+    }
+    // A page in its place is a login's, or a server's without one to tell.
+    let Ok(at) = r.json::<AppLogin>().await else { return Ok(None) };
     secure(server, &answered, &at.issuer)?;
-    Ok(at)
+    Ok(Some(at))
 }
 
 /// Refuses to send tokens in the clear where it isn't asked to: to a
@@ -586,6 +594,36 @@ mod tests {
         }
     }
 
+    /// A login on the server's own page alone is no failure: said as that,
+    /// whether nothing is at `/app-login` or the login is in front of it too.
+    /// One that's only failing may say yet.
+    #[tokio::test]
+    async fn a_login_on_the_servers_own_page_alone_is_said_as_that() {
+        use axum::{Router, http::StatusCode, response::Html, routing::get};
+        let tmp = TempDir::new("sign-in-not-offered");
+        let app = App::open(tmp.path()).await;
+        let wants = || Router::new().route("/api/v1/me", get(|| async { StatusCode::UNAUTHORIZED }));
+        let redirects = || async { (StatusCode::FOUND, [("location", "https://login.example/start")]) };
+        for theirs in [
+            wants(),
+            wants().route("/app-login", get(redirects)),
+            wants().route("/app-login", get(|| async { StatusCode::UNAUTHORIZED })),
+            wants().route("/app-login", get(|| async { Html("<h1>Sign in</h1>") })),
+        ] {
+            let url = palantarr_sdk::testing::serve(theirs).await;
+            let (status, view) = app.begin(&url).await;
+            assert_eq!(status, 200, "{view}");
+            assert_eq!(view["login"], json!({ "server": url, "step": "not_offered" }));
+        }
+        for failing in [StatusCode::BAD_GATEWAY, StatusCode::TOO_MANY_REQUESTS] {
+            let down = wants().route("/app-login", get(move || async move { failing }));
+            let (status, said) = app.begin(&palantarr_sdk::testing::serve(down).await).await;
+            assert_eq!(status, 502, "{said}");
+            assert!(said["error"].as_str().unwrap().contains(failing.as_str()), "{said}");
+        }
+        app.stop();
+    }
+
     /// Where it can't sign in, why; and where there's no login, nothing to do.
     #[tokio::test]
     async fn a_server_the_app_cant_sign_in_to_says_why() {
@@ -605,9 +643,7 @@ mod tests {
         assert_eq!(app.begin(&open).await.1["login"], json!({ "server": open, "step": "open" }));
 
         let theirs = palantarr_sdk::testing::serve(login_proxy(router(), None, |_| true)).await;
-        let (status, said) = app.begin(&theirs).await;
-        assert_eq!(status, 502, "{said}");
-        assert!(said["error"].as_str().unwrap().contains("auth.bearerTokens"), "{said}");
+        assert_eq!(app.begin(&theirs).await.1["login"]["step"], "not_offered");
 
         // Approved, but the proxy doesn't take the app's client.
         let site = Site::start().await;

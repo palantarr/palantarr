@@ -15,6 +15,7 @@ import { PROBLEMS, findServer, readAddress } from './setup-find.js';
 import { afterServer, before, choice, first, keep, left, start } from './setup-flow.js';
 import { answer, aside, goOnInTheOpen, say, warn, working } from './setup-parts.js';
 import { cameraProblem, canScan, scan } from './setup-scan.js';
+import { forItsAdmin } from './sign-in.js';
 import { qrSvg } from '../invite/qr.js';
 
 const HASH = '#setup/';
@@ -272,6 +273,7 @@ function signIn(setup) {
     }
     return true;
   }).then((done) => { if (done) here(() => setup.go('copy', {}, { instead: true }))(); }, here((err) => {
+    if (err.notOffered) { setup.go('own-page', {}, { instead: true }); return; }
     console.error(`Setup: couldn't sign in to ${at}`, err);
     line.replaceChildren(
       el('p', { class: 'setup-problem', role: 'alert' }, `You're not signed in: ${err.message}.`),
@@ -281,6 +283,21 @@ function signIn(setup) {
     line.querySelector('button').focus();
   }));
   return { title: 'Sign in', body: [line] };
+}
+
+/** A server only its own page signs people in to: that page then, and no
+ *  copy. */
+function ownPage(setup) {
+  const { host } = new URL(setup.state.server);
+  return {
+    title: 'Sign in on its own page',
+    body: [
+      say(`${host} signs you in on its own page, which opens next.`),
+      aside("It isn't set up to let the app sign in by itself, so no copy can be kept on this device: it opens only while the server can be reached."),
+      answer('Go on', () => setup.go('saving', { serve: false, copy: false }), { likely: true }),
+      forItsAdmin(),
+    ],
+  };
 }
 
 /** The code to approve and where: opened here, or on a phone by its QR. */
@@ -353,7 +370,7 @@ function done(setup) {
   };
 }
 
-const STEPS = { welcome, serve, address, scan: scanStep, problem, ...CERTIFICATE_STEPS, server, 'sign-in': signIn, copy, saving, done };
+const STEPS = { welcome, serve, address, scan: scanStep, problem, ...CERTIFICATE_STEPS, server, 'sign-in': signIn, 'own-page': ownPage, copy, saving, done };
 
 /** Shows setup in `root` for `device` (readDevice), taken up where it was
  *  left. */

@@ -5,6 +5,12 @@ import { openExternal } from './api.js';
 import { signInTo } from './device.js';
 import { el, refill } from './dom.js';
 
+/** What whoever runs a server sets to let the app sign in to it, folded away. */
+export const forItsAdmin = () => el('details', {}, [
+  el('summary', {}, 'For whoever runs the server'),
+  el('p', { class: 'muted' }, 'A copy needs a login that takes the app: auth.bearerTokens in the Helm chart (auth.external.appLogin behind a login of the cluster\u2019s own), PALANTARR_AUTH_BEARER_TOKENS on Compose. See \u201cThe app\u2019s sign-in\u201d in the docs.'),
+]);
+
 /** Signs in to `server`, its certificates taken as `trust` says, each step said in `line` (a server-status line);
  *  as signInTo: true once done, false once `line` is gone, or throws. */
 export function signIn(server, trust, line) {

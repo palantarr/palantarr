@@ -26,6 +26,9 @@ Newest first.
   ([Compose](docs/administering/docker.md#settings)).
 
 ### Fixed
+- **The app signs in to a server whose login is its own page alone**: it says
+  so and goes on there, in place of an error and a Try again that couldn't help
+  ([The app](docs/administering/desktop.md#desktop-app)).
 - **A followed YouTube channel's videos stay while YouTube's feed fails**: the
   last ones read stand for a day, in the library, calendar and search.
 

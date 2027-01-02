@@ -851,8 +851,9 @@ body.unchecked-server { --mark-h: 28px; --app-h: calc(var(--screen-h) - env(safe
   border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elevated); text-align: left;
 }
 .not-opened-over { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 400; max-width: calc(80 * var(--vw)); }
-.server-status:has(> .not-opened) { flex-wrap: wrap; }
-.server-status:has(> .not-opened) > span:not(.doctor-dot) { flex: 1 1 60%; }
+.server-status:has(> .not-opened), .server-status:has(> details) { flex-wrap: wrap; }
+.server-status > details { flex: 1 1 100%; }
+.server-status:has(> .not-opened) > span:not(.doctor-dot), .server-status:has(> details) > span:not(.doctor-dot) { flex: 1 1 60%; }
 .invite-link { font-family: var(--font-mono); overflow-wrap: anywhere; user-select: all; }
 
 /* Your settings: copies in the user's own storage. */

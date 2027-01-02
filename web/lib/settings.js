@@ -8,7 +8,7 @@ import { refusedAt, uncheckedNotice } from './certificate.js';
 import { probeServer, readDevice } from './device.js';
 import { runHere } from './followed.js';
 import { keep as keepSetup } from './setup-flow.js';
-import { signIn } from './sign-in.js';
+import { forItsAdmin, signIn } from './sign-in.js';
 import { syncLine } from './sync.js';
 import { frontendsCard } from './frontends.js';
 import { keptPanel } from './keep.js';
@@ -94,6 +94,11 @@ function syncPanel({ server, trust, profile }) {
   const line = el('div', { class: 'server-status' });
   const show = (tone, text, button) => refill(line, el('span', { class: 'doctor-dot ' + tone }), el('span', {}, text + ' '), ...(button ? [button] : []));
   const again = () => signIn(server, trust, line).then((done) => { if (done) run(lookNow, 'Signed in. Syncing…'); }, (err) => {
+    if (err.notOffered) {
+      show('red', `${new URL(server).host} no longer lets the app sign in by itself, so this copy gets nothing new and sends nothing. What's kept here stays; to go on there, open its own page.`);
+      line.append(forItsAdmin());
+      return;
+    }
     console.error(`Couldn't sign in to ${server}`, err);
     show('red', `Couldn't sign in: ${err.message}.`, el('button', { class: 'btn btn-xs', type: 'button', onclick: again }, 'Try again'));
   });

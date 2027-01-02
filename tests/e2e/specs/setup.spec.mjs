@@ -77,6 +77,33 @@ test.describe('Setup', () => {
     await expect(page.locator(SETUP)).toHaveCount(0);
   });
 
+  for (const width of [360, 1280]) {
+    test(`A server that signs people in on its own page alone: said plainly, one button on, no error and nothing to try again (${width} px)`, async ({ page, baseURL }) => {
+      await page.setViewportSize({ width, height: 800 });
+      const { chosen, origin, host } = await firstStart(page, baseURL, { ownPage: () => true });
+      await lookFor(page, host);
+      await agreeTo(page, host);
+      await atStep(page, 'Sign in on its own page');
+      const step = page.locator(SETUP);
+      await expect(step).toContainText('no copy can be kept on this device');
+      await expect(page.locator(PROBLEM)).toHaveCount(0);
+      await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
+      await expect(page.getByRole('button', { name: 'Go on' })).toBeFocused();
+      // What its admin can do about it, folded away from everyone else.
+      await expect(step.getByText('auth.external.appLogin')).toBeHidden();
+      await step.getByText('For whoever runs the server').click();
+      await expect(step.getByText('auth.external.appLogin')).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 'px past the screen').toBeLessThanOrEqual(0);
+      // Closed and opened again, it asks again; then on, by keyboard.
+      await page.reload();
+      await atStep(page, 'Sign in on its own page');
+      await expect(page.getByRole('button', { name: 'Go on' })).toBeFocused();
+      await page.keyboard.press('Enter');
+      await atStep(page, 'All set');
+      expect(chosen).toEqual([{ mode: 'client', server: origin, keep_copy: false }]);
+    });
+  }
+
   test('An address where nothing answers says so and what to do, and Change the address keeps what was typed', async ({ page, baseURL }) => {
     await firstStart(page, baseURL);
     await lookFor(page, 'media.home.lan');

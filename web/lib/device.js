@@ -79,7 +79,9 @@ export const readAuthority = (bytes) => call(endpoint(), 'POST', { file: btoa(Ar
  *  the copy of it kept here: asks how it goes every `every` ms, `show(login)` each time the user is still to
  *  approve it (`{ code, page, link }`: the code to enter on the page, or the
  *  link with it filled in). True once the server takes the app, or has no
- *  login; false if `show` says nobody's looking; throws why it failed. */
+ *  login; false if `show` says nobody's looking; throws why it failed, an
+ *  error with `notOffered` where only the server's own page signs people in:
+ *  trying again won't help, its page will. */
 export async function signInTo(server, trust, show, every = 2000) {
   let { login } = await call(endpoint(), 'POST', { server, trust: trust || {} }, '/login');
   const at = login.server;
@@ -89,6 +91,7 @@ export async function signInTo(server, trust, show, every = 2000) {
     ({ login } = await readDevice());
     if (login?.server !== at) throw new Error('signing in to another server took its place');
   }
+  if (login.step === 'not_offered') throw Object.assign(new Error(`${new URL(at).host} signs people in on its own page alone`), { notOffered: true });
   if (login.step === 'failed') throw new Error(login.error);
   return true;
 }

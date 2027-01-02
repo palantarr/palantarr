@@ -20,9 +20,9 @@ async function overlap(a, b) {
 
 /** Set up as a copy, whose server says it's signed out until it signs in
  *  again. */
-async function signedOutCopy(page, baseURL) {
+async function signedOutCopy(page, baseURL, options) {
   const { origin, host } = new URL(baseURL);
-  await standInDevice(page, origin);
+  await standInDevice(page, origin, options);
   let signedOut = false;
   const status = () => ({ following: origin, pending: 2, last_synced: new Date().toISOString(), sign_in: signedOut, error: null, refused_places: [] });
   await page.route('**/api/v1/sync/status', (route) => route.fulfill({ json: status() }));
@@ -87,5 +87,20 @@ test.describe('A copy', () => {
     await expect(page.getByRole('button', { name: 'Open the page' })).toBeFocused();
     await expect(page.getByRole('button', { name: 'Sync now' })).toBeFocused();
     await expect(badge).toHaveText('● A copy');
+  });
+
+  test('A server that no longer takes the app: what that means and its own page, not trying again', async ({ page, baseURL }) => {
+    let ownPage = false;
+    await signedOutCopy(page, baseURL, { ownPage: () => ownPage });
+    ownPage = true;
+    await page.locator(SETTINGS_BUTTON).click();
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+    const line = page.locator('.server-status', { hasText: 'no longer lets the app sign in' });
+    await expect(line).toContainText("What's kept here stays");
+    await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Open .*'s page$/ })).toBeVisible();
+    await expect(line.getByText('auth.external.appLogin')).toBeHidden();
+    await line.getByText('For whoever runs the server').click();
+    await expect(line.getByText('auth.external.appLogin')).toBeVisible();
   });
 });

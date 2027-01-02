@@ -50,7 +50,9 @@ or external server required.
 - **Signing in for a copy:** where the server is behind a login, the app
   shows a code and the page to enter it on, in any browser, and waits
   until you approve it (the deployment has to
-  [take the app's tokens](users-and-login.md#the-apps-sign-in)). The
+  [take the app's tokens](users-and-login.md#the-apps-sign-in)). Where it
+  doesn't, the app says so and goes on to the server's own page to sign in:
+  everything works there, while the server can be reached. The
   login is kept in the data directory, sealed (`logins.sealed`), renewed
   as it lapses, and removed when the copy is no longer kept. When the
   provider won't renew it (revoked, say), **Settings → This device** asks

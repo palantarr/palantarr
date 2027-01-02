@@ -19,11 +19,13 @@ const BEFORE = {
   unchecked: 'certificate',
   server: 'address',
   'sign-in': 'server',
+  'own-page': 'server',
   copy: 'server',
 };
 
-/** Steps that aren't taken up again by themselves: where to, instead. */
-const RESUMED = { scan: () => 'address', saving: (state) => (state.serve ? 'serve' : 'server') };
+/** Steps that aren't taken up again by themselves: where to, instead. A
+ *  server with no login for the app is asked again: it may have one by now. */
+const RESUMED = { scan: () => 'address', 'own-page': () => 'sign-in', saving: (state) => (state.serve ? 'serve' : 'server') };
 
 /** Setup's state: its `step`, and `address` (as typed), `server`,
  *  `profile`, `sure`, `plain`, `problem`, `host`, `copy`, `trust` and the

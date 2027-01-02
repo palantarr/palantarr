@@ -80,6 +80,10 @@ test('signing in shows the code until it is approved', async () => {
 test('signing in says why it failed, and stops when nobody looks', async () => {
   signingIn([waiting, { server, step: 'failed', error: 'the code expired before it was approved' }]);
   await assert.rejects(signInTo(server, {}, () => {}, 1), /the code expired/);
+  signingIn([{ server, step: 'not_offered' }]);
+  await assert.rejects(signInTo(server, {}, () => assert.fail('nothing to approve'), 1), (e) => e.notOffered === true && /palantarr\.example/.test(e.message));
+  signingIn([waiting, { server, step: 'failed', error: 'no' }]);
+  await assert.rejects(signInTo(server, {}, () => {}, 1), (e) => !e.notOffered);
   signingIn([waiting, { ...waiting, server: 'https://other.example' }]);
   await assert.rejects(signInTo(server, {}, () => {}, 1), /another server/);
   const calls = signingIn([waiting]);

@@ -148,8 +148,8 @@ test('Back goes to the question before, and setup starts where there is one', ()
   assert.equal(before('address', phone), null);
   assert.equal(before('certificate', everything), 'address', 'from Advanced');
   assert.equal(before('certificate', everything, { problem: 'certificate' }), 'problem', 'from the one refused');
-  assert.deepEqual(['scan', 'problem', 'server', 'sign-in', 'copy', 'serve'].map((s) => before(s, everything)),
-    ['address', 'address', 'address', 'server', 'server', 'welcome']);
+  assert.deepEqual(['scan', 'problem', 'server', 'sign-in', 'own-page', 'copy', 'serve'].map((s) => before(s, everything)),
+    ['address', 'address', 'address', 'server', 'server', 'server', 'welcome']);
   assert.equal(afterServer(everything), 'sign-in');
   assert.equal(afterServer(phone), 'saving', 'no copy, no signing in here');
 });
@@ -166,6 +166,8 @@ test('setup closed midway is taken up where it was', () => {
   assert.equal(left(kept).step, 'serve');
   keep({ ...start(), step: 'scan' }, kept);
   assert.equal(left(kept).step, 'address', 'the camera is not turned on unasked');
+  keep({ ...at, step: 'own-page' }, kept);
+  assert.equal(left(kept).step, 'sign-in', 'asked again: it may take the app by now');
   keep({ ...start(), step: 'copy' }, kept);
   assert.equal(left(kept).step, 'address', 'no server yet to copy');
   keep(null, kept);

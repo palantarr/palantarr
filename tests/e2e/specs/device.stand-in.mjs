@@ -13,17 +13,19 @@ export const SET_ASIDE = '/data/user/0/com.example.media.desktop/palantarr/old-d
  *  `chosen`. With `refused`, it's the server already, and another version's
  *  data keeps that from starting, as `refused` says: trying again doesn't
  *  help, beginning again does (`start` and `begin-again` in `chosen`).
+ *  `ownPage()`: whether that server signs people in on its
+ *  own page alone.
  *  `shows()`: the certificate the server shows, which the device doesn't
  *  trust; AUTHORITY signs it. */
 /** What any file given holds: the authority of a server that `shows` one. */
 export const AUTHORITY = { name: 'Example Home Authority', issuer: 'Example Home Authority', expires: '2035-01-01T00:00:00Z', sha256: 'a1'.repeat(32), pem: 'the authority' };
 
-export async function standInDevice(page, origin, { waits = 1, refused = null, shows = null } = {}) {
+export async function standInDevice(page, origin, { waits = 1, refused = null, shows = null, ownPage = null } = {}) {
   const chosen = [];
   let device = { mode: null, server: null, keep_copy: false, profile: null, local: null, login: null };
   if (refused) Object.assign(device, { mode: 'server', problem: refused, begins_again: true });
   let waiting = 0;
-  const signingIn = (server) => (waiting > 0
+  const signingIn = (server) => (ownPage?.() ? { server, step: 'not_offered' } : waiting > 0
     ? { server, step: 'waiting', code: 'WDJB-MJHT', page: `${origin}/dex/device`, link: `${origin}/dex/device?user_code=WDJB-MJHT` }
     : { server, step: 'signed_in' });
   const asked = {
