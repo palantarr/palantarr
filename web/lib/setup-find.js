@@ -47,25 +47,29 @@ export function readAddress(text) {
 /** The server at `text`: `{ server, profile, sure, plain }` (`sure` false
  *  when it wants a login before it says what it is; `plain` over http), or
  *  what went wrong, `{ problem, host }`, a key of PROBLEMS. `plain`: the
- *  user said yes to http. `probe(url)` says what answers there. */
-export async function findServer(text, { plain = false, probe = probeServer, online = () => navigator.onLine !== false } = {}) {
+ *  user said yes to http. `trust`: what they said of its certificates.
+ *  `probe(url, trust)` says what answers there, and with `certificate`, the
+ *  one `shown`. */
+export async function findServer(text, { plain = false, trust = {}, probe = probeServer, online = () => navigator.onLine !== false } = {}) {
   const at = readAddress(text);
   if (!at) return { problem: 'not-an-address', host: '' };
   const found = (server, answer, overHttp) => ({ server, profile: at.profile, sure: answer === 'palantarr', plain: overHttp });
   const isOne = (answer) => answer === 'palantarr' || answer === 'login';
-  const secure = await probe(`https://${at.host}`);
+  const { answer: secure, shown = null } = await probe(`https://${at.host}`, trust);
   if (isOne(secure)) return found(`https://${at.host}`, secure, false);
   // The user's answer, for http too: asking again would only ask them twice.
   if (secure === 'not-allowed') return { problem: secure, host: at.host };
+  // One whose certificate was trusted isn't asked in the open instead.
+  if (secure === 'certificate' && Object.keys(trust).length) return { problem: secure, host: at.host, shown };
   let problem = secure;
   if (plain || isPrivate(at.name)) {
-    const open = await probe(`http://${at.host}`);
+    const { answer: open } = await probe(`http://${at.host}`, {});
     if (isOne(open)) return found(`http://${at.host}`, open, true);
     // What https said tells more, unless it said nothing.
     if (NO_HTTPS.has(secure)) problem = open;
   } else if (NO_HTTPS.has(secure) && online()) problem = at.plain || secure === 'no-tls' ? 'plain' : 'maybe-plain';
   if (!online()) problem = 'offline';
-  return { problem: PROBLEMS[problem] ? problem : 'nothing', host: at.host };
+  return { problem: PROBLEMS[problem] ? problem : 'nothing', host: at.host, ...(problem === 'certificate' ? { shown } : {}) };
 }
 
 /** What each problem is, in plain words, and what to do about it. */
@@ -108,7 +112,7 @@ export const PROBLEMS = {
   certificate: {
     title: "Its certificate isn't right",
     what: (host) => `${host} can't prove it's really itself, so this device won't talk to it.`,
-    todo: "Check this device's date and time. If they're right, whoever runs the server has to fix its certificate.",
+    todo: "Check this device's date and time. If they're right, whoever runs the server has to fix its certificate, or signed it themselves.",
   },
   plain: {
     title: 'The connection would be open',

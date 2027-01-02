@@ -5,12 +5,15 @@
 // (`#setup/<step>`), so a phone's Back goes back one.
 
 import { openExternal, openHome, openServer } from './api.js';
-import { beginAgain, chooseDevice, signInTo, startAgain, useLocal } from './device.js';
+import { trustFor, uncheckedNotice } from './certificate.js';
+import { beginAgain, canTrust, chooseDevice, signInTo, startAgain, useLocal } from './device.js';
 import { takenPanel } from './taken.js';
 import { el } from './el.js';
 import { applyLarge, chooseLarge, isLarge, largeChoice } from './large.js';
+import { CERTIFICATE_STEPS, certificateProblem, trustedHow } from './setup-certificate.js';
 import { PROBLEMS, findServer, readAddress } from './setup-find.js';
 import { afterServer, before, choice, first, keep, left, start } from './setup-flow.js';
+import { answer, aside, say, warn, working } from './setup-parts.js';
 import { cameraProblem, canScan, scan } from './setup-scan.js';
 import { qrSvg } from '../invite/qr.js';
 
@@ -59,7 +62,7 @@ class Setup {
   }
 
   back() {
-    const to = before(this.state.step, this.device);
+    const to = before(this.state.step, this.device, this.state);
     if (!to) return this.leave();
     Object.assign(this.state, { step: to });
     keep(this.state);
@@ -80,7 +83,7 @@ class Setup {
     this.stop = null;
     this.drawn += 1;
     const { title, body, back = true } = STEPS[this.state.step](this);
-    const canLeave = before(this.state.step, this.device) || this.device.mode;
+    const canLeave = before(this.state.step, this.device, this.state) || this.device.mode;
     const page = el('section', { class: 'setup', 'data-region': 'card', 'aria-labelledby': 'setup-title' }, [
       el('h1', { id: 'setup-title', tabindex: '-1' }, title),
       ...body.filter(Boolean),
@@ -88,6 +91,22 @@ class Setup {
     ]);
     this.root.replaceChildren(page);
     (page.querySelector('[autofocus]') || page.querySelector('#setup-title')).focus();
+  }
+
+  /** Finds the server at `text`, saying so in `line`, then on to it or to
+   *  what's wrong. */
+  async look(text, line, options) {
+    const here = this.whileHere();
+    const at = readAddress(text);
+    const trust = trustFor(text, this.state, this.device);
+    line.replaceChildren(working(at ? `Looking for ${at.host}…` : 'Looking…'));
+    try {
+      const found = await findServer(text, { trust, ...options });
+      here(() => this.go(found.problem ? 'problem' : 'server', { address: text, server: null, profile: null, problem: null, shown: null, trust, ...found }))();
+    } catch (err) {
+      console.error('Setup: looking for the server failed', err);
+      here(() => line.replaceChildren(warn(`The app couldn't look: ${err.message}. Try again.`)))();
+    }
   }
 
   /** A function that runs what it's given only while this step is still the
@@ -98,28 +117,12 @@ class Setup {
   }
 }
 
-// --- What steps are made of ---
-
-const say = (...text) => el('p', {}, text);
-const aside = (...text) => el('p', { class: 'muted' }, text);
-
-/** An answer: what it does, and under it a line of what that means. The
- *  likely one is focused; one that's `main` looks it, the focus elsewhere. */
-function answer(label, onclick, { likely = false, main = likely, means = null } = {}) {
-  return el('button', { class: 'btn setup-answer' + (main ? ' btn-primary' : ''), type: 'button', onclick, ...(likely ? { autofocus: '' } : {}) }, [
-    el('span', {}, label),
-    means ? el('span', { class: 'setup-means' }, means) : null,
-  ]);
-}
-
 /** A server's address, its host plainest: what to compare with the one you
  *  were given. */
 function addressShown(server) {
   const url = new URL(server);
   return el('p', { class: 'setup-address' }, [el('span', { class: 'muted' }, `${url.protocol}//`), el('b', {}, url.host)]);
 }
-
-const working = (text) => el('p', { class: 'setup-working', role: 'status' }, [el('span', { class: 'doctor-dot unknown' }), el('span', {}, text)]);
 
 // --- The steps ---
 
@@ -157,11 +160,11 @@ function address(setup) {
   const line = el('div', { class: 'setup-line' });
   const next = () => {
     if (!input.value.trim()) {
-      line.replaceChildren(el('p', { class: 'setup-problem', role: 'alert' }, 'Type the address first.'));
+      line.replaceChildren(warn('Type the address first.'));
       input.focus();
       return;
     }
-    look(setup, input.value, line);
+    setup.look(input.value, line);
   };
   input.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;
@@ -177,23 +180,15 @@ function address(setup) {
       line,
       answer('Next', next, { main: true }),
       canScan() ? answer('Scan a code', () => setup.go('scan', { address: input.value }), { means: 'Point the camera at the invite on another screen' }) : null,
+      canTrust() ? el('details', {}, [
+        el('summary', {}, 'Advanced'),
+        answer('It has a certificate of its own', () => {
+          if (!readAddress(input.value)) { next(); return; }
+          setup.go('certificate', { address: input.value, problem: null, shown: null, trust: trustFor(input.value, setup.state, setup.device) });
+        }, { means: "For a server whose certificate this device doesn't trust" }),
+      ]) : null,
     ],
   };
-}
-
-/** Finds the server at `text`, saying so in `line`, then on to it or to
- *  what's wrong. */
-async function look(setup, text, line, options) {
-  const here = setup.whileHere();
-  const at = readAddress(text);
-  line.replaceChildren(working(at ? `Looking for ${at.host}…` : 'Looking…'));
-  try {
-    const found = await findServer(text, options);
-    here(() => setup.go(found.problem ? 'problem' : 'server', { address: text, server: null, profile: null, problem: null, ...found }))();
-  } catch (err) {
-    console.error('Setup: looking for the server failed', err);
-    here(() => line.replaceChildren(el('p', { class: 'setup-problem', role: 'alert' }, `The app couldn't look: ${err.message}. Try again.`)))();
-  }
 }
 
 function scanStep(setup) {
@@ -206,7 +201,7 @@ function scanStep(setup) {
       line.replaceChildren(el('p', { class: 'setup-problem', role: 'alert' }, "That code isn't a server's. Look for the one on the invite."));
       return false;
     }
-    look(setup, text, line);
+    setup.look(text, line);
     return true;
   };
   scan(video, here(read)).then((stop) => {
@@ -227,11 +222,12 @@ function scanStep(setup) {
 }
 
 function problem(setup) {
+  if (setup.state.problem === 'certificate') return certificateProblem(setup);
   const { problem: kind, host, address: typed } = setup.state;
   const p = PROBLEMS[kind] || PROBLEMS.nothing;
   const line = el('div', { class: 'setup-line' });
-  const again = () => look(setup, typed, line);
-  const anyway = () => look(setup, typed, line, { plain: true });
+  const again = () => setup.look(typed, line);
+  const anyway = () => setup.look(typed, line, { plain: true });
   return {
     title: p.title,
     body: [
@@ -246,13 +242,14 @@ function problem(setup) {
 }
 
 function server(setup) {
-  const { server: at, profile, sure, plain } = setup.state;
+  const { server: at, profile, sure, plain, trust } = setup.state;
   return {
     title: 'Is this your server?',
     body: [
       addressShown(at),
       say("Check it's the address you were given: you may be asked to sign in there."),
       sure ? null : el('p', { class: 'setup-problem' }, "It wants you to sign in before it says what it is, so this app can't tell that it's the right one."),
+      ...trustedHow(trust, new URL(at).host),
       plain ? aside("The connection isn't encrypted: it's on your own network, or you agreed to that.") : null,
       profile ? aside(`The invite opens \u201c${profile}\u201d.`) : null,
       answer('Yes, connect', () => setup.go(afterServer(setup.device), { serve: false, copy: false }), { likely: true }),
@@ -266,7 +263,7 @@ function signIn(setup) {
   const line = el('div', { class: 'setup-line' }, working(`Asking ${new URL(at).host} whether it has a login…`));
   const here = setup.whileHere();
   let shown = null;
-  signInTo(at, (login) => {
+  signInTo(at, setup.state.trust, (login) => {
     if (!line.isConnected) return false;
     if (shown !== login.code) {
       shown = login.code;
@@ -331,7 +328,7 @@ function saving(setup) {
 }
 
 function done(setup) {
-  const { serve: serving, copy: copied, profile, server: at } = setup.state;
+  const { serve: serving, copy: copied, profile, server: at, trust } = setup.state;
   const { suggests = {} } = setup.device;
   const large = el('input', { type: 'checkbox' });
   large.checked = isLarge(suggests.large);
@@ -340,13 +337,14 @@ function done(setup) {
     if (large.checked || largeChoice()) chooseLarge(large.checked);
     keep(null);
     if (serving || copied) openHome(profile ? `#f/${profile}` : '#home');
-    else openServer(at, { profile, large: large.checked });
+    else openServer(at, { profile, large: large.checked, trust });
   };
   return {
     title: 'All set',
     back: false,
     body: [
       say(serving ? 'This device is the server.' : copied ? `Connected to ${new URL(at).host}. It's getting a copy ready, and you can start now.` : `Connected to ${new URL(at).host}.`),
+      serving ? null : uncheckedNotice(trust, () => new URL(at).host),
       copied ? takenPanel() : null,
       copied && suggests.unmetered_only ? aside('It fetches by itself over Wi-Fi only, not mobile data. You can change that in Settings.') : null,
       el('label', { class: 'setup-choice' }, [large, el('span', {}, 'Larger text and buttons on this device')]),
@@ -355,7 +353,7 @@ function done(setup) {
   };
 }
 
-const STEPS = { welcome, serve, address, scan: scanStep, problem, server, 'sign-in': signIn, copy, saving, done };
+const STEPS = { welcome, serve, address, scan: scanStep, problem, ...CERTIFICATE_STEPS, server, 'sign-in': signIn, copy, saving, done };
 
 /** Shows setup in `root` for `device` (readDevice), taken up where it was
  *  left. */

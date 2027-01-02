@@ -138,9 +138,11 @@ export async function reachable(url, ms = 5000) {
 
 /** Opens a server's own page in this window: at the frontend `profile`, if
  *  given (a path: a login is never told what's after a #), and with large
- *  controls, `large`, as chosen in the app's setup. */
-export function openServer(url, { profile = null, large = false } = {}) {
-  location.assign(`${url}/${profile ? `f/${encodeURIComponent(profile)}/` : ''}${large ? '?large=on' : ''}`);
+ *  controls, `large`, as chosen in the app's setup. `trust`, what the user
+ *  said of its certificates: the page marks itself while they aren't checked. */
+export function openServer(url, { profile = null, large = false, trust = null } = {}) {
+  const said = [large ? 'large=on' : '', trust ? `unchecked=${trust.unchecked ? 'on' : 'off'}` : ''].filter(Boolean).join('&');
+  location.assign(`${url}/${profile ? `f/${encodeURIComponent(profile)}/` : ''}${said ? `?${said}` : ''}`);
 }
 
 /** A frontend's path (`/f/<slug>`) becomes its place in the app

@@ -235,7 +235,8 @@ openssl x509 -in media.crt -noout -fingerprint -sha256
 
 - **The apps** keeping a copy of your server trust exactly the certificates
   `certificates` names there, and nothing else. They hear of them from the
-  server. With none named, they go by what the device trusts.
+  server. With none named, they go by what the device trusts, and what
+  [each app was told](desktop.md#a-server-with-its-own-certificate).
 - **A browser** uses the address only if its device trusts the certificate:
   install your authority's on it. Otherwise `outOfReach` decides.
 - **To change it**, name the old and the new, then change the Secret, then

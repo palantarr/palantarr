@@ -5,13 +5,13 @@ import { openExternal } from './api.js';
 import { signInTo } from './device.js';
 import { el, refill } from './dom.js';
 
-/** Signs in to `server`, each step said in `line` (a server-status line);
+/** Signs in to `server`, its certificates taken as `trust` says, each step said in `line` (a server-status line);
  *  as signInTo: true once done, false once `line` is gone, or throws. */
-export function signIn(server, line) {
+export function signIn(server, trust, line) {
   const say = (...what) => refill(line, el('span', { class: 'doctor-dot unknown' }), ...what);
   let shown = null;
   say(el('span', {}, `Asking ${server} whether it has a login…`));
-  return signInTo(server, ({ code, page, link }) => {
+  return signInTo(server, trust, ({ code, page, link }) => {
     if (!line.isConnected) return false;
     if (shown !== code) {
       shown = code;

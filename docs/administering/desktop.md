@@ -248,8 +248,27 @@ only if both were signed with the same key.
 
 ## A server with its own certificate
 
-One signed by an authority of your own is trusted where the device trusts that
-authority: install the authority's certificate on it, not the server's, which
+What the device trusts, the app does too. For a server whose certificate it
+doesn't, tell the app, under *Advanced* where you give the address, or under
+*Trust it another way* where it says the certificate isn't right:
+
+- **Give its authority's certificate**, a PEM or DER file, or its text. Best:
+  it goes on working as the server renews its own. Whoever holds that
+  authority's key can pose as your server to the app.
+- **Trust exactly the one it shows**: compare its SHA-256 with the server's
+  first (`openssl x509 -in tls.crt -noout -fingerprint -sha256`). When it
+  shows another, the app stops and asks again, saying it changed.
+- **Check nothing**: anyone on the way can pose as the server, read what you
+  send, your sign-in too, and change what you see. The server is marked as
+  not checked for as long as it's on.
+
+It's kept for that one server, its sign-in page and its media address, and is
+gone when you connect to another. On Linux, a media address with a certificate
+of its own plays in a copy kept on the device, or where the device trusts it:
+the window there asks the app only about pages. On iOS, and in a browser, only
+the device's own trust counts.
+
+To have the device trust an authority, for every app on it, install the authority's certificate on it, not the server's, which
 changes as it's renewed.
 
 - **Android**: Settings, *Security*, *Encryption & credentials*, *Install a
@@ -257,6 +276,8 @@ changes as it's renewed.
 - **Windows**: open the file, *Install Certificate*, into *Trusted Root
   Certification Authorities*.
 - **macOS**: add it in Keychain Access, then set it to *Always Trust*.
+- **Linux**: as your distribution has it (`update-ca-trust`,
+  `update-ca-certificates`).
 
 ## Android
 

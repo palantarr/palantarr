@@ -7,13 +7,14 @@ import assert from 'node:assert/strict';
 
 import { largeChoice, chooseLarge, isLarge } from '../lib/large.js';
 import { PROBLEMS, findServer, isPrivate, readAddress } from '../lib/setup-find.js';
+import { changed, trustFor, withAuthority, withExactly } from '../lib/certificate.js';
 import { afterServer, before, choice, first, keep, left, start } from '../lib/setup-flow.js';
 import { cameraProblem } from '../lib/setup-scan.js';
 
 /** A network where only `there` answers, recording what was asked. */
 function network(there, { online = true } = {}) {
   const asked = [];
-  return { asked, online: () => online, probe: async (url) => { asked.push(url); return there[url] || 'nothing'; } };
+  return { asked, online: () => online, probe: async (url) => { asked.push(url); return { answer: there[url] || 'nothing' }; } };
 }
 
 test('setup_takes_an_address_without_a_scheme', async () => {
@@ -73,6 +74,39 @@ test('a_wrong_address_says_what_to_do', async () => {
   }
 });
 
+const ONE = { host: 'nas', name: 'nas', issuer: 'Home', expires: '2030-01-02T00:00:00Z', sha256: 'ab'.repeat(32) };
+
+test('a certificate refused is shown, and a server whose own was trusted is never asked in the open instead', async () => {
+  const asked = [];
+  const probe = async (url, trust) => {
+    asked.push([url, trust]);
+    return url.startsWith('https') ? { answer: 'certificate', shown: ONE } : { answer: 'palantarr' };
+  };
+  const trust = withExactly({}, { ...ONE, sha256: 'cd'.repeat(32) });
+  assert.deepEqual(await findServer('nas', { probe, online: () => true, trust }), { problem: 'certificate', host: 'nas', shown: ONE });
+  assert.deepEqual(asked, [['https://nas', trust]]);
+});
+
+test('what is trusted is kept by who showed it, and only for its server', () => {
+  const login = { ...ONE, host: 'login.lan', sha256: 'ef'.repeat(32) };
+  const both = withExactly(withExactly({}, ONE), login);
+  assert.ok(!changed(both, ONE) && !changed({}, ONE));
+  assert.ok(changed(both, { ...ONE, sha256: '12'.repeat(32) }), 'another than before');
+  assert.ok(!changed(withExactly({}, ONE), login), 'its sign-in page is another, not a change');
+  const renewed = withExactly(both, { ...ONE, sha256: '12'.repeat(32) });
+  assert.deepEqual(Object.values(renewed.certificates), ['12'.repeat(32), login.sha256], 'the one before is trusted no more');
+  assert.ok(!('unchecked' in withAuthority({ unchecked: true }, 'PEM')), 'checked again once there is something to check by');
+
+  const device = { server: 'https://nas', trust: both };
+  const state = { address: 'pal.example.com', trust: { unchecked: true } };
+  assert.equal(trustFor('https://nas/invite/reading', state, device), both);
+  assert.deepEqual(trustFor('pal.example.com', state, device), { unchecked: true });
+  assert.deepEqual(trustFor('other.example.com', state, device), {});
+  assert.deepEqual(trustFor('', { address: '' }, {}), {});
+  assert.deepEqual(choice({ server: 'https://nas', trust: both }).trust, both);
+  assert.ok(!('trust' in choice({ server: 'https://nas', trust: {} })));
+});
+
 test('a server that wants a login first is said to be unsure', async () => {
   const found = await findServer('pal.example.com', network({ 'https://pal.example.com': 'login' }));
   assert.deepEqual([found.server, found.sure], ['https://pal.example.com', false]);
@@ -104,6 +138,8 @@ test('Back goes to the question before, and setup starts where there is one', ()
   assert.equal(first(phone), 'address', 'it can only connect: nothing to ask first');
   assert.equal(before('address', everything), 'welcome');
   assert.equal(before('address', phone), null);
+  assert.equal(before('certificate', everything), 'address', 'from Advanced');
+  assert.equal(before('certificate', everything, { problem: 'certificate' }), 'problem', 'from the one refused');
   assert.deepEqual(['scan', 'problem', 'server', 'sign-in', 'copy', 'serve'].map((s) => before(s, everything)),
     ['address', 'address', 'address', 'server', 'server', 'welcome']);
   assert.equal(afterServer(everything), 'sign-in');
@@ -160,7 +196,7 @@ test('large controls are the user\'s choice, over what is suggested', () => {
 
 test("kept off the home network, it's said once, and not asked again over http", async () => {
   const asked = [];
-  const probe = async (url) => { asked.push(url); return 'not-allowed'; };
+  const probe = async (url) => { asked.push(url); return { answer: 'not-allowed' }; };
   const found = await findServer('http://192.168.1.20:8080', { probe, online: () => true });
   assert.deepEqual(found, { problem: 'not-allowed', host: '192.168.1.20:8080' });
   assert.deepEqual(asked, ['https://192.168.1.20:8080']);

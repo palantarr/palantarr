@@ -4,6 +4,12 @@ Newest first.
 
 ## Unreleased
 
+### Added
+- **The app can trust a server's own certificate**: give it your authority's,
+  trust exactly the one the server shows, or check nothing, each with what it
+  means, for that server alone
+  ([The app](docs/administering/desktop.md#a-server-with-its-own-certificate)).
+
 ### Fixed
 - **The Android app trusts the authorities you installed on the device**, so it
   connects to a server whose certificate is signed by your own

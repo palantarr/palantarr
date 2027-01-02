@@ -431,8 +431,15 @@ approve no viewer's threads for people who run it so.
   address, and so where your home is on the internet, is seen by whoever
   resolves its name. An app keeping a copy trusts there only the certificates
   the signed-in server named, by their SHA-256, whatever name or dates they
-  carry, and sends it nothing of the user's. The pages' policies allow that
+  carry (told of none, what the device and that app's user trust), and sends it
+  nothing of the user's. The pages' policies allow that
   address and no other.
+- **A server's own certificate**: an app's user may have it trust an authority,
+  one certificate by its SHA-256, or any at all, for that server alone
+  ([The app](desktop.md#a-server-with-its-own-certificate)). Whatever's said is
+  kept in the app's data folder, asked only after the device's own trust, and
+  holds for its calls and its window alike. Any at all leaves nothing between
+  the user and whoever is on the way: the server is marked while it's on.
 - **Grants in logs:** the web pod's log and Compose's auth proxy's leave a
   grant's token out. An Ingress controller or any other proxy in front logs
   paths too, tokens included: have it leave out what follows

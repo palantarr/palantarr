@@ -1,9 +1,15 @@
 // Setup: what the app asks when it first starts, a question a screen, in a browser with a stand-in for the app around it (device.stand-in.mjs).
 // On a real device: tests/e2e/app.
 import { test, expect } from '@palantarr/e2e';
-import { SET_ASIDE, standInDevice } from './device.stand-in.mjs';
-import { ADDRESS_LABEL, CODE, SETUP, agreeTo, answer, atStep, chooseCopy, lookFor } from './setup.steps.mjs';
+import { AUTHORITY, SET_ASIDE, standInDevice } from './device.stand-in.mjs';
+import { ADDRESS_LABEL, CODE, PROBLEM, SETUP, agreeTo, answer, atStep, chooseCopy, lookFor } from './setup.steps.mjs';
 import { HEADING, SIDEBAR } from './shell.selectors.mjs';
+
+/** Try again, on a problem's screen: the same again. */
+const lookAgain = async (page) => {
+  await answer(page, 'Try again');
+  await atStep(page, "Its certificate isn't right");
+};
 
 /** Opens the app on a device not set up: what it's asked to be, and the
  *  stack's address as a person says it. */
@@ -91,5 +97,99 @@ test.describe('Setup', () => {
     await atStep(page, "What's the server's address?");
     await answer(page, '‹ Back');
     await atStep(page, /^Welcome to /);
+  });
+
+  test.describe('A server whose certificate this device doesn\'t trust', () => {
+    /** One its owner signed, and the one it's renewed by. */
+    const certificate = (host, print) => ({ host, name: host, issuer: AUTHORITY.name, expires: '2030-01-02T00:00:00Z', sha256: print.repeat(32) });
+
+    test('Its authority given under Advanced: shown before the yes, kept with the server, and what is none is refused in words', async ({ page, baseURL }) => {
+      const { origin, host } = new URL(baseURL);
+      const { chosen } = await firstStart(page, baseURL, { waits: 0, shows: () => certificate(host, 'b2') });
+      await answer(page, 'Connect to a server');
+      await page.getByLabel(ADDRESS_LABEL).fill(host);
+      await page.locator(SETUP).getByText('Advanced').click();
+      await answer(page, 'It has a certificate of its own');
+      await atStep(page, 'Trust its own certificate?');
+      await answer(page, "Give its authority's certificate");
+      await page.getByLabel("The authority's certificate").fill('a shopping list');
+      await answer(page, 'Read it');
+      await expect(page.locator(PROBLEM)).toContainText("there's no certificate in that");
+      await page.locator('input[type=file]').setInputFiles({ name: 'ca.crt', mimeType: 'application/octet-stream', buffer: Buffer.from('-----BEGIN CERTIFICATE-----') });
+      await expect(page.locator('.setup-certificate')).toContainText('Example Home Authority');
+      await expect(page.locator('.setup-certificate')).toContainText('A1:A1:A1');
+      await expect(page.locator(PROBLEM)).toContainText('can pose as');
+      await answer(page, 'Trust this authority');
+      await agreeTo(page, host);
+      await chooseCopy(page, false);
+      expect(chosen).toEqual([{ mode: 'client', server: origin.replace('http:', 'https:'), keep_copy: false, trust: { authority: AUTHORITY.pem } }]);
+    });
+
+    test('Exactly the one shown, after a warning; when it changes, setup says so and asks again', async ({ page, baseURL }) => {
+      let print = 'b2';
+      const { host } = new URL(baseURL);
+      await firstStart(page, baseURL, { waits: 0, shows: () => certificate(host, print) });
+      const trustIt = async () => {
+        await answer(page, 'Trust it another way');
+        await answer(page, 'Trust exactly the one it shows');
+        await expect(page.locator(PROBLEM)).toContainText('Compare the SHA-256');
+        await expect(page.getByRole('button', { name: "No, don't trust it" })).toBeFocused();
+        await answer(page, 'Yes, it is the same');
+      };
+      await lookFor(page, host);
+      await atStep(page, "Its certificate isn't right");
+      await expect(page.locator('.setup-certificate')).toContainText('B2:B2:B2');
+      await trustIt();
+      await atStep(page, 'Is this your server?');
+      await answer(page, 'No, change it');
+      print = 'c3';
+      await answer(page, 'Next');
+      await atStep(page, 'Its certificate changed');
+      await expect(page.locator('.setup-certificate')).toContainText('C3:C3:C3');
+      await trustIt();
+      await atStep(page, 'Is this your server?');
+    });
+
+    test('Nothing checked only after a yes, and marked from then on; checking again takes the mark away', async ({ page, baseURL }) => {
+      const { host } = new URL(baseURL);
+      await firstStart(page, baseURL, { waits: 0, shows: () => certificate(host, 'b2') });
+      const mark = page.locator('.notice.unchecked');
+      await lookFor(page, host);
+      await answer(page, 'Trust it another way');
+      await answer(page, 'Check nothing');
+      await expect(page.locator(PROBLEM)).toContainText('can then pose as it');
+      await expect(page.getByRole('button', { name: 'No, keep checking' })).toBeFocused();
+      await answer(page, 'Yes, check nothing');
+      await atStep(page, 'Is this your server?');
+      await expect(mark).toContainText("isn't checked");
+      await answer(page, 'No, change it');
+      await page.locator(SETUP).getByText('Advanced').click();
+      await answer(page, 'It has a certificate of its own');
+      await answer(page, 'Check it as this device does');
+      await atStep(page, "Its certificate isn't right");
+      await lookAgain(page);
+      await answer(page, 'Trust it another way');
+      await answer(page, 'Check nothing');
+      await answer(page, 'Yes, check nothing');
+      await agreeTo(page, host);
+      await chooseCopy(page, false);
+      await expect(mark).toContainText("isn't checked");
+    });
+
+    test("The server's own page is marked too, on any screen, until the app opens it checked", async ({ page, baseURL }) => {
+      await page.addInitScript(() => { window.__PALANTARR_SHELL__ = { home: 'https://tauri.localhost/app.html' }; });
+      const mark = page.locator('#unchecked-mark');
+      for (const width of [360, 700, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto('/app.html?unchecked=on');
+        await expect(mark).toBeVisible();
+        await expect(mark).toContainText(`Certificate not checked: ${new URL(baseURL).host}`);
+        await page.goto('/app.html#plugins');
+        await expect(mark).toBeVisible();
+      }
+      await page.goto('/app.html?unchecked=off');
+      await expect(page).not.toHaveURL(/unchecked/);
+      await expect(mark).toHaveCount(0);
+    });
   });
 });

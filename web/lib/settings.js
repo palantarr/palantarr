@@ -4,8 +4,10 @@
 import {
   api, brandingLogoUrl, chooseServer, exitDemo, getInstanceUrl, isDemo, isDesktop, onShellHome, openServer, setInstanceUrl, shellHome,
 } from './api.js';
-import { readDevice } from './device.js';
+import { refusedAt, uncheckedNotice } from './certificate.js';
+import { probeServer, readDevice } from './device.js';
 import { runHere } from './followed.js';
+import { keep as keepSetup } from './setup-flow.js';
 import { signIn } from './sign-in.js';
 import { syncLine } from './sync.js';
 import { frontendsCard } from './frontends.js';
@@ -88,14 +90,20 @@ function shellServerCard() {
 /** How a device keeping a copy of its server is syncing, with a pass at
  *  once (Retry, or Sync now), signing in again where the server wants it,
  *  and its server's own page. */
-function syncPanel(server) {
+function syncPanel({ server, trust, profile }) {
   const line = el('div', { class: 'server-status' });
   const show = (tone, text, button) => refill(line, el('span', { class: 'doctor-dot ' + tone }), el('span', {}, text + ' '), ...(button ? [button] : []));
-  const again = () => signIn(server, line).then((done) => { if (done) run(lookNow, 'Signed in. Syncing…'); }, (err) => {
+  const again = () => signIn(server, trust, line).then((done) => { if (done) run(lookNow, 'Signed in. Syncing…'); }, (err) => {
     console.error(`Couldn't sign in to ${server}`, err);
     show('red', `Couldn't sign in: ${err.message}.`, el('button', { class: 'btn btn-xs', type: 'button', onclick: again }, 'Try again'));
   });
   const taken = takenPanel({ changed: refreshMediaTypes });
+  // Not in step for its certificate: setup asks of it, saying what changed.
+  const askOfCertificate = () => probeServer(server, trust || {}).then(({ answer, shown }) => {
+    if (answer !== 'certificate' || !line.isConnected) return;
+    const look = () => { keepSetup(refusedAt({ server, profile, trust }, shown)); chooseServer(); };
+    show('red', "Its certificate isn't trusted, so this copy isn't in step.", el('button', { class: 'btn btn-xs', type: 'button', onclick: look }, 'Look at it'));
+  }, (err) => console.error(`Couldn't look at ${server}'s certificate`, err)); // told: the sync's own error is shown
   const lookNow = () => api.syncNow({ look: true });
   const run = (call, what) => {
     show('unknown', what, null);
@@ -105,7 +113,8 @@ function syncPanel(server) {
       if (call === lookNow) taken.again();
       const { tone, text } = syncLine(s);
       if (s.sign_in) return show(tone, text, el('button', { class: 'btn btn-xs', type: 'button', onclick: again }, 'Sign in'));
-      return show(tone, text, el('button', { class: 'btn btn-xs', type: 'button', onclick: () => run(lookNow, 'Syncing…') }, s.error ? 'Retry' : 'Sync now'));
+      show(tone, text, el('button', { class: 'btn btn-xs', type: 'button', onclick: () => run(lookNow, 'Syncing…') }, s.error ? 'Retry' : 'Sync now'));
+      return s.error ? askOfCertificate() : undefined;
     }, (err) => {
       console.error('Settings: the sync\'s status couldn\'t be read', err);
       show('red', `The sync's status couldn't be read: ${err.message}.`, el('button', { class: 'btn btn-xs', type: 'button', onclick: () => run(api.syncStatus, 'Reading how the sync goes…') }, 'Retry'));
@@ -115,7 +124,7 @@ function syncPanel(server) {
   return el('div', { class: 'mb-12' }, [
     line,
     taken,
-    el('button', { class: 'btn btn-xs', type: 'button', onclick: () => openServer(server) }, `Open ${server}'s page`),
+    el('button', { class: 'btn btn-xs', type: 'button', onclick: () => openServer(server, { trust }) }, `Open ${server}'s page`),
     keptPanel(),
   ]);
 }
@@ -128,8 +137,9 @@ function deviceNow(device) {
     : copying ? `A copy of ${device.server} is kept on this device.` : `It connects to ${device.server || 'no server yet'}.`;
   return [
     el('p', {}, now),
+    uncheckedNotice(device.trust, () => new URL(device.server).host),
     device.problem ? el('p', { class: 'notice' }, device.problem) : null,
-    copying && device.local ? syncPanel(device.server) : null,
+    copying && device.local ? syncPanel(device) : null,
     el('button', { class: 'btn', type: 'button', onclick: chooseServer }, 'Change…'),
   ].filter(Boolean);
 }

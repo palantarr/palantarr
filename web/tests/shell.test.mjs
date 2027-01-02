@@ -63,6 +63,8 @@ test("a server's page is opened at a profile by its path: a login is never told 
   assert.equal(at({ profile: 'reading', large: true }), 'https://pal.example.com/f/reading/?large=on');
   assert.equal(at({ large: true }), 'https://pal.example.com/?large=on');
   assert.equal(at({}), 'https://pal.example.com/');
+  assert.equal(at({ large: true, trust: { unchecked: true } }), 'https://pal.example.com/?large=on&unchecked=on');
+  assert.equal(at({ trust: {} }), 'https://pal.example.com/?unchecked=off', 'checked again: the mark goes');
 });
 
 test("a frontend's path becomes its place in the app, so its way to the full app works", () => {

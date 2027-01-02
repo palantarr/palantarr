@@ -68,21 +68,21 @@ const waiting = { server, step: 'waiting', code: 'WDJB-MJHT', page: 'https://log
 test('signing in shows the code until it is approved', async () => {
   const calls = signingIn([waiting, waiting, { server, step: 'signed_in' }]);
   const shown = [];
-  assert.equal(await signInTo(`${server}/`, (l) => { shown.push(l.code); }, 1), true);
+  assert.equal(await signInTo(`${server}/`, {}, (l) => { shown.push(l.code); }, 1), true);
   assert.deepEqual(shown, ['WDJB-MJHT', 'WDJB-MJHT']);
   assert.deepEqual(calls.map((c) => c.join(' ')), [
     'POST http://127.0.0.1:7000/v1/device/login', 'GET http://127.0.0.1:7000/v1/device', 'GET http://127.0.0.1:7000/v1/device',
   ]);
   signingIn([{ server, step: 'open' }]);
-  assert.equal(await signInTo(server, () => assert.fail('no login, nothing to show'), 1), true);
+  assert.equal(await signInTo(server, {}, () => assert.fail('no login, nothing to show'), 1), true);
 });
 
 test('signing in says why it failed, and stops when nobody looks', async () => {
   signingIn([waiting, { server, step: 'failed', error: 'the code expired before it was approved' }]);
-  await assert.rejects(signInTo(server, () => {}, 1), /the code expired/);
+  await assert.rejects(signInTo(server, {}, () => {}, 1), /the code expired/);
   signingIn([waiting, { ...waiting, server: 'https://other.example' }]);
-  await assert.rejects(signInTo(server, () => {}, 1), /another server/);
+  await assert.rejects(signInTo(server, {}, () => {}, 1), /another server/);
   const calls = signingIn([waiting]);
-  assert.equal(await signInTo(server, () => false, 1), false);
+  assert.equal(await signInTo(server, {}, () => false, 1), false);
   assert.equal(calls.length, 1);
 });

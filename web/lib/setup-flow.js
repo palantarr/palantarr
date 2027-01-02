@@ -2,6 +2,8 @@
 // where it was left, kept so closing the app midway loses nothing. Nothing
 // secret is in it: signing in starts again.
 
+import { trusts } from './certificate.js';
+
 const KEY = 'palantarr.setup';
 
 /** The step before each: Back's. One with none is where setup starts, or
@@ -11,6 +13,10 @@ const BEFORE = {
   address: 'welcome',
   scan: 'address',
   problem: 'address',
+  certificate: 'address',
+  authority: 'certificate',
+  exactly: 'certificate',
+  unchecked: 'certificate',
   server: 'address',
   'sign-in': 'server',
   copy: 'server',
@@ -20,14 +26,15 @@ const BEFORE = {
 const RESUMED = { scan: () => 'address', saving: (state) => (state.serve ? 'serve' : 'server') };
 
 /** Setup's state: its `step`, and `address` (as typed), `server`,
- *  `profile`, `sure`, `plain`, `problem`, `host` and `copy` as they're
- *  answered. */
+ *  `profile`, `sure`, `plain`, `problem`, `host`, `copy`, `trust` and the
+ *  certificate `shown` as they're answered. */
 export const start = () => ({ step: 'welcome', address: '' });
 
 /** The step Back goes to from `step`, or null. A device that can only
- *  connect starts at the address: there's nothing before it. */
-export function before(step, device) {
-  const to = BEFORE[step] || null;
+ *  connect starts at the address: there's nothing before it. A certificate
+ *  refused is why it was come to. */
+export function before(step, device, state = {}) {
+  const to = step === 'certificate' && state.problem ? 'problem' : BEFORE[step] || null;
   return to === 'welcome' && !device.offers.includes('server') ? null : to;
 }
 
@@ -59,5 +66,5 @@ export function keep(state, storage = localStorage) {
 /** What's saved for the answers in `state` (device.js's chooseDevice). */
 export function choice(state) {
   if (state.serve) return { mode: 'server' };
-  return { mode: 'client', server: state.server, keep_copy: !!state.copy, ...(state.profile ? { profile: state.profile } : {}) };
+  return { mode: 'client', server: state.server, keep_copy: !!state.copy, ...(state.profile ? { profile: state.profile } : {}), ...(trusts(state.trust) ? { trust: state.trust } : {}) };
 }

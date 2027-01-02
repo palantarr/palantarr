@@ -17,7 +17,7 @@ function endpoint() {
 const kept = (key) => { try { return localStorage.getItem(key) || null; } catch { return null; } }; // told: storage blocked, so nothing kept
 
 /** `{ mode: 'server' | 'client' | null, server, profile, keep_copy, local,
- *  offers, suggests, problem, begins_again, login }`: null until chosen; `profile` the
+ *  offers, suggests, problem, begins_again, login, trust }`: null until chosen; `profile` the
  *  frontend it opens there; `local` the device's own server when it's
  *  running (the server, or a client keeping a copy of its server);
  *  `suggests` what suits the device; `login` how signing in to one goes
@@ -31,7 +31,7 @@ export async function readDevice() {
   return call(at, 'GET');
 }
 
-/** Chooses `{ mode: 'server' }` or `{ mode: 'client', server, keep_copy, profile }`;
+/** Chooses `{ mode: 'server' }` or `{ mode: 'client', server, keep_copy, profile, trust }`;
  *  what the device is now. Throws with the app's reason when it can't. */
 export async function chooseDevice(choice) {
   const at = endpoint();
@@ -57,22 +57,31 @@ export const beginAgain = () => call(endpoint(), 'POST', null, '/begin-again');
 
 /** What answers at `url` (a scheme and host): `palantarr`, `login` (it wants
  *  one before saying what it is), or why it's neither: `other`, `nothing`,
- *  `no-tls`, `timeout`, `unknown-name` or `certificate`. Asked by the app: a
- *  page can't read another origin's answer. A phone with no endpoint only
- *  knows whether anything is there. */
-export async function probeServer(url) {
+ *  `no-tls`, `timeout`, `unknown-name` or `certificate`, in `answer`; with
+ *  the last, the certificate `shown` (`{ host, name, issuer, expires,
+ *  sha256 }`), its own or its sign-in page's, where neither the device nor
+ *  `trust` takes it. Asked by the app: a page can't read another origin's
+ *  answer. A phone with no endpoint only knows whether anything is there. */
+export async function probeServer(url, trust = {}) {
   const at = endpoint();
-  if (!at) return (await reachable(url)) ? 'login' : 'nothing';
-  return (await call(at, 'POST', { server: url }, '/probe')).answer;
+  if (!at) return { answer: (await reachable(url)) ? 'login' : 'nothing' };
+  return call(at, 'POST', { server: url, trust }, '/probe');
 }
 
-/** Signs the app in to `server`, for the copy of it kept here: asks how it
- *  goes every `every` ms, `show(login)` each time the user is still to
+/** Whether the app can be told to trust a server's own certificate. */
+export const canTrust = () => !!endpoint();
+
+/** The authority whose certificate a file's `bytes` hold: `{ name, issuer,
+ *  expires, sha256, pem }`; throws why it's none. */
+export const readAuthority = (bytes) => call(endpoint(), 'POST', { file: btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join('')) }, '/authority');
+
+/** Signs the app in to `server`, its certificates taken as `trust` says, for
+ *  the copy of it kept here: asks how it goes every `every` ms, `show(login)` each time the user is still to
  *  approve it (`{ code, page, link }`: the code to enter on the page, or the
  *  link with it filled in). True once the server takes the app, or has no
  *  login; false if `show` says nobody's looking; throws why it failed. */
-export async function signInTo(server, show, every = 2000) {
-  let { login } = await call(endpoint(), 'POST', { server }, '/login');
+export async function signInTo(server, trust, show, every = 2000) {
+  let { login } = await call(endpoint(), 'POST', { server, trust: trust || {} }, '/login');
   const at = login.server;
   while (login.step === 'waiting') {
     if (show(login) === false) return false;

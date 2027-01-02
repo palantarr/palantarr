@@ -12,8 +12,13 @@ export const SET_ASIDE = '/data/user/0/com.example.media.desktop/palantarr/old-d
  *  waited for as many times as `waits` says. What it's asked to be, in
  *  `chosen`. With `refused`, it's the server already, and another version's
  *  data keeps that from starting, as `refused` says: trying again doesn't
- *  help, beginning again does (`start` and `begin-again` in `chosen`). */
-export async function standInDevice(page, origin, { waits = 1, refused = null } = {}) {
+ *  help, beginning again does (`start` and `begin-again` in `chosen`).
+ *  `shows()`: the certificate the server shows, which the device doesn't
+ *  trust; AUTHORITY signs it. */
+/** What any file given holds: the authority of a server that `shows` one. */
+export const AUTHORITY = { name: 'Example Home Authority', issuer: 'Example Home Authority', expires: '2035-01-01T00:00:00Z', sha256: 'a1'.repeat(32), pem: 'the authority' };
+
+export async function standInDevice(page, origin, { waits = 1, refused = null, shows = null } = {}) {
   const chosen = [];
   let device = { mode: null, server: null, keep_copy: false, profile: null, local: null, login: null };
   if (refused) Object.assign(device, { mode: 'server', problem: refused, begins_again: true });
@@ -34,7 +39,13 @@ export async function standInDevice(page, origin, { waits = 1, refused = null } 
       device = { ...device, keep_copy: false, profile: null, ...choice, local: choice.keep_copy ? origin : null };
       return device;
     },
-    'POST /probe': ({ server }) => ({ answer: server === origin ? 'login' : 'nothing' }),
+    'POST /probe': ({ server, trust = {} }) => {
+      const shown = server === origin.replace(/^http:/, shows ? 'https:' : 'http:') && shows?.();
+      const taken = shown && (trust.unchecked || trust.authority === AUTHORITY.pem || trust.certificates?.[shown.host] === shown.sha256);
+      if (shown && !taken) return { answer: 'certificate', shown };
+      return { answer: taken || (!shows && server === origin) ? 'login' : 'nothing' };
+    },
+    'POST /authority': ({ file }) => (atob(file).includes('BEGIN') ? AUTHORITY : null),
     'POST /start': () => { chosen.push('start'); return device; },
     'POST /begin-again': () => {
       chosen.push('begin-again');
@@ -51,6 +62,7 @@ export async function standInDevice(page, origin, { waits = 1, refused = null } 
     const request = route.request();
     const path = new URL(request.url()).pathname.replace(/^\/stand-in\/v1\/device/, '');
     const said = await asked[`${request.method()} ${path}`](request.postDataJSON());
+    if (!said) return route.fulfill({ status: 400, json: { error: "there's no certificate in that" } });
     return route.fulfill({ json: { offers: ['server', 'client', 'keep_copy'], suggests: { keep_copy: true }, problem: null, ...said } });
   });
   await page.addInitScript((home) => {

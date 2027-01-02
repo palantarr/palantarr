@@ -13,7 +13,7 @@
 
 import {
   api, brandingLogoUrl, exitDemo, followedViews, getActiveFrontend, getInstanceUrl, isDemo, isDesktop, lastTraceId, mode, onShellHome, openExternal,
-  frontendFromAddress, openServer, pluginThemeUrl, reachable, sameOriginServer, setActiveFrontend, setInstanceUrl,
+  frontendFromAddress, openServer, pluginThemeUrl, sameOriginServer, setActiveFrontend, setInstanceUrl,
   setPublicFrontend, subscribeEvents, webLink,
 } from './lib/api.js';
 import { clear, el, failed, readOr, toast, typeColour } from './lib/dom.js';
@@ -39,7 +39,9 @@ import { keep as keepSetup } from './lib/setup-flow.js';
 import { applyLarge, largeFromAddress, offerLarge, onZoomChange } from './lib/large.js';
 import { watchNotOpened } from './lib/not-opened.js';
 import { keepOver } from './lib/over.js';
-import { readDevice, useLocal } from './lib/device.js';
+import { markUnchecked, refusedAt, uncheckedFromAddress } from './lib/certificate.js';
+import { PROBLEMS } from './lib/setup-find.js';
+import { probeServer, readDevice, useLocal } from './lib/device.js';
 import { followedServer, syncLine } from './lib/sync.js';
 import { showWaiting } from './lib/waiting.js';
 import { toldOf } from './lib/own-storage.js';
@@ -912,6 +914,7 @@ export async function boot() {
   startSpatialNav(window, () => { if (history.length > 1) history.back(); else location.hash = '#home'; }, offerLarge);
   frontendFromAddress();
   largeFromAddress();
+  uncheckedFromAddress();
   applyLarge(false);
   onZoomChange(() => applyLarge());
   if (isDesktop()) watchNotOpened();
@@ -939,11 +942,11 @@ export async function boot() {
     if (choosing || !device.mode || finishing()) return setUp(device);
     keepSetup(null);
     if (device.mode === 'client' && !device.keep_copy) {
-      if (await reachable(device.server)) return openServer(device.server, { profile: device.profile });
-      return trouble(device, `${device.server} can't be reached just now. Check this device's network, or that the server is on.`);
+      return openIts(device);
     }
     if (!device.local) return trouble(device, device.problem || "This device's server isn't running.");
     if (device.keep_copy) cache.keepsCopyOf = device.server;
+    if (device.trust?.unchecked) markUnchecked(new URL(device.server).host);
     if (device.profile && !location.hash) location.hash = `#f/${device.profile}`;
   }
   // Fast boot: load branding immediately when a server is reachable.
@@ -987,6 +990,22 @@ function setUp(device) {
   readDone([]);
   bootDone();
   showSetup(main, device, brandName());
+}
+/** A client's server, its own page; or why not, what its certificate is
+ *  asked about in setup. */
+async function openIts(device) {
+  let found;
+  try { found = await probeServer(device.server, device.trust || {}); } catch (err) {
+    console.error(`The app couldn't look for ${device.server}`, err);
+    return trouble(device, `The app couldn't look for ${device.server}: ${err.message}`);
+  }
+  if (found.answer === 'certificate') {
+    keepSetup(refusedAt(device, found.shown));
+    return setUp(device);
+  }
+  if (['palantarr', 'login', 'other'].includes(found.answer)) return openServer(device.server, { profile: device.profile, trust: device.trust });
+  const why = PROBLEMS[found.answer] || PROBLEMS.nothing;
+  return trouble(device, `${why.what(new URL(device.server).host)} ${why.todo}`);
 }
 function trouble(device, why) {
   readDone([]);
