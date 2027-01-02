@@ -10607,9 +10607,14 @@ its place; a behaviour fix starts as a failing test (principle 8).
      - **Done** (a39dca5a, a54e34ff,
        [The app](administering/desktop.md#a-server-with-its-own-certificate)),
        tried on Windows, Linux and Android.
-     - Left: on macOS it's compiled and not tried. On Linux the window is
-       asked only about pages, so a media address with a certificate of its
-       own needs a copy kept on the device, or the device's trust.
+     - **Done** (1b4c2b05): what a page reads from a media address is asked about on
+       Linux too, in the window, tried in the AppImage; the page tries such an
+       address once more where it's refused at first.
+     - **Done** (ca830817): on Android the app's own bar marks a server that isn't
+       checked over every page, its sign-in page too.
+     - Left: on macOS it's compiled and not tried. On Android 7 the window
+       can't ask. On Linux what the window took is let through until the app
+       is closed.
 
 288. **The least to set** (owner, 2027-01-01): the chart's values and the
      Compose `.env` ask only for what palantarr can't know; the rest has a
