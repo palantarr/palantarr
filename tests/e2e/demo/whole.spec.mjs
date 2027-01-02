@@ -31,7 +31,7 @@ async function withSettings(page) {
 
 /** Each place of the demo: its name, and how it's opened at a desktop's size. */
 const PLACES = [
-  ...['home', 'plugins', 'users', 'doctor', ...views.map((v) => `view?${new URLSearchParams({ plugin: v.plugin, id: v.id })}`)]
+  ...['home', 'plugins', 'users', 'doctor', 'log', ...views.map((v) => `view?${new URLSearchParams({ plugin: v.plugin, id: v.id })}`)]
     .map((hash) => [`#${hash}`, (page) => page.goto(`app.html?demo=1#${hash}`)]),
   ...TITLES.map((title) => [`the title ${title}`, (page) => find(page, title)]),
   ['Your settings', async (page) => {

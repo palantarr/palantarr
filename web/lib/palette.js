@@ -5,6 +5,7 @@ import { clear, el } from './dom.js';
 import { appReady, cache, can, closeInspector, pluginName, typeDot, typesFor } from '../app.js';
 import { openDocsModal } from './docs.js';
 import { showItem } from './item.js';
+import { mayReadLog } from './log.js';
 import { viewTypes } from './offers.js';
 import { showSettings } from './settings.js';
 import { showYourSettings } from './your-settings.js';
@@ -27,6 +28,7 @@ export async function openPalette() {
     { label: 'Home', kind: 'Go to', run: () => { location.hash = '#home'; } },
     { label: 'Plugins', kind: 'Go to', run: () => { location.hash = '#plugins'; } },
     { label: 'Doctor', kind: 'Go to', run: () => { location.hash = '#doctor'; } },
+    ...(mayReadLog() ? [{ label: 'Log', kind: 'Go to', run: () => { location.hash = '#log'; } }] : []),
     { label: 'Documentation', kind: 'Open', run: () => openDocsModal() },
     { label: 'Settings', kind: 'Open', run: () => showSettings() },
     { label: 'Your settings', kind: 'Open', run: () => showYourSettings() },

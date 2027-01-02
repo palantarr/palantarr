@@ -48,6 +48,7 @@ import { toldOf } from './lib/own-storage.js';
 import { filesHidden } from './lib/taken.js';
 import { openDocsModal } from './lib/docs.js';
 import { refreshDoctor, renderDoctor } from './lib/doctor.js';
+import { mayReadLog, renderLog } from './lib/log.js';
 import { renderPlugins, showPlugin } from './lib/plugin-details.js';
 import { portalChrome, renderPortal, renderPublicPortal } from './lib/portal.js';
 import { renderUserMenu } from './lib/menu.js';
@@ -65,6 +66,7 @@ const ROUTES = {
   plugins: renderPlugins,
   users: renderUsers,
   doctor: renderDoctor,
+  log: renderLog,
 };
 
 const DEFAULT_BRANDING = {
@@ -264,7 +266,7 @@ function activePublicPortalSlug() {
  *  has, like `constructor`). */
 const isRoute = (name) => Object.hasOwn(ROUTES, name);
 
-function currentRoute() {
+export function currentRoute() {
   const r = (location.hash || '#home').slice(1).split('?')[0];
   return isRoute(r) ? r : 'home';
 }
@@ -647,6 +649,8 @@ export async function reloadMySettings() {
 function applyPermissions() {
   const users = document.querySelector('.sidebar nav a[href="#users"]');
   if (users) users.hidden = isDemo() || !can('manage_users');
+  const log = document.querySelector('.sidebar nav a[href="#log"]');
+  if (log) log.hidden = !mayReadLog();
 }
 
 /** The app's root scope: Home's, an untyped view's, an admin page's. A root

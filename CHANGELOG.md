@@ -5,6 +5,9 @@ Newest first.
 ## Unreleased
 
 ### Added
+- **A Log page for administrators**: what the server did and what went wrong,
+  as it happens, with plugins' own warnings and errors under their names
+  ([The Log page](docs/administering/monitoring.md#the-log-page)).
 - **The server can offer palantarr's apps itself**: turn on Android, Linux,
   Windows or Mac, and it fetches that app of its own version, checks it and
   offers it at `/get/`

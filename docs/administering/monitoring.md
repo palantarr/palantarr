@@ -10,6 +10,27 @@ plugin call.
 When `OTEL_EXPORTER_OTLP_ENDPOINT` is unset, nothing is exported and logs go to
 stdout as usual.
 
+## The Log page
+
+**Log**, in the sidebar for administrators (and any group that may run the
+Doctor's fixes), shows what the server did and what went wrong, newest first
+and as it happens. It opens on what matters: warnings and errors,
+administrative actions, plugins registering, going quiet and coming back,
+jobs starting and ending, and installs. Choose **Everything** for the rest,
+one plugin, or words to find; **Pause** holds it still, **Copy** takes what's
+shown.
+
+- It's the last of the server's log, in its memory: a restart begins it
+  again, and the oldest lines make room for the new. For a log that's kept,
+  use the container's own, or export it (below).
+- It holds what `RUST_LOG` lets through: at `warn`, only warnings, errors and
+  administrative actions.
+- A plugin's own warnings and errors come with its next registration, under
+  its name, if it's built on `palantarr-sdk` or sends them
+  ([Registering](../developing/plugins/overview.md#registering)). The rest of
+  what it logs is in its container's log. A plugin that can't reach the
+  server can't send any: look in its container.
+
 ## Configuration
 
 The variables are in [Configuration](configuration.md#logs-and-telemetry-server-and-plugins).
@@ -88,9 +109,10 @@ Doctor fixes, request approvals/declines, and policy limit changes.
 ### Privacy & secret redaction
 
 A redaction layer wraps stdout (text and JSON), OTLP trace spans, and OTLP logs
-so sensitive field names (`token`, `secret`, `key`, `password`, `authorization`,
+and the Log page, so sensitive field names (`token`, `secret`, `key`, `password`, `authorization`,
 `cookie`, `grant`, `x-auth-request-*`) are always replaced with `[REDACTED]`
-before leaving the process.
+before leaving the process. On the Log page, and in what a plugin sends for
+it, secrets in an address (`?api_key=…`, `name:password@`) are too.
 
 ## Doctor check
 

@@ -1,0 +1,133 @@
+{
+  "began": "2026-12-28T08:00:00Z",
+  "whole": true,
+  "entries": [
+    {
+      "id": 1,
+      "at": "2026-12-28T08:00:01Z",
+      "level": "info",
+      "message": "palantarr-server started",
+      "fields": {
+        "ui": "0.0.0.0:8080",
+        "plugins": "0.0.0.0:8081"
+      },
+      "news": true
+    },
+    {
+      "id": 2,
+      "at": "2026-12-28T08:00:04Z",
+      "level": "info",
+      "message": "plugin registered",
+      "fields": {
+        "url": "http://demo-books:8080"
+      },
+      "plugin": "demo-books",
+      "news": true
+    },
+    {
+      "id": 3,
+      "at": "2026-12-28T08:00:05Z",
+      "level": "info",
+      "message": "plugin registered",
+      "fields": {
+        "url": "http://demo-films-music:8080"
+      },
+      "plugin": "demo-films-music",
+      "news": true
+    },
+    {
+      "id": 4,
+      "at": "2026-12-28T08:02:10Z",
+      "level": "info",
+      "message": "audit",
+      "fields": {
+        "audit": "true",
+        "actor": "default",
+        "action": "plugin.install",
+        "target_kind": "plugin",
+        "target_id": "calendar",
+        "detail": "version=1.0.0"
+      },
+      "news": true
+    },
+    {
+      "id": 5,
+      "at": "2026-12-28T09:00:00Z",
+      "level": "info",
+      "message": "scheduled job started",
+      "fields": {
+        "job": "sort"
+      },
+      "plugin": "demo-books",
+      "news": true
+    },
+    {
+      "id": 6,
+      "at": "2026-12-28T09:00:02Z",
+      "level": "info",
+      "message": "scheduled job completed: 12 books sorted",
+      "fields": {
+        "job": "sort",
+        "duration_ms": "2104"
+      },
+      "plugin": "demo-books",
+      "news": true
+    },
+    {
+      "id": 7,
+      "at": "2026-12-28T09:12:40Z",
+      "level": "info",
+      "message": "plugin event published",
+      "fields": {
+        "kind": "library.changed"
+      },
+      "plugin": "demo-books",
+      "news": false
+    },
+    {
+      "id": 8,
+      "at": "2026-12-28T09:30:12Z",
+      "level": "warn",
+      "message": "the feed gave no answer: asked again in an hour",
+      "fields": {
+        "url": "https://feed.example.com/new",
+        "error": "timed out after 10 seconds"
+      },
+      "plugin": "demo-films-music",
+      "news": true
+    },
+    {
+      "id": 9,
+      "at": "2026-12-28T09:41:55Z",
+      "level": "info",
+      "message": "plugin expired",
+      "fields": {
+        "url": "http://demo-books:8080"
+      },
+      "plugin": "demo-books",
+      "news": true
+    },
+    {
+      "id": 10,
+      "at": "2026-12-28T09:43:20Z",
+      "level": "info",
+      "message": "plugin registered",
+      "fields": {
+        "url": "http://demo-books:8080"
+      },
+      "plugin": "demo-books",
+      "news": true
+    },
+    {
+      "id": 11,
+      "at": "2026-12-28T10:05:31Z",
+      "level": "error",
+      "message": "a library couldn't be read",
+      "fields": {
+        "error": "/media/books/a-very-long-folder-name-that-goes-on/and-on/and-on: the folder did not answer in time"
+      },
+      "plugin": "demo-books",
+      "news": true
+    }
+  ]
+}

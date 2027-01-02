@@ -239,14 +239,14 @@ test.describe('Every screen', () => {
     test('Each view in contributions (listed or not) opens with its heading, every frame started, nothing left loading, no console error, no failed request and no notice; a by-type view once for each type the sidebar lists', async ({ page, errors }) => {
       await walk(page, errors);
     });
-    test('#home, #plugins, #users and #doctor open with no console error, no failed request and no notice', async ({ page, errors }) => {
-      for (const hash of ['#home', '#plugins', '#users', '#doctor']) {
+    test('#home, #plugins, #users, #doctor and #log open with no console error, no failed request and no notice', async ({ page, errors }) => {
+      for (const hash of ['#home', '#plugins', '#users', '#doctor', '#log']) {
         await test.step(hash, () => opensCleanly(page, errors, hash));
       }
     });
     test('Keyboard only: on every screen, Right from the sidebar reaches the screen and Down moves through it, focus always on a control and showing', async ({ page }) => {
       test.setTimeout(15 * 60_000);
-      const screens = [...['#home', '#plugins', '#users', '#doctor'].map((hash) => ({ name: hash, hash })), ...await offered(page)];
+      const screens = [...['#home', '#plugins', '#users', '#doctor', '#log'].map((hash) => ({ name: hash, hash })), ...await offered(page)];
       for (const s of screens) await test.step(s.name, () => keyboardOnly(page, s.name, s.hash));
     });
   });
@@ -254,7 +254,7 @@ test.describe('Every screen', () => {
   test.describe("nothing cut off", () => {
     test("On every screen, no button, link or field is cut off by what it's in, at 1920x1080, 1024x768 and 375x812", async ({ page }) => {
       test.setTimeout(15 * 60_000);
-      const screens = [...['#home', '#plugins', '#users', '#doctor'].map((hash) => ({ name: hash, hash })), ...await offered(page)];
+      const screens = [...['#home', '#plugins', '#users', '#doctor', '#log'].map((hash) => ({ name: hash, hash })), ...await offered(page)];
       for (const s of screens) {
         await test.step(s.name, async () => {
           await page.goto('about:blank');

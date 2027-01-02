@@ -799,8 +799,13 @@ export const api = {
  *  Returns an unsubscribe function; no-op in demo mode. */
 export function subscribeEvents(onEvent) {
   if (isDemo() || typeof EventSource === 'undefined') return () => {};
-  const url = getInstanceUrl() + API + '/events';
-  const es = new EventSource(url);
+  const es = eventsAt('/events', onEvent);
+  return () => es.close();
+}
+
+/** The server's events at `path`, each to `onEvent`. */
+function eventsAt(path, onEvent) {
+  const es = new EventSource(getInstanceUrl() + API + path);
   es.onmessage = (msg) => {
     try {
       const ev = JSON.parse(msg.data);
@@ -809,7 +814,41 @@ export function subscribeEvents(onEvent) {
       console.error("Couldn't take an event from the server:", e);
     }
   };
-  return () => es.close();
+  return es;
+}
+
+/** How long a log that broke off is left before it's asked for again. */
+const LOG_AGAIN_MS = 3000;
+
+/** Follows the server's log (`GET /api/v1/log`): `onEntries({ began, whole,
+ *  entries })` with what's kept, then with more as it's logged; `onBreak()`
+ *  while the server doesn't answer, asked again until it does;
+ *  `onEnd(error)` when it answers, but won't give it. Returns what stops it. */
+export function followLog({ onEntries, onBreak, onEnd }) {
+  if (isDemo()) {
+    request('/log').then(onEntries, onEnd);
+    return () => {};
+  }
+  let es = null;
+  let timer = 0;
+  let stopped = false;
+  let refused = 0;
+  const open = () => {
+    es = eventsAt('/log', (batch) => { refused = 0; onEntries(batch); });
+    es.onerror = async () => {
+      onBreak();
+      // The browser asks again by itself, unless what answered isn't the log.
+      if (es.readyState !== EventSource.CLOSED) return;
+      const up = await api.health().then(() => true, () => false); // told: onBreak has said so
+      if (stopped) return;
+      refused = up ? refused + 1 : 0;
+      if (refused < 2) { timer = setTimeout(open, LOG_AGAIN_MS); return; }
+      console.error("The server answers, but doesn't give its log");
+      onEnd(new Error('the server refused it, or your sign-in ran out'));
+    };
+  };
+  open();
+  return () => { stopped = true; clearTimeout(timer); es.close(); };
 }
 
 /** `url`, trimmed, when it's a web link (http or https, as the browser
