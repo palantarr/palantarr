@@ -220,11 +220,36 @@ const say = (line) => console.log(`   ${line}`);
 const REQUESTS = "/plugins/palantarr-requests/app";
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** `changes` less the entries whose outside service is down, by each's own
+ *  test (`tested(id, entry)`, of a setting `views` says can be), and what
+ *  was left out. Only an outage there leaves one out (the plugin's answer
+ *  says HTTP 5xx): anything else wrong, a test that fails to run included,
+ *  is for the checks after to find. */
+export async function reachable(changes, views, tested) {
+  const testable = new Set((views.settings ?? []).filter((s) => s.testable).map((s) => s.id));
+  const held = new Map((views.settings ?? []).map((s) => [s.id, s.value]));
+  const out = {};
+  const down = [];
+  for (const [id, value] of Object.entries(changes)) {
+    if (!testable.has(id) || !Array.isArray(value)) { out[id] = value; continue; }
+    const there = [held.get(id)].flat();
+    const said = await Promise.all(value.map(async (entry) => (there.includes(entry) ? null : tested(id, entry).catch(() => null))));
+    const isDown = (i) => said[i]?.ok === false && /\bHTTP 5\d\d\b/.test(said[i].message);
+    value.forEach((entry, i) => { if (isDown(i)) down.push({ id, name: entry.name ?? entry.title, why: said[i].message }); });
+    const up = value.filter((_, i) => !isDown(i));
+    if (up.length > there.filter(Boolean).length) out[id] = up;
+  }
+  return { changes: out, down };
+}
+
 /** Stores the seed's settings where they're lacking, and waits for each plugin to
  *  take them (it fetches them on its heartbeat). */
 async function settle(api, settings) {
   for (const [plugin, values] of Object.entries(settings)) {
-    const changes = lacking(values, await api("GET", `/plugins/${plugin}/settings`));
+    const views = await api("GET", `/plugins/${plugin}/settings`);
+    const { changes, down } = await reachable(lacking(values, views), views, (id, entry) =>
+      api("POST", `/plugins/${plugin}/settings/${id}/test`, { entry }));
+    for (const { id, name, why } of down) say(`skipped ${plugin}'s ${id}: ${name}, whose service is down (${why})`);
     if (!Object.keys(changes).length) continue;
     await api("PUT", `/plugins/${plugin}/settings`, { values: changes });
     let ok = false;

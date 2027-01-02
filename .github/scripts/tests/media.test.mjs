@@ -7,6 +7,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   lacking,
+  reachable,
   approvable,
   asked,
   asking,
@@ -243,4 +244,25 @@ test("a title is found however many its library and the others have", async () =
   assert.equal(games.length, 1201);
   assert.equal(games.at(-1).title, "Znax");
   assert.deepEqual(await kept(api, "none", "game"), []);
+});
+
+test("a setting's entry is left out only while its outside service is down", async () => {
+  const views = { settings: [{ id: "channels", testable: true }, { id: "profiles" }] };
+  const [up, down, wrong] = ["up", "down", "wrong"].map((name) => ({ name }));
+  const says = { up: { ok: true, message: "" }, down: { ok: false, message: "feed returned HTTP 503" }, wrong: { ok: false, message: "feed returned HTTP 404" } };
+  const tested = async (id, entry) => (assert.equal(id, "channels"), says[entry.name]);
+
+  const some = await reachable({ channels: [up, down, wrong], profiles: [down] }, views, tested);
+  assert.deepEqual(some.changes, { channels: [up, wrong], profiles: [down] }, "one that's wrong is stored, for the checks to find");
+  assert.deepEqual(some.down, [{ id: "channels", name: "down", why: "feed returned HTTP 503" }]);
+
+  assert.deepEqual((await reachable({ channels: [down] }, views, tested)).changes, {}, "none up: not set");
+
+  const ours = async () => { throw new Error("POST /plugins/x/settings/channels/test: HTTP 502"); };
+  assert.deepEqual((await reachable({ channels: [up] }, views, ours)).changes, { channels: [up] }, "palantarr's own failure hides nothing");
+
+  // What's stored already is neither tested nor dropped.
+  const kept = { settings: [{ id: "channels", testable: true, value: [down] }] };
+  assert.deepEqual(await reachable({ channels: [down, up] }, kept, tested), { changes: { channels: [down, up] }, down: [] });
+  assert.deepEqual((await reachable({ channels: [down, { ...down }] }, kept, tested)).changes, {}, "nothing new left to store");
 });
