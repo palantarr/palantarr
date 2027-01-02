@@ -17,7 +17,6 @@ use common::{
     followed::{FILM, Vault, file, keep, kept},
     spawn, spawn_on,
 };
-use palantarr_api::MediaAddressUpdate;
 use palantarr_sdk::testing::{TempDir, client};
 use palantarr_server::{
     api::{self, AppState},
@@ -67,7 +66,7 @@ impl Setup {
         let (port, plain) = (bound().await, bound().await);
         let address = format!("https://{}", port.local_addr().unwrap());
         let state = AppState::new(Registry::new(), Store::in_memory().await.unwrap(), None, false)
-            .with_media_address(Deployed { address: Some(address.clone()), set: MediaAddressUpdate::default() });
+            .with_media_address(Deployed { address: Some(address.clone()), ..Deployed::default() });
         let came = Arc::<Mutex<Vec<HeaderMap>>>::default();
         let (noted, host) = (came.clone(), port.local_addr().unwrap().to_string());
         let app = api::router(state.clone()).layer(axum::middleware::from_fn(

@@ -16,6 +16,8 @@
 //! ([`crate::certificates`]). A browser can't be told: it goes by what its device
 //! trusts, and the page tries the address before it uses it.
 
+use std::path::PathBuf;
+
 use axum::{
     Json, Router,
     extract::State,
@@ -28,7 +30,7 @@ use serde::Deserialize;
 
 use crate::{
     api::{AppState, error},
-    downloads, hosts,
+    certificates, downloads, hosts,
     sent::Sent,
     sessions,
     users::store_failed,
@@ -48,13 +50,17 @@ pub struct Deployed {
     /// Its origin, as a browser writes one.
     pub address: Option<String>,
     pub set: MediaAddressUpdate,
+    /// Its certificate, read for its fingerprint each time, as it may have
+    /// been renewed; not where `set` has the fingerprints.
+    pub certificate: Option<PathBuf>,
 }
 
 impl Deployed {
     /// `PALANTARR_MEDIA_ADDRESS`, `PALANTARR_MEDIA_CERT_SHA256`
     /// (comma-separated), `PALANTARR_MEDIA_FROM_MB`, `PALANTARR_MEDIA_TYPES`
-    /// (`<type>=size|app|media`, comma-separated) and
-    /// `PALANTARR_MEDIA_OUT_OF_REACH` (`say` or `app`).
+    /// (`<type>=size|app|media`, comma-separated),
+    /// `PALANTARR_MEDIA_OUT_OF_REACH` (`say` or `app`) and
+    /// `PALANTARR_MEDIA_CERT_FILE` (PEM).
     pub fn from_env(var: impl Fn(&str) -> Option<String>) -> Result<Self, String> {
         let var = |name: &str| var(name).map(|v| v.trim().to_owned()).filter(|v| !v.is_empty());
         let said = |name: &'static str| move |why: String| format!("{name}: {why}");
@@ -82,12 +88,23 @@ impl Deployed {
             },
         };
         let address = var("PALANTARR_MEDIA_ADDRESS").map(|v| origin(&v)).transpose();
-        Ok(Deployed { address: address.map_err(said("PALANTARR_MEDIA_ADDRESS"))?, set })
+        Ok(Deployed {
+            address: address.map_err(said("PALANTARR_MEDIA_ADDRESS"))?,
+            set,
+            certificate: var("PALANTARR_MEDIA_CERT_FILE").map(PathBuf::from),
+        })
     }
 
     /// The rule: the deployment's, then `kept`'s, then the defaults.
-    fn over(&self, kept: MediaAddressUpdate) -> MediaAddressView {
-        let set = self.set.clone();
+    async fn over(&self, kept: MediaAddressUpdate) -> MediaAddressView {
+        let mut set = self.set.clone();
+        if let (None, Some(file)) = (&set.certificates, &self.certificate) {
+            let read = tokio::fs::read(file).await.map_err(|e| e.to_string());
+            match read.and_then(|pem| certificates::first_print(&pem)) {
+                Ok(print) => set.certificates = Some(vec![print]),
+                Err(why) => tracing::warn!("the media address's certificate, {}: {why}", file.display()),
+            }
+        }
         let by_deployment = [
             ("address", self.address.is_some()),
             ("certificates", set.certificates.is_some()),
@@ -191,7 +208,7 @@ pub struct ByQuery {
 /// The rule as it is now.
 pub async fn rule(s: &AppState) -> palantarr_store::Result<MediaAddressView> {
     let kept = s.store.instance_setting_as::<MediaAddressUpdate>(KEY).await?.unwrap_or_default();
-    Ok(s.media_address.over(kept))
+    Ok(s.media_address.over(kept).await)
 }
 
 /// The media address, if that's what a file of `media_type` and `size`
@@ -263,7 +280,7 @@ pub async fn put(
         return store_failed(e);
     }
     crate::telemetry::audit(&user.id, "media_address.save", "instance", KEY, &value.to_string());
-    Json(s.media_address.over(kept)).into_response()
+    Json(s.media_address.over(kept).await).into_response()
 }
 
 impl AppState {
@@ -278,7 +295,9 @@ impl AppState {
 mod tests {
     use std::collections::BTreeMap;
 
+    use base64::Engine as _;
     use palantarr_sdk::testing::env;
+    use sha2::{Digest as _, Sha256};
 
     use super::*;
 
@@ -351,8 +370,30 @@ mod tests {
         assert_eq!(deployed(&[("PALANTARR_MEDIA_ADDRESS", " ")]), Ok(Deployed::default()), "blank is unset");
     }
 
-    #[test]
-    fn the_deployments_wins_over_whats_kept_field_by_field() {
+    #[tokio::test]
+    async fn its_certificates_fingerprint_is_read_from_the_file_as_it_is_now() {
+        let dir = palantarr_sdk::testing::TempDir::new("media-certificate");
+        let file = dir.path().join("tls.crt");
+        let at = |more: &[(&str, &str)]| {
+            let path = file.to_str().unwrap();
+            deployed(&[&[("PALANTARR_MEDIA_ADDRESS", AT), ("PALANTARR_MEDIA_CERT_FILE", path)], more].concat()).unwrap()
+        };
+        let told = async |env: &Deployed| env.over(MediaAddressUpdate::default()).await.certificates;
+        let env = at(&[]);
+        assert!(told(&env).await.is_empty(), "no file yet: what the device trusts");
+        for named in ["first", "renewed"] {
+            let cert = rcgen::generate_simple_self_signed([format!("{named}.example.com")]).unwrap().cert;
+            let inside = base64::engine::general_purpose::STANDARD.encode(cert.der());
+            let pem = format!("-----BEGIN CERTIFICATE-----\n{inside}\n-----END CERTIFICATE-----\n");
+            std::fs::write(&file, pem).unwrap();
+            assert_eq!(told(&env).await, [hex::encode(Sha256::digest(cert.der()))], "{named}");
+        }
+        let given = "ab".repeat(32);
+        assert_eq!(told(&at(&[("PALANTARR_MEDIA_CERT_SHA256", &given)])).await, [given], "what's given wins");
+    }
+
+    #[tokio::test]
+    async fn the_deployments_wins_over_whats_kept_field_by_field() {
         let colons = ["AB"; 32].join(":");
         let env = deployed(&[
             ("PALANTARR_MEDIA_ADDRESS", AT),
@@ -366,7 +407,7 @@ mod tests {
             types: Some(BTreeMap::new()),
             out_of_reach: None,
         };
-        let rule = env.over(kept);
+        let rule = env.over(kept).await;
         assert_eq!(rule.certificates, ["ab".repeat(32), "0c".repeat(32)]);
         assert_eq!((rule.from_mb, rule.out_of_reach), (50, OutOfReach::Say));
         assert_eq!(rule.types.len(), 2);

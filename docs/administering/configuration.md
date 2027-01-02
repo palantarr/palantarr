@@ -54,7 +54,8 @@ address. What else is unset, an admin sets in Settings, **Media address**.
 | Variable | Default | Helm value | Purpose |
 |---|---|---|---|
 | `PALANTARR_MEDIA_ADDRESS` | *(unset)* | `ingress.media.host`, `.port` | The address large media comes by: `https://media.example.com`, with its port if not 443 (plain `http` for this machine alone). Set on the server and the web app. Only grants are answered there. |
-| `PALANTARR_MEDIA_CERT_SHA256` | *(unset)* | `ingress.media.certificates` | SHA-256 fingerprints of its certificate, comma-separated: the apps trust these there and no others. Unset, what the device trusts. |
+| `PALANTARR_MEDIA_CERT_SHA256` | *(unset)* | `ingress.media.certificates` | SHA-256 fingerprints of its certificate, comma-separated: the apps trust these there and no others. Unset, the one in `PALANTARR_MEDIA_CERT_FILE`, else what the device trusts. |
+| `PALANTARR_MEDIA_CERT_FILE` | *(unset)* | From `ingress.media.tls` | Its certificate (PEM), whose fingerprint the apps are told, read again as it's renewed. |
 | `PALANTARR_MEDIA_FROM_MB` | `0` | `ingress.media.fromMb` | The size from which a file goes by it, in MB; `0` is every file. What's converted as it plays, and a session's stream, count as large. |
 | `PALANTARR_MEDIA_TYPES` | *(unset)* | `ingress.media.types` | A media type's own rule, comma-separated: `<type>=size`, `<type>=app` (always the app's address) or `<type>=media` (always the media address). |
 | `PALANTARR_MEDIA_OUT_OF_REACH` | `say` | `ingress.media.outOfReach` | Where a device can't reach it: `say` so, or use the `app`'s address. |

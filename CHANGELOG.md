@@ -2,6 +2,17 @@
 
 Newest first.
 
+## Unreleased
+
+### Changed
+- **The Helm chart asks for less**: the ingress controller follows from its
+  class, its pods' network rules and the login's trusted addresses from that,
+  every key is made once under Argo CD too, and the media address's
+  certificate is read for its fingerprint, and again as it's renewed
+  ([Kubernetes](docs/administering/kubernetes.md#install-palantarr)).
+- **`.env.example` has every setting**, commented out where it isn't needed
+  ([Compose](docs/administering/docker.md#settings)).
+
 ## 0.1.2 (2027-01-02)
 
 0.1.1 was never published.

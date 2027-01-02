@@ -36,7 +36,7 @@ struct Setup {
 async fn serve_with_media(state: AppState, set: MediaAddressUpdate) -> (Server, String) {
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = format!("http://localhost:{}", listener.local_addr().unwrap().port());
-    let state = state.with_media_address(Deployed { address: Some(address.clone()), set });
+    let state = state.with_media_address(Deployed { address: Some(address.clone()), set, ..Deployed::default() });
     let ui = common::spawn_on(listener, api::router(state.clone())).await;
     (Server { ui, plugins: common::spawn(api::plugin_router(state)).await }, address)
 }

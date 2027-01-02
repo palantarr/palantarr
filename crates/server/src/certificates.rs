@@ -278,6 +278,12 @@ pub fn in_file(file: &[u8]) -> Result<Vec<Vec<u8>>, String> {
     if found.is_empty() { Err(PART.into()) } else { Ok(found) }
 }
 
+/// The SHA-256 of the certificate `file` begins with: whose it is, its
+/// authorities' after it.
+pub(crate) fn first_print(file: &[u8]) -> Result<String, String> {
+    in_file(file)?.first().map(|der| print(der)).ok_or_else(|| "there's no certificate in that".to_owned())
+}
+
 fn shown(der: &[u8]) -> Result<Shown, String> {
     let cert = X509::from_der(der).map_err(|e| format!("it can't be read: {e}"))?.tbs_certificate;
     let address = || {
