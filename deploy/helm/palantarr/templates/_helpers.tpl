@@ -9,7 +9,45 @@
 {{- /* What routes to the release, and the login is wired for: nginx or
        traefik (Ingresses), or gateway (Gateway API HTTPRoutes). */ -}}
 {{- define "palantarr.ingressController" -}}
-{{- include "palantarr.controller" (list "ingress.controller" (.Values.ingress.controller | default "nginx")) -}}
+{{- $given := .Values.ingress.controller | default (include "palantarr.classController" .Values.ingress.className) -}}
+{{- include "palantarr.controller" (list "ingress.controller" ($given | default "nginx")) -}}
+{{- end -}}
+
+{{- /* The media address's: its own, or the app's. */ -}}
+{{- define "palantarr.mediaController" -}}
+{{- $media := .Values.ingress.media -}}
+{{- $given := $media.controller | default (include "palantarr.classController" $media.className) -}}
+{{- include "palantarr.controller" (list "ingress.media.controller" ($given | default (include "palantarr.ingressController" .))) -}}
+{{- end -}}
+
+{{- /* The controller an ingress class is named after, if the chart knows it. */ -}}
+{{- define "palantarr.classController" -}}
+{{- if has . (list "nginx" "traefik") }}{{ . }}{{ end -}}
+{{- end -}}
+
+{{- /* (dict "root" $ "controller" <one> "parents" <a Gateway's parentRefs>):
+       the pods a controller's requests come from, as a NetworkPolicy peer:
+       networkPolicy's selectors, each where it's given, or where the
+       controller runs as it's usually installed (Traefik on k3s: kube-system;
+       a Gateway's proxies: the label Gateway API has them carry). */ -}}
+{{- define "palantarr.fromController" -}}
+{{- $in := dict "matchLabels" (dict "kubernetes.io/metadata.name" "ingress-nginx") -}}
+{{- $pods := dict "matchLabels" (dict "app.kubernetes.io/name" "ingress-nginx" "app.kubernetes.io/component" "controller") -}}
+{{- if eq .controller "traefik" -}}
+{{- $in = dict "matchExpressions" (list (dict "key" "kubernetes.io/metadata.name" "operator" "In" "values" (list "kube-system" "traefik"))) -}}
+{{- $pods = dict "matchLabels" (dict "app.kubernetes.io/name" "traefik") -}}
+{{- else if and (eq .controller "gateway") .parents -}}
+{{- $gateway := first .parents -}}
+{{- $in = dict "matchLabels" (dict "kubernetes.io/metadata.name" ($gateway.namespace | default .root.Release.Namespace)) -}}
+{{- $pods = dict "matchLabels" (dict "gateway.networking.k8s.io/gateway-name" $gateway.name) -}}
+{{- end -}}
+{{- $policy := .root.Values.networkPolicy -}}
+{{- dict "namespaceSelector" ($policy.ingressNamespaceSelector | default $in) "podSelector" ($policy.ingressPodSelector | default $pods) | toJson -}}
+{{- end -}}
+
+{{- /* Every private address, as CIDRs: what a cluster's pods and its API have. */ -}}
+{{- define "palantarr.privateAddresses" -}}
+{{- list "10.0.0.0/8" "172.16.0.0/12" "192.168.0.0/16" "100.64.0.0/10" "fc00::/7" | toJson -}}
 {{- end -}}
 
 {{- /* (list <the value's name> <what it says>), if it's one the chart knows. */ -}}
@@ -28,6 +66,20 @@
 {{- $port := int (.port | default 443) -}}
 https://{{ .host }}{{ if ne $port 443 }}:{{ $port }}{{ end }}
 {{- end -}}
+{{- end -}}
+{{- end -}}
+
+{{- /* The Secret holding the media address's certificate, where the apps are
+       told its fingerprint from it: none where the values give the
+       fingerprints, or name no Secret. */ -}}
+{{- define "palantarr.mediaCertificate" -}}
+{{- $media := .Values.ingress.media -}}
+{{- if and $media.host (not $media.certificates) -}}
+{{- $found := "" -}}
+{{- range $media.tls -}}
+{{- if and (not $found) (or (not .hosts) (has $media.host .hosts)) }}{{ $found = .secretName }}{{ end -}}
+{{- end -}}
+{{- $found -}}
 {{- end -}}
 {{- end -}}
 

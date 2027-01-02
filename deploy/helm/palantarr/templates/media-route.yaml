@@ -1,7 +1,7 @@
 {{- if include "palantarr.mediaAddress" . }}
 {{- $fullname := include "palantarr.fullname" . -}}
 {{- $media := .Values.ingress.media -}}
-{{- $controller := include "palantarr.controller" (list "ingress.media.controller" ($media.controller | default (include "palantarr.ingressController" .))) -}}
+{{- $controller := include "palantarr.mediaController" . -}}
 {{- if eq $media.host .Values.ingress.host }}
 {{- fail "ingress.media.host is ingress.host: large media needs a name of its own, as nothing but media is answered there" }}
 {{- end }}
@@ -54,9 +54,9 @@ metadata:
   annotations:
     {{- if eq $controller "traefik" }}
     traefik.ingress.kubernetes.io/router.middlewares: {{ printf "%s-%s-media-strip-user@kubernetescrd" .Release.Namespace $fullname | quote }}
-    {{- with $media.annotations }}
-    {{- toYaml . | nindent 4 }}
-    {{- end }}
+    {{- /* On TLS though no certificate is named here: then it's Traefik's own. */ -}}
+    {{- toYaml (merge (dict) ($media.annotations | default dict) (dict
+      "traefik.ingress.kubernetes.io/router.tls" "true")) | nindent 4 }}
     {{- else }}
     {{- /* Passed on as it's read, and a session's stream may be silent an hour. */ -}}
     {{- toYaml (merge (dict) ($media.annotations | default dict) (dict

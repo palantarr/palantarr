@@ -49,6 +49,9 @@ r="$(doc "$t" Ingress "$route")"
 alone "$r" traefik
 has "$r" "router.middlewares: \"default-$route-strip-user@kubernetescrd\"" "traefik: the user's headers aren't cleared"
 m="$(doc "$t" Middleware "$route-strip-user")"
+has "$r" 'router.tls: "true"' "traefik: the media address isn't on TLS with no certificate named"
+has "$(doc "$(render "${media[@]}" --set ingress.controller=traefik --set-json 'ingress.media.annotations={"traefik.ingress.kubernetes.io/router.tls":"false"}')" Ingress "$route")" \
+  'router.tls: "false"' "traefik: its TLS can't be set over"
 for h in Email Preferred-Username Picture User Groups Access-Token; do
   has "$m" "X-Auth-Request-$h: \"\"" "traefik: X-Auth-Request-$h isn't cleared"
 done
@@ -82,6 +85,16 @@ has "$(render "${media[@]}" --set ingress.media.fromMb=0)" '{ name: PALANTARR_ME
 for unset in CERT_SHA256 FROM_MB TYPES OUT_OF_REACH; do
   lacks "$(render "${media[@]}")" "PALANTARR_MEDIA_$unset" "unset, PALANTARR_MEDIA_$unset renders"
 done
+
+# Its certificate's fingerprint, from the Secret it's served from: the
+# certificate alone, never its key; not where the fingerprints are given.
+tls=(--set 'ingress.media.tls[0].hosts[0]=media.example.com' --set 'ingress.media.tls[0].secretName=media-tls')
+s="$(doc "$(render "${media[@]}" "${tls[@]}")" Deployment p-palantarr-server)"
+has "$s" '{ name: PALANTARR_MEDIA_CERT_FILE, value: /run/palantarr-media/tls.crt }' "the server isn't given its certificate"
+has "$s" 'secretName: media-tls, optional: true, items: [{ key: tls.crt, path: tls.crt }]' "its certificate alone isn't what's mounted"
+lacks "$s" "tls.key" "the server is given the certificate's key"
+lacks "$(render "${media[@]}" "${tls[@]}" --set 'ingress.media.certificates={AA}')" "PALANTARR_MEDIA_CERT_FILE" "a file beside the fingerprints given"
+lacks "$(render "${media[@]}")" "PALANTARR_MEDIA_CERT_FILE" "no certificate named, yet one is mounted"
 
 # Refused: the app's own address (the web pod would refuse the app there),
 # and an unknown controller.

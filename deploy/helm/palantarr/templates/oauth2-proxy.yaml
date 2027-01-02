@@ -39,7 +39,10 @@
 {{- $name := printf "%s-oauth2-proxy" $fullname -}}
 {{- $base := include "palantarr.baseUrl" . -}}
 {{- $trusted := .Values.auth.oauth2Proxy.trustedProxies -}}
-{{- if not $trusted }}
+{{- if and (not $trusted) .Values.networkPolicy.enabled }}
+{{- /* Only the controller's pods reach it (networkpolicy.yaml), and theirs are private. */ -}}
+{{- $trusted = include "palantarr.privateAddresses" . | fromJsonArray }}
+{{- else if not $trusted }}
 {{- fail "auth.oauth2Proxy.trustedProxies: the addresses the ingress controller (or the gateway's proxies) connects to oauth2-proxy from, as CIDRs: its pods' range (kubectl get pods -o wide in its namespace)" }}
 {{- end }}
 # Its alpha config (above).

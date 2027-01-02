@@ -29,7 +29,7 @@ helm lint "$plugin" -f "$HERE/plugins/demo-books/values.yaml" --set serverUrl=ht
 pinned "$(helm template p "$app")" "palantarr"
 pinned "$(helm template p "$app" --set global.pluginMode=in-process)" "palantarr (in-process)"
 pinned "$(helm template p "$app" --set server.kubernetesInstaller.enabled=true)" "palantarr (installer)"
-pinned "$(helm template p "$app" --set auth.enabled=true --set auth.dex.enabled=true --set secretBootstrap.enabled=true \
+pinned "$(helm template p "$app" --set auth.enabled=true --set auth.dex.enabled=true \
   --set 'auth.oauth2Proxy.trustedProxies={10.0.0.0/8}' \
   --set 'server.admins[0]=admin@example.com')" \
   "palantarr (login, Dex, secret bootstrap)"

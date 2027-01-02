@@ -178,6 +178,8 @@ charts() {
   step bash .github/scripts/check-chart-admission.sh
   # A plugin installed from the store has the pod it has when the chart runs it.
   step node .github/scripts/check-chart-installer.mjs
+  # The chart asks only for what it can't know.
+  step bash .github/scripts/check-chart-least.sh
   # Each plugin pod reads its own token, none the key it's derived from.
   step bash .github/scripts/check-chart-tokens.sh
   # The web pod sends its security headers on every page and file.

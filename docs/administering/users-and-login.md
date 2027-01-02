@@ -21,19 +21,19 @@ On Kubernetes, one of:
 
 1. **Your OIDC provider** (`auth.enabled=true`, `auth.oidc.*`): the Helm chart
    runs `oauth2-proxy` in front of the Ingress, wired for nginx or, with
-   `ingress.controller=traefik`, Traefik; with `ingress.controller=gateway`,
+   `ingress.className=traefik`, Traefik; with `ingress.controller=gateway`,
    an HTTPRoute's `ExternalAuth` filter, or the Gateway's own policy
-   (`ingress.gateway.loginPolicy`). Under Argo CD or
-   `helm template`, pass `auth.existingSecret` (`cookie-secret`) and
-   `auth.oidc.existingSecret` (`client-id`, `client-secret`) so credentials stay
-   out of Git and syncs do not rotate the session cookie secret and sign users
-   out. See [Kubernetes](kubernetes.md). The chart's `oauth2-proxy` is set
+   (`ingress.gateway.loginPolicy`). `auth.oidc.existingSecret`
+   (`client-id`, `client-secret`) keeps your provider's client out of the
+   values, and Git. See [Kubernetes](kubernetes.md). The chart's `oauth2-proxy` is set
    up by its alpha config (`files/oauth2-proxy.yaml`, Compose's too); a
    provider other than OIDC (GitHub, say) is `auth.oauth2Proxy.provider`, in
-   that config's provider fields. `auth.oauth2Proxy.trustedProxies` is
-   required: the CIDRs the ingress controller or the gateway's proxies
-   connect from (their pods' range), the only addresses it takes
-   `X-Forwarded-*` from. A provider whose certificate is by an authority of
+   that config's provider fields. `auth.oauth2Proxy.trustedProxies` are
+   the CIDRs the ingress controller or the gateway's proxies connect from,
+   the only addresses it takes `X-Forwarded-*` from: every private one unless
+   set, as the chart's NetworkPolicies let only those pods reach it. Set it
+   (their pods' range) where the cluster's network doesn't enforce them, and
+   with `networkPolicy.enabled=false`, where it's required. A provider whose certificate is by an authority of
    your own: put its certificate in a ConfigMap under `ca.crt` and name that
    in `auth.oidc.caConfigMap`. One on the LAN also needs its address in
    `networkPolicy.upstreams`.

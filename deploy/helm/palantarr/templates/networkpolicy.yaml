@@ -3,10 +3,14 @@
 {{- $release := .Release.Name -}}
 {{- /* Defaults here, not in the values: Helm would merge a selector given with
 them, and no pod has the labels of both. */ -}}
-{{- $nginxNamespace := dict "matchLabels" (dict "kubernetes.io/metadata.name" "ingress-nginx") -}}
-{{- $nginxPods := dict "matchLabels" (dict "app.kubernetes.io/name" "ingress-nginx" "app.kubernetes.io/component" "controller") -}}
-{{- $fromIngress := dict "namespaceSelector" (.Values.networkPolicy.ingressNamespaceSelector | default $nginxNamespace)
-  "podSelector" (.Values.networkPolicy.ingressPodSelector | default $nginxPods) -}}
+{{- $gateways := (.Values.ingress.gateway | default dict).parentRefs -}}
+{{- $fromApp := include "palantarr.fromController" (dict "root" . "controller" (include "palantarr.ingressController" .) "parents" $gateways) -}}
+{{- $fromIngress := list $fromApp -}}
+{{- if include "palantarr.mediaAddress" . -}}
+{{- /* And the media address's controller, where it's another. */ -}}
+{{- $own := (.Values.ingress.media.gateway | default dict).parentRefs | default $gateways -}}
+{{- $fromIngress = append $fromIngress (include "palantarr.fromController" (dict "root" . "controller" (include "palantarr.mediaController" .) "parents" $own)) | uniq -}}
+{{- end -}}
 {{- $out := dict "dns" .Values.networkPolicy.dns "upstreams" .Values.networkPolicy.upstreams -}}
 # Nothing of this release reaches or is reached by anything, either way,
 # unless a policy below (or a plugin's own) allows it. The release's pods
@@ -98,7 +102,7 @@ spec:
       app.kubernetes.io/component: web
   policyTypes: [Ingress, Egress]
   ingress:
-    - from: [{{ toJson $fromIngress }}]
+    - from: [{{ join "," $fromIngress }}]
       ports:
         - { port: 8080, protocol: TCP }
         {{- if include "palantarr.basicAuth" . }}
@@ -142,7 +146,7 @@ spec:
   policyTypes: [Ingress, Egress]
   ingress:
     - from:
-        - {{ toJson $fromIngress }}
+        - {{ $fromApp }}
         {{- if include "palantarr.basicAuth" . }}
         - podSelector:
             matchLabels:
@@ -181,7 +185,7 @@ spec:
   policyTypes: [Ingress, Egress]
   ingress:
     - from:
-        - {{ toJson $fromIngress }}
+        - {{ $fromApp }}
         - podSelector:
             matchLabels:
               app.kubernetes.io/instance: {{ $release }}
@@ -212,5 +216,17 @@ spec:
   policyTypes: [Ingress, Egress]
   egress:
     {{- include "palantarr.dnsEgress" .Values.networkPolicy.dns | nindent 4 }}
-    {{- include "palantarr.kubernetesApi" . | nindent 4 }}
+    {{- with include "palantarr.kubernetesApi" . | trim }}
+    {{- . | nindent 4 }}
+    {{- else }}
+    # Rendered without the cluster, its API's address isn't known: a private
+    # one, by the ports an API has. networkPolicy.kubernetesApi names it.
+    - to:
+        {{- range include "palantarr.privateAddresses" . | fromJsonArray }}
+        - ipBlock: { cidr: {{ . | quote }} }
+        {{- end }}
+      ports:
+        - { port: 443, protocol: TCP }
+        - { port: 6443, protocol: TCP }
+    {{- end }}
 {{- end }}

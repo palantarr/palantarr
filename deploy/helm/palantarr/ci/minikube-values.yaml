@@ -34,9 +34,6 @@ auth:
   bearerTokens:
     enabled: true
   cookieSecure: false   # plain HTTP
-  # minikube's pod network, where its ingress-nginx and a gateway's proxies run.
-  oauth2Proxy:
-    trustedProxies: [10.244.0.0/16]
   dex:
     enabled: true
     staticPasswords:

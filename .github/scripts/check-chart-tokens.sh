@@ -39,7 +39,7 @@ has "$job" 'p-palantarr-plugin-tokens' "the Job writes no tokens Secret"
 
 # The bootstrap's account reads and changes only the Secrets it makes (RBAC
 # can't name one that's still to be created).
-boot="$(helm template p "$APP" -f "$APP/ci/minikube-values.yaml" --set secretBootstrap.enabled=true --set 'plugins.external={films-4k}')" \
+boot="$(helm template p "$APP" -f "$APP/ci/minikube-values.yaml" --set 'plugins.external={films-4k}')" \
   || { echo "FAIL rendering the bootstrap"; exit 1; }
 role="$(doc "$boot" Role p-palantarr-secret-bootstrap)"
 has "$role" 'resourceNames: ["p-palantarr-plugin-token-key","p-palantarr-plugin-tokens","p-palantarr-login","p-palantarr-server","p-palantarr-auth"]' \

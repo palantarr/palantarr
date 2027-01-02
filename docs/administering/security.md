@@ -77,8 +77,9 @@ The chart's NetworkPolicies (`networkPolicy.enabled`, on by default) enforce
 this boundary: `8080` from the web app, `8081` from plugins, the web app and
 login pods from the ingress controller, and each plugin from the server.
 The login takes `X-Forwarded-*` (the client's address, the URL it asked
-for) only from `auth.oauth2Proxy.trustedProxies`, the ingress controller's
-addresses; Compose's, only from its `login` network, which `auth-proxy`
+for) only from `auth.oauth2Proxy.trustedProxies`: private addresses unless
+set, since these policies let only the ingress controller's pods reach it.
+Where the cluster doesn't enforce them, set it to those pods' range. Compose's, only from its `login` network, which `auth-proxy`
 alone shares with it besides Dex.
 Outward, a plugin reaches the server, the cluster's DNS
 (`networkPolicy.dns`, kube-dns's pods by default) and the public internet,

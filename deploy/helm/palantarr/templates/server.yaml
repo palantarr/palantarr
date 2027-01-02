@@ -67,6 +67,12 @@ spec:
           persistentVolumeClaim:
             claimName: {{ .Values.plugins.media.existingClaim }}
         {{- end }}
+        {{- with include "palantarr.mediaCertificate" . }}
+        # The media address's certificate, whose fingerprint the apps are
+        # told; never its key. Kept up as it's renewed.
+        - name: media-certificate
+          secret: { secretName: {{ . }}, optional: true, items: [{ key: tls.crt, path: tls.crt }] }
+        {{- end }}
         {{- if and .Values.server.kubernetesInstaller.enabled (ne ((.Values.global).pluginMode | default "distributed") "in-process") }}
         # The plugin pod the installer makes (plugins.yaml).
         - name: plugin-pod
@@ -88,7 +94,7 @@ spec:
             - name: PALANTARR_ADMINS
               value: {{ join "," . | quote }}
             {{- end }}
-            # The sealing key, from its own Secret (see server-secret.yaml):
+            # The sealing key, from its own Secret (secret-bootstrap-job.yaml):
             # the server waits for it, never starting without one.
             - name: PALANTARR_SECRET_KEY
               valueFrom:
@@ -141,6 +147,9 @@ spec:
             {{- with $.Values.ingress.media }}
             {{- with .certificates }}
             - { name: PALANTARR_MEDIA_CERT_SHA256, value: {{ join "," . | quote }} }
+            {{- end }}
+            {{- if include "palantarr.mediaCertificate" $ }}
+            - { name: PALANTARR_MEDIA_CERT_FILE, value: /run/palantarr-media/tls.crt }
             {{- end }}
             {{- if not (kindIs "invalid" .fromMb) }}
             - { name: PALANTARR_MEDIA_FROM_MB, value: {{ int64 .fromMb | quote }} }
@@ -212,6 +221,9 @@ spec:
               value: {{ include "palantarr.deployedPlugins" . | quote }}
           volumeMounts:
             - { name: data, mountPath: /data }
+            {{- if include "palantarr.mediaCertificate" . }}
+            - { name: media-certificate, mountPath: /run/palantarr-media, readOnly: true }
+            {{- end }}
             {{- if and (eq ((.Values.global).pluginMode | default "distributed") "in-process") .Values.plugins.media.existingClaim }}
             - name: media
               mountPath: {{ .Values.plugins.media.mountPath | default "/media" | quote }}

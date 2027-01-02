@@ -33,7 +33,6 @@ plugins:
 ingress:
   enabled: true
   className: traefik
-  controller: traefik
   host: palantarr.example.com
   annotations:
     dashboard.example.com/enabled: "true"
@@ -43,14 +42,3 @@ ingress:
 auth:
   external:
     traefikMiddlewares: [oauth2-proxy-dex-users@kubernetescrd]
-
-networkPolicy:
-  ingressNamespaceSelector:
-    matchLabels:
-      kubernetes.io/metadata.name: kube-system
-  ingressPodSelector:
-    matchLabels:
-      app.kubernetes.io/name: traefik
-
-secretBootstrap:
-  enabled: true

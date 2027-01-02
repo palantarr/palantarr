@@ -21,42 +21,56 @@ Every release publishes two charts to `oci://ghcr.io/palantarr/charts/`
 
 ### Latest release
 
-Install the `palantarr` chart from GHCR with Ingress and OIDC login. Its
-bootstrap Job (a pre-install and pre-upgrade hook) makes the plugin token key
-once (Secret `palantarr-plugin-token-key`) and derives the token of each
-plugin the release deploys into `palantarr-plugin-tokens`, under its id:
+A values file of what only you know, `values.yaml`. Signing in with your own
+OIDC provider:
+
+```yaml
+server:
+  admins: [you@example.com]
+ingress:
+  enabled: true
+  className: nginx                  # or traefik
+  host: palantarr.example
+auth:
+  enabled: true
+  oidc:
+    issuerUrl: https://idp.example
+    existingSecret: palantarr-oidc  # client-id and client-secret
+```
+
+Or behind a login the cluster runs already, here Traefik's:
+
+```yaml
+server:
+  admins: [you@example.com]
+ingress:
+  enabled: true
+  className: traefik
+  host: palantarr.example
+auth:
+  external:
+    traefikMiddlewares: [auth-login@kubernetescrd]
+```
 
 ```sh
 helm install palantarr oci://ghcr.io/palantarr/charts/palantarr \
-  -n palantarr --create-namespace \
-  --set ingress.enabled=true --set ingress.className=nginx --set ingress.host=palantarr.example \
-  --set auth.enabled=true --set auth.oidc.issuerUrl=https://idp.example \
-  --set auth.oidc.clientId=palantarr --set auth.oidc.clientSecret=... \
-  --set 'auth.oauth2Proxy.trustedProxies={10.244.0.0/16}' \
-  --set 'server.admins={you@example.com}'
+  -n palantarr --create-namespace -f values.yaml
 ```
 
-`trustedProxies` is the ingress controller's pods' range (`kubectl get pods
--n ingress-nginx -o wide`): the login takes `X-Forwarded-*` from nowhere else.
-It also needs HTTPS: set [`ingress.tls`](#tls) unless something in front ends it.
+Everything else has a default, set over in the same file
+(`helm show values oci://ghcr.io/palantarr/charts/palantarr` lists it all). A
+bootstrap Job (a pre-install and pre-upgrade hook) makes every key once: the
+plugins' token key and tokens, the key sealing secrets, and the login's. It
+needs HTTPS: set [`ingress.tls`](#tls) unless something in front ends it.
 
 ### Argo CD
 
-Argo CD renders Helm charts with `helm template`, where Helm's `lookup`
-function cannot read existing cluster Secrets, so the chart doesn't make the
-sealing key there: enable `secretBootstrap` (the hook Job makes it once too)
-or set `server.secretKey.existingSecret`. Without either, the server waits
-for its Secret and doesn't start. The hook Job runs as a PreSync hook, so
-the plugin token key and tokens are made as above (or name your own key
-with `pluginTokenKey.existingSecret`).
-Provide pre-created Secrets (via External Secrets, Sealed Secrets, SOPS, or
-`kubectl`) for, when login is enabled, `auth.existingSecret` +
-`auth.oidc.existingSecret`:
+The bootstrap Job runs as a PreSync hook, so a sync changes no key. Your
+provider's client goes in a Secret (by External Secrets, Sealed Secrets, SOPS
+or `kubectl`):
 
 ```sh
 kubectl create namespace palantarr
-kubectl -n palantarr create secret generic palantarr-auth \
-  --from-literal=cookie-secret="$(openssl rand -base64 32 | tr -- '+/' '-_')"
 kubectl -n palantarr create secret generic palantarr-oidc \
   --from-literal=client-id="palantarr" \
   --from-literal=client-secret="..."
@@ -79,11 +93,6 @@ spec:
     helm:
       releaseName: palantarr
       valuesObject:
-        secretBootstrap:
-          enabled: true
-        # Plugins with releases of their own: their tokens, and they start on.
-        plugins:
-          external: [reports]
         server:
           admins: [you@example.com]
         ingress:
@@ -92,12 +101,9 @@ spec:
           host: palantarr.example
         auth:
           enabled: true
-          existingSecret: palantarr-auth
           oidc:
             issuerUrl: https://idp.example
             existingSecret: palantarr-oidc
-          oauth2Proxy:
-            trustedProxies: [10.244.0.0/16]
   destination:
     server: https://kubernetes.default.svc
     namespace: palantarr
@@ -116,12 +122,7 @@ git clone https://github.com/palantarr/palantarr.git
 cd palantarr
 
 helm install palantarr deploy/helm/palantarr \
-  -n palantarr --create-namespace \
-  --set ingress.enabled=true --set ingress.className=nginx --set ingress.host=palantarr.example \
-  --set auth.enabled=true --set auth.oidc.issuerUrl=https://idp.example \
-  --set auth.oidc.clientId=palantarr --set auth.oidc.clientSecret=... \
-  --set 'auth.oauth2Proxy.trustedProxies={10.244.0.0/16}' \
-  --set 'server.admins={you@example.com}'
+  -n palantarr --create-namespace -f values.yaml   # as above
 ```
 
 *(For a local minikube dev cluster with bundled Dex and locally built images,
@@ -130,10 +131,9 @@ see [The dev loop](../developing/palantarr/dev-loop.md).)*
 <!-- /tabs -->
 
 The login is wired for nginx by default. Behind Traefik (k3s's default), set
-`ingress.controller=traefik` and `ingress.className=traefik`: the chart
-adds Traefik Middlewares that clear any user headers a browser sent, then ask
-the login. Point `networkPolicy.ingressNamespaceSelector` at Traefik's
-namespace and `networkPolicy.ingressPodSelector` at its pods.
+`ingress.className=traefik` (and `ingress.controller=traefik` where the class
+has another name): the chart adds Traefik Middlewares that clear any user
+headers a browser sent, then ask the login.
 
 Behind a Gateway API implementation, set `ingress.controller=gateway` and
 `ingress.gateway.parentRefs` to the Gateway the routes attach to
@@ -144,7 +144,7 @@ filter, asking oauth2-proxy's root. That filter is experimental, so the
 cluster needs the experimental channel's CRDs and an implementation that
 supports it. Where it isn't supported, name the implementation's own login
 filter in `auth.external.gatewayFilters`. Point the `networkPolicy` selectors
-at the Gateway's proxy pods.
+at the Gateway's proxy pods, where they aren't in its own namespace.
 
 Where the implementation's login is a policy rather than a filter, set
 `ingress.gateway.loginPolicy=true` and attach the policy to the HTTPRoute's
@@ -200,14 +200,22 @@ at the cluster, the rest by `ingress.host` as before:
 ingress:
   media:
     host: media.example.com
-    port: 443                       # as people reach it
     tls:
       - hosts: [media.example.com]
         secretName: media-tls
-    certificates: ["AB:CD:…"]       # its SHA-256, for the apps
-    fromMb: 0                       # every file; 200: those of 200 MB and up
+```
+
+Behind Traefik, `tls` can be left out too: it shows its own certificate. The
+rest has a default, and can be set over:
+
+```yaml
+ingress:
+  media:
+    host: media.example.com
+    port: 8443                      # as people reach it, if not 443
+    fromMb: 200                     # files of 200 MB and up, not every file
     types: { book: app }            # a media type's own: size, app or media
-    outOfReach: say                 # or app: use ingress.host there
+    outOfReach: app                 # where it isn't reached, use ingress.host
 ```
 
 - It's a route of its own (an Ingress, or an HTTPRoute on
@@ -230,17 +238,17 @@ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
   -days 825 -subj "/CN=media.example.com" \
   -addext "subjectAltName=DNS:media.example.com" -keyout media.key -out media.crt
 kubectl create secret tls media-tls --cert=media.crt --key=media.key
-openssl x509 -in media.crt -noout -fingerprint -sha256
 ```
 
-- **The apps** keeping a copy of your server trust exactly the certificates
-  `certificates` names there, and nothing else. They hear of them from the
-  server. With none named, they go by what the device trusts, and what
+- **The apps** keeping a copy of your server trust exactly the certificate in
+  `tls`'s Secret there, and nothing else. They hear of it from the server,
+  which reads it again as it's renewed; `certificates` names others instead, by
+  their SHA-256. With neither, they go by what the device trusts, and what
   [each app was told](desktop.md#a-server-with-its-own-certificate).
 - **A browser** uses the address only if its device trusts the certificate:
   install your authority's on it. Otherwise `outOfReach` decides.
-- **To change it**, name the old and the new, then change the Secret, then
-  drop the old.
+- **To change it**, change the Secret. To leave no gap while the cluster
+  passes it on, name the old and the new in `certificates` until it has.
 
 ### Beside other apps
 
@@ -255,8 +263,7 @@ is a worked example.
   select only its own pods), or those plugins do, with the plugin chart's
   `mediaStorage` and `networkPolicy.pluginNamespaceSelector`.
 - `image.pullSecrets`: a private registry, on every pod.
-- `secretBootstrap.enabled` and `server.persistence.annotations`: secrets
-  made once rather than on every sync, and the database's claim kept.
+- `server.persistence.annotations`: the database's claim kept.
 
 Reached on another port, or under a path, set `ingress.publicUrl` (e.g.
 `https://media.example:8443`): the login's redirects are built from it
@@ -613,15 +620,17 @@ release's namespace is refused both ways unless one of these allows it:
 - DNS goes only to `networkPolicy.dns` (both charts): kube-dns's pods in
   `kube-system` by default. A node-local cache is an address, e.g.
   `- ipBlock: { cidr: 169.254.20.10/32 }`; `[]` lets port 53 out anywhere.
-- The Kubernetes API's addresses are looked up at install;
-  `networkPolicy.kubernetesApi` gives them where that can't (`helm template`).
+- The Kubernetes API's addresses are looked up at install. Where they can't
+  be (`helm template`, Argo CD), the bootstrap Job may reach private addresses
+  on ports 443 and 6443; `networkPolicy.kubernetesApi` names the API's own, and
+  the installer needs it.
 
-Set `networkPolicy.ingressNamespaceSelector` to your ingress controller's
-namespace (`ingress-nginx` by default; `kube-system` for Traefik on k3s; a
-Gateway's proxies' namespace), and `networkPolicy.ingressPodSelector` to its
-pods (ingress-nginx's controller by default), so nothing else in that
-namespace reaches the web app or the login. Pages that hang once signed in
-are these naming no pod of the controller's. If
+Only the ingress controller's pods reach the web app and the login, found
+where it's usually installed: `ingress-nginx`; Traefik in `kube-system` (k3s)
+or `traefik`; a Gateway's proxies in its own namespace. Installed elsewhere,
+set `networkPolicy.ingressNamespaceSelector` and
+`networkPolicy.ingressPodSelector`: pages that hang once signed in are these
+naming no pod of the controller's. If
 plugins run in other namespaces, set `networkPolicy.pluginNamespaceSelector` on
 the server chart and `networkPolicy.serverNamespaceSelector` on each plugin.
 

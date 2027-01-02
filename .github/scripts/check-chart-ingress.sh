@@ -242,13 +242,13 @@ has "$o2p" "- name: PALANTARR_OIDC_CLIENT_ID" oauth2-proxy
 has "$o2p" "\"clientSecretFile\":\"/etc/oauth2-proxy/client/client-secret\"" oauth2-proxy
 has "$o2p" "\"issuerURL\":\"http://palantarr.localhost/dex\"" "oauth2-proxy, Dex"
 lacks "$o2p" "PALANTARR_OIDC_ISSUER_URL" "oauth2-proxy, none of Compose's provider"
-# X-Forwarded-* taken only from what's in front, which only values can say.
-has "$o2p" "- --trusted-proxy-ip=10.244.0.0/16" "oauth2-proxy, trusted proxies"
+# X-Forwarded-* taken only from what's in front: as said, and with no
+# NetworkPolicy to hold others off, it must be.
 two="$(helm template p "$CHART" -f "$VALUES" --show-only templates/oauth2-proxy.yaml \
   --set "auth.oauth2Proxy.trustedProxies={10.42.0.0/16,fd00::/64}")"
 has "$two" "- --trusted-proxy-ip=10.42.0.0/16" "oauth2-proxy, trusted proxies"
 has "$two" "- --trusted-proxy-ip=fd00::/64" "oauth2-proxy, trusted proxies"
-if refused="$(helm template p "$CHART" -f "$VALUES" --set auth.oauth2Proxy.trustedProxies=null 2>&1)"; then
+if refused="$(helm template p "$CHART" -f "$VALUES" --set networkPolicy.enabled=false 2>&1)"; then
   echo "oauth2-proxy rendered trusting every address" >&2
   fail=1
 else

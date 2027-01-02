@@ -61,9 +61,8 @@ server:
   # The server's log filter (RUST_LOG). Empty: info.
   logLevel: ""
   # The key sealing plugins' secrets in the store (32 characters, 64 hex
-  # digits, or base64 of 32 bytes), kept apart from /data: the chart makes it
-  # in <release>-server on install (under Argo CD, secretBootstrap makes it),
-  # or existingSecret names your own.
+  # digits, or base64 of 32 bytes), kept apart from /data: made once in
+  # <release>-server (secretBootstrap), or existingSecret names your own.
   secretKey:
     existingSecret: ""
     key: secret-key
@@ -187,8 +186,8 @@ ingress:
   # traefik (Middlewares, so Traefik's CRDs must be installed), or gateway
   # (Gateway API HTTPRoutes in place of Ingresses; className and tls unused).
   # For another, leave the chart's login off and put your own forward-auth in
-  # front (auth).
-  controller: nginx
+  # front (auth). Blank: the one className is named after, else nginx.
+  controller: ""
   # With controller=gateway. The chart's login is the HTTPRoute ExternalAuth
   # filter: the experimental channel's CRDs and an implementation that
   # supports it. No auth.basicAuth.paths.
@@ -226,11 +225,13 @@ ingress:
     # The port people reach it on, if not 443.
     port: 443
     # Its certificate, as an Ingress's `tls` takes it; your own authority's,
-    # or self-signed, will do (the guide says what trusts it).
+    # or self-signed, will do (the guide says what trusts it). The apps are
+    # told its fingerprint. Behind Traefik, blank: Traefik's own certificate.
     tls: []
     #   - { hosts: [media.example.com], secretName: media-tls }
     annotations: {}
-    # Blank: as the app's (`controller`, `className`).
+    # Blank: as the app's (`controller`, `className`); a className alone
+    # names its controller.
     controller: ""
     className: ""
     gateway:
@@ -240,7 +241,7 @@ ingress:
       timeouts: {}
     # The rule. What's left unset here, an admin sets in Settings.
     # SHA-256 fingerprints of its certificate, for the apps to trust that one
-    # alone; two while changing it.
+    # alone. Blank: read from `tls`'s Secret, and kept up as it's renewed.
     certificates: []
     # Files from this size up go there, in MB (0: every file).
     fromMb: null
@@ -276,9 +277,7 @@ auth:
   # Signs the session cookie. Blank: generated once and kept across upgrades.
   cookieSecret: ""
   # Or bring the whole Secret: keys cookie-secret, and (with the bundled Dex)
-  # client-id and client-secret. Needed under `helm template` and Argo CD,
-  # where the chart can't look up what it generated last time and would
-  # generate new values on every sync (signing everyone out).
+  # client-id and client-secret.
   existingSecret: ""
 
   # Paths for clients that can't follow the browser login (an e-reader's
@@ -319,8 +318,10 @@ auth:
     provider: {}
     # Who it takes X-Forwarded-* from (its --trusted-proxy-ip), as CIDRs: the
     # addresses the ingress controller, or the gateway's proxies, connect
-    # from (their pods' range). Required: the chart can't know them, and
-    # anything else connecting could claim any client address or URL.
+    # from (their pods' range). Blank: every private address, as networkPolicy
+    # lets only the controller's pods reach it. Required with networkPolicy
+    # off, or on a network that doesn't enforce it: anything else connecting
+    # could claim any client address or URL.
     trustedProxies: []
     # Appended to its arguments (not the provider's: those are `provider`).
     extraArgs: []
@@ -366,13 +367,13 @@ auth:
 # enforce NetworkPolicy (it's then on you to keep the server unexposed).
 networkPolicy:
   enabled: true
-  # The ingress controller's namespace (or a Gateway's proxies'). Empty:
-  # ingress-nginx. Traefik on k3s runs in kube-system:
-  # { matchLabels: { kubernetes.io/metadata.name: kube-system } }.
+  # The ingress controller's namespace (or a Gateway's proxies'). Empty, by
+  # the controller: ingress-nginx; Traefik's kube-system (k3s) or traefik; the
+  # Gateway's own.
   ingressNamespaceSelector: {}
   # The controller's pods in that namespace (whatever else runs there, as
-  # kube-system does, is kept out). Empty: ingress-nginx's controller.
-  # Traefik's: { matchLabels: { app.kubernetes.io/name: traefik } }.
+  # kube-system does, is kept out). Empty: ingress-nginx's controller,
+  # Traefik's, or the Gateway's proxies, by the labels they're installed with.
   ingressPodSelector: {}
   # Plugins in other namespaces: a selector for those namespaces. Empty: only
   # plugins in this release's namespace.
@@ -390,7 +391,8 @@ networkPolicy:
       podSelector: { matchLabels: { k8s-app: kube-dns } }
   # The Kubernetes API, for the installer and the secret bootstrap, as
   # NetworkPolicy peers. Empty: the addresses the cluster gives for it at
-  # install.
+  # install. Rendered without the cluster (Argo CD), the bootstrap may reach
+  # private addresses on an API's ports, and the installer needs it named here.
   kubernetesApi: []
 
 # Optional cluster admission policy: every pod in this release's namespace
@@ -414,13 +416,11 @@ admissionPolicy:
       subjectRegExp: "^https://github\\.com/palantarr/palantarr/\\.github/workflows/images\\.yml@refs/(heads/main|tags/v[0-9]+\\.[0-9]+\\.[0-9]+)$"
       repository: "palantarr/palantarr"
 
-# The pre-install / Argo CD PreSync hook Job that makes the plugin token key
-# once and derives the plugins' tokens (always), and with `enabled`, the
-# sealing key and oauth2-proxy cookie-secret Secrets too (never overwriting
-# existing Secrets), avoiding Helm lookup() churn under Argo CD. Its image is
+# The pre-install / Argo CD PreSync hook Job that makes every key once: the
+# plugins' token key and their tokens, the sealing key, and the login's own
+# (never over one there already, so a sync changes none). Its image is
 # kubectl's; the tokens are derived with the server's.
 secretBootstrap:
-  enabled: false
   image: registry.k8s.io/kubectl:v1.32.2@sha256:b48ea9c7a5306ad509987009af385561476e4a4c4c75de99bd4b4efbe4d66332
 
 # OpenTelemetry traces, metrics, and logs over OTLP/HTTP. Leave `otlpEndpoint`
