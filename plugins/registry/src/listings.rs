@@ -500,7 +500,8 @@ mod tests {
     fn what_a_plugin_is_for_comes_from_it_when_it_runs_and_the_index_when_not() {
         let mut indexed = listing("fetch");
         indexed.uses = vec![Use::Tools];
-        let reg = Loaded { url: "a".into(), error: None, note: None, signer: None, listings: vec![indexed] };
+        let reg =
+            Loaded { named: vec![], url: "a".into(), error: None, note: None, signer: None, listings: vec![indexed] };
         let running = offering("fetch", vec![], &["download.submit"]);
         let s = shown(std::slice::from_ref(&reg), std::slice::from_ref(&running), &[]);
         assert_eq!(
@@ -527,7 +528,7 @@ mod tests {
     fn the_page_is_told_each_capability_in_words() {
         let mut l = listing("fetch");
         l.offers = vec!["download.submit".into(), "fetch.own".into(), "search".into()];
-        let reg = Loaded { url: "a".into(), error: None, note: None, signer: None, listings: vec![l] };
+        let reg = Loaded { named: vec![], url: "a".into(), error: None, note: None, signer: None, listings: vec![l] };
         let words = capability_words(&shown(&[reg], &[], &[]));
         let got: Vec<_> = words.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
         assert_eq!(got, [("download.submit", "takes downloads"), ("fetch.own", "fetch.own"), ("search", "search")]);
@@ -599,6 +600,7 @@ mod tests {
     #[test]
     fn installed_plugins_come_first_by_state_and_the_first_registry_wins() {
         let a = Loaded {
+            named: vec![],
             url: "a".into(),
             error: None,
             note: None,
@@ -606,6 +608,7 @@ mod tests {
             listings: vec![listing("one"), listing("two")],
         };
         let b = Loaded {
+            named: vec![],
             url: "b".into(),
             error: None,
             note: None,
@@ -646,6 +649,7 @@ mod tests {
             ..listing("one")
         };
         let a = Loaded {
+            named: vec![],
             url: "a".into(),
             error: None,
             note: None,
@@ -671,6 +675,7 @@ mod tests {
     #[test]
     fn the_plugins_dataset_is_a_row_for_each_plugin_installed_here() {
         let a = Loaded {
+            named: vec![],
             url: "a".into(),
             error: None,
             note: None,
@@ -700,6 +705,7 @@ mod tests {
     #[test]
     fn a_newer_registry_version_is_an_update_and_the_record_keeps_whats_stopped() {
         let reg = Loaded {
+            named: vec![],
             url: "a".into(),
             error: None,
             note: None,
@@ -728,7 +734,14 @@ mod tests {
         assert_eq!(books.installed.as_ref().and_then(|i| i.version.as_deref()), Some("1.0.0"));
         assert_eq!(books.installed.as_ref().and_then(|i| i.install.as_ref()), Some(&helm));
         // With every registry unreadable, what's recorded is still listed.
-        let none = Loaded { url: "a".into(), error: Some("down".into()), note: None, signer: None, listings: vec![] };
+        let none = Loaded {
+            named: vec![],
+            url: "a".into(),
+            error: Some("down".into()),
+            note: None,
+            signer: None,
+            listings: vec![],
+        };
         let s = shown(
             &[none],
             &[],
@@ -745,6 +758,7 @@ mod tests {
     #[test]
     fn updates_stat_counts_available_updates() {
         let reg = Loaded {
+            named: vec![],
             url: "a".into(),
             error: None,
             note: None,
@@ -795,6 +809,7 @@ mod tests {
             },
         ];
         let reg = Loaded {
+            named: vec![],
             url: "https://r.example/index.yaml".into(),
             error: None,
             note: None,

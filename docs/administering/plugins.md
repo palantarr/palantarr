@@ -178,7 +178,8 @@ You can add third-party registry index URLs in the registry plugin's `indexes`
 setting (or `PALANTARR_REGISTRY_INDEXES` on its pod or service). In Helm,
 `plugins.env.registry` sets it, and `server.pluginIndexes` the server's
 `PALANTARR_PLUGIN_INDEXES` that default plugins are found in.
-Only add registries you trust.
+Only add registries you trust: one may
+[name others](../../plugins/registry/docs/README.md), which are read too.
 
 Left blank, both read palantarr's own registry, falling back to the copy the
 image was built with. A release's images read that copy first: it names the

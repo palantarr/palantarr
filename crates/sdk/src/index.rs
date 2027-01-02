@@ -61,6 +61,39 @@ pub struct Index {
     pub signer: Option<Signer>,
     #[serde(default)]
     pub plugins: Vec<Listing>,
+    /// Other registries read with this one, after it. Theirs aren't followed.
+    #[serde(default)]
+    pub registries: Vec<Named>,
+}
+
+/// A registry another names.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct Named {
+    pub url: String,
+    /// Who signs its plugins, whatever its own index says: the registry that
+    /// names it vouches for this signer and no other.
+    pub signer: Signer,
+}
+
+impl Named {
+    /// Its listings, each held to the signer it's named with.
+    pub fn held(&self, mut listings: Vec<Listing>) -> Vec<Listing> {
+        for l in &mut listings {
+            l.signer = None;
+        }
+        listings
+    }
+}
+
+/// Each of `all` once by its address, but for those already `read`.
+pub fn named<'a>(all: impl Iterator<Item = &'a Named>, read: impl Fn(&str) -> bool) -> Vec<Named> {
+    let mut out: Vec<Named> = vec![];
+    for r in all {
+        if !read(&r.url) && !out.iter().any(|o| o.url == r.url) {
+            out.push(r.clone());
+        }
+    }
+    out
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -183,6 +216,19 @@ impl Index {
         serde_norway::from_str(yaml).map_err(|e| e.to_string())
     }
 
+    /// Every signer its plugins may have: its own, a listing's, and those of
+    /// the registries it names.
+    pub fn signers(&self) -> Vec<Signer> {
+        let mut out: Vec<Signer> = vec![];
+        let listed = self.plugins.iter().filter_map(|l| l.signer.as_ref());
+        for s in self.signer.iter().chain(listed).chain(self.registries.iter().map(|r| &r.signer)) {
+            if !out.contains(s) {
+                out.push(s.clone());
+            }
+        }
+        out
+    }
+
     /// What's wrong with it, if anything: each problem a sentence.
     pub fn problems(&self) -> Vec<String> {
         let mut p = vec![];
@@ -191,6 +237,12 @@ impl Index {
         }
         if let Some(s) = &self.signer {
             check_signer("registry", s, &mut p);
+        }
+        for r in &self.registries {
+            check_signer(&r.url, &r.signer, &mut p);
+            if !r.url.starts_with("https://") || crate::outbound::check_public_url(&r.url).is_err() {
+                p.push(format!("{}: a registry named here is an https:// URL on another machine", r.url));
+            }
         }
         let mut seen = BTreeSet::new();
         for l in &self.plugins {
@@ -488,6 +540,37 @@ pub fn svg_data_url(svg: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_registry_names_others_by_their_address_and_signer() {
+        let named = |url: &str| {
+            let signer = "{issuer: https://issuer.example, identity: theirs}";
+            Index::parse(&format!("version: 1\nregistries:\n  - {{url: '{url}', signer: {signer}}}\n")).unwrap()
+        };
+        let index = named("https://registry.example/index.yaml");
+        assert_eq!(index.problems(), Vec::<String>::new());
+        assert_eq!(index.signers(), [Signer::new("https://issuer.example", "theirs")], "trusted as its own");
+        for near in ["http://registry.example/i.yaml", "file:///srv/i.yaml", "https://127.0.0.1/i.yaml"] {
+            assert_eq!(named(near).problems().len(), 1, "{near}");
+        }
+        let unsigned = "version: 1\nregistries:\n  - {url: https://registry.example/i.yaml}\n";
+        assert!(Index::parse(unsigned).unwrap_err().contains("signer"), "its signer is named with it");
+    }
+
+    #[test]
+    fn a_named_registry_chooses_no_signer_of_its_own() {
+        let named =
+            Named { url: "https://registry.example/i.yaml".into(), signer: Signer::new("https://issuer.example", "a") };
+        let theirs = Index::parse(
+            "version: 1\nplugins:\n  - {id: x, name: X, description: d, kind: native, status: planned, icon: x.svg, signer: {issuer: https://else.example, identity: b}}\n",
+        )
+        .unwrap();
+        assert!(theirs.plugins[0].signer.is_some());
+        let twice = [named.clone(), named.clone()];
+        assert_eq!(super::named(twice.iter(), |_| false).as_slice(), &twice[..1]);
+        assert!(super::named(twice.iter(), |url| url == named.url).is_empty(), "one that's been read");
+        assert_eq!(named.held(theirs.plugins)[0].signer, None);
+    }
 
     #[test]
     fn a_values_file_asks_of_its_pod_only_what_it_says() {

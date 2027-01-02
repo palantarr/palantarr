@@ -367,12 +367,26 @@ mod tests {
 
     #[tokio::test]
     async fn verify_loaded_and_demo_rewrite_handle_listings() {
-        let empty = Loaded { url: String::new(), listings: vec![], error: None, note: None, signer: None };
+        let empty =
+            Loaded { named: vec![], url: String::new(), listings: vec![], error: None, note: None, signer: None };
         assert!(verify_loaded("/nonexistent/index.yaml", &empty).await.is_ok());
-        let bad = Loaded { url: String::new(), listings: vec![], error: Some("boom".into()), note: None, signer: None };
+        let bad = Loaded {
+            named: vec![],
+            url: String::new(),
+            listings: vec![],
+            error: Some("boom".into()),
+            note: None,
+            signer: None,
+        };
         assert!(verify_loaded("/nonexistent/index.yaml", &bad).await.is_err());
-        let missing =
-            Loaded { url: String::new(), listings: vec![listing("x")], error: None, note: None, signer: None };
+        let missing = Loaded {
+            named: vec![],
+            url: String::new(),
+            listings: vec![listing("x")],
+            error: None,
+            note: None,
+            signer: None,
+        };
         assert!(verify_loaded("/nonexistent/index.yaml", &missing).await.is_err());
         let mut s = shown(&[], &[], &[]);
         apply_demo_screenshots(&mut s, &[], false);

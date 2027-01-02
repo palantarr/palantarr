@@ -5,7 +5,7 @@ use std::time::{Duration, Instant};
 
 use palantarr_sdk::{
     CarriedIndex, Resolved, SettingSource,
-    index::{self, BUNDLED_INDEX, DEFAULT_INDEX, Index, Listing},
+    index::{self, BUNDLED_INDEX, DEFAULT_INDEX, Index, Listing, Named},
     runtime::{self},
 };
 use serde::Serialize;
@@ -39,6 +39,9 @@ pub struct Loaded {
     pub signer: Option<index::Signer>,
     #[serde(skip)]
     pub listings: Vec<Listing>,
+    /// The registries it names, read after the configured ones.
+    #[serde(skip)]
+    pub named: Vec<Named>,
 }
 
 /// A registry the store reads.
@@ -57,7 +60,8 @@ pub(crate) struct Cache {
 }
 
 impl Registry {
-    /// Every configured registry, from the cache while it's fresh.
+    /// Every configured registry, then those they name, from the cache
+    /// while it's fresh.
     pub(crate) async fn registries(&self, refresh: bool) -> Vec<Loaded> {
         let settings = runtime::settings();
         let urls: Vec<String> = sources(&settings).into_iter().map(|s| s.url).collect();
@@ -69,10 +73,19 @@ impl Registry {
             for url in urls.iter().map(String::as_str) {
                 loaded.push(if url == DEFAULT_INDEX { default_source(&settings).await } else { load(url).await });
             }
+            let named = index::named(loaded.iter().flat_map(|l| &l.named), |url| urls.iter().any(|u| u == url));
+            loaded.extend(futures::future::join_all(named.iter().map(async |r| held(r, load(&r.url).await))).await);
             *cache = Cache { key, at: Some(Instant::now()), loaded };
         }
         cache.loaded.clone()
     }
+}
+
+/// What the registry `named` lists, signed by who it's named with. Those
+/// it names aren't followed.
+fn held(named: &Named, read: Loaded) -> Loaded {
+    let signer = Some(named.signer.clone());
+    Loaded { signer, listings: named.held(read.listings), named: vec![], ..read }
 }
 
 /// What a read of `urls`, as `settings` name them, is kept under.
@@ -167,11 +180,13 @@ pub async fn load(location: &str) -> Loaded {
     as_read(location, read)
 }
 
-fn as_read(location: &str, read: Result<(Option<index::Signer>, Vec<Listing>), String>) -> Loaded {
-    match read {
-        Ok((signer, listings)) => Loaded { url: location.into(), error: None, note: None, signer, listings },
-        Err(e) => Loaded { url: location.into(), error: Some(e), note: None, signer: None, listings: vec![] },
-    }
+fn as_read(location: &str, read: Result<Index, String>) -> Loaded {
+    let (error, index) = match read {
+        Ok(index) => (None, Some(index)),
+        Err(e) => (Some(e), None),
+    };
+    let (signer, listings, named) = index.map(|i| (i.signer, i.plugins, i.registries)).unwrap_or_default();
+    Loaded { url: location.into(), error, note: None, signer, listings, named }
 }
 
 /// palantarr's own registry couldn't be read: the copy this build shipped
@@ -203,17 +218,16 @@ fn told(url: &str) -> String {
     }
 }
 
-/// The signer and listings of the index `text`, at `location`.
-async fn listed(location: &str, text: &str) -> Result<(Option<index::Signer>, Vec<Listing>), String> {
-    let index = Index::parse(text)?;
+/// The index `text`, at `location`, with its icons made `data:` URLs.
+async fn listed(location: &str, text: &str) -> Result<Index, String> {
+    let mut index = Index::parse(text)?;
     let problems = index.problems();
     if !problems.is_empty() {
         return Err(format!("not a valid index: {}", problems.join("; ")));
     }
-    let mut listings = index.plugins;
     // Once one's host doesn't answer, no other is waited for.
     let mut answering = true;
-    for l in &mut listings {
+    for l in &mut index.plugins {
         l.icon = if answering || l.icon.starts_with("data:") {
             icon(location, &l.icon).await.unwrap_or_else(|Unreachable| {
                 answering = false;
@@ -223,7 +237,7 @@ async fn listed(location: &str, text: &str) -> Result<(Option<index::Signer>, Ve
             String::new()
         };
     }
-    Ok((index.signer, listings))
+    Ok(index)
 }
 
 /// An icon as a `data:` URL; empty if it can't be read (the store shows a
@@ -380,8 +394,16 @@ mod tests {
             note: None,
             signer: None,
             listings: vec![listing("x"), listing("y")],
+            named: vec![],
         };
-        let broken = Loaded { url: "b".into(), error: Some("404".into()), note: None, signer: None, listings: vec![] };
+        let broken = Loaded {
+            url: "b".into(),
+            error: Some("404".into()),
+            note: None,
+            signer: None,
+            listings: vec![],
+            named: vec![],
+        };
         let srcs =
             [Source { url: "a".into(), allow_unsigned: true }, Source { url: "b".into(), allow_unsigned: false }];
         let rows = source_rows(&[read, broken], &srcs);
@@ -407,6 +429,23 @@ mod tests {
         assert!(loaded.listings[0].icon.starts_with("data:image/svg+xml,%3Csvg"), "{}", loaded.listings[0].icon);
         let missing = load(dir.join("nope.yaml").to_str().unwrap()).await;
         assert!(missing.error.unwrap().starts_with("couldn't read it"));
+    }
+
+    #[test]
+    fn a_registry_another_names_is_signed_as_its_named_and_names_none() {
+        let signer = index::Signer::new("https://issuer.example", "theirs");
+        let named = Named { url: "https://registry.example/i.yaml".into(), signer: signer.clone() };
+        let theirs = Loaded {
+            signer: Some(index::Signer::new("https://issuer.example", "another")),
+            listings: vec![Listing { signer: Some(index::Signer::new("https://else.example", "x")), ..listing("x") }],
+            named: vec![named.clone()],
+            error: None,
+            ..unread(&named.url, "")
+        };
+        let shown = held(&named, theirs);
+        assert_eq!((shown.signer, shown.listings[0].signer.as_ref(), shown.named.len()), (Some(signer), None, 0));
+        // One that can't be read is still shown, with why.
+        assert_eq!(held(&named, unread(&named.url, "it answered 404")).error.as_deref(), Some("it answered 404"));
     }
 
     #[tokio::test]
@@ -437,7 +476,7 @@ mod tests {
             format!("  - {{id: {id}, name: X, description: d, kind: native, status: planned, icon: icons/x.svg}}\n")
         };
         let text = format!("version: 1\nplugins:\n{}", ["a", "b", "c", "d"].map(entry).concat());
-        let (_, listings) = listed(&at, &text).await.unwrap();
+        let listings = listed(&at, &text).await.unwrap().plugins;
         assert!(listings.len() == 4 && listings.iter().all(|l| l.icon.is_empty()));
         // One icon, its client's retries included.
         assert!(asked.load(Ordering::SeqCst) < 4, "{asked:?}");
@@ -462,7 +501,7 @@ mod tests {
 
     /// `url`, unread for `error`.
     fn unread(url: &str, error: &str) -> Loaded {
-        Loaded { url: url.into(), error: Some(error.into()), note: None, signer: None, listings: vec![] }
+        Loaded { url: url.into(), error: Some(error.into()), note: None, signer: None, listings: vec![], named: vec![] }
     }
 
     #[test]

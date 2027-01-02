@@ -4,6 +4,11 @@ Newest first.
 
 ## Unreleased
 
+### Added
+- **A plugin registry may name others**, each with who must have signed its
+  plugins: the store lists them beside its own, and a deployment's plugins are
+  found in them ([The store](plugins/registry/docs/README.md)).
+
 ### Changed
 - **The Helm chart asks for less**: the ingress controller follows from its
   class, its pods' network rules and the login's trusted addresses from that,

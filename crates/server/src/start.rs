@@ -303,8 +303,8 @@ async fn store(data_dir: Option<&std::path::Path>) -> Result<palantarr_store::St
 }
 
 /// Whose signature earns a plugin the in-app default: the deployment's
-/// `trusted` signers, and the signer of the registry this build came with
-/// at `bundled` (palantarr's own). A build without that index trusts the
+/// `trusted` signers, and those of the registry this build came with at
+/// `bundled` (palantarr's own, and each it names). A build without that index trusts the
 /// deployment's alone (said); one it can't read is refused, never its
 /// signer dropped unsaid.
 async fn signers(trusted: Option<&str>, bundled: &str) -> Result<Vec<palantarr_sdk::ExpectedSigner>, String> {
@@ -313,10 +313,11 @@ async fn signers(trusted: Option<&str>, bundled: &str) -> Result<Vec<palantarr_s
         tracing::info!(index = bundled, "no bundled registry index: the trusted signers are the deployment's");
         return Ok(signers);
     }
-    let index = crate::plugin_index::load(&reqwest::Client::new(), bundled)
-        .await
-        .map_err(|e| format!("the bundled registry index ({bundled}): {e}"))?;
-    signers.extend(index.signer);
+    signers.extend(
+        crate::plugin_index::signers(bundled)
+            .await
+            .map_err(|e| format!("the bundled registry index ({bundled}): {e}"))?,
+    );
     Ok(signers)
 }
 
@@ -502,7 +503,14 @@ mod tests {
         let good = at("good.yaml", "version: 1\nsigner: {issuer: https://issuer.example, identity: ours}\n");
         let mut both = theirs.clone();
         both.push(palantarr_sdk::ExpectedSigner::new("https://issuer.example", "ours"));
-        assert_eq!(signers(trusted, &good).await, Ok(both));
+        assert_eq!(signers(trusted, &good).await, Ok(both.clone()));
+
+        // And the registries it names, each by the signer it gives.
+        let named = "registries:\n  - {url: https://registry.example/i.yaml, signer: {issuer: https://issuer.example, identity: theirs}}\n";
+        let naming =
+            at("naming.yaml", &format!("{}{named}", std::fs::read_to_string(tmp.path().join("good.yaml")).unwrap()));
+        both.push(palantarr_sdk::ExpectedSigner::new("https://issuer.example", "theirs"));
+        assert_eq!(signers(trusted, &naming).await, Ok(both));
 
         let none = format!("file://{}", tmp.path().join("missing.yaml").display());
         assert_eq!(signers(trusted, &none).await, Ok(theirs));

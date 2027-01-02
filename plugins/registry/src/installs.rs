@@ -202,7 +202,7 @@ mod tests {
     use crate::tests::listing;
 
     fn loaded(url: &str, listings: Vec<Listing>) -> Loaded {
-        Loaded { url: url.into(), error: None, note: None, signer: None, listings }
+        Loaded { url: url.into(), error: None, note: None, signer: None, listings, named: vec![] }
     }
 
     fn versioned(id: &str, wasm: Option<&str>) -> Listing {

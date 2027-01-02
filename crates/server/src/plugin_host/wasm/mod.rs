@@ -486,16 +486,9 @@ impl PluginHost {
 
     async fn reconcile_declarative(&self, specs: &[String], index_urls: &[String]) {
         let http = self.inner.lock().await.registry.as_ref().map(|r| r.http().clone()).unwrap_or_default();
-        // The first index that can be read.
-        let mut indexes = vec![];
-        for url in index_urls {
-            match crate::plugin_index::load(&http, url).await {
-                Ok(loaded) => {
-                    indexes.push(loaded);
-                    break;
-                }
-                Err(e) => tracing::warn!(%url, error = %e, "a registry index can't be read: the next is tried"),
-            }
+        let (indexes, errors) = crate::plugin_index::load_first(&http, index_urls).await;
+        for error in errors {
+            tracing::warn!(%error, "a registry index can't be read");
         }
 
         let indexes = &indexes;

@@ -54,6 +54,11 @@ the browser as `data:` URLs so the store never loads external assets. Optional
 `screenshots` entries (views and Home widgets, next to the index or on its
 origin) are streamed on demand through `/v1/images/s/<plugin>/<index>`.
 
+An index may name others under `registries`, each an `https://` `url` and the
+`signer` its plugins must be signed by, whatever that index says itself. They
+are read after the configured ones, and listed as sources; those they name in
+turn aren't.
+
 | Setting | Environment | Default | Description |
 | --- | --- | --- | --- |
 | `indexes` | `PALANTARR_REGISTRY_INDEXES` | `[{"url":"https://raw.githubusercontent.com/palantarr/palantarr/main/registry/index.yaml"}]` | Where the store's plugins come from; the first to list a plugin wins. Each is someone's code you may run: add only those you trust. From the environment, comma-separated index URLs. |
