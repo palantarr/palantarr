@@ -39,6 +39,8 @@
 #   ./palantarr.sh apps [file..]    gather the app files built (and those given: Windows', a Mac's) to offer at /get/
 #   ./palantarr.sh sweep            clear target/ once it's past PALANTARR_TARGET_MAX_GB
 #   ./palantarr.sh check [job..]    CI's checks, as CI runs them (.github/scripts/ci.sh)
+#   ./palantarr.sh check --changed [<base>]
+#                                   those a change since <base> (origin/main) can affect, for the crates it can
 #
 # `up` installs the core chart and every plugin but the demo ones (they're
 # the Pages demo's, and verify's), and runs real public-domain media through

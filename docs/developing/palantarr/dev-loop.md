@@ -280,6 +280,20 @@ is the default members, as CI's; the live suite is run by name
 Linux too, with every other member but the app's crates
 (`.github/scripts/lib/members.mjs`). The stack itself is `verify`.
 
+`./palantarr.sh check --changed [<base>]` runs what a change since `<base>`
+(`origin/main`), committed or not, can affect, as CI does on a push. That is
+the crates changed, those built on them, and those whose code or tests read a
+file that changed outside them (`.github/scripts/lib/affected.mjs`): they
+alone are linted and tested, and hold their CRAP scores. What every crate is
+built or checked with, and any file the script doesn't understand, affects
+them all. `rust-plugins`, which compares files across the repository with what
+the plugins say, always runs.
+
+CI compares a push to main with the last commit whose run passed there
+(`last-tested.sh`), and shares the tests between machines (`members.mjs`),
+whose coverage is scored together. A commit that sets the version is tested
+whole.
+
 `charts` also holds the documentation's fenced examples to the code
 (`check-doc-examples.mjs`, whose header says how): each page read from its
 top, its Compose, Helm and Argo CD examples rendered with only what it has
